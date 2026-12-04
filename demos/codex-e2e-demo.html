@@ -1008,6 +1008,109 @@
   }
   .z-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 
+  /* Enhanced Intuitive CCA Components (Pipeline, Q&A Card, IM-to-Approver Split) */
+  .cca-pipe {
+    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center; gap: 6px;
+    padding: 9px 12px; border-radius: 9px;
+    background: #FFFFFF; border: 1px solid var(--line);
+    font-size: 11.4px;
+  }
+  .cca-pipe .cp-step b { display: block; color: var(--ink); font-size: 11.6px; }
+  .cca-pipe .cp-step span { color: var(--ink-3); font-size: 10.6px; }
+  .cca-pipe .cp-step.hi b { color: var(--cobalt-deep); }
+  .cca-pipe .cp-arr { color: var(--ink-4); font-family: var(--mono); font-weight: 700; }
+
+  .payload-list {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 7px 9px; border-radius: 7px;
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 11.6px; color: var(--ink-2);
+  }
+  .payload-list div { display: flex; gap: 6px; align-items: baseline; }
+  .payload-tag {
+    font-family: var(--mono); font-size: 9.8px; font-weight: 700;
+    padding: 1px 5px; border-radius: 4px;
+    background: #FFFFFF; border: 1px solid var(--line-strong);
+    color: var(--ink-2); flex-shrink: 0;
+  }
+
+  /* Q&A Visual Pair in Tab 2 */
+  .qa-wrap { display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
+  .qa-q {
+    align-self: flex-end; max-width: 92%;
+    padding: 9px 12px; border-radius: 12px 12px 3px 12px;
+    background: var(--subtle); border: 1px solid var(--line);
+    font-size: 12.2px; color: var(--ink);
+  }
+  .qa-q small { display: block; font-size: 10.4px; font-weight: 700; color: var(--ink-3); margin-bottom: 3px; }
+  .qa-a {
+    padding: 11px 13px; border-radius: 4px 12px 12px 12px;
+    background: #FFFFFF; border: 1px solid var(--cobalt-border);
+    border-left: 3.5px solid var(--cobalt);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .qa-a-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11.4px; font-weight: 800; color: var(--cobalt-deep);
+  }
+  .qa-a-summary { font-size: 12.4px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .qa-a-pts { margin: 0; padding-left: 16px; font-size: 11.8px; color: var(--ink-2); line-height: 1.55; }
+  .qa-a-pts li { margin-bottom: 3px; }
+  .qa-a-task {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; border-radius: 7px;
+    background: #F6F9FF; border: 1px solid var(--cobalt-border);
+    font-size: 11.6px;
+  }
+
+  /* Tab 3: Left Raw IM Noise vs Right Approver Digest Push Card */
+  .digest-split { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 10px; align-items: start; }
+  .im-stream { display: flex; flex-direction: column; gap: 5px; }
+  .im-msg {
+    padding: 6px 9px; border-radius: 7px;
+    font-size: 11.2px; line-height: 1.45;
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink-3);
+  }
+  .im-msg.noise { opacity: 0.62; text-decoration: line-through; }
+  .im-msg.signal {
+    background: #F5F8FF; border-color: var(--cobalt-border);
+    color: var(--ink); font-weight: 600;
+  }
+  .im-msg.gap-sig {
+    background: var(--warn-soft); border-color: var(--warn-border);
+    color: var(--warn); font-weight: 600;
+  }
+  .im-msg small { display: block; font-family: var(--mono); font-size: 9.8px; color: var(--ink-4); text-decoration: none; margin-bottom: 1px; }
+  .approver-card {
+    background: #FFFFFF; border: 1.5px solid var(--cobalt-border);
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(27, 77, 255, 0.06);
+  }
+  .ac-top {
+    padding: 9px 12px;
+    background: #F4F7FF; border-bottom: 1px solid var(--cobalt-border);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .ac-top b { font-size: 12px; color: var(--cobalt-deep); }
+  .ac-top span { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+  .ac-list { padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; }
+  .ac-item {
+    padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: #FFFFFF;
+    display: flex; flex-direction: column; gap: 6px;
+    font-size: 11.6px;
+  }
+  .ac-item.gap { background: var(--warn-soft); border-color: var(--warn-border); }
+  .ac-item-hd { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .ac-item-hd b { color: var(--ink); font-size: 11.8px; }
+  .ac-item p { margin: 0; color: var(--ink-2); font-size: 11.2px; line-height: 1.48; }
+  @media (max-width: 1080px) {
+    .digest-split, .cca-pipe { grid-template-columns: 1fr; }
+    .cca-pipe .cp-arr { display: none; }
+  }
+
   @media (max-width: 960px) {
     html, body { height: auto; overflow: auto; }
     .app { height: auto; }
@@ -1187,13 +1290,13 @@ const STAGE_META = {
     ]
   },
   cca: {
-    highlight: '<strong>终结团队上下文断层：</strong>Git 存版本正文 + SQLite 管审核与 5 节点回执，支持多角色拉进度派单与 17:30 群聊日报。',
+    highlight: '<strong>终结团队上下文断层：</strong>先审后入库防草稿污染 → 4 角色问 CCA 精准答并自动派单 → 17:30 群聊汇总直推审批人。',
     badge: 'STAGE 4 · 显式 @CCA 中枢',
     subTabs: [
-      { id: 'queue', label: '待办审核池' },
-      { id: 'dispatch', label: '4 角色查进度 & 派单' },
-      { id: 'digest', label: '17:30 群聊会议日报' },
-      { id: 'zones', label: '共享仓 5 区池' }
+      { id: 'queue', label: '① 审核入库' },
+      { id: 'dispatch', label: '② 按角色问答 & 派单' },
+      { id: 'digest', label: '③ 17:30 群聊推审批' },
+      { id: 'zones', label: '④ 5 区防覆盖池' }
     ],
     engTabs: [
       { id: 'runtime', label: 'cca-runtime.log (Git+SQLite+MCP)' },
@@ -1507,26 +1610,40 @@ let gateFixed = true;
 let ccaRole = 'dev';
 let ccaZone = 'all';
 let digestConverted = false;
+let speakerVerified = false;
 let ccaCards = [
   {
     id: 'CCA-096', level: 'L3 正式约束', title: 'TL 桌面 · 本周计划方案 A 与冻结 Token v1.3',
-    state: 'pending', scope: '仅限「研发协同台 · 本周计划」生效（防误泛化）',
-    from: '交互设计师 · 经 DeepDesign + ux-skill + Playwright 74/74 验证',
-    diff: '对比 v1.2：KPI 首位切为「待处理」；6 分类锁死水平平铺 Tab；抽屉前置「先联系再分配」；修补 0px 塌陷。',
+    state: 'pending', scope: '仅限「研发协同台 · 本周计划」生效（严禁误泛化全公司）',
+    why: '线上旧版 v1.2 已过时；本版刚过 74/74 门禁，必须经负责人签收入库，否则研发和产品 AI 下次还会按旧版继续开发。',
+    payloads: [
+      { tag: '交互契约', txt: '保留原左侧 3 级导航 · KPI 首位切「待处理」· 6 分类锁死水平平铺 Tab' },
+      { tag: '防误伤机制', txt: '核查抽屉前置「企业 IM 私聊核实」，确认卡点后再重新分配' },
+      { tag: '工程代码', txt: '已过检 WeeklyPlan.tsx + 冻结 Token (colorPrimary: #1B4DFF, paddingMD: 16px)' }
+    ],
+    from: '设计师个人 Codex 回传 · 关联评审录音与 74/74 门禁报告',
     note: ''
   },
   {
     id: 'CCA-097', level: 'L2 领域核对', title: '跨组转派后的权限变更与工时归属口径',
     state: 'pending', scope: '研发协同台 · 敏捷一/二/三组转派流程',
-    from: '产品同学 · 补齐 DeepDesign 阶段显式留痕的待验证项',
-    diff: '拟定规则：同部门跨组转派由接收组 TL 企业 IM 确认，工时按结项归属。',
+    why: '补齐 DeepDesign 阶段显式留痕的未决缺口；不写入正式规则的话，研发无法落地跨组转派审批流。',
+    payloads: [
+      { tag: '权限口径', txt: '同部门跨组转派仅需接收组 TL 企业 IM 一键确认，不走 OA 审批' },
+      { tag: '工时归属', txt: '转派后按最终结项处理人自动归属工时，历史处理记录保留追溯' }
+    ],
+    from: '产品同学补充提交 · 解决 #CCA-096 遗留缺口',
     note: ''
   },
   {
     id: 'CCA-098', level: 'L2 探索待核对', title: '终端 OS 团队提出低保真交互框架试用意向',
-    state: 'pending', scope: '终端 OS 设计团队 · Exploration（未立项）',
-    from: '12/04 上午会议转写 · ⚠ 1 处说话人归属待人工校正',
-    diff: '归属 Exploration 探索区，不覆盖现有正式规范；待确认试点接口人。',
+    state: 'pending', scope: '终端 OS 设计团队 · Exploration 探索区（未正式立项）',
+    why: '先沉淀进探索区供后续跟进，但绝不污染现有 IT 业务线正式规范，避免个人 AI 误把试点意向当成已立项规则。',
+    payloads: [
+      { tag: '试点意向', txt: '先挑 1 条复杂多角色流程验证“低保真框架前置 + 跨角色交接”' },
+      { tag: '诚实缺口', txt: '⚠ 原始会议录音 1 处说话人待人工校正，具体试用人选待落实' }
+    ],
+    from: '12/04 上午跨部门交流录音转写 · 人工校对中',
     note: ''
   }
 ];
@@ -1769,7 +1886,7 @@ function resetDemo() {
   uxScheme = 'A'; tlView = '处理人视图'; tlCat = '全部'; tlExpanded = '一组';
   tlLinchen = 6; tlReassigned = false; tlContactOpen = false;
   uiSquad = 'cobalt'; gateFixed = true;
-  ccaRole = 'dev'; ccaZone = 'all'; digestConverted = false;
+  ccaRole = 'dev'; ccaZone = 'all'; digestConverted = false; speakerVerified = false;
   ccaCards = ccaCards.slice(0, 3);
   ccaCards.forEach(c => { c.state = 'pending'; c.note = ''; });
   ccaSubtasks.forEach(t => { t.pinged = false; });
@@ -2125,74 +2242,116 @@ function bindTlWorkbenchEvents() {
   if (dr) dr.onclick = () => { tlReassigned = true; tlLinchen = 5; renderRightCanvas(); };
 }
 
-/* ---------- VISUAL ZONE: STAGE 4 @CCA ---------- */
+/* ---------- VISUAL ZONE: STAGE 4 @CCA (4 INTUITIVE ENTERPRISE WORKFLOWS) ---------- */
 function renderVisualCCA(sub) {
   const c0 = ccaCards[0].state;
   const pendingCnt = ccaCards.filter(c => c.state === 'pending').length;
 
   const roleViews = {
     dev: {
-      ask: '“我是研发，TL 桌面本周计划现在到哪一步了？我该按哪版开发？”',
-      brief: c0 === 'main'
-        ? '✓ 已通过 MCP 核验远端 Main v1.3 正式生效（v1.2 已入 Archive）。请直接拉取 74/74 过检 WeeklyPlan.tsx，严格保持 3 级导航与 6 分类平铺 Tab。'
+      name: '研发同学',
+      ask: '“TL 桌面本周计划现在到哪一步了？我今天该按哪版代码开发？”',
+      verBadge: c0 === 'main' ? '已核验 Main v1.3' : '安全锁定旧版 v1.2',
+      summary: c0 === 'main'
+        ? '负责人已签收 Main v1.3 正式生效（旧版 v1.2 已归档），可以直接按新版方案 A 合入代码。'
         : c0 === 'returned'
-          ? '🛡 #CCA-096 已被负责人退回补证，线上安全锁定 v1.2。暂停合入草稿，等产品补清跨组权限口径，避免无效返工。'
-          : '⏸ #CCA-096 仍在 Pending 等待负责人签署。研发个人 AI 自动锁定现行生效版 v1.2，不提前读取未定稿草稿。',
+          ? '新方案 #CCA-096 已被负责人退回补证！线上仍安全锁定 v1.2，请先不要合入草稿，避免返工。'
+          : '新方案 #CCA-096 仍在 Pending 待负责人拍板。个人 AI 已自动为你锁定现行版 v1.2，等签收后自动切换。',
+      points: c0 === 'main'
+        ? ['直接拉取过检源码 WeeklyPlan.tsx（Playwright 双视口 74/74 全绿通过）', '必须保留左侧 3 级原导航与 6 分类水平平铺 Tab，严禁改下拉框']
+        : ['已自动屏蔽设计草稿与群聊讨论噪音，当前线上以 v1.2 为准', '可先去 ①「审核入库」点批准 #CCA-096，回来立刻看到研发 AI 切到 v1.3'],
+      taskIdx: 0,
       nodes: [1, 1, 1, c0 === 'main' ? 2 : 0, 0]
     },
     pm: {
-      ask: '“我是产品，哪些需求已讲清？设计方案有没有退回或需要我补证的项？”',
-      brief: c0 === 'main'
-        ? '✓ 方案 A 已升入 Main v1.3，可直接对齐业务；您名下子任务 TASK-302 需补清「跨组转派权限口径」并推进 #CCA-097。'
+      name: '产品同学',
+      ask: '“TL 桌面需求还有哪些口子没讲清？设计方案有没有退回或要我补证的？”',
+      verBadge: c0 === 'main' ? 'Main v1.3 已对齐' : '待补证 1 项',
+      summary: c0 === 'main'
+        ? '方案 A 已升入 Main v1.3 可直接同步业务方；但还留有 1 个跨组权限口径待你补齐。'
         : c0 === 'returned'
-          ? '↩ 收到退回意见（#CCA-096）：请补清跨组转派权限与工时归属口径后生成 v1.3-r2 重提审核。'
-          : '⏳ 审核卡 #CCA-096 已送达负责人无需群里催问；请优先处理子任务 TASK-302 补证。',
+          ? '负责人退回了 #CCA-096，明确要求你先补清「跨组转派权限与工时归属」后再生成 v1.3-r2 重审。'
+          : '方案 A 审核卡 #CCA-096 已自动送达负责人（无需在群里追问）；目前只需要你补清跨组转派口径。',
+      points: [
+        '设计依据与业务理由已完整沉淀，下次跨部门同步可直接引用，不必翻聊天记录',
+        '待补缺口已自动拆为子任务 TASK-302，补清后推进 #CCA-097 即可闭环'
+      ],
+      taskIdx: 1,
       nodes: [1, 1, 1, 2, 0]
     },
     ux: {
-      ask: '“我是交互，哪些约束已沉淀进团队？还有异常态缺口吗？”',
-      brief: c0 === 'main'
-        ? '✓ 方案 A 与《设计依据》已沉淀至 Main v1.3（附「仅限研发协同台」适用范围锁）；TASK-303 提醒补充弱网骨架屏。'
-        : '⏳ 控件契约（平铺 6 Tab + 先联系再分配）已关联 #CCA-096 待签收，同步追踪 #CCA-098 终端 OS 探索线索。',
+      name: '交互设计师',
+      ask: '“我的 TL 交互约束哪些已经正式入库了？还有哪些异常态缺口要跟进？”',
+      verBadge: c0 === 'main' ? '已沉淀 Main v1.3' : '待签收 #CCA-096',
+      summary: c0 === 'main'
+        ? '方案 A 的 3 条硬约束与《设计依据》已正式写入 Main v1.3，并附带「仅限研发协同台」防误泛化范围锁。'
+        : '3 条硬约束（保留原导航 + 6 分类平铺 Tab + 先联系再转派）已关联 #CCA-096 等待负责人签收。',
+      points: [
+        '已自动加上「适用范围锁」，防止其他业务线 AI 把巡查台方案盲目套成全公司规范',
+        '待补充弱网/空态下 6 分类 Tab 骨架屏（已拆入 TASK-303，并关联同一需求编号）'
+      ],
+      taskIdx: 2,
       nodes: [1, 1, 1, 1, c0 === 'main' ? 2 : 0]
     },
     lead: {
-      ask: '“我是团队负责人，今天有哪些决策项需要我拍板？哪些只是噪音？”',
-      brief: `已清洗 251 条群聊噪音，目前待您签署的审核卡共 ${pendingCnt} 张（重点为 L3 正式约束 #CCA-096）；未立项探索线索已隔离在 Exploration 区。`,
+      name: '团队负责人',
+      ask: '“今天群聊和各人 AI 产出了那么多东西，哪些真正需要我拍板？哪些是噪音？”',
+      verBadge: `待你拍板 ${pendingCnt} 项`,
+      summary: `已自动过滤 251 条群聊与会议噪音，当前仅剩 ${pendingCnt} 张高价值审核卡需要你花 30 秒决策。`,
+      points: [
+        '重点 L3 决策：#CCA-096（TL 桌面方案 A 替代旧版 v1.2），附完整差异与适用范围锁',
+        '未立项的终端 OS 试点意向已隔离在 Exploration 探索区，不会打扰现有正式主线'
+      ],
+      taskIdx: -1,
       nodes: [1, 1, 2, 0, 0]
     }
   };
 
   const poolItems = [
-    { zone: c0 === 'main' ? 'Main' : c0 === 'returned' ? 'Exploration' : 'Pending', id: 'CCA-096', title: 'TL 桌面 · 本周计划方案 A（v1.3）', scope: '仅限研发协同台 · 本周计划' },
-    { zone: c0 === 'main' ? 'Archive' : 'Main', id: 'CCA-081', title: 'TL 桌面 · 旧版基线规范（v1.2）', scope: c0 === 'main' ? '已被 v1.3 替代并保留版本索引' : '当前线上生效版本' },
-    { zone: ccaCards[1].state === 'main' ? 'Main' : 'Pending', id: 'CCA-097', title: '跨组转派权限与工时归属口径', scope: '研发协同台 · 敏捷三组' },
-    { zone: ccaCards[2].state === 'main' ? 'Main' : 'Exploration', id: 'CCA-098', title: '终端 OS 低保真框架试用意向', scope: '探索区 · 1 处说话人待核对' },
-    { zone: 'Candidate', id: 'CLUE-104', title: '群聊提及：批量导表导出慢 12s', scope: '17:30 日报新捕获 · 待筛选' }
+    { zone: c0 === 'main' ? 'Main' : c0 === 'returned' ? 'Exploration' : 'Pending', id: 'CCA-096', title: 'TL 桌面 · 本周计划方案 A（v1.3）', why: '经 74/74 门禁过检 · 仅限研发协同台生效' },
+    { zone: c0 === 'main' ? 'Archive' : 'Main', id: 'CCA-081', title: 'TL 桌面 · 旧版基线规范（v1.2）', why: c0 === 'main' ? '已被 v1.3 替代，保留历史版本随时溯源' : '当前线上生效版本，批准 v1.3 后自动入 Archive' },
+    { zone: ccaCards[1].state === 'main' ? 'Main' : 'Pending', id: 'CCA-097', title: '跨组转派权限与工时归属口径', why: '产品补齐的未决业务规则 · 研发协同台三组' },
+    { zone: ccaCards[2].state === 'main' ? 'Main' : (speakerVerified ? 'Pending' : 'Exploration'), id: 'CCA-098', title: '终端 OS 低保真框架试用意向', why: speakerVerified ? '发言人已人工校正为「终端 OS 接口人」，进入待审' : '探索线索 · 1 处说话人未确认，严禁覆盖正式主线' },
+    { zone: 'Candidate', id: 'CLUE-104', title: '群聊提及：批量导表导出慢 12s', why: '17:30 群聊巡检刚捞出的原始线索，待筛选查重' }
   ];
   if (digestConverted) {
-    poolItems.unshift({ zone: 'Pending', id: 'CCA-099', title: '【日报转入】移动端与 Web 端缺陷状态色统一', scope: '由 17:30 日报一键转审' });
+    poolItems.unshift({ zone: 'Pending', id: 'CCA-099', title: '【17:30 日报立项】移动端与 Web 端缺陷状态色统一', why: '负责人从 17:30 汇总卡同意立项，待确认生效' });
   }
 
+  // ==================== TAB 1: ① 审核入库（为什么放 + 放了什么 + 审批联动） ====================
   if (sub === 'queue') {
-    visualZone.innerHTML = ccaCards.map((c, idx) => `
-      <div class="cca-card ${idx===0?'primary':''}">
-        <div class="cca-st ${c.state}">
-          <span>#${c.id} · ${c.level}</span>
-          <span>${c.state==='pending'?'⏳ Pending 待签署':c.state==='main'?'✓ 已升入 Main':'↩ 已退回 / 暂缓'}</span>
-        </div>
-        <div style="font-size:12.8px;font-weight:800;color:var(--ink);">${c.title}</div>
-        <div class="kv"><b>拟改差异</b><span>${c.diff}</span></div>
-        <div class="kv"><b>适用范围</b><span style="color:var(--warn);font-weight:700;">${c.scope}</span></div>
-        <div class="kv"><b>证据出处</b><span style="color:var(--ink-3);">${c.from}</span></div>
-        ${c.note ? `<div style="padding:6px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--line);font-size:11.6px;color:var(--ink-2);"><strong>审核意见留痕：</strong>${c.note}</div>` : ''}
-        <div class="btn-row">
-          <button type="button" class="act-btn ok" data-cact="main" data-cid="${idx}">✓ 批准升入 Main</button>
-          <button type="button" class="act-btn err" data-cact="returned" data-cid="${idx}">↩ 退回补证</button>
-          <button type="button" class="act-btn" data-cact="deferred" data-cid="${idx}">⏸ 暂缓并留意见</button>
-        </div>
+    visualZone.innerHTML = `
+      <div class="cca-pipe">
+        <div class="cp-step"><b>① 散落产出</b><span>个人 Codex / 群聊 / 会议</span></div>
+        <span class="cp-arr">→</span>
+        <div class="cp-step hi"><b>② 先落审核卡（当前）</b><span>看清改了啥 + 为什么入库 + 范围锁</span></div>
+        <span class="cp-arr">→</span>
+        <div class="cp-step"><b>③ 签收升入 Main</b><span>全员个人 AI 自动同步新版</span></div>
       </div>
-    `).join('');
+      ${ccaCards.map((c, idx) => `
+        <div class="cca-card ${idx===0?'primary':''}">
+          <div class="cca-st ${c.state}">
+            <span>#${c.id} · ${c.level}</span>
+            <span>${c.state==='pending'?'⏳ Pending 待负责人拍板':c.state==='main'?'✓ 已入 Main 生效（旧版已归档）':'↩ 已退回 / 暂缓（不污染线上）'}</span>
+          </div>
+          <div style="font-size:13px;font-weight:800;color:var(--ink);">${c.title}</div>
+          <div class="kv"><b>为何入库</b><span>${c.why}</span></div>
+          <div class="kv"><b>入库内容</b>
+            <div class="payload-list">
+              ${c.payloads.map(p => `<div><span class="payload-tag">${p.tag}</span><span>${p.txt}</span></div>`).join('')}
+            </div>
+          </div>
+          <div class="kv"><b>适用范围</b><span style="color:var(--warn);font-weight:700;">🔒 ${c.scope}</span></div>
+          <div class="kv"><b>来源证据</b><span style="color:var(--ink-3);">${c.from}</span></div>
+          ${c.note ? `<div style="padding:7px 10px;border-radius:6px;background:var(--ok-soft);border:1px solid var(--ok-border);font-size:11.6px;color:#065F46;"><strong>处理回执：</strong>${c.note}</div>` : ''}
+          <div class="btn-row">
+            <button type="button" class="act-btn ok" data-cact="main" data-cid="${idx}">✓ 批准升入 Main</button>
+            <button type="button" class="act-btn err" data-cact="returned" data-cid="${idx}">↩ 退回补证</button>
+            <button type="button" class="act-btn" data-cact="deferred" data-cid="${idx}">⏸ 暂缓并留意见</button>
+          </div>
+        </div>
+      `).join('')}
+    `;
 
     visualZone.querySelectorAll('[data-cact]').forEach(b => {
       b.onclick = () => {
@@ -2201,10 +2360,10 @@ function renderVisualCCA(sub) {
         const card = ccaCards[idx];
         card.state = act;
         card.note = act === 'main'
-          ? '负责人签署生效：升入 Main 新版本，旧版入 Archive 并同步下游个人 Codex。'
+          ? '已升入 Main 生效，旧版自动转入 Archive；现在切到「② 按角色问答」可立刻看到研发/产品 AI 已拿到新版！'
           : act === 'returned'
-            ? '已退回补证：请明确跨组转派权限口径后重提，线上安全保持旧生效版。'
-            : '已暂缓推进：上下文留存 Exploration，本迭代暂不扩大范围。';
+            ? '已退回补证（附理由），线上安全锁定旧生效版 v1.2，研发不会误用草稿。'
+            : '已暂缓推进，保留推理记录于 Exploration，本迭代不扩大范围。';
         ccaRuntimeLogs.push({
           ts: tsNow(),
           msg: act === 'main'
@@ -2217,19 +2376,55 @@ function renderVisualCCA(sub) {
         renderRightCanvas();
       };
     });
-  } else if (sub === 'dispatch') {
+    return;
+  }
+
+  // ==================== TAB 2: ② 按角色问答 & 自动派单（清晰的 问 → 答 → 派单） ====================
+  if (sub === 'dispatch') {
     const rv = roleViews[ccaRole];
+    const myTask = rv.taskIdx >= 0 ? ccaSubtasks[rv.taskIdx] : null;
     visualZone.innerHTML = `
       <div class="card">
-        <div class="card-hd"><h3>个人 Codex 查进度（同源版本 · 按角色过滤噪音）</h3><span class="chip ${c0==='main'?'ok':''}">${c0==='main'?'Main v1.3':'Online v1.2'}</span></div>
-        <div class="seg-tabs" style="margin-bottom:10px;">
+        <div class="card-hd">
+          <h3>切换角色，看不同成员问 CCA 进度时的「精准问答与派单」</h3>
+          <span class="chip ${c0==='main'?'ok':'warn'}">${rv.verBadge}</span>
+        </div>
+        <div class="seg-tabs" style="margin-bottom:11px;">
           ${[['dev','研发同学'],['pm','产品同学'],['ux','交互设计师'],['lead','团队负责人']].map(([k,lbl]) =>
             `<button type="button" class="seg-tab co ${ccaRole===k?'on':''}" data-crole="${k}">${lbl}</button>`
           ).join('')}
         </div>
-        <div style="padding:8px 11px;border-radius:7px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--ink-2);margin-bottom:8px;"><strong>个人提问：</strong>${rv.ask}</div>
-        <p style="margin:0 0 10px;font-size:12.4px;color:var(--ink);line-height:1.6;">${rv.brief}</p>
-        <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink-3);margin-bottom:5px;">5-NODE DELIVERY EVIDENCE CHAIN</div>
+
+        <!-- Crystal-clear Visual Q -> A Conversation Pair -->
+        <div class="qa-wrap">
+          <div class="qa-q">
+            <small>👤 ${rv.name} · 在个人 Codex 提问</small>
+            <div>${rv.ask}</div>
+          </div>
+          <div class="qa-a">
+            <div class="qa-a-hd">
+              <span>✦ CCA 实时回答（已核验远端版本 · 过滤无关噪音）</span>
+              <span class="chip ${c0==='main'?'ok':'co'}">${c0==='main'?'Main v1.3':'Online v1.2'}</span>
+            </div>
+            <div class="qa-a-summary">${rv.summary}</div>
+            <ul class="qa-a-pts">
+              ${rv.points.map(pt => `<li>${pt}</li>`).join('')}
+            </ul>
+            ${myTask ? `
+              <div class="qa-a-task">
+                <div><strong>📌 给 ${rv.name} 的自动派单：</strong>${myTask.id} · ${myTask.title}</div>
+                <button type="button" class="act-btn ${myTask.pinged?'ok':''}" data-ping="${rv.taskIdx}">${myTask.pinged?'✓ IM 已送达回执':'📤 发企业 IM 提醒'}</button>
+              </div>
+            ` : `
+              <div class="qa-a-task">
+                <div><strong>📌 负责人快捷入口：</strong>当前 ${pendingCnt} 张审核卡待你 30 秒拍板</div>
+                <button type="button" class="act-btn" id="jumpToQueueBtn">去 ① 审核入库拍板 →</button>
+              </div>
+            `}
+          </div>
+        </div>
+
+        <div style="font-size:11px;color:var(--ink-3);margin-bottom:5px;"><strong>五节点交接证据链</strong>（证明对方“真的看到了且 AI 读对了版本”，不再发完文档就失联）：</div>
         <div class="ev-chain">
           ${['① IM 通知','② 本人已读','③ AI 拉取','④ 执行中','⑤ 复验归档'].map((nm,i) => {
             const v = rv.nodes[i];
@@ -2239,7 +2434,7 @@ function renderVisualCCA(sub) {
       </div>
 
       <div class="card">
-        <div class="card-hd"><h3>自动拆解派发的跨角色子任务</h3><span class="chip co">AUTO DISPATCH</span></div>
+        <div class="card-hd"><h3>本次需求自动拆解的全团队 3 条派发子任务</h3><span class="chip co">AUTO DISPATCH</span></div>
         <div style="display:flex;flex-direction:column;gap:7px;">
           ${ccaSubtasks.map((t,i) => `
             <div class="list-item">
@@ -2250,9 +2445,11 @@ function renderVisualCCA(sub) {
         </div>
       </div>
     `;
+
     visualZone.querySelectorAll('[data-crole]').forEach(b => b.onclick = () => {
       ccaRole = b.dataset.crole;
       ccaRuntimeLogs.push({ ts: tsNow(), msg: `cca_mcp.read_context(role="${ccaRole}", head="${c0==='main'?'v1.3':'v1.2'}") -> 200 OK`, hi: true });
+      flashEngBar();
       renderRightCanvas();
     });
     visualZone.querySelectorAll('[data-ping]').forEach(b => b.onclick = () => {
@@ -2263,72 +2460,140 @@ function renderVisualCCA(sub) {
       flashEngBar();
       renderRightCanvas();
     });
-  } else if (sub === 'digest') {
+    const jq = document.getElementById('jumpToQueueBtn');
+    if (jq) jq.onclick = () => { stageSubTab.cca = 'queue'; renderRightCanvas(); };
+    return;
+  }
+
+  // ==================== TAB 3: ③ 17:30 群聊汇总 → 推给审批人待审批（左右对照直给！） ====================
+  if (sub === 'digest') {
     visualZone.innerHTML = `
-      <div class="card">
-        <div class="card-hd"><h3>每日 17:30 定时巡检漏斗 · 群聊 &amp; 会议转写</h3><span class="chip ok">CRON 17:30</span></div>
-        <div class="funnel-4">
-          <div class="f-box"><b>251</b><span>原始去重群消息</span></div>
-          <div class="f-box"><b>94%</b><span>闲聊噪音洗除率</span></div>
-          <div class="f-box hi"><b>14</b><span>高信号变更事实</span></div>
-          <div class="f-box warn"><b>1</b><span>说话人待核对缺口</span></div>
-        </div>
+      <div class="funnel-4">
+        <div class="f-box"><b>251</b><span>原始去重群消息</span></div>
+        <div class="f-box"><b>94%</b><span>闲聊噪音自动洗除</span></div>
+        <div class="f-box hi"><b>3</b><span>打包推审批人事项</span></div>
+        <div class="f-box warn"><b>${speakerVerified?0:1}</b><span>说话人待核对缺口</span></div>
       </div>
-      <div class="card">
-        <div class="card-hd"><h3>提炼决议与诚实缺口（附原出处时间戳）</h3><span class="chip">PROVENANCE</span></div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="list-item">
-            <div><b>#核心产品研发群 · 14:22 — TL 桌面方案 A 评审通过</b><small>已关联 #CCA-096 待签署，确认保留 3 级导航与 6 分类平铺 Tab。</small></div>
-            <span class="chip ok">已关联</span>
+
+      <div class="digest-split">
+        <!-- LEFT: Raw Noisy IM Group Messages -->
+        <div class="card">
+          <div class="card-hd"><h3>原始群聊与会议流（17:30 自动抓取）</h3><span class="chip">降噪过滤</span></div>
+          <div class="im-stream">
+            <div class="im-msg noise"><small>11:42 · 项目群</small>收到 +1，我这边没问题 👌</div>
+            <div class="im-msg noise"><small>12:06 · 项目群</small>中午一起去 B 栋吃面吗？</div>
+            <div class="im-msg signal"><small>14:22 · #核心研发群 · 捞取信号 ①</small>业务评审全票过 TL 方案 A！锁定 3 级导航和 6 分类平铺 Tab，准备切上线。</div>
+            <div class="im-msg noise"><small>15:10 · 试点群</small>下午例会改到 3 号会议室哈~</div>
+            <div class="im-msg signal"><small>16:08 · #AI 试点群 · 捞取信号 ②</small>一线反馈移动端与 Web 端缺陷状态颜色口径不统一，需要立项对齐。</div>
+            <div class="im-msg gap-sig"><small>09:41 · 上午会议转写 · 缺口 ③</small>⚠ [未知发言人 5] 提到低保真插件接入排期，声纹置信度不足（仅识别 4/5 人）。</div>
           </div>
-          <div class="list-item">
-            <div><b>#AI 试点推进群 · 16:08 — 移动端与 Web 端缺陷状态色不一致</b><small>一线反馈两端超期/待处理语义色未对齐，建议立卡统一。</small></div>
-            <button type="button" class="act-btn ${digestConverted?'ok':''}" id="convDigestBtn">${digestConverted?'✓ 已入审 #CCA-099':'+ 转为待办审核卡'}</button>
+        </div>
+
+        <!-- RIGHT: Real Approver IM Push Card (Direct Approver Actions!) -->
+        <div class="approver-card">
+          <div class="ac-top">
+            <b>🕒 17:30 群聊汇总审批单 → 推送给：团队负责人</b>
+            <span>企业 IM 卡片</span>
           </div>
-          <div class="list-item" style="border-color:var(--warn-border);background:var(--warn-soft);">
-            <div><b>⚠ 上午会议录音转写 · 09:41 — 说话人识别 4/5（低置信度缺口）</b><small>关于“低保真插件排期”发言未稳定匹配实名 → 已拦截自动派单，待人工校正归属。</small></div>
-            <span class="chip warn">待核对</span>
+          <div class="ac-list">
+            <div class="ac-item">
+              <div class="ac-item-hd"><b>① [决议入库] TL 桌面方案 A 评审通过</b><span class="chip ${c0==='main'?'ok':'warn'}">${c0==='main'?'已批准生效':'待你审批'}</span></div>
+              <p>来源：#核心研发群 14:22 · 已自动比对旧版 v1.2 并关联 #CCA-096。</p>
+              <div class="btn-row">
+                <button type="button" class="act-btn ok" id="digApprove096">${c0==='main'?'✓ 已批准升入 Main v1.3':'✓ 批准入库 Main v1.3'}</button>
+              </div>
+            </div>
+
+            <div class="ac-item">
+              <div class="ac-item-hd"><b>② [新增待办] 移动端与 Web 端缺陷状态色统一</b><span class="chip ${digestConverted?'ok':'co'}">${digestConverted?'已立项派单':'待确认立项'}</span></div>
+              <p>来源：#AI 试点群 16:08 · 审批通过后将生成 #CCA-099 并自动派给 UI / 前端。</p>
+              <div class="btn-row">
+                <button type="button" class="act-btn ${digestConverted?'ok':''}" id="convDigestBtn">${digestConverted?'✓ 已同意立项并生成 #CCA-099':'✓ 同意立项并派单'}</button>
+              </div>
+            </div>
+
+            <div class="ac-item ${speakerVerified?'':'gap'}">
+              <div class="ac-item-hd"><b>③ [${speakerVerified?'已校正归属':'⚠ 说话人待核对'}] 低保真插件试点排期</b><span class="chip ${speakerVerified?'ok':'warn'}">${speakerVerified?'已实名入待审':'禁止自动派单'}</span></div>
+              <p>${speakerVerified ? '已人工校正发言人为「终端 OS 设计接口人」，已安全转入 Pending 待审队列。' : '来源：上午会议转写 09:41 · 未稳定识别发言人，CCA 拒绝乱猜派单，请审批人先补全归属。'}</p>
+              <div class="btn-row">
+                <button type="button" class="act-btn ${speakerVerified?'ok':''}" id="verifySpeakerBtn">${speakerVerified?'✓ 已补全：终端 OS 接口人':'✎ 补全发言人并入待审'}</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     `;
-    const cb = document.getElementById('convDigestBtn');
-    if (cb) cb.onclick = () => {
-      if (!digestConverted) {
-        digestConverted = true;
-        ccaCards.push({
-          id: 'CCA-099', level: 'L2 日报转审', title: '移动端与 Web 端缺陷状态色统一至冻结 Token',
-          state: 'pending', scope: '研发协同台 · 双端状态色规范',
-          from: '17:30 日报一键转审（#AI 试点推进群 · 16:08）',
-          diff: '将两端超期/待处理语义色统一绑定至冻结 Design Token。', note: ''
-        });
-        ccaRuntimeLogs.push({ ts: tsNow(), msg: `sqlite3 cca.db -> INSERT review_cards(id='CCA-099', source='daily-1730', status='pending') ✓`, hi: true });
+
+    document.getElementById('digApprove096').onclick = () => {
+      if (ccaCards[0].state !== 'main') {
+        ccaCards[0].state = 'main';
+        ccaCards[0].note = '团队负责人从 17:30 日报审批卡一键签署生效：升入 Main v1.3，旧版入 Archive。';
+        ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> APPROVE #CCA-096 -> Main v1.3 | archive(v1.2) | sync(dev,pm,ux) ✓`, hi: true });
+        stageEngTab.cca = 'runtime';
+        flashEngBar();
         renderRightCanvas();
       }
     };
-  } else {
-    const filtered = ccaZone === 'all' ? poolItems : poolItems.filter(x => x.zone === ccaZone);
-    visualZone.innerHTML = `
-      <div class="card">
-        <div class="card-hd"><h3>企业共享仓 5 区知识治理池（实时响应审核卡签署）</h3><span class="chip">GIT + SQLITE</span></div>
-        <div class="zone-bar">
-          ${['all','Candidate','Exploration','Pending','Main','Archive'].map(z => {
-            const cnt = z==='all' ? poolItems.length : poolItems.filter(x => x.zone === z).length;
-            return `<button type="button" class="z-btn ${ccaZone===z?'on':''}" data-cz="${z}">${z==='all'?'全部':z} (${cnt})</button>`;
-          }).join('')}
-        </div>
-        <div style="display:flex;flex-direction:column;gap:7px;">
-          ${filtered.map(it => `
-            <div class="list-item">
-              <div><b>[${it.id}] ${it.title}</b><small>${it.scope}</small></div>
-              <span class="chip ${it.zone==='Main'?'ok':it.zone==='Pending'?'warn':''}">${it.zone}</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
-    visualZone.querySelectorAll('[data-cz]').forEach(b => b.onclick = () => { ccaZone = b.dataset.cz; renderRightCanvas(); });
+    document.getElementById('convDigestBtn').onclick = () => {
+      if (!digestConverted) {
+        digestConverted = true;
+        ccaCards.push({
+          id: 'CCA-099', level: 'L2 日报立项', title: '移动端与 Web 端缺陷状态色统一至冻结 Token',
+          state: 'pending', scope: '研发协同台 · Web 与移动端双端',
+          why: '负责人从 17:30 群聊汇总审批卡同意立项，统一两端缺陷超期/待处理颜色语义。',
+          payloads: [{ tag: '视觉规范', txt: '将两端状态色统一绑定至冻结 Token，消除一线误读' }],
+          from: '17:30 日报审批卡一键立项（#AI 试点群 · 16:08）', note: ''
+        });
+        ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> CREATE #CCA-099 (Pending) & dispatch(ui_owner) ✓`, hi: true });
+        stageEngTab.cca = 'runtime';
+        flashEngBar();
+        renderRightCanvas();
+      }
+    };
+    document.getElementById('verifySpeakerBtn').onclick = () => {
+      if (!speakerVerified) {
+        speakerVerified = true;
+        ccaRuntimeLogs.push({ ts: tsNow(), msg: `speaker_guard -> VERIFIED speaker_5="终端OS接口人" -> #CCA-098 unlocked for review ✓`, hi: true });
+        stageEngTab.cca = 'daily';
+        flashEngBar();
+        renderRightCanvas();
+      }
+    };
+    return;
   }
+
+  // ==================== TAB 4: ④ 知识库 5 区防覆盖池 ====================
+  const zoneMeta = {
+    all: '全部条目',
+    Candidate: 'Candidate 原始线索（群聊刚抓）',
+    Exploration: 'Exploration 探索备选（未立项）',
+    Pending: 'Pending 待人审批（不污染线上）',
+    Main: 'Main 现行生效（全员 AI 读取）',
+    Archive: 'Archive 历史归档（可溯源）'
+  };
+  const filtered = ccaZone === 'all' ? poolItems : poolItems.filter(x => x.zone === ccaZone);
+  visualZone.innerHTML = `
+    <div class="card">
+      <div class="card-hd"><h3>为什么分 5 个区？防“新聊天记录随便覆盖旧正式决议”</h3><span class="chip">GIT + SQLITE</span></div>
+      <p style="margin:0 0 10px;font-size:11.8px;color:var(--ink-2);line-height:1.55;">新群聊线索只进 <strong>Candidate</strong>，未定方案隔在 <strong>Exploration</strong>，必须经负责人签收 <strong>Pending</strong> 审核卡才能升入 <strong>Main</strong> 生效；被替代的旧版自动保留在 <strong>Archive</strong> 随时可查（在 ① 或 ③ 点批准 #CCA-096，这里会实时流转）。</p>
+      <div class="zone-bar">
+        ${['all','Candidate','Exploration','Pending','Main','Archive'].map(z => {
+          const cnt = z==='all' ? poolItems.length : poolItems.filter(x => x.zone === z).length;
+          return `<button type="button" class="z-btn ${ccaZone===z?'on':''}" data-cz="${z}">${z==='all'?'全部':z} (${cnt})</button>`;
+        }).join('')}
+      </div>
+      <div style="font-size:11px;color:var(--ink-3);margin-bottom:8px;">当前筛选：<strong>${zoneMeta[ccaZone]}</strong></div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        ${filtered.map(it => `
+          <div class="list-item">
+            <div><b>[${it.id}] ${it.title}</b><small>${it.why}</small></div>
+            <span class="chip ${it.zone==='Main'?'ok':it.zone==='Pending'?'warn':''}">${it.zone}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  visualZone.querySelectorAll('[data-cz]').forEach(b => b.onclick = () => { ccaZone = b.dataset.cz; renderRightCanvas(); });
 }
 
 /* ==================== LOWER 30% AUTHENTIC ENGINEERING CONSOLE ==================== */
