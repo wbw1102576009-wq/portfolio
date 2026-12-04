@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="580" viewBox="0 0 880 580">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1426"/>
+      <stop offset="100%" stop-color="#111C36"/>
+    </linearGradient>
+    <style>
+      .tab { font: 600 13px "SF Mono", Menlo, Consolas, monospace; fill: #E2ECFF; }
+      .tab-dim { font: 500 12.5px "SF Mono", Menlo, Consolas, monospace; fill: #64748B; }
+      .ln { font: 500 13px "SF Mono", Menlo, Consolas, monospace; fill: #475569; text-anchor: end; }
+      .code { font: 500 13.5px "SF Mono", Menlo, Consolas, monospace; fill: #CBD5E1; }
+      .h { fill: #60A5FA; font-weight: 700; }
+      .k { fill: #7DD3FC; }
+      .s { fill: #86EFAC; }
+      .w { fill: #FCD34D; font-weight: 700; }
+      .c { fill: #64748B; font-style: italic; }
+      .badge-t { font: 700 11px "PingFang SC", -apple-system, sans-serif; fill: #6EE7B7; }
+    </style>
+  </defs>
+  <rect width="880" height="580" rx="14" fill="url(#bg2)"/>
+  <rect width="880" height="44" rx="14" fill="#162038"/>
+  <rect y="30" width="880" height="14" fill="#162038"/>
+  <line x1="0" y1="44" x2="880" y2="44" stroke="#243252" stroke-width="1"/>
+  <circle cx="24" cy="22" r="6" fill="#EF4444" opacity="0.88"/>
+  <circle cx="44" cy="22" r="6" fill="#F59E0B" opacity="0.88"/>
+  <circle cx="64" cy="22" r="6" fill="#10B981" opacity="0.88"/>
+  <rect x="92" y="8" width="218" height="36" rx="6" fill="#0D1426"/>
+  <text x="110" y="30" class="tab">.ui-skill/SKILL.md</text>
+  <text x="330" y="30" class="tab-dim">reuse-priority.yaml</text>
+
+  <rect x="688" y="11" width="170" height="22" rx="11" fill="rgba(16,185,129,0.20)" stroke="rgba(110,231,183,0.45)"/>
+  <text x="773" y="26" class="badge-t" text-anchor="middle">4–5min 出码 · ≤3 轮确认</text>
+
+  <!-- Highlight band for priority rule -->
+  <rect x="0" y="160" width="880" height="122" fill="rgba(16,185,129,0.09)"/>
+  <rect x="0" y="160" width="3" height="122" fill="#10B981"/>
+
+  <g class="ln">
+    <text x="44" y="78">1</text><text x="44" y="102">2</text><text x="44" y="126">3</text>
+    <text x="44" y="150">4</text><text x="44" y="180">5</text><text x="44" y="204">6</text>
+    <text x="44" y="228">7</text><text x="44" y="252">8</text><text x="44" y="276">9</text>
+    <text x="44" y="306">10</text><text x="44" y="330">11</text><text x="44" y="354">12</text>
+    <text x="44" y="378">13</text><text x="44" y="402">14</text><text x="44" y="432">15</text>
+    <text x="44" y="456">16</text><text x="44" y="480">17</text><text x="44" y="504">18</text>
+    <text x="44" y="528">19</text><text x="44" y="552">20</text>
+  </g>
+
+  <g class="code">
+    <text x="64" y="78"><tspan class="c">---</tspan></text>
+    <text x="64" y="102"><tspan class="k">name:</tspan> <tspan class="s">enterprise-ui-skill</tspan>    <tspan class="k">mode:</tspan> <tspan class="s">token-freeze + repo-first</tspan></text>
+    <text x="64" y="126"><tspan class="c">---</tspan></text>
+    <text x="64" y="150"></text>
+
+    <text x="64" y="180"><tspan class="h">## 1. Component Reuse Priority（仓内业务代码优先原则）</tspan></text>
+    <text x="64" y="204">  1. <tspan class="w">[L1 最高优先]</tspan> 复用当前业务代码仓 <tspan class="s">src/components/biz/*</tspan> 高阶业务组件</text>
+    <text x="64" y="228">  2. <tspan class="k">[L2 次优先]</tspan>   复用项目内公共封装组件 <tspan class="s">src/components/shared/*</tspan></text>
+    <text x="64" y="252">  3. <tspan class="c">[L3 兜底]</tspan>     按需调用基础组件库（Ant Design）并绑定冻结 Token</text>
+    <text x="64" y="276">  <tspan class="c">&gt; Rule: 禁止无视存量组件重复造轮子；仅按当前页面场景按需加载对应文档。</tspan></text>
+
+    <text x="64" y="306"><tspan class="h">## 2. Four-Stage Generation Pipeline（四阶段轻量链路）</tspan></text>
+    <text x="64" y="330">  - <tspan class="k">Stage 1 · Bootstrap:</tspan>  检测 <tspan class="s">.ui-skill/design-tokens.json</tspan>；首次自动读仓生成并固化</text>
+    <text x="64" y="354">  - <tspan class="k">Stage 2 · Retrieve:</tspan>   按页面意图精准检索 L1/L2 存量源码，压降无关上下文</text>
+    <text x="64" y="378">  - <tspan class="k">Stage 3 · Generate:</tspan>   直接产出可合入工程代码（严禁硬编码色值与魔数间距）</text>
+    <text x="64" y="402">  - <tspan class="k">Stage 4 · DiffCheck:</tspan>  仅对本次改动区域执行增量视觉/布局自检闭环</text>
+
+    <text x="64" y="432"><tspan class="h">## 3. Handoff Contract（研发交付标准）</tspan></text>
+    <text x="64" y="456">  - <tspan class="s">target_turnaround:</tspan>    <tspan class="w">4–5 min</tspan>（含组件绑定与 Token 映射）</text>
+    <text x="64" y="480">  - <tspan class="s">confirm_iterations:</tspan>   <tspan class="w">&lt;= 3 turns</tspan> 对话确认后即可提交 PR</text>
+    <text x="64" y="504">  - <tspan class="s">style_isolation:</tspan>      保持战队原有视觉风格，阻断多轮迭代风格漂移</text>
+    <text x="64" y="528">  - <tspan class="s">anti_entropy:</tspan>         固化后与脏代码仓解耦，避免越扫越偏</text>
+    <text x="64" y="552"><tspan class="c"># Desensitized reference specification · Enterprise AI-Native Design System</tspan></text>
+  </g>
+</svg>

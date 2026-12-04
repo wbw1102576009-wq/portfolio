@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · ChatU 高校招生智能体平台｜文博文</title>
+<style>
+  :root {
+    --dark: #070C1B;
+    --bg: #F6F7FA;
+    --paper: #FFFFFF;
+    --stone: #F0F2F7;
+    --line: #E2E6EF;
+    --line-strong: #C9D2E3;
+    --ink: #0A0F1F;
+    --ink-2: #364155;
+    --ink-3: #6C778C;
+    --cobalt: #1B4DFF;
+    --cobalt-soft: #EEF3FF;
+    --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.78; -webkit-font-smoothing: antialiased; }
+  body.drawer-open { overflow: hidden; }
+  .case-topbar { position: sticky; top: 0; z-index: 60; height: 60px; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 28px; gap: 16px; }
+  @media (max-width: 760px) { .case-topbar { padding: 0 16px; grid-template-columns: auto 1fr auto; } .tb-title { font-size: 13px; } }
+  .tb-back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 600; padding: 6px 10px 6px 6px; border-radius: 8px; transition: color 0.16s ease, background 0.16s ease; white-space: nowrap; }
+  .tb-back:hover { color: var(--cobalt); background: var(--cobalt-soft); }
+  .tb-title { justify-self: center; font-size: 14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tb-more { justify-self: end; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.16s ease; white-space: nowrap; }
+  .tb-more:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-soft); }
+  .drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(7,12,27,0.48); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .works-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(440px, 92vw); background: var(--paper); box-shadow: -18px 0 48px rgba(7,12,27,0.22); transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); display: flex; flex-direction: column; }
+  .works-drawer.open { transform: translateX(0); }
+  .wd-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .wd-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .wd-head small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.1em; margin-top: 2px; }
+  .wd-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--stone); color: var(--ink-2); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .wd-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .wd-body { flex: 1; overflow-y: auto; padding: 20px 24px 28px; }
+  .wd-group-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-3); margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+  .wd-group-label.sec { margin-top: 22px; }
+  .wd-card { display: block; text-decoration: none; color: inherit; padding: 15px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 10px; transition: all 0.16s ease; }
+  .wd-card:hover { border-color: var(--cobalt); transform: translateX(-2px); box-shadow: 0 8px 22px rgba(27,77,255,0.08); }
+  .wd-card.active { background: var(--cobalt-soft); border: 1.5px solid var(--cobalt); cursor: default; }
+  .wd-card.active:hover { transform: none; box-shadow: none; }
+  .wd-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .wd-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .wd-card.active .wd-meta { color: var(--cobalt); }
+  .wd-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--cobalt); color: #fff; }
+  .wd-card h4 { margin: 0 0 5px; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .wd-card p { margin: 0; font-size: 12.8px; line-height: 1.58; color: var(--ink-2); }
+  .wd-foot { padding: 14px 24px; border-top: 1px solid var(--line); background: var(--stone); }
+  .wd-foot a { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line-strong); }
+  .wd-foot a:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+  .hero { background: var(--dark); color: #fff; padding: 52px 24px 56px; border-bottom: 3px solid var(--cobalt); }
+  .hero-in { max-width: 1000px; margin: 0 auto; }
+  .kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: #93B8FF; margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { margin: 0 0 20px; font-size: 16px; color: rgba(255,255,255,0.78); max-width: 760px; }
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 13px; color: rgba(255,255,255,0.72); }
+  .meta-bar strong { color: #fff; }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 44px 24px 88px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
+  @media (max-width: 760px) { .grid-3 { grid-template-columns: 1fr; } }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .card.blue { background: var(--cobalt-soft); border-color: rgba(27,77,255,0.22); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+  .card p { margin: 0; font-size: 14px; color: var(--ink-2); }
+  strong { color: var(--ink); }
+
+  .compare-box { margin: 24px 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  @media (max-width: 700px) { .compare-grid { grid-template-columns: 1fr; } }
+  .cmp-col { background: var(--stone); border: 1px solid var(--line); border-radius: 9px; padding: 16px 18px; font-size: 13.8px; color: var(--ink-2); }
+  .cmp-col.now { background: var(--cobalt-soft); border-color: rgba(27,77,255,0.22); }
+  .cmp-col b { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--cobalt); margin-bottom: 5px; }
+
+  .slot { margin: 24px 0; padding: 26px 28px; border: 1.5px dashed var(--line-strong); border-radius: 12px; background: var(--paper); }
+  .slot-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px dashed var(--line); }
+
+  .pager { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .pager a { display: inline-flex; flex-direction: column; padding: 14px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); text-decoration: none; color: var(--ink); min-width: 220px; transition: border-color 0.16s ease; }
+  .pager a:hover { border-color: var(--cobalt); }
+  .pager small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-bottom: 3px; }
+  .pager strong { font-size: 14.5px; color: var(--cobalt); }
+</style>
+</head>
+<body>
+
+<header class="case-topbar">
+  <a class="tb-back" href="index.html#works">← 返回作品集首页</a>
+  <div class="tb-title">ChatU · 高校招生智能体平台</div>
+  <button type="button" class="tb-more" id="openDrawerBtn" aria-haspopup="dialog" aria-controls="worksDrawer">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/></svg>
+    <span>更多作品</span>
+  </button>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="works-drawer" id="worksDrawer" role="dialog" aria-modal="true" aria-label="全部作品目录">
+  <div class="wd-head">
+    <div><h3>全部作品目录</h3><small>SELECTED WORKS · 2020 — 2026</small></div>
+    <button type="button" class="wd-close" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
+  </div>
+  <div class="wd-body">
+    <div class="wd-group-label"><span>核心代表作 · 主项目</span><span>01</span></div>
+    <a class="wd-card" href="oppo-ai-workflow.html">
+      <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span></div>
+      <h4>01 · OPPO 企业级 AI-Native 设计研发工作流</h4>
+      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范固化与 CCA 团队共脑，首月助力 8 部门、30+ 战队平均提效 72%。</p>
+    </a>
+    <div class="wd-group-label sec"><span>其他精选作品 · 次要项目</span><span>02 — 04</span></div>
+    <a class="wd-card active" href="case-chatu.html" aria-current="page">
+      <div class="wd-card-top"><span class="wd-meta">上海亿阁 · 2024</span><span class="wd-badge">当前阅读</span></div>
+      <h4>02 · ChatU 高校招生智能体平台</h4>
+      <p>面向非技术高校老师的轻量工作流与知识库搭建平台，支持自主配置 AI 招生机器人并接入官网、App 与小程序，获年度创新项目奖。</p>
+    </a>
+    <a class="wd-card" href="case-ouyeyun.html">
+      <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span></div>
+      <h4>03 · 欧叶云 全球零售协同平台</h4>
+      <p>统一承接总部、代理商、销售与导购等 7 类角色的出单、查库存与权限审批，团队深入 20+ 家门店一线跟岗推动体验重构。</p>
+    </a>
+    <a class="wd-card" href="case-b2b.html">
+      <div class="wd-card-top"><span class="wd-meta">上海亿阁 / 上海擎创 · 2020 – 2025</span></div>
+      <h4>04 · 复杂 B 端交互底盘精选</h4>
+      <p>涵盖优代理 2.0 多角色重构（核心路径 6→2 步）、全国 30+ 省份高考服务 SaaS（0→1）及银行级金融智能运维（AIOps）。</p>
+    </a>
+  </div>
+  <div class="wd-foot"><a href="index.html#works">← 返回作品集首页</a></div>
+</aside>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="kicker">CASE 02 · EARLY AI PLATFORM · 2024</div>
+    <h1>ChatU · 高校招生智能体搭建平台</h1>
+    <p>两年前早期 AI 阶段从 0 到 1 打造面向高校招生老师的轻量工作流与知识库搭建平台，支持自主搭建招生 AI 咨询机器人并接入学校官网、App 与小程序。</p>
+    <div class="meta-bar">
+      <span><strong>所属公司：</strong>上海亿阁科技有限公司（2024）</span>
+      <span><strong>我的职责：</strong>从 0 到 1 核心交互与界面设计</span>
+      <span><strong>项目成果：</strong>进入真实院校场景试用 · 获公司年度创新项目奖</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2 style="margin:0 0 8px;font-size:22px;">面向非技术高校用户的 3 步自助搭建闭环</h2>
+  <p style="margin:0;color:var(--ink-2);">2024 年通用大模型与 Agent 工具尚处早期，该项目本质上是一套轻量化工作流与知识库配置平台。核心体验挑战在于：把底层问答流程与知识维护翻译成高校招生老师无需研发介入就能上手的清晰操作。</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>01 · 轻量工作流与角色配置</h3>
+      <p>围绕高校招生咨询高频问题，将简单工作流、开场白与机器人基础配置收束为直观的低门槛表单流程。</p>
+    </div>
+    <div class="card">
+      <h3>02 · 招生知识库自助维护</h3>
+      <p>高校老师自主上传、编辑与更新本校招生简章与政策问答，并可在后台实时试问确认答复效果。</p>
+    </div>
+    <div class="card">
+      <h3>03 · 官网 / App / 小程序部署</h3>
+      <p>配置完成后直接接入学校官网、App 或招生小程序，作为高校 AI 招生机器人对外服务学生和家长。</p>
+    </div>
+  </div>
+
+  <div class="compare-box">
+    <h3 style="margin:0;font-size:17px;">放在作品集里的真正意义：客观呈现两代 AI 实战跨度</h3>
+    <div class="compare-grid">
+      <div class="cmp-col">
+        <b>2024 · ChatU（早期简单工作流 + 知识库）</b>
+        技术处于早期问答机器人阶段；重点解决非技术老师独立搭建并上线官网/App 咨询机器人的易用性问题。
+      </div>
+      <div class="cmp-col now">
+        <b>2025–2026 · OPPO（企业级多 Skill 工程交付）</b>
+        深入多 Skill 动态路由、体验判断与人工纠偏、应对“AI 屎山代码”的规范固化、74 项布局门禁与 CCA 团队共脑。
+      </div>
+    </div>
+  </div>
+
+  <div class="slot">
+    <div class="slot-head"><span>宽幅素材位 SLOT-06｜ChatU 搭建后台与高校官网/小程序招生机器人</span><span>后续放入 2024 项目真实界面图</span></div>
+    <p style="margin:0;font-size:14px;color:var(--ink-2);">此处宽幅展示 2–3 张核心页面（招生知识库与基础工作流搭建后台、后台试问调试界面、官网/小程序端学生咨询界面）。</p>
+  </div>
+
+  <nav class="pager" aria-label="案例翻页">
+    <a href="oppo-ai-workflow.html">
+      <small>← PREVIOUS CASE</small>
+      <strong>01 · OPPO 企业级 AI-Native 体系</strong>
+    </a>
+    <a href="case-ouyeyun.html" style="text-align:right;">
+      <small>NEXT CASE →</small>
+      <strong>03 · 欧叶云全球零售协同平台</strong>
+    </a>
+  </nav>
+</main>
+
+<script>
+  const openBtn = document.getElementById('openDrawerBtn'), closeBtn = document.getElementById('closeDrawerBtn'), drawer = document.getElementById('worksDrawer'), backdrop = document.getElementById('drawerBackdrop');
+  const setDrawer = (o) => { drawer.classList.toggle('open', o); backdrop.classList.toggle('open', o); document.body.classList.toggle('drawer-open', o); };
+  openBtn.addEventListener('click', () => setDrawer(true)); closeBtn.addEventListener('click', () => setDrawer(false)); backdrop.addEventListener('click', () => setDrawer(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+</script>
+</body>
+</html>

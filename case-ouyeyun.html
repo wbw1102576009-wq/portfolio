@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · 欧叶云全球零售协同平台｜文博文</title>
+<style>
+  :root {
+    --dark: #070C1B;
+    --bg: #F6F7FA;
+    --paper: #FFFFFF;
+    --stone: #F0F2F7;
+    --line: #E2E6EF;
+    --line-strong: #C9D2E3;
+    --ink: #0A0F1F;
+    --ink-2: #364155;
+    --ink-3: #6C778C;
+    --cobalt: #1B4DFF;
+    --cobalt-soft: #EEF3FF;
+    --teal: #0D7A6F;
+    --teal-soft: #F0FAF8;
+    --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.78; -webkit-font-smoothing: antialiased; }
+  body.drawer-open { overflow: hidden; }
+  .case-topbar { position: sticky; top: 0; z-index: 60; height: 60px; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 28px; gap: 16px; }
+  @media (max-width: 760px) { .case-topbar { padding: 0 16px; grid-template-columns: auto 1fr auto; } .tb-title { font-size: 13px; } }
+  .tb-back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 600; padding: 6px 10px 6px 6px; border-radius: 8px; transition: color 0.16s ease, background 0.16s ease; white-space: nowrap; }
+  .tb-back:hover { color: var(--cobalt); background: var(--cobalt-soft); }
+  .tb-title { justify-self: center; font-size: 14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tb-more { justify-self: end; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.16s ease; white-space: nowrap; }
+  .tb-more:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-soft); }
+  .drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(7,12,27,0.48); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .works-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(440px, 92vw); background: var(--paper); box-shadow: -18px 0 48px rgba(7,12,27,0.22); transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); display: flex; flex-direction: column; }
+  .works-drawer.open { transform: translateX(0); }
+  .wd-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .wd-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .wd-head small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.1em; margin-top: 2px; }
+  .wd-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--stone); color: var(--ink-2); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .wd-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .wd-body { flex: 1; overflow-y: auto; padding: 20px 24px 28px; }
+  .wd-group-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-3); margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+  .wd-group-label.sec { margin-top: 22px; }
+  .wd-card { display: block; text-decoration: none; color: inherit; padding: 15px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 10px; transition: all 0.16s ease; }
+  .wd-card:hover { border-color: var(--cobalt); transform: translateX(-2px); box-shadow: 0 8px 22px rgba(27,77,255,0.08); }
+  .wd-card.active { background: var(--cobalt-soft); border: 1.5px solid var(--cobalt); cursor: default; }
+  .wd-card.active:hover { transform: none; box-shadow: none; }
+  .wd-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .wd-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .wd-card.active .wd-meta { color: var(--cobalt); }
+  .wd-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--cobalt); color: #fff; }
+  .wd-card h4 { margin: 0 0 5px; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .wd-card p { margin: 0; font-size: 12.8px; line-height: 1.58; color: var(--ink-2); }
+  .wd-foot { padding: 14px 24px; border-top: 1px solid var(--line); background: var(--stone); }
+  .wd-foot a { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line-strong); }
+  .wd-foot a:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+  .hero { background: var(--dark); color: #fff; padding: 52px 24px 56px; border-bottom: 3px solid var(--teal); }
+  .hero-in { max-width: 1000px; margin: 0 auto; }
+  .kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: #5EEAD4; margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { margin: 0 0 20px; font-size: 16px; color: rgba(255,255,255,0.78); max-width: 780px; }
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 13px; color: rgba(255,255,255,0.72); }
+  .meta-bar strong { color: #fff; }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 44px 24px 88px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .card.teal { background: var(--teal-soft); border-color: rgba(13,122,111,0.22); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+  .card p { margin: 0; font-size: 14.2px; color: var(--ink-2); }
+  strong { color: var(--ink); }
+
+  .role-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .role-chips span { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 6px; background: var(--stone); border: 1px solid var(--line); color: var(--ink-2); }
+
+  .slot { margin: 24px 0; padding: 26px 28px; border: 1.5px dashed var(--line-strong); border-radius: 12px; background: var(--paper); }
+  .slot-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px dashed var(--line); }
+
+  .pager { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .pager a { display: inline-flex; flex-direction: column; padding: 14px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); text-decoration: none; color: var(--ink); min-width: 220px; transition: border-color 0.16s ease; }
+  .pager a:hover { border-color: var(--cobalt); }
+  .pager small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-bottom: 3px; }
+  .pager strong { font-size: 14.5px; color: var(--cobalt); }
+</style>
+</head>
+<body>
+
+<header class="case-topbar">
+  <a class="tb-back" href="index.html#works">← 返回作品集首页</a>
+  <div class="tb-title">欧叶云 · 全球零售协同平台</div>
+  <button type="button" class="tb-more" id="openDrawerBtn" aria-haspopup="dialog" aria-controls="worksDrawer">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/></svg>
+    <span>更多作品</span>
+  </button>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="works-drawer" id="worksDrawer" role="dialog" aria-modal="true" aria-label="全部作品目录">
+  <div class="wd-head">
+    <div><h3>全部作品目录</h3><small>SELECTED WORKS · 2020 — 2026</small></div>
+    <button type="button" class="wd-close" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
+  </div>
+  <div class="wd-body">
+    <div class="wd-group-label"><span>核心代表作 · 主项目</span><span>01</span></div>
+    <a class="wd-card" href="oppo-ai-workflow.html">
+      <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span></div>
+      <h4>01 · OPPO 企业级 AI-Native 设计研发工作流</h4>
+      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范固化与 CCA 团队共脑，首月助力 8 部门、30+ 战队平均提效 72%。</p>
+    </a>
+    <div class="wd-group-label sec"><span>其他精选作品 · 次要项目</span><span>02 — 04</span></div>
+    <a class="wd-card" href="case-chatu.html">
+      <div class="wd-card-top"><span class="wd-meta">上海亿阁 · 2024</span></div>
+      <h4>02 · ChatU 高校招生智能体平台</h4>
+      <p>面向非技术高校老师的轻量工作流与知识库搭建平台，支持自主配置 AI 招生机器人并接入官网、App 与小程序，获年度创新项目奖。</p>
+    </a>
+    <a class="wd-card active" href="case-ouyeyun.html" aria-current="page">
+      <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span><span class="wd-badge">当前阅读</span></div>
+      <h4>03 · 欧叶云 全球零售协同平台</h4>
+      <p>统一承接总部、代理商、销售与导购等 7 类角色的出单、查库存与权限审批，团队深入 20+ 家门店一线跟岗推动体验重构。</p>
+    </a>
+    <a class="wd-card" href="case-b2b.html">
+      <div class="wd-card-top"><span class="wd-meta">上海亿阁 / 上海擎创 · 2020 – 2025</span></div>
+      <h4>04 · 复杂 B 端交互底盘精选</h4>
+      <p>涵盖优代理 2.0 多角色重构（核心路径 6→2 步）、全国 30+ 省份高考服务 SaaS（0→1）及银行级金融智能运维（AIOps）。</p>
+    </a>
+  </div>
+  <div class="wd-foot"><a href="index.html#works">← 返回作品集首页</a></div>
+</aside>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="kicker">CASE 03 · GLOBAL RETAIL &amp; MULTI-ROLE UX · OPPO</div>
+    <h1>欧叶云 · 全球零售一线与组织协同平台</h1>
+    <p>面向全球零售一线业务与组织协同的多角色一体化体系，在同一入口衔接门店销售、区域管理、供应链协作与后台组织权限审批。</p>
+    <div class="meta-bar">
+      <span><strong>所属公司：</strong>OPPO（2025.08 – 至今）</span>
+      <span><strong>覆盖角色：</strong>总部 · 代理商 · 区域经理 · 业务员 · 销售 · 导购 · 管理员</span>
+      <span><strong>核心场景：</strong>销售出单 · 库存查询 · 业绩追踪 · 经营数据 · 组织权限与审批</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="card" style="margin-bottom: 20px;">
+    <h3>多角色高频业务在同一产品内的协同复杂度</h3>
+    <p>不同于单一用户工具，欧叶云及组织协同平台需要让 7 类职责、数据权限和操作频率完全不同的角色在同一体系内顺畅流转：</p>
+    <div class="role-chips">
+      <span>总部管理</span><span>代理商 / 合作方</span><span>区域经理</span><span>业务员</span><span>销售</span><span>门店导购</span><span>系统管理员</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card teal">
+      <h3>一线门店现场跟岗，还原真实操作摩擦</h3>
+      <p>为避免脱离现场凭空设计，我参与门店一线跟岗观察与深度访谈（团队累计<strong>走访 20+ 家门店、覆盖 30+ 位一线用户</strong>），在导购边接待顾客边查库存、快速出单的高压碎片化场景中识别信息密度与路径冲突，推动多角色工作台与高频业务路径优化。</p>
+    </div>
+    <div class="card">
+      <h3>反哺企业级 AI UX 策略判断</h3>
+      <p>正是这段扎根一线零售复杂业务的亲身经历，让我在 OPPO 构建 UX Skill 时明确提出<strong>“绝不能只给 AI 一个‘导购’泛标签，必须沉淀项目特有用户画像与保留约束”</strong>，让 AI 产出的方案真正经得起业务线拷问。</p>
+    </div>
+  </div>
+
+  <div class="slot">
+    <div class="slot-head"><span>宽幅素材位 SLOT-07｜欧叶云多角色工作台、出单/查库存核心界面与调研洞察</span><span>后续放入脱敏项目真图</span></div>
+    <p style="margin:0;font-size:14px;color:var(--ink-2);">此处宽幅展示不同角色视图切换、核心销售出单与实时库存查询界面，以及脱敏后的一线调研核心发现摘录。</p>
+  </div>
+
+  <nav class="pager" aria-label="案例翻页">
+    <a href="case-chatu.html">
+      <small>← PREVIOUS CASE</small>
+      <strong>02 · ChatU 高校招生智能体平台</strong>
+    </a>
+    <a href="case-b2b.html" style="text-align:right;">
+      <small>NEXT CASE →</small>
+      <strong>04 · 复杂 B 端交互底盘精选</strong>
+    </a>
+  </nav>
+</main>
+
+<script>
+  const openBtn = document.getElementById('openDrawerBtn'), closeBtn = document.getElementById('closeDrawerBtn'), drawer = document.getElementById('worksDrawer'), backdrop = document.getElementById('drawerBackdrop');
+  const setDrawer = (o) => { drawer.classList.toggle('open', o); backdrop.classList.toggle('open', o); document.body.classList.toggle('drawer-open', o); };
+  openBtn.addEventListener('click', () => setDrawer(true)); closeBtn.addEventListener('click', () => setDrawer(false)); backdrop.addEventListener('click', () => setDrawer(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+</script>
+</body>
+</html>

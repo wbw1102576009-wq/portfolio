@@ -1,0 +1,4788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPPO 企业级 AI-Native 设计研发工作流｜文博文</title>
+<style>
+  :root {
+    --dark: #070C1B;
+    --dark-2: #0D152C;
+    --bg: #F6F7FB;
+    --paper: #FFFFFF;
+    --stone: #F0F3F8;
+    --line: #E2E7F0;
+    --line-strong: #C9D3E3;
+    --ink: #0B1020;
+    --ink-2: #364155;
+    --ink-3: #6B778D;
+    --cobalt: #1B4DFF;
+    --cobalt-deep: #1339C4;
+    --cobalt-soft: #EEF3FF;
+    --cobalt-border: rgba(27, 77, 255, 0.28);
+    --teal: #0D7A6F;
+    --teal-soft: #EDF9F6;
+    --amber: #B45309;
+    --amber-soft: #FFF8EB;
+    --red: #C82333;
+    --red-soft: #FEF2F2;
+    --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.drawer-open { overflow: hidden; }
+
+  /* ==================== UNIFIED CASE TOPBAR ==================== */
+  .case-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 28px;
+    gap: 16px;
+  }
+  @media (max-width: 760px) {
+    .case-topbar { padding: 0 16px; grid-template-columns: auto 1fr auto; }
+    .tb-title { font-size: 13px; }
+  }
+  .tb-back {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 10px 6px 6px;
+    border-radius: 8px;
+    transition: color 0.16s ease, background 0.16s ease;
+    white-space: nowrap;
+  }
+  .tb-back:hover { color: var(--cobalt); background: var(--cobalt-soft); }
+  .tb-center-group {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .tb-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tb-sandbox-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5.5px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(27, 77, 255, 0.34);
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+    font-family: inherit;
+    font-size: 12.2px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
+  }
+  .tb-sandbox-btn:hover {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(27, 77, 255, 0.22);
+  }
+  .dcs-btns {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dlc-btn.ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: none;
+  }
+  .dlc-btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+  @media (max-width: 760px) {
+    .tb-title { display: none; }
+  }
+  .tb-more {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tb-more:hover {
+    border-color: var(--cobalt);
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+  }
+
+  /* ==================== RIGHT WORKS DRAWER ==================== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(7, 12, 27, 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .works-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    width: min(440px, 92vw);
+    background: var(--paper);
+    box-shadow: -18px 0 48px rgba(7, 12, 27, 0.22);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .works-drawer.open { transform: translateX(0); }
+
+  .wd-head {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wd-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .wd-head small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.1em; margin-top: 2px; }
+  .wd-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--stone);
+    color: var(--ink-2);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s ease;
+  }
+  .wd-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .wd-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .wd-group-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wd-group-label.sec { margin-top: 22px; }
+  .wd-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 15px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    margin-bottom: 10px;
+    transition: all 0.16s ease;
+  }
+  .wd-card:hover {
+    border-color: var(--cobalt);
+    transform: translateX(-2px);
+    box-shadow: 0 8px 22px rgba(27, 77, 255, 0.08);
+  }
+  .wd-card.active {
+    background: var(--cobalt-soft);
+    border: 1.5px solid var(--cobalt);
+    cursor: default;
+  }
+  .wd-card.active:hover { transform: none; box-shadow: none; }
+  .wd-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .wd-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .wd-card.active .wd-meta { color: var(--cobalt); }
+  .wd-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cobalt);
+    color: #fff;
+  }
+  .wd-card h4 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .wd-card p {
+    margin: 0;
+    font-size: 12.8px;
+    line-height: 1.58;
+    color: var(--ink-2);
+  }
+  .wd-foot {
+    padding: 14px 24px;
+    border-top: 1px solid var(--line);
+    background: var(--stone);
+  }
+  .wd-foot a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 9px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    transition: all 0.16s ease;
+  }
+  .wd-foot a:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+  /* ==================== CASE HERO ==================== */
+  .case-hero {
+    background: radial-gradient(circle at 80% 18%, rgba(27, 77, 255, 0.28) 0%, rgba(7, 12, 27, 0) 52%), var(--dark);
+    color: #fff;
+    padding: 58px 28px 54px;
+    position: relative;
+    border-bottom: 1px solid rgba(116, 164, 255, 0.22);
+  }
+  .case-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 56px 56px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #93B8FF;
+    margin-bottom: 14px;
+  }
+  .hero-kicker span.pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(27, 77, 255, 0.34);
+    border: 1px solid rgba(147, 184, 255, 0.42);
+    color: #E0ECFF;
+  }
+  .case-hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 4.2vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.2;
+  }
+  .hero-lead {
+    margin: 0 0 32px;
+    font-size: 16.5px;
+    line-height: 1.78;
+    color: rgba(255, 255, 255, 0.80);
+    max-width: 820px;
+  }
+  .hero-lead strong { color: #fff; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 760px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+  .hs-card {
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+  }
+  .hs-card.hl {
+    background: rgba(27, 77, 255, 0.24);
+    border-color: rgba(116, 164, 255, 0.45);
+  }
+  .hs-val {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .hs-card.hl .hs-val { color: #93B8FF; }
+  .hs-lbl { font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.92); }
+  .hs-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.56); margin-top: 2px; }
+
+  .hero-role-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .hero-role-bar strong { color: #fff; }
+
+  /* ==================== FULL-WIDTH CENTERED LAYOUT + EDGE-DOCKED FLOATING TOC ==================== */
+  .page-shell {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 48px 28px 96px;
+  }
+  @media (max-width: 760px) {
+    .page-shell { padding: 30px 16px 72px; }
+  }
+
+  /* ==================== LEFT-EDGE DUAL-STATE EVOLUTIONARY TIMELINE RAIL ==================== */
+  .evo-rail {
+    position: fixed;
+    left: 14px;
+    top: calc(50% + 30px);
+    transform: translateY(-50%);
+    z-index: 58;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Default Compact Timeline Dock (No top icon, pure timeline + right hover expand zone) */
+  .rail-dock {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 10px 28px rgba(11, 16, 32, 0.08);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.22s ease;
+  }
+  .rail-dock:hover {
+    border-color: var(--cobalt-border);
+    box-shadow: 0 14px 34px rgba(27, 77, 255, 0.12);
+  }
+  .evo-rail.open .rail-dock {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-10px);
+  }
+
+  .rail-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 14px 16px 13px;
+  }
+  .rail-track::before {
+    content: "";
+    position: absolute;
+    left: 17.5px;
+    top: 25px;
+    bottom: 25px;
+    width: 2px;
+    background: rgba(148, 163, 184, 0.24);
+    border-radius: 2px;
+    z-index: 0;
+  }
+  .rail-progress {
+    position: absolute;
+    left: 17.5px;
+    top: 25px;
+    width: 2px;
+    height: 0;
+    background: rgba(27, 77, 255, 0.28);
+    border-radius: 2px;
+    z-index: 1;
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rail-node {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--ink-3);
+    line-height: 1.3;
+    transition: color 0.15s ease;
+  }
+  .rail-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid #B6C2D8;
+    transition: all 0.2s ease;
+  }
+  .rail-node.twist .rail-dot {
+    width: 8px;
+    height: 8px;
+    margin-left: 0.5px;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  .rail-node span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .rail-node:hover { color: var(--cobalt); }
+  .rail-node:hover .rail-dot { border-color: var(--cobalt); }
+  .rail-node.passed { color: var(--ink-2); }
+  .rail-node.passed .rail-dot {
+    background: rgba(27, 77, 255, 0.55);
+    border-color: rgba(27, 77, 255, 0.55);
+  }
+  .rail-node.active {
+    color: var(--cobalt);
+  }
+  .rail-node.active span { font-weight: 800; }
+  .rail-node.active .rail-dot {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 4px rgba(27, 77, 255, 0.18);
+    transform: scale(1.14);
+  }
+  .rail-node.twist.active { color: #DC2626; }
+  .rail-node.twist.active .rail-dot {
+    background: #DC2626;
+    border-color: #DC2626;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+    transform: rotate(45deg) scale(1.14);
+  }
+
+  /* Hover-Revealed Right Expand Zone with Vertically Centered Right Arrow */
+  .rail-expand-zone {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--cobalt);
+    width: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, color 0.16s ease;
+  }
+  .rail-dock:hover .rail-expand-zone,
+  .rail-dock:focus-within .rail-expand-zone {
+    width: 28px;
+    opacity: 1;
+  }
+  .rail-expand-zone:hover {
+    background: transparent;
+    color: var(--cobalt-deep);
+  }
+  .rail-expand-zone svg {
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+  .rail-expand-zone:hover svg { transform: translateX(2px); }
+
+  /* Full Expanded Timeline Panel (Replaces Default Dock In Place, Centered Below 60px Topbar) */
+  .rail-panel {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) translateX(-14px);
+    width: 318px;
+    max-height: calc(100vh - 96px);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    box-shadow: 0 22px 54px rgba(11, 16, 32, 0.17);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .evo-rail.open .rail-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* Left-Edge Full-Height Collapse Handle with Vertically Centered Left Arrow */
+  .rp-collapse-zone {
+    appearance: none;
+    border: 0;
+    border-right: 1px solid rgba(226, 231, 240, 0.72);
+    background: transparent;
+    color: var(--ink-3);
+    width: 30px;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.16s ease;
+  }
+  .rp-collapse-zone:hover {
+    background: transparent;
+    color: var(--cobalt);
+  }
+  .rp-collapse-zone svg { transition: transform 0.18s ease; }
+  .rp-collapse-zone:hover svg { transform: translateX(-2px); }
+
+  .rp-body {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 12px 16px 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-height: calc(100vh - 96px);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  }
+  .rp-body::-webkit-scrollbar {
+    width: 4px;
+  }
+  .rp-body::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 12px 0;
+  }
+  .rp-body::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.34);
+    border-radius: 999px;
+  }
+  .rp-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(27, 77, 255, 0.45);
+  }
+  .rp-head {
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rp-head strong { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .rp-head small { display: block; font-family: var(--mono); font-size: 9.8px; color: var(--ink-3); letter-spacing: 0.06em; margin-top: 2px; }
+
+  .rp-list {
+    position: relative;
+    padding-left: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rp-list::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 10px;
+    bottom: 10px;
+    width: 1.5px;
+    background: rgba(148, 163, 184, 0.28);
+  }
+  .rp-group {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    margin: 7px 0 2px;
+    text-transform: uppercase;
+  }
+  .rp-group:first-child { margin-top: 0; }
+  .rp-item {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    padding: 6.5px 9px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition: all 0.14s ease;
+  }
+  .rp-item::before {
+    content: "";
+    position: absolute;
+    left: -15.5px;
+    top: 13px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid #B6C2D8;
+  }
+  .rp-item.twist::before {
+    border-radius: 1.5px;
+    transform: rotate(45deg);
+    border-color: #DC2626;
+  }
+  .rp-item:hover { background: var(--stone); }
+  .rp-item.active {
+    background: var(--cobalt-soft);
+    border-color: var(--cobalt-border);
+  }
+  .rp-item.active::before {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px rgba(27, 77, 255, 0.18);
+  }
+  .rp-item.twist.active {
+    background: #FEF2F2;
+    border-color: rgba(220, 38, 38, 0.28);
+  }
+  .rp-item.twist.active::before {
+    background: #DC2626;
+    border-color: #DC2626;
+  }
+  .rp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 1px;
+  }
+  .rp-title {
+    font-size: 12.6px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .rp-item.active .rp-title { color: var(--cobalt-deep); }
+  .rp-item.twist .rp-title { color: #B91C1C; }
+  .rp-pill {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5.5px;
+    border-radius: 3px;
+    background: var(--stone);
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .rp-item.active .rp-pill { background: var(--cobalt); color: #fff; }
+  .rp-item.twist .rp-pill { background: #FEE2E2; color: #B91C1C; }
+  .rp-desc {
+    font-size: 11.4px;
+    color: var(--ink-3);
+    line-height: 1.42;
+  }
+
+  /* Mobile Bottom Trigger Pill (hidden on desktop) */
+  .rail-mobile-btn {
+    display: none;
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(11, 16, 32, 0.12);
+    cursor: pointer;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 1360px) {
+    .evo-rail { left: 0; }
+    .rail-dock {
+      border-left: 0;
+      border-radius: 0 12px 12px 0;
+    }
+    .rail-panel {
+      border-left: 0;
+      border-radius: 0 13px 13px 0;
+    }
+  }
+  @media (max-width: 1200px) {
+    .rail-track { padding: 14px 10px 14px 10px; gap: 14px; }
+    .rail-track::before, .rail-progress { left: 14.5px; top: 22px; }
+    .rail-track::before { bottom: 22px; }
+    .rail-node span { font-size: 11.5px; }
+  }
+  @media (max-width: 760px) {
+    .evo-rail { top: auto; bottom: 18px; left: 14px; transform: none; }
+    .rail-dock { display: none; }
+    .rail-mobile-btn { display: inline-flex; }
+    .evo-rail.open .rail-mobile-btn { opacity: 0; pointer-events: none; }
+    .rail-panel {
+      left: 0;
+      top: auto;
+      bottom: 0;
+      transform: translateY(12px);
+      width: min(312px, 90vw);
+      border-left: 1px solid var(--line-strong);
+      border-radius: 13px;
+    }
+    .evo-rail.open .rail-panel { transform: translateY(0); }
+  }
+
+  .story-col { min-width: 0; }
+
+  /* ==================== OVERVIEW 01: 4 PAIN POINTS + STRATEGIC THESIS + TARGETS ==================== */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 760px) { .pain-grid { grid-template-columns: 1fr; } }
+  .pain-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .pain-card.core {
+    border-color: rgba(200, 35, 51, 0.28);
+    background: linear-gradient(180deg, #FFFBFB 0%, #FFFFFF 100%);
+  }
+  .pain-idx {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .pain-card h4 {
+    margin: 0 0 7px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .pain-card p {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .pain-card strong { color: var(--ink); }
+
+  /* Strategic Watershed Callout */
+  .watershed-box {
+    margin: 20px 0 18px;
+    padding: 22px 26px;
+    border-radius: 12px;
+    background: linear-gradient(125deg, #09122B 0%, #11245A 100%);
+    color: #fff;
+    border-left: 4px solid #60A5FA;
+  }
+  .wb-kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #93B8FF;
+    margin-bottom: 6px;
+  }
+  .watershed-box h3 {
+    margin: 0 0 8px;
+    font-size: 18.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #fff;
+  }
+  .watershed-box p {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .watershed-box strong { color: #fff; }
+
+  /* 4 Remodeling Goals Bar */
+  .goal-strip {
+    background: var(--paper);
+    border: 1px solid var(--cobalt-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .goal-strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .goal-strip-head strong { font-size: 14.5px; font-weight: 800; color: var(--cobalt-deep); }
+  .goal-strip-head span { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.08em; }
+  .goal-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 820px) { .goal-cols { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .goal-cols { grid-template-columns: 1fr; } }
+  .goal-item { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .goal-item b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .goal-item small {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cobalt);
+    margin-right: 4px;
+  }
+
+  /* ==================== SECTION CHROME ==================== */
+  .chapter {
+    margin-bottom: 58px;
+    scroll-margin-top: 82px;
+  }
+  .chap-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .chapter h2 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.024em;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .chap-intro {
+    margin: 0 0 22px;
+    font-size: 15.5px;
+    color: var(--ink-2);
+    line-height: 1.82;
+  }
+  .chap-intro strong { color: var(--ink); }
+
+  /* Story Question / Hook Banner */
+  .q-hook {
+    position: relative;
+    padding: 18px 22px 18px 26px;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--cobalt);
+    margin: 0 0 22px;
+    box-shadow: 0 6px 20px rgba(11, 16, 32, 0.035);
+  }
+  .q-hook small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cobalt);
+    margin-bottom: 4px;
+  }
+  .q-hook p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* Story Bridge Banner (Transition from Overview to Story Arc) */
+  .story-bridge {
+    margin: 56px 0 48px;
+    padding: 30px 32px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0A132F 0%, #12245C 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-bridge::after {
+    content: "“";
+    position: absolute;
+    right: 26px;
+    top: -12px;
+    font-size: 118px;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(147, 184, 255, 0.14);
+    pointer-events: none;
+  }
+  .sb-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #93B8FF;
+    margin-bottom: 10px;
+  }
+  .story-bridge blockquote {
+    margin: 0 0 12px;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    max-width: 720px;
+  }
+  .story-bridge p {
+    margin: 0;
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 720px;
+  }
+  .sb-e2e-bar {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(147, 184, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .sb-e2e-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 240px;
+    flex: 1;
+  }
+  .sb-e2e-copy b {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+  .sb-e2e-copy span {
+    font-size: 12.2px;
+    color: rgba(219, 234, 254, 0.78);
+    line-height: 1.5;
+  }
+  .sb-e2e-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #0F2360;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(4, 12, 42, 0.28);
+    transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+  }
+  .sb-e2e-btn:hover {
+    background: #EEF4FF;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(4, 12, 42, 0.36);
+  }
+
+  /* ==================== CONNECTED 6-COLUMN BEFORE -> AFTER MAPPING FLOWCHART ==================== */
+  .flow-board {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 22px 22px;
+    box-shadow: 0 10px 30px rgba(11, 16, 32, 0.04);
+  }
+  .flow-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border-radius: 8px;
+    background: var(--cobalt-soft);
+    border-left: 3.5px solid var(--cobalt);
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .flow-banner strong { color: var(--cobalt-deep); }
+  .flow-legend {
+    display: flex;
+    gap: 11px;
+    flex-wrap: wrap;
+    font-size: 11.2px;
+    font-weight: 700;
+  }
+  .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Simple vs Complex Demand Scope Note */
+  .scope-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 740px) { .scope-compare { grid-template-columns: 1fr; } }
+  .sc-pill {
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #F7F8FB;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .sc-pill.now {
+    background: #F4F8FF;
+    border-color: var(--cobalt-border);
+  }
+  .sc-pill b { color: var(--ink); margin-right: 4px; }
+  .sc-pill.now b { color: var(--cobalt-deep); }
+
+  /* Complete Original 13-Step Sequential Waterfall Strip (Visual Before Shock) */
+  .legacy-full-bar {
+    background: #F7F8FB;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 13px 14px 12px;
+    margin-bottom: 14px;
+  }
+  .lf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-2);
+  }
+  .lf-head small {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+  }
+  .lf-groups {
+    display: grid;
+    grid-template-columns: 5fr 4fr 2fr 2fr;
+    gap: 8px;
+  }
+  @media (max-width: 900px) { .lf-groups { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .lf-groups { grid-template-columns: 1fr; } }
+  .lf-grp {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lf-grp-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-3);
+    text-align: center;
+    background: #EAEFF7;
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+  .lf-chain {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .lf-step {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 4px;
+    border-radius: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    text-align: center;
+    font-size: 10.6px;
+    font-weight: 700;
+    color: var(--ink-2);
+    line-height: 1.25;
+  }
+  .lf-step small {
+    display: block;
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-top: 1px;
+  }
+  .lf-step.ued {
+    background: #FFF5F5;
+    border-color: rgba(200, 35, 51, 0.36);
+    color: var(--red);
+  }
+  .lf-step.ued small { color: rgba(200, 35, 51, 0.78); }
+  .lf-sep {
+    font-size: 10px;
+    color: #B4C0D6;
+    flex-shrink: 0;
+  }
+
+  /* 6-Column Aligned Mapping Board */
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 11px;
+    align-items: stretch;
+  }
+  @media (max-width: 1020px) { .map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; } }
+  @media (max-width: 640px) { .map-grid { grid-template-columns: 1fr; gap: 14px; } }
+
+  .map-col {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  /* Horizontal arrows across BOTH top legacy clusters and bottom 6 AI-Native stages */
+  .map-col:not(:last-child) .map-old::after {
+    content: "›";
+    position: absolute;
+    right: -9px;
+    top: 50%;
+    transform: translateY(-54%);
+    font-size: 14px;
+    font-weight: 700;
+    color: #C2CCE0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .map-col:not(:last-child) .map-new::after {
+    content: "›";
+    position: absolute;
+    right: -10px;
+    top: 46%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-weight: 800;
+    color: #93B0E8;
+    z-index: 4;
+    pointer-events: none;
+  }
+  @media (max-width: 1020px) {
+    .map-col:not(:last-child) .map-old::after,
+    .map-col:not(:last-child) .map-new::after { display: none; }
+  }
+
+  /* Top Legacy Cluster Box */
+  .map-old {
+    position: relative;
+    min-height: 82px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: #F5F7FA;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+  .map-old-lbl {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+  .old-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .old-chip {
+    font-size: 10.6px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-2);
+    line-height: 1.3;
+  }
+  .old-chip.passive {
+    background: #FFF5F5;
+    border-color: rgba(200, 35, 51, 0.34);
+    color: var(--red);
+  }
+
+  /* Vertical Mapping Connector Stem + Transform Verb */
+  .map-bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 0;
+    position: relative;
+  }
+  .map-stem {
+    width: 1.5px;
+    height: 10px;
+    background: var(--line-strong);
+  }
+  .map-col.hub .map-stem { background: var(--cobalt); }
+  .map-verb {
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--stone);
+    color: var(--ink-2);
+    white-space: nowrap;
+    line-height: 1.35;
+  }
+  .map-col.hub .map-verb {
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+    border: 1px solid rgba(27, 77, 255, 0.22);
+  }
+  .map-tip {
+    font-size: 9px;
+    line-height: 1;
+    color: var(--line-strong);
+    margin-top: -1px;
+  }
+  .map-col.hub .map-tip { color: var(--cobalt); }
+
+  /* Bottom New AI-Native Stage Card */
+  .map-new {
+    flex: 1;
+    position: relative;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #FAFBFD;
+    padding: 12px 11px 11px;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-col.hub .map-new {
+    background: linear-gradient(180deg, #F3F7FF 0%, #FFFFFF 100%);
+    border: 1.5px solid var(--cobalt);
+    box-shadow: 0 8px 20px rgba(27, 77, 255, 0.08);
+  }
+  .mn-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+  .mn-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    background: var(--cobalt);
+    color: #fff;
+    white-space: nowrap;
+  }
+  .mn-badge.muted {
+    background: #E8ECF4;
+    color: var(--ink-3);
+  }
+  .mn-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .map-col.hub .mn-title { color: var(--cobalt-deep); }
+  .st-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+  .st-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.2px;
+    color: var(--ink-2);
+    line-height: 1.35;
+  }
+  .role-chip {
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 4.5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .role-chip.ai { background: #E6F6F2; color: var(--teal); }
+  .role-chip.human { background: #FFF2E0; color: var(--amber); }
+  .role-chip.hitl { background: var(--cobalt-soft); color: var(--cobalt); }
+  .st-io {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 10.8px;
+    line-height: 1.48;
+    color: var(--ink-3);
+  }
+  .st-io strong { color: var(--ink-2); }
+  .st-skill {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    color: var(--cobalt);
+    line-height: 1.35;
+  }
+
+  .flow-takeaways {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 720px) { .flow-takeaways { grid-template-columns: 1fr; } }
+  .ft-box {
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: var(--stone);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.62;
+  }
+  .ft-box.blue {
+    background: var(--cobalt-soft);
+    border-color: var(--cobalt-border);
+  }
+  .ft-box b { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
+  .ft-box.blue b { color: var(--cobalt-deep); }
+
+  /* ==================== ROLE & IMPACT SPLIT ==================== */
+  .role-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.92fr;
+    gap: 18px;
+  }
+  @media (max-width: 760px) { .role-grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .panel.primary {
+    border-color: var(--cobalt-border);
+    box-shadow: 0 10px 28px rgba(27, 77, 255, 0.06);
+  }
+  .panel-kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cobalt);
+    margin-bottom: 6px;
+  }
+  .panel h3 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+  .clean-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .clean-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.66;
+  }
+  .clean-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cobalt);
+  }
+  .clean-list li strong { color: var(--ink); }
+
+  .mini-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .mm-item {
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--stone);
+    border: 1px solid var(--line);
+  }
+  .mm-item strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--cobalt);
+    line-height: 1.2;
+  }
+  .mm-item span { font-size: 12px; color: var(--ink-2); }
+
+  /* ==================== STORY NARRATIVE BLOCKS ==================== */
+  .story-flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 740px) { .story-flow { grid-template-columns: 1fr; } }
+  .sf-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 19px 21px;
+  }
+  .sf-card.solve {
+    background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%);
+    border-color: var(--cobalt-border);
+  }
+  .sf-card.warn {
+    background: #FFF9F9;
+    border-color: rgba(200, 35, 51, 0.24);
+  }
+  .sf-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .sf-card.solve .sf-label { color: var(--cobalt); }
+  .sf-card.warn .sf-label { color: var(--red); }
+  .sf-card h4 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .sf-card p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.72; }
+  .sf-card strong { color: var(--ink); }
+
+  /* Cliffhanger Transition Pill */
+  .cliffhanger {
+    margin-top: 16px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: #EEF2FA;
+    border: 1px solid var(--line-strong);
+    font-size: 13.8px;
+    color: var(--ink-2);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .cliffhanger b { color: var(--cobalt); font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+
+  /* Evidence Strip (Timing / Data) */
+  .data-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) { .data-strip { grid-template-columns: 1fr; } }
+  .ds-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px 16px;
+  }
+  .ds-box strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--cobalt);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .ds-box span { font-size: 12.8px; color: var(--ink-2); line-height: 1.5; display: block; }
+
+  /* TL Desktop Diagnosis Schematic */
+  .diag-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 16px 0;
+  }
+  .diag-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .diag-head h4 { margin: 0; font-size: 15.5px; font-weight: 800; }
+  .diag-head span { font-family: var(--mono); font-size: 11px; color: var(--red); font-weight: 700; }
+  .tl-mock-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 680px) { .tl-mock-cards { grid-template-columns: repeat(2, 1fr); } }
+  .tl-kpi {
+    padding: 12px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--stone);
+  }
+  .tl-kpi.buried {
+    background: var(--red-soft);
+    border: 1.5px dashed rgba(200, 35, 51, 0.45);
+  }
+  .tl-kpi small { display: block; font-size: 11px; color: var(--ink-3); }
+  .tl-kpi strong { display: block; font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .tl-kpi.buried strong { color: var(--red); }
+  .tl-kpi em { display: block; font-style: normal; font-size: 11px; color: var(--red); font-weight: 700; margin-top: 3px; }
+  .diag-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 720px) { .diag-points { grid-template-columns: 1fr; } }
+  .dp-item {
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.58;
+  }
+  .dp-item b { display: block; color: var(--ink); margin-bottom: 3px; font-size: 13.2px; }
+
+  /* Fault-Injection Gate Terminal */
+  .gate-terminal {
+    background: var(--dark);
+    color: #E2ECFF;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 16px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+    border: 1px solid rgba(116, 164, 255, 0.22);
+  }
+  .gt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 11px;
+    color: #93B8FF;
+  }
+  .gt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .gt-row.fail {
+    background: rgba(200, 35, 51, 0.22);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #FECACA;
+  }
+  .gt-row.pass-final {
+    background: rgba(13, 122, 111, 0.22);
+    border: 1px solid rgba(94, 234, 212, 0.4);
+    color: #CCFBF1;
+  }
+  .gt-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .gt-pill.ok { background: rgba(52, 211, 153, 0.2); color: #6EE7B7; }
+  .gt-pill.bad { background: rgba(239, 68, 68, 0.35); color: #FCA5A5; }
+
+  /* 3-Stage UI Spec Evolution */
+  .evo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 22px;
+  }
+  @media (max-width: 760px) { .evo-grid { grid-template-columns: 1fr; } }
+  .evo-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .evo-card.now {
+    background: linear-gradient(180deg, #F3F7FF 0%, #FFFFFF 100%);
+    border: 1.5px solid var(--cobalt);
+  }
+  .evo-stage {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .evo-card.now .evo-stage { color: var(--cobalt); }
+  .evo-card h4 { margin: 0 0 7px; font-size: 15px; font-weight: 800; }
+  .evo-card p { margin: 0; font-size: 13.3px; color: var(--ink-2); line-height: 1.64; }
+
+  /* CCA 4-State Bar */
+  .cca-board {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 16px 0;
+  }
+  .cca-states {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 12px;
+  }
+  @media (max-width: 680px) { .cca-states { grid-template-columns: repeat(2, 1fr); } }
+  .cca-st {
+    padding: 12px 13px;
+    border-radius: 10px;
+    background: var(--stone);
+    border: 1px solid var(--line);
+  }
+  .cca-st.main { background: var(--cobalt-soft); border-color: var(--cobalt-border); }
+  .cca-st small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--ink-3); }
+  .cca-st.main small { color: var(--cobalt); }
+  .cca-st strong { display: block; font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .cca-st span { font-size: 11.8px; color: var(--ink-2); }
+
+  /* Reflection Takeaways */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 760px) { .insight-grid { grid-template-columns: 1fr; } }
+  .in-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 18px 20px;
+  }
+  .in-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cobalt);
+    margin-bottom: 6px;
+  }
+  .in-card h4 { margin: 0 0 7px; font-size: 15.5px; font-weight: 800; }
+  .in-card p { margin: 0; font-size: 13.6px; color: var(--ink-2); line-height: 1.68; }
+
+  /* Bottom Pager */
+  .pager {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pager a {
+    display: inline-flex;
+    flex-direction: column;
+    padding: 14px 20px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    text-decoration: none;
+    color: var(--ink);
+    min-width: 220px;
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+  .pager a:hover { border-color: var(--cobalt); transform: translateY(-1px); }
+  .pager small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin-bottom: 3px; }
+  .pager strong { font-size: 14.5px; color: var(--cobalt); }
+
+  /* ==================== REAL EVIDENCE FIGURES & WHITEBOARD GALLERY ==================== */
+  .evidence-figure {
+    margin: 18px 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ef-media {
+    position: relative;
+    background: #F4F6FA;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .ef-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ef-media:hover img { transform: scale(1.012); }
+  .ef-zoom-pill {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(7, 12, 27, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    transition: background 0.16s ease;
+  }
+  .ef-media:hover .ef-zoom-pill { background: var(--cobalt); }
+  .ef-caption {
+    padding: 11px 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 12.6px;
+    color: var(--ink-2);
+    background: #FAFBFD;
+  }
+  .ef-caption strong { color: var(--ink); font-weight: 700; }
+  .ef-caption span.ef-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--cobalt);
+    letter-spacing: 0.06em;
+  }
+
+  /* ==================== ANNOTATED REAL SCREENSHOT (TL DESKTOP FAIL) ==================== */
+  .annotated-shot {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FFFFFF;
+    margin-bottom: 14px;
+    cursor: zoom-in;
+  }
+  .annotated-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .anno-box {
+    position: absolute;
+    border: 2px solid #DC2626;
+    border-radius: 5px;
+    background: rgba(220, 38, 38, 0.06);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+  }
+  .anno-label {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2.5px 8px;
+    border-radius: 4px;
+    background: #DC2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.34);
+  }
+  .anno-label.pos-top { bottom: calc(100% + 4px); left: -1px; }
+  .anno-label.pos-in-tr { top: 4px; right: 4px; }
+  .anno-label.pos-bottom { top: calc(100% + 4px); left: -1px; }
+  @media (max-width: 720px) {
+    .anno-label { font-size: 9.5px; padding: 1.5px 5px; }
+  }
+  .dp-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #DC2626;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+
+  /* ==================== LIVE INTERACTIVE DEMO LAUNCH CARD ==================== */
+  .demo-launch-card {
+    margin: 18px 0 26px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #09122B 0%, #11255C 100%);
+    border: 1px solid rgba(116, 164, 255, 0.35);
+    padding: 24px 26px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.35fr auto;
+    gap: 20px 28px;
+    align-items: center;
+    box-shadow: 0 14px 36px rgba(9, 18, 43, 0.16);
+  }
+  @media (max-width: 820px) {
+    .demo-launch-card { grid-template-columns: 1fr; padding: 20px; }
+  }
+  .dlc-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #93B8FF;
+    margin-bottom: 8px;
+  }
+  .dlc-kicker .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+  }
+  .demo-launch-card h4 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.35;
+  }
+  .demo-launch-card p {
+    margin: 0 0 14px;
+    font-size: 13.8px;
+    color: rgba(255, 255, 255, 0.80);
+    line-height: 1.68;
+  }
+  .dlc-fixes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 680px) { .dlc-fixes { grid-template-columns: 1fr; } }
+  .dlc-fix {
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12.2px;
+    color: rgba(255, 255, 255, 0.80);
+    line-height: 1.5;
+  }
+  .dlc-fix b {
+    display: block;
+    color: #E0ECFF;
+    font-size: 12.6px;
+    margin-bottom: 2px;
+  }
+  .dlc-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+  }
+  @media (max-width: 820px) { .dlc-action { align-items: stretch; } }
+  .dlc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--cobalt-deep);
+    text-decoration: none;
+    font-size: 14.2px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .dlc-btn:hover {
+    background: #EEF3FF;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+  .dlc-hint {
+    font-size: 11.4px;
+    color: rgba(255, 255, 255, 0.62);
+    text-align: right;
+  }
+  @media (max-width: 820px) { .dlc-hint { text-align: left; } }
+
+  /* Subsection divider inside Story 03 */
+  .sub-section-head {
+    margin: 30px 0 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sub-section-head h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .sub-section-head span {
+    font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 700;
+    color: var(--cobalt);
+    letter-spacing: 0.08em;
+  }
+
+  /* ==================== CLICK-TO-ZOOM IMAGE LIGHTBOX ==================== */
+  .img-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(7, 12, 27, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .img-lightbox.open { opacity: 1; pointer-events: auto; }
+  .lb-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s ease;
+  }
+  .lb-close:hover { background: var(--cobalt); border-color: var(--cobalt); }
+  .lb-img {
+    max-width: min(94vw, 1380px);
+    max-height: 82vh;
+    border-radius: 8px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    background: #fff;
+  }
+  .lb-cap {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    max-width: 820px;
+  }
+
+  /* ==================== WORKFLOW ANCHOR HEADER & MACRO ROADMAP ==================== */
+  .chap-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .chap-head-row .chap-tag { margin-bottom: 0; }
+  .wf-anchor-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: all 0.16s ease;
+  }
+  .wf-anchor-pill:hover {
+    border-color: var(--cobalt);
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+  }
+  .wf-anchor-pill i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    display: inline-block;
+  }
+
+  /* Macro Horizontal Evolutionary Track inside Story Bridge (4 Acts) */
+  .macro-track {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+  @media (max-width: 960px) {
+    .macro-track { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mt-arrow { display: none; }
+  }
+  @media (max-width: 560px) {
+    .macro-track { grid-template-columns: 1fr; }
+  }
+  .mt-step {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .mt-step:hover {
+    background: rgba(27, 77, 255, 0.24);
+    border-color: rgba(147, 184, 255, 0.55);
+  }
+  .mt-scale {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: #93B8FF;
+    margin-bottom: 4px;
+  }
+  .mt-step b { display: block; font-size: 14px; color: #fff; margin-bottom: 2px; }
+  .mt-step span { font-size: 12px; color: rgba(255, 255, 255, 0.72); line-height: 1.45; display: block; }
+  .mt-arrow {
+    align-self: center;
+    font-family: var(--mono);
+    font-size: 15px;
+    color: rgba(147, 184, 255, 0.65);
+    font-weight: 700;
+  }
+
+  /* ==================== STRUCTURED SCANNABLE EVOLUTION MATRIX (UI SKILL V1->V3) ==================== */
+  .evo-struct-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 16px;
+  }
+  @media (max-width: 860px) { .evo-struct-grid { grid-template-columns: 1fr; } }
+  .es-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .es-card.final {
+    background: linear-gradient(180deg, #F3F7FF 0%, #FFFFFF 100%);
+    border: 1.5px solid var(--cobalt);
+    box-shadow: 0 10px 26px rgba(27, 77, 255, 0.08);
+  }
+  .es-head {
+    padding-bottom: 11px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .es-ver {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .es-card.final .es-ver { color: var(--cobalt); }
+  .es-head h4 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .es-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+  }
+  .es-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 13px;
+    line-height: 1.56;
+    color: var(--ink-2);
+  }
+  .es-row strong { color: var(--ink); }
+  .es-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 1.5px 0;
+    border-radius: 4px;
+    background: var(--stone);
+    color: var(--ink-2);
+  }
+  .es-k.pro { background: #E6F6F2; color: var(--teal); }
+  .es-k.con { background: #FEF2F2; color: var(--red); }
+  .es-k.res { background: var(--cobalt-soft); color: var(--cobalt-deep); }
+  .es-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 12.2px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .es-card.final .es-foot { color: var(--cobalt-deep); }
+
+  /* Crisp Current Delivery Outcome Bar */
+  .outcome-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--cobalt-border);
+    margin: 0 0 22px;
+  }
+  @media (max-width: 720px) { .outcome-bar { grid-template-columns: 1fr; gap: 14px; } }
+  .ob-item {
+    padding-right: 12px;
+    border-right: 1px solid var(--line);
+  }
+  .ob-item:last-child { border-right: 0; padding-right: 0; }
+  @media (max-width: 720px) {
+    .ob-item { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+    .ob-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  }
+  .ob-val {
+    font-family: var(--mono);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--cobalt);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .ob-lbl { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  .ob-sub { font-size: 12px; color: var(--ink-3); line-height: 1.48; }
+
+  /* ==================== TILTED FAN-OUT PROCESS ARTIFACT WALL (INSPIRED BY REF 3 & 5) ==================== */
+  .fan-wall {
+    position: relative;
+    margin: 22px 0 8px;
+    padding: 22px 22px 0;
+    border-radius: 14px;
+    background: radial-gradient(ellipse at 50% 0%, #EEF3FF 0%, #F9FAFD 58%, #FFFFFF 100%);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .fw-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 18px;
+  }
+  .fw-head h4 { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .fw-head span { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--cobalt); letter-spacing: 0.08em; }
+  .fan-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 16px 8px 34px;
+    min-height: 290px;
+  }
+  .fan-stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 76px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.88) 72%, #FFFFFF 100%);
+    pointer-events: none;
+    z-index: 9;
+  }
+  .fan-card {
+    position: relative;
+    width: 220px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 14px 32px rgba(11, 16, 32, 0.11);
+    overflow: hidden;
+    margin: 0 -28px;
+    transform-origin: center bottom;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, z-index 0s;
+    cursor: zoom-in;
+  }
+  .fan-card.spec-only { cursor: default; }
+  .fan-card.c1 { transform: rotate(-10deg) translateY(22px); z-index: 2; }
+  .fan-card.c2 { transform: rotate(-4.5deg) translateY(8px); z-index: 3; }
+  .fan-card.c3 { width: 295px; transform: rotate(0deg) translateY(-6px); z-index: 5; border-color: var(--cobalt-border); box-shadow: 0 20px 44px rgba(27, 77, 255, 0.16); }
+  .fan-card.c4 { transform: rotate(4.5deg) translateY(8px); z-index: 3; }
+  .fan-card.c5 { transform: rotate(10deg) translateY(22px); z-index: 2; }
+  .fan-card:hover {
+    z-index: 12;
+    transform: rotate(0deg) translateY(-14px) scale(1.04);
+    box-shadow: 0 24px 52px rgba(11, 16, 32, 0.22);
+    border-color: var(--cobalt);
+  }
+  .fc-top {
+    padding: 8px 11px 7px;
+    border-bottom: 1px solid var(--line);
+    background: #FAFBFD;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .fc-top b { font-size: 11.2px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fc-top small { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--cobalt); white-space: nowrap; }
+  .fc-img {
+    display: block;
+    width: 100%;
+    height: 158px;
+    object-fit: cover;
+    background: #EFF3FA;
+  }
+  .fan-card.c3 .fc-img { height: 186px; }
+  .fc-spec {
+    padding: 11px 12px 16px;
+    height: 158px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+    font-size: 10.6px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .fc-token-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--line);
+    font-family: var(--mono);
+    font-size: 9.8px;
+  }
+  .fc-token-row:last-child { border-bottom: 0; }
+  .fc-swatches { display: inline-flex; gap: 3px; }
+  .fc-swatches i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .fc-prio {
+    padding: 5px 7px;
+    border-radius: 5px;
+    background: var(--stone);
+    border-left: 2.5px solid var(--cobalt);
+    margin-bottom: 6px;
+    font-size: 10.4px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .fc-prio.l2 { border-left-color: #60A5FA; background: #F4F7FC; }
+  .fc-prio.l3 { border-left-color: #94A3B8; background: #F8FAFC; color: var(--ink-2); }
+  .fw-foot {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 16px 14px;
+    margin-top: -8px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  @media (max-width: 900px) {
+    .fan-stage {
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 0 22px;
+      min-height: auto;
+    }
+    .fan-stage::after { display: none; }
+    .fan-card, .fan-card.c1, .fan-card.c2, .fan-card.c3, .fan-card.c4, .fan-card.c5 {
+      width: calc(50% - 6px);
+      margin: 0;
+      transform: none;
+    }
+    .fan-card.c3 { width: 100%; order: -1; }
+    .fan-card:hover { transform: translateY(-3px); }
+    .fw-foot { margin-top: 0; }
+  }
+
+  /* ==================== CINEMATIC FULL-WIDTH ACT TRANSITION CARDS ==================== */
+  .act-twist {
+    position: relative;
+    margin: 54px 0 46px;
+    padding: 28px 30px;
+    border-radius: 14px;
+    background: linear-gradient(125deg, #091127 0%, #19132E 58%, #261224 100%);
+    border: 1px solid rgba(248, 113, 113, 0.32);
+    color: #fff;
+    scroll-margin-top: 84px;
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(9, 17, 39, 0.16);
+  }
+  .act-twist.scale {
+    background: linear-gradient(125deg, #081229 0%, #0E1F47 62%, #132C5E 100%);
+    border-color: rgba(116, 164, 255, 0.36);
+  }
+  .act-twist::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #F87171 0%, #DC2626 100%);
+  }
+  .act-twist.scale::before {
+    background: linear-gradient(180deg, #60A5FA 0%, var(--cobalt) 100%);
+  }
+  .at-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #FCA5A5;
+    margin-bottom: 9px;
+  }
+  .act-twist.scale .at-kicker { color: #93B8FF; }
+  .act-twist h3 {
+    margin: 0 0 16px;
+    font-size: clamp(19px, 2.3vw, 23px);
+    font-weight: 800;
+    line-height: 1.4;
+    color: #fff;
+    letter-spacing: -0.015em;
+  }
+  .at-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 780px) { .at-cols { grid-template-columns: 1fr; } }
+  .at-cell {
+    padding: 13px 15px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    font-size: 13.2px;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.80);
+  }
+  .at-cell b {
+    display: block;
+    font-size: 13.4px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .at-cell strong { color: #fff; }
+  .at-next-cue {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    font-weight: 600;
+    color: #FECACA;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .act-twist.scale .at-next-cue { color: #BFDBFE; }
+
+  /* ==================== ARCHITECTURE CHOICE (PLATFORM VS CODEX PLUGIN) ==================== */
+  .arch-vs {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 14px;
+    margin: 20px 0 22px;
+  }
+  @media (max-width: 760px) { .arch-vs { grid-template-columns: 1fr; } }
+  .av-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 17px 19px;
+  }
+  .av-card.chosen {
+    background: linear-gradient(180deg, #F3F7FF 0%, #FFFFFF 100%);
+    border: 1.5px solid var(--cobalt);
+  }
+  .av-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #F1F5F9;
+    color: var(--ink-3);
+    margin-bottom: 7px;
+  }
+  .av-card.chosen .av-tag { background: var(--cobalt); color: #fff; }
+  .av-card h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+  .av-card p { margin: 0; font-size: 13.4px; color: var(--ink-2); line-height: 1.65; }
+  .av-card strong { color: var(--ink); }
+
+  /* ==================== 4-STEP UX DIAGNOSTIC STRIP (望闻问切) ==================== */
+  .wwq-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+    margin: 14px 0 18px;
+  }
+  @media (max-width: 820px) { .wwq-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .wwq-grid { grid-template-columns: 1fr; } }
+  .wwq-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 14px 15px;
+    position: relative;
+  }
+  .wwq-char {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .wwq-char em {
+    font-style: normal;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+    font-size: 14px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .wwq-char span { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .wwq-card p { margin: 0; font-size: 12.6px; color: var(--ink-2); line-height: 1.58; }
+
+  /* ==================== 3-PILLAR UX PITFALL -> OPTIMIZATION CARDS ==================== */
+  .pitfall-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0 22px;
+  }
+  @media (max-width: 840px) { .pitfall-grid { grid-template-columns: 1fr; } }
+  .pf-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 17px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .pf-dim {
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 700;
+    color: var(--cobalt);
+    letter-spacing: 0.08em;
+  }
+  .pf-card h4 { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.38; }
+  .pf-bad, .pf-fix {
+    padding: 9px 11px;
+    border-radius: 7px;
+    font-size: 12.8px;
+    line-height: 1.58;
+    color: var(--ink-2);
+  }
+  .pf-bad {
+    background: #FFF7F7;
+    border-left: 2.5px solid #DC2626;
+  }
+  .pf-fix {
+    background: #F4F8FF;
+    border-left: 2.5px solid var(--cobalt);
+    margin-top: auto;
+  }
+  .pf-bad b { color: var(--red); margin-right: 4px; }
+  .pf-fix b { color: var(--cobalt-deep); margin-right: 4px; }
+
+  /* ==================== ACT 03: 3-DEFENSE SCALING SECTIONS ==================== */
+  .defense-block {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .defense-block:last-child { margin-bottom: 0; }
+  .db-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .db-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .db-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+  }
+  .db-head h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .db-lead {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.72;
+  }
+  .db-lead strong { color: var(--ink); }
+
+  /* 4-Step Phenomenon -> Reflection Twist Grid */
+  .at-cols.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (max-width: 980px) { .at-cols.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .at-cols.four { grid-template-columns: 1fr; } }
+
+  /* ==================== ACT 02: ASYMMETRIC STRUCTURE TREE + STEPPED CASCADE GALLERY ==================== */
+  .ux-showcase {
+    display: grid;
+    grid-template-columns: 1.24fr 0.96fr;
+    gap: 18px;
+    margin: 18px 0 24px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .ux-showcase { grid-template-columns: 1fr; } }
+  .ux-tree-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .ux-tree-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: #FAFBFD;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .ux-tree-head b { font-size: 13.8px; font-weight: 800; color: var(--ink); }
+  .ux-tree-head span { font-family: var(--mono); font-size: 10.2px; font-weight: 700; color: var(--cobalt); }
+  .ux-tree-media {
+    position: relative;
+    flex: 1;
+    background: #FFFFFF;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+  }
+  .ux-tree-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ux-tree-media:hover img { transform: scale(1.015); }
+
+  /* Stepped Overlapping Cascade Stack (Distinct from Act 01 Horizontal Fan) */
+  .ux-cascade {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 18px 16px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #F4F7FC 0%, #FFFFFF 100%);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .ux-cas-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .ux-cas-head b { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .ux-cas-head span { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.06em; }
+  .cas-stack {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 10px 6px;
+  }
+  .cas-item {
+    position: relative;
+    border-radius: 9px;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 10px 26px rgba(11, 16, 32, 0.09);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s ease;
+  }
+  .cas-item.s1 { transform: translateX(-8px); z-index: 1; }
+  .cas-item.s2 { margin-top: -16px; transform: translateX(10px); z-index: 2; }
+  .cas-item.s3 { margin-top: -16px; transform: translateX(-4px); z-index: 3; }
+  .cas-item:hover {
+    z-index: 10;
+    transform: translateX(0) translateY(-5px) scale(1.025);
+    box-shadow: 0 18px 40px rgba(27, 77, 255, 0.16);
+    border-color: var(--cobalt);
+  }
+  @media (max-width: 900px) {
+    .cas-item.s1, .cas-item.s2, .cas-item.s3 { transform: none; margin-top: 10px; }
+    .cas-item.s1 { margin-top: 0; }
+  }
+  .cas-bar {
+    padding: 6px 10px;
+    background: #FAFBFD;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+  }
+  .cas-bar b { color: var(--ink); font-weight: 700; }
+  .cas-bar small { font-family: var(--mono); font-size: 9.5px; color: var(--cobalt); font-weight: 700; }
+  .cas-item img {
+    display: block;
+    width: 100%;
+    height: 124px;
+    object-fit: cover;
+  }
+
+  /* ==================== ACT 02 CLOSING: CONCISE UX BENEFITS + MINIMAL DEMO CTA ==================== */
+  .ux-outcomes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 14px;
+  }
+  @media (max-width: 720px) { .ux-outcomes { grid-template-columns: 1fr; } }
+  .uo-card {
+    padding: 14px 16px;
+    border-radius: 9px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .uo-card b {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--cobalt-deep);
+    margin-bottom: 3px;
+  }
+  .uo-card span {
+    display: block;
+    font-size: 12.8px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .demo-cta-strip {
+    border-radius: 12px;
+    background: linear-gradient(125deg, #09122B 0%, #122761 100%);
+    border: 1px solid rgba(116, 164, 255, 0.36);
+    padding: 20px 24px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    box-shadow: 0 12px 30px rgba(9, 18, 43, 0.14);
+  }
+  .dcs-copy { flex: 1; min-width: 260px; }
+  .dcs-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: #93B8FF;
+    margin-bottom: 5px;
+  }
+  .dcs-kicker .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+  }
+  .dcs-copy h4 { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; color: #fff; }
+  .dcs-copy p { margin: 0; font-size: 13.4px; color: rgba(255, 255, 255, 0.78); }
+
+  /* Dark IDE Code Cards inside Act 01 Fan Wall */
+  .fan-card.code-shot { background: #0D1426; border-color: rgba(116, 164, 255, 0.34); }
+  .fan-card.code-shot .fc-top { background: #162038; border-bottom-color: #243252; }
+  .fan-card.code-shot .fc-top b { color: #E2ECFF; }
+  .fan-card.code-shot .fc-top small { color: #7DD3FC; }
+  .fan-card.code-shot .fc-img { background: #0D1426; object-fit: cover; object-position: left top; }
+
+  /* ==================== ACT 04: STANDALONE CCA ARCHITECTURAL STYLES (ZERO FALSE-CLICK AFFORDANCE) ==================== */
+  .cca-subsec {
+    margin-bottom: 34px;
+  }
+  .cca-subsec:last-child { margin-bottom: 0; }
+  .cca-sub-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cca-sub-head h3 {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cca-sub-head span {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+  }
+  .cca-sub-lead {
+    margin: 0 0 16px;
+    font-size: 14.2px;
+    color: var(--ink-2);
+    line-height: 1.75;
+  }
+  .cca-sub-lead strong { color: var(--ink); }
+
+  /* 01. Before: Real Manual Handoff Breakdown Strip + 3 Uniform Pain Cards */
+  .cca-before-strip {
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3.5px solid #DC2626;
+    margin-bottom: 14px;
+  }
+  .cbs-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 11px;
+    font-size: 12.6px;
+    font-weight: 800;
+    color: var(--red);
+  }
+  .cbs-label small { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+  .cbs-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .cbs-step {
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: #FAFBFD;
+    border: 1px solid var(--line-strong);
+    font-size: 12.6px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .cbs-arrow {
+    color: #DC2626;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .cbs-insight {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.2px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .cbs-insight strong { color: var(--ink); }
+
+  .cca-3col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 820px) { .cca-3col { grid-template-columns: 1fr; } }
+  .cca-flat-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 16px 18px;
+  }
+  .cca-flat-card .cfc-k {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .cca-flat-card h4 {
+    margin: 0 0 6px;
+    font-size: 14.8px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .cca-flat-card p {
+    margin: 0;
+    font-size: 13.2px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .cca-flat-card strong { color: var(--ink); }
+
+  /* 02. After: Connected 5-Step Workflow (Uniform Crisp Surfaces + Clear Flow Arrows) */
+  .cca-after-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 20px 18px;
+  }
+  .cca-pipe-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+  @media (max-width: 980px) {
+    .cca-pipe-flow { grid-template-columns: 1fr; gap: 10px; }
+    .cpf-arrow { display: none; }
+  }
+  .cpf-node {
+    padding: 14px 13px;
+    border-radius: 8px;
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-top: 2.5px solid var(--cobalt);
+    display: flex;
+    flex-direction: column;
+  }
+  .cpf-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--cobalt);
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+  }
+  .cpf-node b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 5px;
+    line-height: 1.35;
+  }
+  .cpf-node span {
+    font-size: 12.2px;
+    color: var(--ink-2);
+    line-height: 1.56;
+  }
+  .cpf-arrow {
+    align-self: center;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #9FB2D6;
+  }
+  .cca-evidence-bar {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #F4F7FC;
+    font-size: 12.8px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .cca-evidence-bar strong { color: var(--cobalt-deep); }
+
+  /* 03. Core Capabilities & Governance (Uniform Clean Panels, Zero Fake-Selected Styling) */
+  .cca-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .cca-2col:last-child { margin-bottom: 0; }
+  @media (max-width: 820px) { .cca-2col { grid-template-columns: 1fr; } }
+
+  .cca-arch-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .cap-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cap-head h4 { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .cap-head small { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--ink-3); }
+  .cap-note {
+    margin: 0 0 12px;
+    font-size: 12.8px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  /* Clean Hairline Table Rows (Replaces Fake-Selected Colored Cards!) */
+  .spec-rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid #EEF1F6;
+    font-size: 12.8px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .spec-row:first-child { padding-top: 2px; }
+  .spec-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .spec-row.narrow-k { grid-template-columns: 76px 1fr; }
+  .spec-k {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 12.6px;
+  }
+  .spec-k small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-top: 1px;
+  }
+  .spec-k.accent { color: var(--cobalt-deep); }
+  .spec-k.accent small { color: var(--cobalt); }
+  .spec-row strong { color: var(--ink); }
+
+  /* Review Card Anatomy Visual (Static Wireframe Preview — Unmistakably Illustrative) */
+  .review-card-mock {
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: #FAFBFD;
+    padding: 13px 14px;
+    margin-top: 2px;
+  }
+  .rcm-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed var(--line-strong);
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .rcm-top small { font-family: var(--mono); font-size: 10px; color: var(--cobalt); font-weight: 700; }
+  .rcm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 12px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  @media (max-width: 520px) { .rcm-grid { grid-template-columns: 1fr; } }
+  .rcm-grid div b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+  .rcm-actions {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .rcm-actions span {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  /* 04. Honest Boundary: Verified vs In Progress (Uniform Hairline Cards with Subtle Top Rule) */
+  .cca-stage-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--teal);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .cca-stage-card.next { border-top-color: var(--cobalt); }
+  .cca-stage-card .csc-tag {
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .cca-stage-card.next .csc-tag { color: var(--cobalt); }
+  .cca-stage-card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .cca-stage-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cca-stage-card li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13.2px;
+    color: var(--ink-2);
+    line-height: 1.62;
+  }
+  .cca-stage-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8.5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .cca-stage-card.next li::before { background: var(--cobalt); }
+  .cca-stage-card strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ==================== UNIFIED TOPBAR ==================== -->
+<header class="case-topbar">
+  <a class="tb-back" href="index.html#works">← 返回作品集首页</a>
+  <div class="tb-center-group">
+    <div class="tb-title">OPPO 企业级 AI-Native 设计研发工作流</div>
+    <a class="tb-sandbox-btn" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">
+      <span>✦ Skill 全景工作流演示</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <button type="button" class="tb-more" id="openDrawerBtn" aria-haspopup="dialog" aria-controls="worksDrawer">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/>
+      <rect x="9.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/>
+      <rect x="1.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/>
+      <rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/>
+    </svg>
+    <span>更多作品</span>
+  </button>
+</header>
+
+<!-- ==================== RIGHT WORKS DRAWER ==================== -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="works-drawer" id="worksDrawer" role="dialog" aria-modal="true" aria-label="全部作品目录">
+  <div class="wd-head">
+    <div>
+      <h3>全部作品目录</h3>
+      <small>SELECTED WORKS · 2020 — 2026</small>
+    </div>
+    <button type="button" class="wd-close" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
+  </div>
+  <div class="wd-body">
+    <div class="wd-group-label"><span>核心代表作 · 主项目</span><span>01</span></div>
+    <a class="wd-card active" href="oppo-ai-workflow.html" aria-current="page">
+      <div class="wd-card-top">
+        <span class="wd-meta">OPPO · 2025.08 – 至今</span>
+        <span class="wd-badge">当前阅读</span>
+      </div>
+      <h4>01 · OPPO 企业级 AI-Native 设计研发工作流</h4>
+      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范固化与 CCA 团队共脑，首月助力 8 部门、30+ 战队平均提效 72%。</p>
+    </a>
+
+    <div class="wd-group-label sec"><span>其他精选作品 · 次要项目</span><span>02 — 04</span></div>
+    <a class="wd-card" href="case-chatu.html">
+      <div class="wd-card-top">
+        <span class="wd-meta">上海亿阁 · 2024</span>
+      </div>
+      <h4>02 · ChatU 高校招生智能体平台</h4>
+      <p>面向非技术高校老师的轻量工作流与知识库搭建平台，支持自主配置 AI 招生机器人并接入官网、App 与小程序，获年度创新项目奖。</p>
+    </a>
+    <a class="wd-card" href="case-ouyeyun.html">
+      <div class="wd-card-top">
+        <span class="wd-meta">OPPO · 2025.08 – 至今</span>
+      </div>
+      <h4>03 · 欧叶云 全球零售协同平台</h4>
+      <p>统一承接总部、代理商、销售与导购等 7 类角色的出单、查库存与权限审批，团队深入 20+ 家门店一线跟岗推动体验重构。</p>
+    </a>
+    <a class="wd-card" href="case-b2b.html">
+      <div class="wd-card-top">
+        <span class="wd-meta">上海亿阁 / 上海擎创 · 2020 – 2025</span>
+      </div>
+      <h4>04 · 复杂 B 端交互底盘精选</h4>
+      <p>涵盖优代理 2.0 多角色重构（核心路径 6→2 步）、全国 30+ 省份高考服务 SaaS（0→1）及银行级金融智能运维（AIOps）。</p>
+    </a>
+  </div>
+  <div class="wd-foot">
+    <a href="index.html#works">← 返回作品集首页</a>
+  </div>
+</aside>
+
+<!-- ==================== CASE HERO ==================== -->
+<section class="case-hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">
+      <span class="pill">01 · 核心代表作</span>
+      <span>OPPO · 2025.08 – 至今 · ENTERPRISE AI-NATIVE WORKFLOW</span>
+    </div>
+    <h1>OPPO 企业级 AI-Native 设计研发工作流</h1>
+    <p class="hero-lead">
+      当 AI 席卷企业研发，设计师的出路不是“画图更快”，而是<strong>把体验判断、规范体系与确定性验收编织进公司 Agent 研发主链路</strong>。这是一个从 1 个 UI Skill 起步，在真实业务不断踩坑、溯源与协同中，生长为覆盖多部门的设计研发协同体系的完整故事。
+    </p>
+
+    <div class="hero-stats">
+      <div class="hs-card">
+        <div class="hs-val">8</div>
+        <div class="hs-lbl">个部门试点</div>
+        <div class="hs-sub">跨部门规模化推广</div>
+      </div>
+      <div class="hs-card">
+        <div class="hs-val">30+</div>
+        <div class="hs-lbl">业务战队支持</div>
+        <div class="hs-sub">AI-Native 协同落地</div>
+      </div>
+      <div class="hs-card">
+        <div class="hs-val">3,000+</div>
+        <div class="hs-lbl">AI 执行任务</div>
+        <div class="hs-sub">200+ 完整需求拆解</div>
+      </div>
+      <div class="hs-card hl">
+        <div class="hs-val">72%</div>
+        <div class="hs-lbl">平均提效</div>
+        <div class="hs-sub">首月试点后台统计</div>
+      </div>
+    </div>
+
+    <div class="hero-role-bar">
+      <span><strong>组织定位：</strong>OPPO 集团 IT 部门平台设计中枢（横向赋能全公司多条业务线）</span>
+      <span><strong>我的角色：</strong>高级交互设计师 · 设计侧 AI-Native 0→1 主导</span>
+      <span><strong>核心负责：</strong>UI / UX Skill 体系构建 · 代码仓工程接入 · 知识库分工与部门培训</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LEFT-EDGE DUAL-STATE EVOLUTIONARY TIMELINE RAIL ==================== -->
+<aside class="evo-rail" id="evoRail" aria-label="从个体到公司的演进时间轴目录">
+  <!-- Default Pure Timeline Dock (No top icon; hover widens right side with centered › arrow) -->
+  <div class="rail-dock">
+    <div class="rail-track" id="railTrack">
+      <div class="rail-progress" id="railProgress"></div>
+      <a href="#sec-bg" class="rail-node active" data-rail="sec-bg"><i class="rail-dot"></i><span>背景</span></a>
+      <a href="#sec-flow" class="rail-node" data-rail="sec-flow"><i class="rail-dot"></i><span>流程图</span></a>
+      <a href="#sec-role" class="rail-node" data-rail="sec-role"><i class="rail-dot"></i><span>负责成果</span></a>
+      <a href="#sec-act1" class="rail-node" data-rail="sec-act1"><i class="rail-dot"></i><span>UI Skill</span></a>
+      <a href="#sec-twist" class="rail-node twist" data-rail="sec-twist"><i class="rail-dot"></i><span>反转</span></a>
+      <a href="#sec-act2" class="rail-node" data-rail="sec-act2"><i class="rail-dot"></i><span>UX Skill</span></a>
+      <a href="#sec-scale-shock" class="rail-node twist" data-rail="sec-scale-shock"><i class="rail-dot"></i><span>规模冲击</span></a>
+      <a href="#sec-act3" class="rail-node" data-rail="sec-act3"><i class="rail-dot"></i><span>规模保障</span></a>
+      <a href="#sec-act4" class="rail-node" data-rail="sec-act4"><i class="rail-dot"></i><span>CCA 中枢</span></a>
+      <a href="#sec-ref" class="rail-node" data-rail="sec-ref"><i class="rail-dot"></i><span>方法论</span></a>
+    </div>
+    <button type="button" class="rail-expand-zone" id="railExpandZone" aria-expanded="false" aria-controls="railPanel" aria-label="展开完整时间轴" title="展开完整时间轴">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Bottom Trigger -->
+  <button type="button" class="rail-mobile-btn" id="railMobileBtn" aria-expanded="false" aria-controls="railPanel">
+    <span>演进脉络</span>
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Full Expanded Timeline Panel (Left collapse ‹ arrow strip) -->
+  <nav class="rail-panel" id="railPanel">
+    <button type="button" class="rp-collapse-zone" id="railCollapseZone" aria-label="收起为默认时间轴" title="收起为默认时间轴">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="rp-body">
+      <div class="rp-head">
+        <strong>从个体到公司 · 完整演进时间轴</strong>
+        <small>INDIVIDUAL → PRODUCT → ORG SCALE</small>
+      </div>
+
+      <div class="rp-list">
+        <div class="rp-group">项目全景</div>
+        <a href="#sec-bg" class="rp-item active" data-sec="sec-bg">
+          <div class="rp-top"><span class="rp-title">背景与核心洞察</span><span class="rp-pill">背景</span></div>
+          <div class="rp-desc">单点用 AI 为何更乱 · 体验成唯一分水岭</div>
+        </a>
+        <a href="#sec-flow" class="rp-item" data-sec="sec-flow">
+          <div class="rp-top"><span class="rp-title">端到端映射流程图</span><span class="rp-pill">13→6</span></div>
+          <div class="rp-desc">传统 13 环节到 6 阶段 AI-Native 映射</div>
+        </a>
+        <a href="#sec-role" class="rp-item" data-sec="sec-role">
+          <div class="rp-top"><span class="rp-title">负责边界与成果</span><span class="rp-pill">大盘</span></div>
+          <div class="rp-desc">直接主导模块与 8 部门试点成果</div>
+        </a>
+
+        <div class="rp-group">演进实录</div>
+        <a href="#sec-act1" class="rp-item" data-sec="sec-act1">
+          <div class="rp-top"><span class="rp-title">UI Skill 三代演进</span><span class="rp-pill">先攻 ③</span></div>
+          <div class="rp-desc">4–5min 读仓出码与 Design Token 首次固化</div>
+        </a>
+        <a href="#sec-twist" class="rp-item twist" data-sec="sec-twist">
+          <div class="rp-top"><span class="rp-title">反转 · 救火与 80% 摸底</span><span class="rp-pill">转折</span></div>
+          <div class="rp-desc">3 人救火 1 天 → 摸底 80% 战队吐槽体验</div>
+        </a>
+        <a href="#sec-act2" class="rp-item" data-sec="sec-act2">
+          <div class="rp-top"><span class="rp-title">UX Skill 与 TL 真 Demo</span><span class="rp-pill">反推 ②</span></div>
+          <div class="rp-desc">望闻问切知识树 · 80 分基线 · 双方案原型</div>
+        </a>
+        <a href="#sec-scale-shock" class="rp-item twist" data-sec="sec-scale-shock">
+          <div class="rp-top"><span class="rp-title">规模冲击 · 吞吐暴涨数十倍</span><span class="rp-pill">转折</span></div>
+          <div class="rp-desc">推向 8 部门后撞上高频改码与协作失序</div>
+        </a>
+        <a href="#sec-act3" class="rp-item" data-sec="sec-act3">
+          <div class="rp-top"><span class="rp-title">第三幕 · 规模化交付保障</span><span class="rp-pill">补齐 ④</span></div>
+          <div class="rp-desc">布局门禁 · 规范抗熵增 · 团队共治与培训赋能</div>
+        </a>
+        <a href="#sec-act4" class="rp-item" data-sec="sec-act4">
+          <div class="rp-top"><span class="rp-title">第四幕 · CCA 上下文协作中枢</span><span class="rp-pill">闭环 ⑥</span></div>
+          <div class="rp-desc">独立压轴：破解个人 AI 暴强后的跨角色交接断层</div>
+        </a>
+
+        <div class="rp-group">复盘沉淀</div>
+        <a href="#sec-ref" class="rp-item" data-sec="sec-ref">
+          <div class="rp-top"><span class="rp-title">一线实战方法论</span><span class="rp-pill">复盘</span></div>
+          <div class="rp-desc">AI 时代体验设计的三条底层认知</div>
+        </a>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<!-- ==================== FULL-WIDTH MAIN CONTENT ==================== -->
+<div class="page-shell">
+  <main class="story-col">
+
+    <!-- ==================== PART 1.1: BACKGROUND & STRATEGIC INSIGHT ==================== -->
+    <section class="chapter" id="sec-bg">
+      <span class="chap-tag">OVERVIEW 01 · 项目背景与重塑目标</span>
+      <h2>AI 时代单点提效，为什么反而让产研设流程更混乱？</h2>
+      <p class="chap-intro">
+        作为 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，我们不局限在某一条固定业务线，而是横向支撑全公司各部门产品的视觉、交互与 AI 能力落地。在推动 AI-Native 重塑之前，公司传统研发流程横跨 <strong>13 个串行环节</strong>（需求分析 → 概要设计 → 原型 → UED → 澄清 → 计划 → 详设 → 用例 → 开发 → 测试 → 验收 → 发布 → 运营）。大模型普及后，产品、设计、研发开始各自用 AI 局部提效——但很快暴露了四个深层结构性矛盾：
+      </p>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-idx"><span>PAIN 01 · 上下文断层</span><span>INPUT / OUTPUT</span></div>
+          <h4>上下游输入输出不一致，信息沿链路丢失</h4>
+          <p>上游（如产品）输入了用户背景与使用习惯后，直接用 AI 生成 HTML 或高/低保真原型扔给开发；<strong>背后的用户背景与体验决策并未结构化传递给下游</strong>，导致代码写法混乱、体验严重脱节、反复返工。</p>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-idx"><span>PAIN 02 · 规范失控</span><span>STYLE DRIFT</span></div>
+          <h4>无组件约束与「AI 风格漂移」，后期极难维护</h4>
+          <p>原本没有设计介入的系统开始自行生成页面上传，导致整个部门产品长得千奇百怪；更致命的是 <strong>AI 生成自带风格漂移</strong>——跑 1~2 个需求看不出问题，迭代 8~9 次后整个系统样式彻底跑偏，维护成本失控。</p>
+        </div>
+
+        <div class="pain-card core">
+          <div class="pain-idx"><span>PAIN 03 · 体验挑战加剧</span><span>CORE SHIFT</span></div>
+          <h4>业务方越来越频繁地挑战产研体验与专业口碑</h4>
+          <p>过去“能开发出来、功能能用”就是壁垒，业务方就满足；如今业务方自己也能用 AI 跑 Demo，开始高频质疑<strong>“根本不符合使用习惯、不懂用户背景、不好用”</strong>，直接冲击产研团队的信任度与专业口碑。</p>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-idx"><span>PAIN 04 · 流程摩擦</span><span>EFFICIENCY</span></div>
+          <h4>传统 13 环节串行沉重，局部提效治标不治本</h4>
+          <p>单点用 AI 提速反而放大了环节交接处的摩擦与返工；同时旧模式下设计资源有限，大量简单需求根本顾不过来，急需一套可复用的端到端协同基建。</p>
+        </div>
+      </div>
+
+      <div class="watershed-box">
+        <div class="wb-kicker">STRATEGIC INSIGHT · 为什么 AI 时代设计反而站在更主导的位置？</div>
+        <h3>当技术实现不再是壁垒，“好不好用”成了拉开差距的唯一分水岭</h3>
+        <p>
+          在人人都能用 AI 实现同一个功能、甚至套用现成开源样式的时代，<strong>“能不能做出来”已经不再稀缺</strong>。同一个功能大家都能做，用户凭什么选你的产品？归根结底看的是<strong>是否理解真实业务背景、是否贴合操作习惯、是否足够好用</strong>。因此，设计在 AI-Native 时代不是被替代，而是从过去中游的“被动执行者”，跃迁为定义体验上限与规范底线的核心主导者。
+        </p>
+      </div>
+
+      <div class="goal-strip">
+        <div class="goal-strip-head">
+          <strong>我们的重塑目标：把 13 个割裂环节重塑为崭新的 AI-Native 端到端交付工作流</strong>
+          <span>REMODELING GOALS</span>
+        </div>
+        <div class="goal-cols">
+          <div class="goal-item">
+            <b><small>01</small>统一输入输出契约</b>
+            打通上下游制品标准，让用户背景、体验决策与代码实现无缝承接。
+          </div>
+          <div class="goal-item">
+            <b><small>02</small>固化规范防风格漂移</b>
+            将设计体系与组件复用沉淀进 Skill，让系统历经多轮迭代依然统一可控。
+          </div>
+          <div class="goal-item">
+            <b><small>03</small>拉高全量需求体验水位</b>
+            借助 AI 提效，不再只顾得上复杂项目，让简单需求同样具备高体验水准。
+          </div>
+          <div class="goal-item">
+            <b><small>04</small>端到端精简提效</b>
+            人定义意图与体验判断，AI 主导规范执行与机器门禁自检，消除反复返工。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 1.2: CONNECTED 6-COLUMN MAPPING FLOWCHART ==================== -->
+    <section class="chapter" id="sec-flow">
+      <span class="chap-tag">OVERVIEW 02 · 端到端流程重塑全景</span>
+      <h2>流程重塑全景：传统 13 环节如何演进为 6 阶段 AI-Native 工作流？</h2>
+
+      <div class="flow-board">
+        <div class="flow-banner">
+          <span><strong>演进总览：</strong>传统 13 环节串行交付 ──▶ <strong>6 阶段 AI-Native 端到端协同工作流</strong></span>
+          <div class="flow-legend">
+            <span class="lg-item"><i class="lg-dot" style="background:var(--cobalt);"></i>设计主导枢纽</span>
+            <span class="lg-item"><i class="lg-dot" style="background:var(--teal);"></i>AI 主导</span>
+            <span class="lg-item"><i class="lg-dot" style="background:var(--amber);"></i>人主导 / 拍板</span>
+          </div>
+        </div>
+
+        <!-- Complete Original 13-Step Traditional Waterfall -->
+        <div class="legacy-full-bar">
+          <div class="lf-head">
+            <span>过去 · 传统 13 环节完整串联链路（长链路交接损耗大，UED 被夹在中游被动出图）</span>
+            <small>LEGACY 13-STAGE WATERFALL</small>
+          </div>
+          <div class="lf-groups">
+            <div class="lf-grp">
+              <div class="lf-grp-lbl">需求阶段（5 环节）</div>
+              <div class="lf-chain">
+                <div class="lf-step">01 需求分析<small>PO/BA</small></div><span class="lf-sep">→</span>
+                <div class="lf-step">02 概要设计<small>架构师</small></div><span class="lf-sep">→</span>
+                <div class="lf-step">03 原型设计<small>PO/BA</small></div><span class="lf-sep">→</span>
+                <div class="lf-step ued">04 UED 设计<small>被动执行</small></div><span class="lf-sep">→</span>
+                <div class="lf-step">05 需求澄清<small>全员</small></div>
+              </div>
+            </div>
+            <div class="lf-grp">
+              <div class="lf-grp-lbl">开发阶段（4 环节）</div>
+              <div class="lf-chain">
+                <div class="lf-step">06 计划<small>TL</small></div><span class="lf-sep">→</span>
+                <div class="lf-step">07 详设<small>开发</small></div><span class="lf-sep">→</span>
+                <div class="lf-step">08 用例<small>QA</small></div><span class="lf-sep">→</span>
+                <div class="lf-step">09 开发<small>开发</small></div>
+              </div>
+            </div>
+            <div class="lf-grp">
+              <div class="lf-grp-lbl">测试验收（2 环节）</div>
+              <div class="lf-chain">
+                <div class="lf-step">10 测试<small>QA</small></div><span class="lf-sep">→</span>
+                <div class="lf-step ued">11 验收<small>PO/设计</small></div>
+              </div>
+            </div>
+            <div class="lf-grp">
+              <div class="lf-grp-lbl">发布运营（2 环节）</div>
+              <div class="lf-chain">
+                <div class="lf-step">12 发布<small>TL</small></div><span class="lf-sep">→</span>
+                <div class="lf-step">13 运营<small>运维</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-compare">
+          <div class="sc-pill">
+            <b>过去（简单 vs 复杂需求）：</b>简单需求仅在「UED 画稿 + 验收」被动兜底；复杂需求靠设计师在「需求分析 / 原型」阶段人肉调研并与产品口头讨论。
+          </div>
+          <div class="sc-pill now">
+            <b>现在（全量体验升级）：</b>固化通用 AI 工作流后，<strong>简单需求也能直通高规范体验产出</strong>；复杂需求在 ② 阶段由设计师主导深度追问与多方案决策。
+          </div>
+        </div>
+
+        <div class="map-grid">
+          <!-- COLUMN 1 -->
+          <div class="map-col">
+            <div class="map-old">
+              <div class="map-old-lbl">过去 · 需求起步</div>
+              <div class="old-chips">
+                <span class="old-chip">需求分析</span>
+                <span class="old-chip">概要设计</span>
+              </div>
+            </div>
+            <div class="map-bridge" aria-hidden="true">
+              <span class="map-stem"></span>
+              <span class="map-verb">意图结构化</span>
+              <span class="map-stem"></span>
+              <span class="map-tip">▼</span>
+            </div>
+            <div class="map-new">
+              <div class="mn-top">
+                <span class="mn-badge muted">上游入口</span>
+                <span class="mn-title">① 需求意图规划</span>
+              </div>
+              <div class="st-rows">
+                <div class="st-row"><span>编写结构化意图</span><span class="role-chip ai">AI</span></div>
+                <div class="st-row"><span>按复杂度路由</span><span class="role-chip ai">AI</span></div>
+                <div class="st-row"><span>确认业务目标</span><span class="role-chip human">人</span></div>
+              </div>
+              <div class="st-io">
+                <strong>入：</strong>工单 / 业务痛点<br>
+                <strong>出：</strong>结构化意图文档
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2 (DESIGN HUB) -->
+          <div class="map-col hub">
+            <div class="map-old">
+              <div class="map-old-lbl">过去 · 原型与澄清</div>
+              <div class="old-chips">
+                <span class="old-chip">原型设计</span>
+                <span class="old-chip">复杂调研</span>
+                <span class="old-chip">需求澄清</span>
+              </div>
+            </div>
+            <div class="map-bridge" aria-hidden="true">
+              <span class="map-stem"></span>
+              <span class="map-verb">设计前移主导</span>
+              <span class="map-stem"></span>
+              <span class="map-tip">▼</span>
+            </div>
+            <div class="map-new">
+              <div class="mn-top">
+                <span class="mn-badge">★ 设计核心枢纽</span>
+                <span class="mn-title">② 体验决策与高阶设计</span>
+              </div>
+              <div class="st-rows">
+                <div class="st-row"><span>AI 专家级追问</span><span class="role-chip ai">AI</span></div>
+                <div class="st-row"><span>人机纠偏锁约束</span><span class="role-chip hitl">设计</span></div>
+                <div class="st-row"><span>多方案比选拍板</span><span class="role-chip human">人</span></div>
+              </div>
+              <div class="st-io">
+                <strong>入：</strong>意图 + 用户背景/习惯<br>
+                <strong>出：</strong>多方案原型与决策依据
+              </div>
+              <div class="st-skill">UX / DeepDesign Skill</div>
+            </div>
+          </div>
+
+          <!-- COLUMN 3 (DESIGN HUB) -->
+          <div class="map-col hub">
+            <div class="map-old">
+              <div class="map-old-lbl">过去 · 画稿与编码</div>
+              <div class="old-chips">
+                <span class="old-chip passive">UED 画稿</span>
+                <span class="old-chip">计划</span>
+                <span class="old-chip">详设</span>
+                <span class="old-chip">开发</span>
+              </div>
+            </div>
+            <div class="map-bridge" aria-hidden="true">
+              <span class="map-stem"></span>
+              <span class="map-verb">规范源码一体</span>
+              <span class="map-stem"></span>
+              <span class="map-tip">▼</span>
+            </div>
+            <div class="map-new">
+              <div class="mn-top">
+                <span class="mn-badge">★ 设计核心枢纽</span>
+                <span class="mn-title">③ 规范与源码生成</span>
+              </div>
+              <div class="st-rows">
+                <div class="st-row"><span>仓内分级复用</span><span class="role-chip ai">AI</span></div>
+                <div class="st-row"><span>冻结规范防漂移</span><span class="role-chip hitl">设计</span></div>
+                <div class="st-row"><span>多视口自查修复</span><span class="role-chip ai">AI</span></div>
+              </div>
+              <div class="st-io">
+                <strong>入：</strong>确认原型 + 冻结规范<br>
+                <strong>出：</strong>可合入前端页面源码
+              </div>
+              <div class="st-skill">UI Skill（Token 定制固化）</div>
+            </div>
+          </div>
+
+          <!-- COLUMN 4 (DESIGN HUB) -->
+          <div class="map-col hub">
+            <div class="map-old">
+              <div class="map-old-lbl">过去 · 测试与走查</div>
+              <div class="old-chips">
+                <span class="old-chip">用例</span>
+                <span class="old-chip">测试</span>
+                <span class="old-chip passive">视觉/PO 验收</span>
+              </div>
+            </div>
+            <div class="map-bridge" aria-hidden="true">
+              <span class="map-stem"></span>
+              <span class="map-verb">自动化门禁</span>
+              <span class="map-stem"></span>
+              <span class="map-tip">▼</span>
+            </div>
+            <div class="map-new">
+              <div class="mn-top">
+                <span class="mn-badge">★ 设计工程接入</span>
+                <span class="mn-title">④ 开发自测与布局门禁</span>
+              </div>
+              <div class="st-rows">
+                <div class="st-row"><span>接口 / UI 自动测</span><span class="role-chip ai">AI</span></div>
+                <div class="st-row"><span>源码交接契约</span><span class="role-chip hitl">设计</span></div>
+                <div class="st-row"><span>布局门禁硬拦截</span><span class="role-chip hitl">门禁</span></div>
+              </div>
+              <div class="st-io">
+                <strong>入：</strong>页面源码 + 交接清单<br>
+                <strong>出：</strong>测试报告与门禁日志
+              </div>
+              <div class="st-skill">代码仓契约 &amp; 布局门禁</div>
+            </div>
+          </div>
+
+          <!-- COLUMN 5 -->
+          <div class="map-col">
+            <div class="map-old">
+              <div class="map-old-lbl">过去 · 上线发布</div>
+              <div class="old-chips">
+                <span class="old-chip">发布（TL）</span>
+              </div>
+            </div>
+            <div class="map-bridge" aria-hidden="true">
+              <span class="map-stem"></span>
+              <span class="map-verb">审核上线</span>
+              <span class="map-stem"></span>
+              <span class="map-tip">▼</span>
+            </div>
+            <div class="map-new">
+              <div class="mn-top">
+                <span class="mn-badge muted">发布把关</span>
+                <span class="mn-title">⑤ 发布与上线验证</span>
+              </div>
+              <div class="st-rows">
+                <div class="st-row"><span>研发审核合入</span><span class="role-chip human">人</span></div>
+                <div class="st-row"><span>生产验证回滚</span><span class="role-chip human">人</span></div>
+              </div>
+              <div class="st-io">
+                <strong>入：</strong>过检制品与流水线<br>
+                <strong>出：</strong>合入记录与线上版本
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 6 (DESIGN HUB) -->
+          <div class="map-col hub">
+            <div class="map-old">
+              <div class="map-old-lbl">过去 · 运维与迭代</div>
+              <div class="old-chips">
+                <span class="old-chip">运营 / 运维</span>
+                <span class="old-chip">NPS</span>
+                <span class="old-chip">持续迭代</span>
+              </div>
+            </div>
+            <div class="map-bridge" aria-hidden="true">
+              <span class="map-stem"></span>
+              <span class="map-verb">共脑回流</span>
+              <span class="map-stem"></span>
+              <span class="map-tip">▼</span>
+            </div>
+            <div class="map-new">
+              <div class="mn-top">
+                <span class="mn-badge">★ 团队上下文</span>
+                <span class="mn-title">⑥ 运营与共脑资产回流</span>
+              </div>
+              <div class="st-rows">
+                <div class="st-row"><span>反馈与决策提炼</span><span class="role-chip ai">AI</span></div>
+                <div class="st-row"><span>四态共识归档</span><span class="role-chip hitl">共治</span></div>
+              </div>
+              <div class="st-io">
+                <strong>入：</strong>反馈 / 评审 / 迭代<br>
+                <strong>出：</strong>反哺下轮的知识仓
+              </div>
+              <div class="st-skill">CCA 团队共脑试点</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-takeaways">
+          <div class="ft-box blue">
+            <b>为什么设计在这个流程里是不可替代的锚点？</b>
+            简单需求直通 ③ 生成复用也能守住体验基线；复杂跨角色需求必须经过 ② 体验决策防止“高速跑偏”，最终在 ④ 由机器门禁守住视觉与布局底线，再由 ⑥ 把经验沉淀给下一次执行。
+          </div>
+          <div class="ft-box">
+            <b>清晰的人机边界：不再靠“人盯细节”，而是“人定规则”</b>
+            人不再浪费精力在重复切图、核对像素和反复口头对齐上，而是专注定义意图、做体验取舍、纠偏 AI 发散和拍板关键共识。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 1.3: MY ROLE & REAL OUTCOMES ==================== -->
+    <section class="chapter" id="sec-role">
+      <span class="chap-tag">OVERVIEW 03 · 角色边界与落地成果</span>
+      <h2 style="margin-bottom:20px;">在这套大体系里，我具体主导了什么？拿到了什么结果？</h2>
+
+      <div class="role-grid">
+        <div class="panel primary">
+          <div class="panel-kicker">DIRECT OWNERSHIP · 我从 0 到 1 直接主导</div>
+          <h3>设计侧 AI-Native 核心能力与工程接入</h3>
+          <ul class="clean-list">
+            <li><strong>UI Skill 三代演进与极简固化：</strong>从初版跑通到仓内组件优先与按需读库，最终演进至 <strong>Design Token 级规范首次读仓定制固化</strong>——现今读仓生成工程代码仅需 <strong>4–5 分钟</strong>，基本 <strong>3 轮对话内</strong> 确认即可交付研发。</li>
+            <li><strong>UX Skill 体验赋能主导：</strong>面向全公司无设计师覆盖的产品线，沉淀「望·闻·问·切」知识树、低门槛 80 分基线、改动范围圈定与《设计依据》评审闭环，产出双方案可交互原型。</li>
+            <li><strong>设计侧代码仓工程接入：</strong>面向吞吐量暴涨数十倍后的质量兜底，打通源码交接契约与自动化布局验收门禁，让生成代码可被研发直接审核合入。</li>
+            <li><strong>知识库分工与部门 AI 赋能：</strong>带领 3 位同事分工维护业务知识库，在设计部门开展 AI 培训并沉淀方法论（带动受训同事衍生出用户研究 UR Skill）。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-kicker">ORG IMPACT · 融入公司工作流的大盘规模</div>
+          <h3>从设计单点验证，外溢至跨部门规模试点</h3>
+          <ul class="clean-list">
+            <li><strong>首月试点大盘数据：</strong>工作流首月覆盖 <strong>8 个部门、30+ 业务战队</strong>，承接 <strong>200+ 完整需求</strong>（拆解为 3,000+ AI 执行任务），后台统计<strong>平均提效 72%</strong>。</li>
+            <li><strong>真实业务代码合入：</strong>联合设计同事在多条真实业务需求中跑通完整链路，生成的界面代码已通过研发评审并正式合入业务代码仓。</li>
+            <li><strong>引领跨角色协作前沿（CCA）：</strong>面向 AI 时代各岗位信息吞吐暴涨数十倍带来的交接断裂，主导 <strong>CCA 上下文协作中枢</strong>整条技术与治理链路（四态生命周期 + 三级审核卡 + 角色视图），并正与终端 OS 设计团队深化产设研交接试点。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2 ENTRY: MACRO EVOLUTIONARY ROADMAP ==================== -->
+    <div class="story-bridge">
+      <div class="sb-kicker">PART 2 · FROM INDIVIDUAL TO ENTERPRISE SCALE（0 → 1 → 10 → N）</div>
+      <blockquote>“其实一开始，我也没想得这么完善。”</blockquote>
+      <p>上面这套 6 阶段体系不是第一天画在 PPT 上的蓝图，而是随着推广范围从<strong>个人单点 → 无设计师产品线 → 全公司 8 个部门</strong>，每一步撞上真实业务墙后，一步步倒逼生长出来的演进长链：</p>
+
+      <div class="macro-track" aria-label="四大幕演进路线总览">
+        <a class="mt-step" href="#sec-act1">
+          <div class="mt-scale"><span>ACT 01 · 0→1</span><span>先攻 阶段③</span></div>
+          <b>UI Skill 三代演进</b>
+          <span>4–5min 读仓出码 · Design Token 首次固化</span>
+        </a>
+        <div class="mt-arrow" aria-hidden="true">→</div>
+        <a class="mt-step" href="#sec-act2">
+          <div class="mt-scale"><span>ACT 02 · 1→10</span><span>反推 阶段②</span></div>
+          <b>UX Skill 与 TL Demo</b>
+          <span>撞墙后前移补齐体验决策 → 赋能双 80 分</span>
+        </a>
+        <div class="mt-arrow" aria-hidden="true">→</div>
+        <a class="mt-step" href="#sec-act3">
+          <div class="mt-scale"><span>ACT 03 · 10→N</span><span>补齐 阶段④</span></div>
+          <b>规模化交付保障</b>
+          <span>吞吐暴涨后的布局门禁、规范抗熵增与团队赋能</span>
+        </a>
+        <div class="mt-arrow" aria-hidden="true">→</div>
+        <a class="mt-step" href="#sec-act4">
+          <div class="mt-scale"><span>ACT 04 · 组织前沿</span><span>闭环 阶段⑥</span></div>
+          <b>CCA 上下文协作中枢</b>
+          <span>破解个人 AI 暴强后的跨角色交接与记忆断层</span>
+        </a>
+      </div>
+
+      <div class="sb-e2e-bar">
+        <div class="sb-e2e-copy">
+          <b>想先看这套工作流在 Codex 桌面端里“真实跑起来”是什么样子？</b>
+          <span>12 轮完整实录演示：@DeepDesign（4轮字数闸门与角色代入）→ 后台默认 ux-skill（3轮望闻问切与原型）→ ui-skill &amp; 双视口门禁（2轮出码自愈）→ @CCA（3轮审核卡、跨角色派单与 17:30 群聊日报）。</span>
+        </div>
+        <a class="sb-e2e-btn" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">▶ 打开 Skill 全景工作流演示 ↗</a>
+      </div>
+    </div>
+
+    <!-- ==================== ACT 01: UI SKILL EVOLUTION ==================== -->
+    <section class="chapter" id="sec-act1">
+      <div class="chap-head-row">
+        <span class="chap-tag">ACT 01 · 0→1 个人破局（UI SKILL 三代演进）</span>
+        <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ③ 规范与源码生成</a>
+      </div>
+      <h2>从“全量读库”到 Design Token 定制固化：4–5 分钟交付工程代码</h2>
+
+      <div class="q-hook">
+        <small>INITIAL QUESTION · 一切从这个最朴素的痛点开始</small>
+        <p>“研发和产品都在自己用 AI 生成页面，但做出来的东西完全不认业务组件、风格乱成一锅粥——能不能做一个 UI Skill，让 AI 生成的页面直接符合规范并进入代码仓？”</p>
+      </div>
+
+      <p class="chap-intro">
+        实事求是地说，<strong>初版与终版在单次视觉效果上差距并不大——初版页面就已经能看</strong>；真正拉开工程级差距、决定能否在企业里大规模落地的，是<strong>生成速度、Token 消耗、业务代码复用优先级，以及多战队推广后的风格自治</strong>。经过大量实验与白板推演，UI Skill 最终走过三代演进：
+      </p>
+
+      <!-- Structured Scannable V1 -> V2 -> V3 Matrix -->
+      <div class="evo-struct-grid">
+        <div class="es-card">
+          <div class="es-head">
+            <div class="es-ver"><span>V1 · 起步验证</span><span>已迭代</span></div>
+            <h4>全量加载公共规范库</h4>
+          </div>
+          <div class="es-rows">
+            <div class="es-row"><span class="es-k">做法</span><span>把公共组件与视觉规范全文塞入上下文直接生成。</span></div>
+            <div class="es-row"><span class="es-k pro">优点</span><span>单页视觉效果已达标，验证了 AI 直接出前端源码的可行性。</span></div>
+            <div class="es-row"><span class="es-k con">瓶颈</span><span><strong>耗时久、Token 消耗高</strong>；经常硬套公共基础组件，把业务仓现成专用组件全丢了。</span></div>
+          </div>
+          <div class="es-foot">沉淀结论：不是模型不会写，是查库顺位与上下文信噪比错了。</div>
+        </div>
+
+        <div class="es-card">
+          <div class="es-head">
+            <div class="es-ver"><span>V2 · 工程提速</span><span>过渡态</span></div>
+            <h4>仓内分级复用 + 按需读库</h4>
+          </div>
+          <div class="es-rows">
+            <div class="es-row"><span class="es-k">做法</span><span>确立<strong>仓内高阶 &gt; 业务组件 &gt; 公共基础组件</strong>顺位；重构知识库命名按需读取、增量自查。</span></div>
+            <div class="es-row"><span class="es-k pro">优点</span><span>大幅提速、显著降低 Token 消耗，优先复用存量业务代码。</span></div>
+            <div class="es-row"><span class="es-k con">瓶颈</span><span>推广至多战队后强推统一视觉皮肤遇阻；且高频 AI 迭代让代码仓变脏，<strong>每次实时扫仓越扫越偏</strong>。</span></div>
+          </div>
+          <div class="es-foot">沉淀结论：规范必须“轻量化”且与脏代码仓解耦。</div>
+        </div>
+
+        <div class="es-card final">
+          <div class="es-head">
+            <div class="es-ver"><span>V3 · 现行终态</span><span>★ 稳定落地</span></div>
+            <h4>极简 Design Token 首次读仓固化</h4>
+          </div>
+          <div class="es-rows">
+            <div class="es-row"><span class="es-k">做法</span><span>简化 UI Skill，<strong>只定义全局 Design Token 变量维度</strong>（色板/字号/间距/圆角/状态等）；首次运行时自动扫描该战队代码仓定制生成并<strong>固化专属规范</strong>。</span></div>
+            <div class="es-row"><span class="es-k pro">优点</span><span>后续每次直接复用固化规范，<strong>允许各战队保留自有视觉风格</strong>，同时守住交互一致易用与整体风格稳定。</span></div>
+            <div class="es-row"><span class="es-k res">产出</span><span><strong>4–5 分钟</strong>读仓生成工程代码，<strong>3 轮对话内</strong>确认交付开发。</span></div>
+          </div>
+          <div class="es-foot">为什么最终长成这样：放弃一刀切管审美，转而用全局变量契约守住一致性底线。</div>
+        </div>
+      </div>
+
+      <!-- Current Delivery Outcome Bar -->
+      <div class="outcome-bar" aria-label="UI Skill 现行交付水准">
+        <div class="ob-item">
+          <div class="ob-val">4–5 min</div>
+          <div class="ob-lbl">读仓生成工程化代码</div>
+          <div class="ob-sub">基于固化 Design Token 与仓内组件直接产出可合入前端源码</div>
+        </div>
+        <div class="ob-item">
+          <div class="ob-val">≤ 3 轮对话</div>
+          <div class="ob-lbl">快速确认交付研发</div>
+          <div class="ob-sub">绝大多数需求 3 轮内收敛样式与交互细节，告别反复返工</div>
+        </div>
+        <div class="ob-item">
+          <div class="ob-val">风格自治 × 零漂移</div>
+          <div class="ob-lbl">多战队规模化友好</div>
+          <div class="ob-sub">尊重各业务原有视觉基因，同时保障交互一致性与跨迭代风格稳定</div>
+        </div>
+      </div>
+
+      <!-- Editorial Tilted Fan-Out Process Showcase Wall -->
+      <div class="fan-wall">
+        <div class="fw-head">
+          <h4>幕后实证：UI Skill 演进过程中的白板推演与机制切片</h4>
+          <span>REAL EXPERIMENTS &amp; ITERATION ARTIFACTS</span>
+        </div>
+
+        <div class="fan-stage">
+          <!-- Card 1: RAG & Docs Whiteboard -->
+          <div class="fan-card c1" data-zoom-src="assets/wb-rag-arch.jpg" data-zoom-cap="真实白板推演 · Skill 知识库 RAG 按需检索、流程线框图与参考/选型文档拆分">
+            <div class="fc-top"><b>RAG 检索与文档拆分</b><small>白板 01</small></div>
+            <img class="fc-img" src="assets/wb-rag-arch.jpg" alt="Skill 知识库 RAG 与文档结构白板" loading="lazy">
+          </div>
+
+          <!-- Card 2: Design Token Frozen JSON (Ant Design v5 Schema Code Snapshot) -->
+          <div class="fan-card c2 code-shot" data-zoom-src="assets/code-design-tokens.svg" data-zoom-cap="脱敏参考配置 · Ant Design 风格 Design Token 首次读仓固化文件（仅约束全局变量维度，允许各战队保留自身视觉风格）">
+            <div class="fc-top"><b>design-tokens.json</b><small>TOKEN 固化 ⤢</small></div>
+            <img class="fc-img" src="assets/code-design-tokens.svg" alt="Design Token 全局变量固化配置代码快照" loading="lazy">
+          </div>
+
+          <!-- Card 3 (Center Hero): UI Skill 4-Stage Whiteboard -->
+          <div class="fan-card c3" data-zoom-src="assets/wb-ui-skill.jpg" data-zoom-cap="真实白板推演 · UI Skill 四阶段拆解、仓内代码优先复用与红笔压降 Token 消耗路径">
+            <div class="fc-top"><b>UI Skill 四阶段拆解与红笔溯源</b><small>核心白板 ⤢</small></div>
+            <img class="fc-img" src="assets/wb-ui-skill.jpg" alt="UI Skill 四阶段拆解与按需读库核心白板" loading="lazy">
+          </div>
+
+          <!-- Card 4: UI Skill Reuse Priority & Pipeline Rule Snapshot -->
+          <div class="fan-card c4 code-shot" data-zoom-src="assets/code-skill-rules.svg" data-zoom-cap="脱敏参考规范 · UI Skill 仓内三级组件复用顺位（高阶业务组件 > 公共封装 > 基础组件）与四阶段轻量出码契约">
+            <div class="fc-top"><b>UI SKILL.md 规则片段</b><small>业务优先 ⤢</small></div>
+            <img class="fc-img" src="assets/code-skill-rules.svg" alt="UI Skill 业务代码复用顺位与四阶段规则代码快照" loading="lazy">
+          </div>
+
+          <!-- Card 5: Workshop Roadmap Whiteboard -->
+          <div class="fan-card c5" data-zoom-src="assets/wb-workshop.jpg" data-zoom-cap="团队研讨实景 · Skill 演进路线（研发 → 战队应用 → 向外赋能）与多轮红蓝笔推演">
+            <div class="fc-top"><b>跨季度演进路线研讨</b><small>研讨板书</small></div>
+            <img class="fc-img" src="assets/wb-workshop.jpg" alt="团队跨季度 Skill 演进路线研讨白板" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Contextual Deep-Link into Full Workflow Demo (Stage 3: UI Skill & Layout Gate) -->
+      <div class="demo-cta-strip" style="margin-top:20px;">
+        <div class="dcs-copy">
+          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景工作流 · 直达 STAGE 3（UI SKILL &amp; 门禁）</span></div>
+          <h4>直观体验：在 Codex 实景台看 Design Token 固化、L1 复用出码与 74/74 门禁自愈</h4>
+          <p>一键空降全景工作流 UI 阶段，切换研发仓（深钴蓝）与零售仓（翡翠青）Token 换肤，同时检验与上游 UX 100% 同构的 6 分类平铺 Tab。</p>
+        </div>
+        <a class="dlc-btn" href="demos/codex-e2e-demo.html?stage=ui" target="_blank" rel="noopener">
+          <span>直达 UI Skill 实景演示</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE TRANSITION 1: PHENOMENON -> FIREFIGHTING -> 80% INQUIRY -> REFLECTION ==================== -->
+    <section class="act-twist" id="sec-twist" aria-label="第一幕到第二幕的关键反转">
+      <div class="at-kicker">ACT 01 ──▶ ACT 02 · 从一次紧急救火，挖出 80% 战队的共性危机</div>
+      <h3>本以为 UI Skill 已经够基础系统用了，直到一次紧急救火彻底推翻了我们的判断</h3>
+      <div class="at-cols four">
+        <div class="at-cell">
+          <b>01 · 原本的预期</b>
+          公司大量内部系统此前甚至<strong>从未有设计师参与</strong>。我们一度以为，只要用 UI Skill 把视觉审美和组件规范拉起来，对大多数基础业务就已经足够用了。
+        </div>
+        <div class="at-cell">
+          <b>02 · 突发救火：3 人 1 天重构</b>
+          某天一位产品同学紧急求助：页面视觉确实变好看了，但业务痛批“根本不好用”，评审会上他被怼得体无完肤、自己又不知怎么调交互框架。需求极急，我们只能<strong>紧急派 3 名交互设计师花一整天彻底重构</strong>。
+        </div>
+        <div class="at-cell">
+          <b>03 · 追问摸底：80% 战队都在吐槽</b>
+          救完火我们没有就此翻篇，而是去挨个回访合作的所有 AI 战队——结果发现 <strong>80% 都有同样吐槽（好看但不好用）</strong>，只是其他业务的脾气没这么暴躁、没当场翻脸而已。
+        </div>
+        <div class="at-cell">
+          <b>04 · 深度反思：壁垒消失后的破局</b>
+          过去 IT 掌握技术壁垒，难用业务也得忍；AI 时代业务自己能跑 Demo 现场 battle 产品。我们不能要求所有产品都精通交互，但必须用 <strong>UX Skill</strong> 帮产品在 UI 之外，<strong>把体验深度也拉到 80 分</strong>。
+        </div>
+      </div>
+      <div class="at-next-cue">
+        <span>从个案救火 → 摸底 80% 战队 → 架构重心前移：UX Skill 由此应运而生</span>
+        <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 02 ↓</span>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 02: UX SKILL & TL DESKTOP CLOSED LOOP ==================== -->
+    <section class="chapter" id="sec-act2">
+      <div class="chap-head-row">
+        <span class="chap-tag">ACT 02 · 1→10 赋能产品体验（UX SKILL 破局与同场景闭环）</span>
+        <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ② 体验决策与高阶设计</a>
+      </div>
+      <h2>UX Skill：帮没有设计师的产品，把体验深度也稳稳拉到 80 分</h2>
+
+      <!-- Block 1: Real TL Fail Red-Box Anatomy -->
+      <div class="diag-box" style="margin-top:16px;">
+        <div class="diag-head">
+          <h4>一、复盘翻车现场：TL 桌面初版真图三大体验硬伤拆解</h4>
+          <span>视觉与组件 90 分 · 但违背 TL 晨间巡查真实心智</span>
+        </div>
+
+        <div class="annotated-shot" data-zoom-src="assets/tl-before-real.jpg" data-zoom-cap="TL 桌面初版真实生成页面（无标注原图）· 视觉完整度达标，但存在指标顺位倒挂、导航按单据切碎、宣传词污染工具栏三大体验问题">
+          <img src="assets/tl-before-real.jpg" alt="TL 桌面初版真实页面截图及问题标注" loading="lazy">
+          <div class="anno-box" style="left:55.0%;top:9.2%;width:33.5%;height:19.8%;">
+            <span class="anno-label pos-top">① 顺位倒挂：39 待处理 / 16 逾期被压后排</span>
+          </div>
+          <div class="anno-box" style="left:3.6%;top:15.0%;width:15.6%;height:32.0%;">
+            <span class="anno-label pos-in-tr">② 按单据切碎</span>
+          </div>
+          <div class="anno-box" style="left:21.4%;top:46.0%;width:5.2%;height:5.6%;">
+            <span class="anno-label pos-bottom">③ “亮点功能”误入操作栏</span>
+          </div>
+          <span class="ef-zoom-pill">点击查看无标注原图 ⤢</span>
+        </div>
+
+        <div class="diag-points">
+          <div class="dp-item"><b><i class="dp-num">1</i>风险优先级彻底倒挂</b>按通用仪表盘模板把低紧急的「今日新增 5」「本周已完成 0」放前排高亮，反而把 TL 最紧迫的「全部待处理 39」「已逾期 16」挤到右侧边缘。</div>
+          <div class="dp-item"><b><i class="dp-num">2</i>导航按工作项类型机械切碎</b>左侧将「整机缺陷 / 核查项 / 需求 / 任务 / 市场反馈问题」机械平铺切分，割裂了 TL 晨间「先扫全局风险 → 再按人/项目钻取」的连续心智。</div>
+          <div class="dp-item"><b><i class="dp-num">3</i>宣传词污染严肃操作栏</b>机械照搬需求文案中的宣传词，把「亮点功能」四个字直接摆在高频批量操作按钮之前，一眼露馅不懂业务。</div>
+        </div>
+      </div>
+
+      <!-- Block 2: UX Skill Thinking Chain + Structure Tree & Stepped Whiteboard Cascade -->
+      <h3 style="margin:28px 0 8px;font-size:17.5px;font-weight:800;">二、UX Skill 体系架构：把「望 · 闻 · 问 · 切」与交互原则沉淀为知识树</h3>
+      <div class="wwq-grid">
+        <div class="wwq-card">
+          <div class="wwq-char"><em>望</em><span>看清系统现状</span></div>
+          <p>先读业务代码仓与既有交互结构，摸清真实边界，拒绝脱离现实凭空画饼。</p>
+        </div>
+        <div class="wwq-card">
+          <div class="wwq-char"><em>闻</em><span>拆解角色与卡点</span></div>
+          <p>按「主要用户 → 使用场景 → 主链路卡点」拆解任务，按需调用内置角色画像库。</p>
+        </div>
+        <div class="wwq-card">
+          <div class="wwq-char"><em>问</em><span>轻量追问锁边界</span></div>
+          <p>不抛专业术语长表，只问关键业务决策并前置圈定改动范围，未知项显式留白。</p>
+        </div>
+        <div class="wwq-card">
+          <div class="wwq-char"><em>切</em><span>双方案 + 设计依据</span></div>
+          <p>调用交互/信息原则输出可比选的交互原型，内嵌评审指引与《设计依据》。</p>
+        </div>
+      </div>
+
+      <!-- Asymmetric Structure Tree + Stepped Overlapping Whiteboard Stack -->
+      <div class="ux-showcase">
+        <div class="ux-tree-card">
+          <div class="ux-tree-head">
+            <b>UX Skill 模块结构树</b>
+            <span>CONTEXT · DIAGNOSIS · ISO 9241 原则 · DEMO</span>
+          </div>
+          <div class="ux-tree-media" data-zoom-src="assets/ux-skill-tree.jpg" data-zoom-cap="UX Skill 完整模块结构树：涵盖用户场景（Context / 8 类角色画像库）、问题诊断（Diagnosis）、解决方案知识库（内外部案例 + 7 条交互原则 & 6 条信息原则）、Design Goals 与 Demo 输出">
+            <img src="assets/ux-skill-tree.jpg" alt="UX Skill 知识模块与结构树总览" loading="lazy">
+            <span class="ef-zoom-pill">点击放大结构树 ⤢</span>
+          </div>
+        </div>
+
+        <div class="ux-cascade">
+          <div class="ux-cas-head">
+            <b>多轮架构研讨与白板推演</b>
+            <span>3 STAGES · CLICK TO ZOOM</span>
+          </div>
+          <div class="cas-stack">
+            <div class="cas-item s1" data-zoom-src="assets/wb-ux-skill.jpg" data-zoom-cap="真实白板 01 · UX Skill「望·闻·问·切」咨询助手架构（背景理解 → 人-目标-问题拆解 → Demo 输出）">
+              <div class="cas-bar"><b>01 · 「望闻问切」咨询助手总架构</b><small>UX SKILL ⤢</small></div>
+              <img src="assets/wb-ux-skill.jpg" alt="UX Skill 望闻问切架构白板" loading="lazy">
+            </div>
+            <div class="cas-item s2" data-zoom-src="assets/wb-ux-ceiling.jpg" data-zoom-cap="真实白板 02 · AI 体验能力边界推演（上限：懂业务 / 搭资源 / 决策机制；下限：组件 / 知识库 / 体验原则）">
+              <div class="cas-bar"><b>02 · 体验上限与 80 分下限边界推演</b><small>CAPABILITY ⤢</small></div>
+              <img src="assets/wb-ux-ceiling.jpg" alt="体验上限与下限能力边界白板推演" loading="lazy">
+            </div>
+            <div class="cas-item s3" data-zoom-src="assets/wb-ux-flow.jpg" data-zoom-cap="真实白板 03 · 设计师介入上下游流转、代码仓反向理解与上下文沉淀路径">
+              <div class="cas-bar"><b>03 · 上下游角色与方案流转推演</b><small>WORKFLOW ⤢</small></div>
+              <img src="assets/wb-ux-flow.jpg" alt="上下游角色与方案流转白板推演" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 3: 3 Real Pitfalls & Optimization Paths (Input -> Boundary -> Output) -->
+      <h3 style="margin:28px 0 8px;font-size:17.5px;font-weight:800;">三、从踩坑到好用：打磨 UX Skill 的三次关键纠偏（输入 → 边界 → 输出）</h3>
+      <div class="pitfall-grid">
+        <div class="pf-card">
+          <div class="pf-dim">OPTIMIZATION 01 · 输入降槛</div>
+          <h4>放弃“95 分完美填表”，瞄准全量 80 分体验基线</h4>
+          <div class="pf-bad"><b>踩坑：</b>早期想打磨到极致，要求用户填写大量用户画像、系统背景和 UX 前置知识——对大量中小需求来说门槛太高，产品根本用不起来。</div>
+          <div class="pf-fix"><b>优化：</b>明确目标不是单点 95 分而是<strong>拉齐全量 80 分基线</strong>：精简为只问核心通用深问（主要用户 / 场景 / 主链路），并把已有重点项目的历史调研沉淀为<strong>默认内置画像与知识库，生成时自动按需调用</strong>。</div>
+        </div>
+
+        <div class="pf-card">
+          <div class="pf-dim">OPTIMIZATION 02 · 边界控改</div>
+          <h4>杜绝“改小功能掀翻整页”，前置扫描并圈定改动范围</h4>
+          <div class="pf-bad"><b>踩坑：</b>AI 过于聚焦当前这个小需求，给出的方案局部很理想，却把现有项目的存量结构改得面目全非——在多角色共用系统里改造成本和用户迁移成本完全行不通。</div>
+          <div class="pf-fix"><b>优化：</b>生成前<strong>先扫描现有代码仓结构</strong>，增加<strong>改动范围前置圈定机制</strong>，让用户按需自由选择改动边界（局部微调 / 模块优化 / 整页重构），在理想体验与现实落地成本间精准平衡。</div>
+        </div>
+
+        <div class="pf-card">
+          <div class="pf-dim">OPTIMIZATION 03 · 输出补据</div>
+          <h4>不止给 Demo，同步内嵌「方案讲解 + 设计依据」</h4>
+          <div class="pf-bad"><b>踩坑：</b>早期只输出交互 Demo，没有设计理由支撑——产品拿去评审说不清背后的取舍，极易被单一业务方牵着鼻子走，破坏多角色共用系统的通盘一致性。</div>
+          <div class="pf-fix"><b>优化：</b>在双方案 Demo 内直接嵌入<strong>分步交互评审引导与《设计依据》决策说明</strong>，让产品在评审会上能清晰讲透多角色通盘考量，从容应对业务挑战。</div>
+        </div>
+      </div>
+
+      <!-- Block 4: Concise UX Skill Outcomes + Minimal TL Demo Launch Strip -->
+      <h3 style="margin:26px 0 8px;font-size:17.5px;font-weight:800;">四、最终落地成效：相同的需求，经过 UX Skill 会变成什么样？</h3>
+      <div class="ux-outcomes">
+        <div class="uo-card">
+          <b>低门槛拉齐 80 分体验基线</b>
+          <span>无需专业交互背景，产品按轻量提问即可调用团队沉淀的角色画像与 13 条人因交互原则。</span>
+        </div>
+        <div class="uo-card">
+          <b>贴合存量仓，落地成本可控</b>
+          <span>先读代码仓再按圈定范围局部优化，既解决核心体验硬伤，又不破坏现有系统的用户习惯。</span>
+        </div>
+        <div class="uo-card">
+          <b>自带设计依据，评审更有底气</b>
+          <span>输出可操作的比选原型并内嵌评审引导与决策理由，帮产品通盘对齐多角色业务方。</span>
+        </div>
+      </div>
+
+      <div class="demo-cta-strip">
+        <div class="dcs-copy">
+          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景工作流（STAGE 2） &amp; 完整业务真原型</span></div>
+          <h4>在全景工作台看 UX Skill 望闻问切规则树，或全屏操作 TL 桌面双方案真原型</h4>
+          <p>既可空降全景台看「读仓诊断 → 2 步业务追问 → ISO 9241 规则树审计」全过程，也可直接全屏体验完整版 TL 双方案交互原型（数据已脱敏）。</p>
+        </div>
+        <div class="dcs-btns">
+          <a class="dlc-btn ghost" href="demos/codex-e2e-demo.html?stage=ux" target="_blank" rel="noopener">
+            <span>直达 UX Skill 实景演示</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="dlc-btn" href="demos/tl-ux-demo.html" target="_blank" rel="noopener">
+            <span>打开全屏 TL 双方案真原型</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE TRANSITION 2: SCALE SHOCK ==================== -->
+    <section class="act-twist scale" id="sec-scale-shock" aria-label="第二幕到第三幕的规模化冲击">
+      <div class="at-kicker">ACT 02 ──▶ ACT 03 · 推向全公司后的规模冲击 · SCALE SHOCK</div>
+      <h3>当 UI + UX 推向 8 个部门、30+ 战队，业务需求量暴涨数十倍后——个体工具撑不住了</h3>
+      <div class="at-cols">
+        <div class="at-cell">
+          <b>冲击 01 · 需求量翻数十倍，肉眼走查彻底崩盘</b>
+          AI 让页面开发效率成倍跃升，代码每天都在高频生成与修改；过去 1 名设计师靠肉眼走查 1~2 个项目的模式彻底失效，<strong>样式回退与布局塌陷开始静默流进代码仓</strong>。
+        </div>
+        <div class="at-cell">
+          <b>冲击 02 · 多部门并行，“AI 屎山”与审美冲突加剧</b>
+          跨 8 个部门落地后，既有各战队原有视觉风格的差异，又有高频 AI 写码堆积出的脏代码结构，任何依赖实时扫仓或人工维护的笨重规范都会迅速失控。
+        </div>
+        <div class="at-cell">
+          <b>冲击 03 · 推广体量远超个人上限</b>
+          覆盖数十个战队后，知识库维护与一线赋能绝不能只靠 1 名设计师单点硬扛，必须建立团队分工共治与方法论复制机制。
+        </div>
+      </div>
+      <div class="at-next-cue">
+        <span>先用三项规模化交付保障接住数十倍产能，再迎战更大的跨角色协同命题</span>
+        <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 03 ↓</span>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 03: ENTERPRISE SCALE DELIVERY SAFEGUARDS ==================== -->
+    <section class="chapter" id="sec-act3">
+      <div class="chap-head-row">
+        <span class="chap-tag">ACT 03 · 10→N 规模化交付保障</span>
+        <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ④ 工程验收 &amp; 规模推广</a>
+      </div>
+      <h2>规模化交付保障：让机器守底线、让规范抗熵增、让团队共沉淀</h2>
+
+      <!-- Safeguard 1: Engineering Handoff & Layout Gate -->
+      <div class="defense-block">
+        <div class="db-head">
+          <div class="db-title">
+            <span class="db-badge">保障 01 · 工程底线</span>
+            <h3>代码仓交接契约 + 自动化布局门禁（应对数十倍吞吐下的高频改码）</h3>
+          </div>
+          <a class="wf-anchor-pill" href="#sec-flow"><i></i>阶段 ④ 开发自测与布局门禁</a>
+        </div>
+        <p class="db-lead">
+          当需求量暴涨数十倍、AI 每天高频改码时，<strong>常规研发测试只关心“接口通不通、组件在不在、控制台报不报错”，对“间距塌了、按钮挤在一起”完全盲区</strong>。因此我们推动设计侧直接接入公司 Agent 代码仓契约，把设计底线转译为<strong>确定性自动化布局门禁</strong>——本地故障注入压测验证，故意删掉一处关键 <code>16px</code> 间距后，两层常规工程校验全部漏过，只有布局门禁完成硬熔断：
+        </p>
+
+        <div class="gate-terminal" style="margin:0;" aria-label="布局门禁故障注入验证记录">
+          <div class="gt-top">
+            <span>FAULT-INJECTION VERIFICATION · 自动化布局门禁拦截验证</span>
+            <span>TARGET: DELETE 16px CRITICAL GAP</span>
+          </div>
+          <div class="gt-row">
+            <span>[Check 01] Component Integrity Check（组件存在性与结构校验）</span>
+            <span class="gt-pill ok">PASS（常规测试漏过）</span>
+          </div>
+          <div class="gt-row">
+            <span>[Check 02] Runtime &amp; Console Check（运行时与脚本报错校验）</span>
+            <span class="gt-pill ok">PASS（无报错漏过）</span>
+          </div>
+          <div class="gt-row fail">
+            <span>[Check 03] Deterministic Layout Gate（双视口确定性布局门禁） → 实测间距 0px &lt; 16px</span>
+            <span class="gt-pill bad">FAIL · 机器自动拦截</span>
+          </div>
+          <div class="gt-row pass-final">
+            <span>[Re-run] 恢复 16px 间距复验 → 13 场景 · 26 状态 · 74 项布局规则全量通过</span>
+            <span class="gt-pill ok">ALL 74 CHECKS PASSED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safeguard 2: Cross-Dept Spec Anti-Entropy -->
+      <div class="defense-block">
+        <div class="db-head">
+          <div class="db-title">
+            <span class="db-badge">保障 02 · 规范抗熵增</span>
+            <h3>8 部门推广矩阵：用 Design Token 定制固化穿越“AI 屎山代码”</h3>
+          </div>
+          <a class="wf-anchor-pill" href="#sec-flow"><i></i>阶段 ③ 规模化规范治理</a>
+        </div>
+        <p class="db-lead">
+          推广至 8 个部门后，我们彻底放弃“强推统一皮肤”与“每次动态扫仓”，落地<strong>双轨规范解耦机制</strong>：有存量代码仓的战队在<strong>首次运行时自动提取并固化专属 Design Token 规范</strong>，此后生成彻底与高频迭代滋生的脏代码仓解耦；无仓新项目则提供高水准默认骨架模板兜底。配合按 8 个部门梳理的 DT / 业务组件 / 页面模板盘点矩阵与 1 对 4 深入战队策略，实现低阻力跨部门推广。
+        </p>
+
+        <figure class="evidence-figure" style="margin:0;">
+          <div class="ef-media" data-zoom-src="assets/wb-scaling.jpg" data-zoom-cap="真实白板推演 · 8 部门 AI-Native 战队推广路径与 DT（Design Token）/ 业务组件 / 页面模板知识库盘点矩阵">
+            <img src="assets/wb-scaling.jpg" alt="8 部门 AI-Native 推广与 Design Token 知识库矩阵真实白板" loading="lazy">
+            <span class="ef-zoom-pill">点击放大查看白板细节 ⤢</span>
+          </div>
+          <figcaption class="ef-caption">
+            <span><strong>真实白板推演：</strong>跨 8 部门推广盘点矩阵（按部门梳理 DT / 业务组件 / 页面模板，制定 1 对 4 深入战队的推广策略）</span>
+            <span class="ef-tag">REAL WHITEBOARD · 8-DEPT SCALING</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Safeguard 3: Team Empowerment & Co-Governance -->
+      <div class="defense-block">
+        <div class="db-head">
+          <div class="db-title">
+            <span class="db-badge">保障 03 · 团队赋能</span>
+            <h3>把个人突破变成团队能力：知识库分工共治与内部 AI 培训</h3>
+          </div>
+        </div>
+        <div class="story-flow" style="margin-bottom:0;">
+          <div class="sf-card">
+            <div class="sf-label">TEAM COLLABORATION · 分工共治</div>
+            <h4>带队维护业务知识库，消除单点依赖</h4>
+            <p>制定清晰的知识分类与命名规范，带领 <strong>3 位同事分工维护业务知识库</strong>，让规范更新与 Skill 演进成为可持续运转的团队日常，而非一人硬扛。</p>
+          </div>
+          <div class="sf-card">
+            <div class="sf-label">ORG LEVERAGE · 方法论外溢</div>
+            <h4>开展部门 AI 培训，催化衍生新 Skill</h4>
+            <p>在设计部门内部持续做 AI 工作流实操培训与案例拆解，降低全员上手门槛，并直接带动受训同事将这套方法迁移至用户研究领域，自发孵化出 <strong>UR（用户调研）Skill</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 04: STANDALONE FRONTIER — CCA CONTEXT COLLABORATION HUB ==================== -->
+    <section class="chapter" id="sec-act4">
+      <div class="chap-head-row">
+        <span class="chap-tag">ACT 04 · 前沿压轴（CCA 上下文协作中枢）</span>
+        <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ⑥ 共脑回流与组织协作</a>
+      </div>
+      <h2>CCA 上下文协作中枢：当个人 AI 变强，如何重塑多角色协作流转？</h2>
+
+      <div class="q-hook">
+        <small>THE NEXT FRONTIER · AI 时代组织级头号深水区</small>
+        <p>“UI 和 UX 让每个岗位的信息吞吐量都暴涨了数十倍——个人 AI 跑得飞快，但产品、设计、研发之间的消息传递、版本核对与需求流转反而越来越混乱。怎样让团队每个人的 AI 都接上同一件工作的来龙去脉？”</p>
+      </div>
+
+      <!-- SUBSECTION 1: BEFORE — WHAT THE OLD WORKFLOW LOOKED LIKE & WHY IT BROKE -->
+      <div class="cca-subsec">
+        <div class="cca-sub-head">
+          <h3>一、以前跨角色怎么协作？为什么个人 AI 越强反而越混乱？</h3>
+          <span>BEFORE · 人工搬运与上下文断层</span>
+        </div>
+        <p class="cca-sub-lead">
+          一次正常的需求流转往往跨越企业 IM 讨论、会议调整、个人 AI 多方案推演、负责人拍板与研发实现。真正决定质量的不仅是最终文件，还包括<strong>为何选这一版、哪些情况暂不支持、谁提出了风险、哪项仍在等确认</strong>——但在传统模式里，这些信息全散落在多人聊天与各自 AI 对话中。
+        </p>
+
+        <div class="cca-before-strip">
+          <div class="cbs-label">
+            <span>真实一线跨部门访谈暴露的“人工搬运死循环”</span>
+            <small>BEFORE · MANUAL PING-PONG</small>
+          </div>
+          <div class="cbs-flow">
+            <span class="cbs-step">① 产品：材料已上传</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">② 设计：人工确认是否真传 / 哪一版</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">③ 拉进个人 AI 做完再上传</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">④ 研发：跑来追问交付了吗</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">⑤ 传错版本 / 丢失背景 · 来回返工</span>
+          </div>
+          <div class="cbs-insight">
+            <strong>最核心的断层认知：</strong>把文件上传到仓库，不等于接收人找到了它，更不等于下游成员的个人 AI 已经加载了正确版本；交接仍然高度依赖人工复制粘贴与口头追问。
+          </div>
+        </div>
+
+        <div class="cca-3col">
+          <div class="cca-flat-card">
+            <div class="cfc-k">PAIN 01 · 人工搬运加剧</div>
+            <h4>单点提效反而放大交接成本</h4>
+            <p>个人 AI 产出极快导致版本变化与交接频次激增，成员每次仍需从 IM、会议纪要手动复制背景，再反复解释给自己的 AI。</p>
+          </div>
+          <div class="cca-flat-card">
+            <div class="cfc-k">PAIN 02 · 结论丢失范围</div>
+            <h4>“这个方案可以”被下游误泛化</h4>
+            <p>口头拍板往往只针对某次演示或某类用户；缺少适用范围与推演依据时，下游 AI 极易把特例误当成全公司正式规范。</p>
+          </div>
+          <div class="cca-flat-card">
+            <div class="cfc-k">PAIN 03 · 接手版本错乱</div>
+            <h4>新人与新对话极易沿用旧稿</h4>
+            <p>跨多天、多人协作时，早期脑暴、旧版文件与当前有效约束混杂在一起，接手人根本分不清哪份是最新生效结论。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSECTION 2: AFTER — HOW CCA RESHAPES THE WORKFLOW -->
+      <div class="cca-subsec">
+        <div class="cca-sub-head">
+          <h3>二、接入 CCA 后，跨角色工作流如何重塑？</h3>
+          <span>AFTER · 证据化五步闭环流转</span>
+        </div>
+        <p class="cca-sub-lead">
+          我作为 CCA 整条上下文与技术链路的核心维护者，推动构建 <strong>CCA（Context Collaboration Assistant · 共享上下文协作中枢）</strong>：不替代员工熟悉的 IM、会议与个人 AI，而是把它们之间的信息流转升级为<strong>有来源、有状态、有版本、可追溯的五步闭环</strong>：
+        </p>
+
+        <div class="cca-after-wrap">
+          <div class="cca-pipe-flow" aria-label="CCA 重塑后的五步协作流转">
+            <div class="cpf-node">
+              <div class="cpf-num">STEP 01</div>
+              <b>多源授权采集</b>
+              <span>在授权范围内汇集企业 IM 讨论、会议纪要、仓库版本与个人 AI 阶段产物，保留出处与时间。</span>
+            </div>
+            <div class="cpf-arrow" aria-hidden="true">→</div>
+            <div class="cpf-node">
+              <div class="cpf-num">STEP 02</div>
+              <b>提炼查重与冲突比对</b>
+              <span>判断属于重复证据、新进展、备选探索还是变更了既有决定；来源不全处显式保留缺口，严禁 AI 脑补。</span>
+            </div>
+            <div class="cpf-arrow" aria-hidden="true">→</div>
+            <div class="cpf-node">
+              <div class="cpf-num">STEP 03</div>
+              <b>派发审核卡签收</b>
+              <span>需要核对或拍板时，向责任人推送带明确变更点与影响范围的审核卡，支持确认、退回写原因或分派下一步。</span>
+            </div>
+            <div class="cpf-arrow" aria-hidden="true">→</div>
+            <div class="cpf-node">
+              <div class="cpf-num">STEP 04</div>
+              <b>版本化沉淀入仓</b>
+              <span>核准后的结论携带适用范围、责任人与原始出处进入共享上下文仓，完整保留新旧替代与历史追溯关系。</span>
+            </div>
+            <div class="cpf-arrow" aria-hidden="true">→</div>
+            <div class="cpf-node">
+              <div class="cpf-num">STEP 05</div>
+              <b>个人 AI 核验接手</b>
+              <span>提醒下游接收人，在其个人 AI 中先核验远端最新版本再拉取背景直接执行，产出结果核对后回流闭环。</span>
+            </div>
+          </div>
+
+          <div class="cca-evidence-bar">
+            <strong>流转范式升级：</strong>CCA 不再把“上传成功”当成交接完成，而是将<strong>「通知发出 → 本人收到 → 个人 AI 实际读取 → 开始处理 → 提交复验」</strong>拆成独立可核验节点，让每一步流转都有据可查。
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSECTION 3: CORE GOVERNANCE & NEW CAPABILITIES -->
+      <div class="cca-subsec">
+        <div class="cca-sub-head">
+          <h3>三、核心治理规则与新增功能拆解</h3>
+          <span>CORE MECHANISMS &amp; NEW CAPABILITIES</span>
+        </div>
+
+        <!-- Row 1: 4-State Lifecycle + 3-Tier Approval -->
+        <div class="cca-2col">
+          <div class="cca-arch-panel">
+            <div class="cap-head">
+              <h4>能力 01 · 四态知识生命周期 + 历史归档</h4>
+              <small>LIFECYCLE GOVERNANCE</small>
+            </div>
+            <p class="cap-note">严格区分「代码仓库分支」与「业务知识生效状态」——待审文件可先入仓留痕，但未经核准绝不污染正式规范；且较晚的会议时间不能自动覆盖仍有效的旧决定。</p>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <div class="spec-k">Candidate<small>候选线索</small></div>
+                <span>从 IM 或会议初步收集的工作线索，尚待筛选与核实。</span>
+              </div>
+              <div class="spec-row">
+                <div class="spec-k">Exploration<small>探索备选</small></div>
+                <span>带有明确适用范围的个人或团队假设与多方案推演。</span>
+              </div>
+              <div class="spec-row">
+                <div class="spec-k">Pending<small>待确认</small></div>
+                <span>已形成可供核对的明确版本，等待对应责任人核查拍板。</span>
+              </div>
+              <div class="spec-row">
+                <div class="spec-k accent">Main<small>生效共识</small></div>
+                <span><strong>具备适用范围、出处证据与权责确认的当前有效约束。</strong></span>
+              </div>
+              <div class="spec-row">
+                <div class="spec-k">Archive<small>历史归档</small></div>
+                <span>保存被替代、撤回的旧版本关系，日常折叠、争议时可回溯。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cca-arch-panel">
+            <div class="cap-head">
+              <h4>能力 02 · 三级审核权责分级（L1 / L2 / L3）</h4>
+              <small>HUMAN-AI DECISION BOUNDARY</small>
+            </div>
+            <p class="cap-note">清晰划定人机边界：<strong>AI 负责筛选、关联、摘要与冲突提醒；涉及方向取舍、范围扩大与正式规则发布，必须由有权方签署确认。</strong></p>
+            <div class="spec-rows">
+              <div class="spec-row narrow-k">
+                <div class="spec-k">L1 级<small>自动同步</small></div>
+                <span>适用于可由可信系统自动核实的低风险客观状态变化，须具备明确校验条件。</span>
+              </div>
+              <div class="spec-row narrow-k">
+                <div class="spec-k">L2 级<small>领域核对</small></div>
+                <span>交给具体议题或领域责任人核对（如交互规则补证、UI 问题复现与复测验证）。</span>
+              </div>
+              <div class="spec-row narrow-k">
+                <div class="spec-k accent">L3 级<small>强权审批</small></div>
+                <span><strong>涉及正式方向取舍、适用范围扩大或既有约束变更，必须由对应负责人或多方联合拍板。</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Review Card Interaction + Role-Based Views -->
+        <div class="cca-2col">
+          <div class="cca-arch-panel">
+            <div class="cap-head">
+              <h4>能力 03 · 新增「审核卡」决策交互</h4>
+              <small>REVIEW CARD ANATOMY</small>
+            </div>
+            <p class="cap-note">不再把冗长聊天记录直接甩给审核人，而是提炼为结构化审核卡，让责任人在几十秒内看清变更全貌并留下带理由的操作痕迹：</p>
+            <div class="review-card-mock" aria-label="CCA 审核卡信息结构示意">
+              <div class="rcm-top">
+                <span>结构化审核卡 · 5 项核心决策要素</span>
+                <small>STATIC SPEC PREVIEW</small>
+              </div>
+              <div class="rcm-grid">
+                <div><b>① 现行版本：</b>当前生效结论与编号</div>
+                <div><b>② 拟改内容：</b>本次精准差异与变化</div>
+                <div><b>③ 原始出处：</b>关联 IM / 会议 / 产物链接</div>
+                <div><b>④ 影响范围：</b>涉及项目、角色与后果</div>
+              </div>
+              <div class="rcm-actions">
+                <span>批准生效</span>
+                <span>退回并填写原因</span>
+                <span>暂缓 / 要求补证</span>
+                <span>保留版本修订链</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cca-arch-panel">
+            <div class="cap-head">
+              <h4>能力 04 · 同一真相源 × 角色化精准视图</h4>
+              <small>ROLE-BASED CONTEXT ROUTING</small>
+            </div>
+            <p class="cap-note">不同角色关注的颗粒度不同，但严格引用同一事项与同一生效版本——管理摘要可随时向下展开到设计与研发所需的底层证据：</p>
+            <div class="spec-rows">
+              <div class="spec-row narrow-k">
+                <div class="spec-k">负责人</div>
+                <span>精简决策事项、备选方案、影响范围与待拍板项。</span>
+              </div>
+              <div class="spec-row narrow-k">
+                <div class="spec-k">产品</div>
+                <span>当前需求版本、未清业务缺口、设计退回原因与交接进度。</span>
+              </div>
+              <div class="spec-row narrow-k">
+                <div class="spec-k">交互 / UI</div>
+                <span>用户任务规则、权限与异常路径、项目规范版本及复测证据。</span>
+              </div>
+              <div class="spec-row narrow-k">
+                <div class="spec-k">研发 / 新人</div>
+                <span>已确认生效版本、正式约束、关键历史取舍与责任人索引。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSECTION 4: HONEST VERIFIED PROGRESS & CROSS-DEPT EVOLUTION -->
+      <div class="cca-subsec">
+        <div class="cca-sub-head">
+          <h3>四、当前落地实证与跨部门深化演进</h3>
+          <span>VERIFIED PILOT VS NEXT HORIZON</span>
+        </div>
+
+        <div class="cca-2col">
+          <div class="cca-stage-card">
+            <div class="csc-tag">VERIFIED · 7 人先锋共创小组已跑通</div>
+            <h4>核心技术与治理链路完成闭环实测</h4>
+            <ul>
+              <li><strong>共享仓远端核验与全文只读：</strong>个人 AI 读取前先校验远端最新版本，支持检索团队分工、版本变化与完整背景包。</li>
+              <li><strong>IM 线索提炼 + 定时日报与回执：</strong>已跑通群工作消息提炼、每日定时将待审摘要写入独立分支，以及单聊提醒 → 本人确认 → 结果回传闭环。</li>
+              <li><strong>本地审核卡治理演练：</strong>完成批准、退回写原因及后端状态回查的最小闭环验证。</li>
+            </ul>
+          </div>
+
+          <div class="cca-stage-card next">
+            <div class="csc-tag">EVOLVING · 跨部门共创与长期资产治理</div>
+            <h4>向真实产设研交接与长期设计资产延伸</h4>
+            <ul>
+              <li><strong>跨部门真实交接试点：</strong>已与<strong>终端 OS 设计团队</strong>展开深度共创，瞄准「产品提交 PRD → 设计收到提醒并核对/退回 → 研发接手生效版本」真实场景验证减负效果。</li>
+              <li><strong>三层渐进式上下文压缩：</strong>面向材料长期增长，探索「原始来源索引 / 阶段提炼 / 现行精炼知识」分层管理与旧项目折叠，确保日常高效读取且可溯源。</li>
+              <li><strong>团队设计资产全链路关联：</strong>规划进一步关联设计稿、原型、角色画像与用研证据，实现“问一个任务即可精准找齐背景、版本与决策理由”。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contextual Deep-Link into Full Workflow Demo (Stage 4: CCA Cockpit) -->
+      <div class="demo-cta-strip" style="margin-top:24px;">
+        <div class="dcs-copy">
+          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景工作流 · 直达 STAGE 4（CCA 协作驾驶舱）</span></div>
+          <h4>体验完整 CCA 协作驾驶舱：待办审核池、4 角色拉进度派单、17:30 群聊日报与 5 区状态池</h4>
+          <p>亲手点击审核卡「批准 / 退回 / 暂缓」，实时联动 4 角色个人 Codex 进度简报、企业 IM 子任务派发与共享仓 Main / Archive 流转。</p>
+        </div>
+        <a class="dlc-btn" href="demos/codex-e2e-demo.html?stage=cca" target="_blank" rel="noopener">
+          <span>直达 CCA 协作驾驶舱演示</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: REFLECTIONS ==================== -->
+    <section class="chapter" id="sec-ref" style="margin-bottom:0;">
+      <span class="chap-tag">PART 3 · 复盘沉淀</span>
+      <h2>这一年一线实战，我最笃定的 3 条 AI 产品体验认知</h2>
+
+      <div class="insight-grid">
+        <div class="in-card">
+          <div class="in-num">INSIGHT 01</div>
+          <h4>技术壁垒消失后，“80 分全量体验”远比单点完美值钱</h4>
+          <p>业务现场掏出 AI Demo 反杀产品证明：AI 让实现趋近于零，体验成了唯一分水岭。设计团队的破局点不是死磕单点 95 分，而是用低门槛 UX Skill 把全量无设计师产品稳稳拉上 80 分基线。</p>
+        </div>
+        <div class="in-card">
+          <div class="in-num">INSIGHT 02</div>
+          <h4>用确定性约束管住概率性生成</h4>
+          <p>大模型本质是概率系统，想进入企业生产环境，必须用 Design Token 首次固化、改动范围前置圈定与机器布局门禁把设计标准写进工程流水线，守住体验一致性底线。</p>
+        </div>
+        <div class="in-card">
+          <div class="in-num">INSIGHT 03</div>
+          <h4>规模化的终局从来不是 Prompt，而是上下文与组织治理</h4>
+          <p>从 1 个人用到 8 个部门、吞吐量暴涨数十倍，真正决定天花板的是如何对抗代码熵增（AI 屎山）、解决跨会失忆（CCA 共脑），并让方法论真正赋能整个团队。</p>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="案例翻页">
+        <a href="index.html#works">
+          <small>← BACK TO PORTFOLIO</small>
+          <strong>返回作品集首页</strong>
+        </a>
+        <a href="case-chatu.html" style="text-align:right;">
+          <small>NEXT CASE →</small>
+          <strong>02 · ChatU 高校招生智能体平台</strong>
+        </a>
+      </nav>
+    </section>
+
+  </main>
+</div>
+
+<!-- ==================== CLICK-TO-ZOOM IMAGE LIGHTBOX ==================== -->
+<div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <button type="button" class="lb-close" id="lbClose" aria-label="关闭预览">×</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+  /* Right Works Drawer Logic */
+  const openBtn = document.getElementById('openDrawerBtn');
+  const closeBtn = document.getElementById('closeDrawerBtn');
+  const drawer = document.getElementById('worksDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    document.body.classList.toggle('drawer-open', open);
+  }
+  openBtn.addEventListener('click', () => setDrawer(true));
+  closeBtn.addEventListener('click', () => setDrawer(false));
+  backdrop.addEventListener('click', () => setDrawer(false));
+
+  /* Click-to-Zoom Image Lightbox */
+  const lightbox = document.getElementById('imgLightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  const lbClose = document.getElementById('lbClose');
+
+  function openLightbox(src, cap) {
+    lbImg.src = src;
+    lbImg.alt = cap || '放大预览';
+    lbCap.textContent = cap || '';
+    lightbox.classList.add('open');
+    document.body.classList.add('drawer-open');
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    if (!drawer.classList.contains('open')) {
+      document.body.classList.remove('drawer-open');
+    }
+  }
+  document.querySelectorAll('[data-zoom-src]').forEach(el => {
+    el.addEventListener('click', () => {
+      openLightbox(el.dataset.zoomSrc, el.dataset.zoomCap || '');
+    });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  /* Left-Edge Dual-State Evolutionary Timeline Rail & Scroll Spy */
+  const evoRail = document.getElementById('evoRail');
+  const railExpandZone = document.getElementById('railExpandZone');
+  const railMobileBtn = document.getElementById('railMobileBtn');
+  const railCollapseZone = document.getElementById('railCollapseZone');
+  const railNodes = Array.from(document.querySelectorAll('.rail-node'));
+  const railProgress = document.getElementById('railProgress');
+  const panelItems = Array.from(document.querySelectorAll('#railPanel .rp-item'));
+  const trackedSecs = panelItems.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+
+  function setRailOpen(open) {
+    evoRail.classList.toggle('open', open);
+    if (railExpandZone) railExpandZone.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (railMobileBtn) railMobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (railExpandZone) {
+    railExpandZone.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setRailOpen(true);
+    });
+  }
+  if (railMobileBtn) {
+    railMobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setRailOpen(true);
+    });
+  }
+  if (railCollapseZone) {
+    railCollapseZone.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setRailOpen(false);
+    });
+  }
+  /* Prevent wheel scroll inside expanded timeline from scrolling the background page */
+  const railPanel = document.getElementById('railPanel');
+  const rpBody = railPanel ? railPanel.querySelector('.rp-body') : null;
+  if (railPanel && rpBody) {
+    railPanel.addEventListener('wheel', (e) => {
+      if (!evoRail.classList.contains('open')) return;
+      const canScroll = rpBody.scrollHeight > rpBody.clientHeight;
+      if (!canScroll) {
+        e.preventDefault();
+        return;
+      }
+      const atTop = rpBody.scrollTop <= 0 && e.deltaY < 0;
+      const atBottom = rpBody.scrollTop + rpBody.clientHeight >= rpBody.scrollHeight - 1 && e.deltaY > 0;
+      if (atTop || atBottom || !rpBody.contains(e.target)) {
+        e.preventDefault();
+        if (!rpBody.contains(e.target)) rpBody.scrollTop += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
+  panelItems.forEach(a => a.addEventListener('click', () => setRailOpen(false)));
+  document.addEventListener('click', (e) => {
+    if (evoRail.classList.contains('open') && !evoRail.contains(e.target)) {
+      setRailOpen(false);
+    }
+  });
+
+  function updateRailSpy() {
+    const y = window.scrollY + 150;
+    let current = trackedSecs[0];
+    for (const sec of trackedSecs) {
+      if (sec.offsetTop <= y) current = sec;
+    }
+    if (!current) return;
+
+    panelItems.forEach(a => a.classList.toggle('active', a.dataset.sec === current.id));
+
+    const activeIdx = Math.max(0, railNodes.findIndex(n => n.dataset.rail === current.id));
+    railNodes.forEach((n, idx) => {
+      n.classList.toggle('active', idx === activeIdx);
+      n.classList.toggle('passed', idx < activeIdx);
+    });
+
+    if (railProgress && railNodes.length > 1) {
+      const firstCenter = railNodes[0].offsetTop + railNodes[0].offsetHeight / 2;
+      const activeCenter = railNodes[activeIdx].offsetTop + railNodes[activeIdx].offsetHeight / 2;
+      railProgress.style.top = firstCenter + 'px';
+      railProgress.style.height = Math.max(0, activeCenter - firstCenter) + 'px';
+    }
+  }
+
+  window.addEventListener('scroll', updateRailSpy, { passive: true });
+  window.addEventListener('resize', updateRailSpy, { passive: true });
+  updateRailSpy();
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setDrawer(false);
+      closeLightbox();
+      setRailOpen(false);
+    }
+  });
+</script>
+</body>
+</html>

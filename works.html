@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>其他精选作品｜文博文</title>
+<style>
+  :root {
+    --dark: #0A0F1E;
+    --bg: #F7F8FA;
+    --paper: #FFFFFF;
+    --stone: #F1F3F7;
+    --line: #E3E7EF;
+    --line-strong: #CBD3E1;
+    --ink: #0B1020;
+    --ink-2: #364154;
+    --ink-3: #6C778C;
+    --cobalt: #1B4DFF;
+    --cobalt-soft: #EEF3FF;
+    --teal: #0D7A6F;
+    --teal-soft: #F0FAF8;
+    --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.76;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .back-link { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px; }
+  .back-link:hover { color: var(--cobalt); }
+  .anchors { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
+  .anchors a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
+  .anchors a:hover { color: var(--cobalt); }
+  .nav-pill {
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff !important;
+    font-size: 12.5px;
+  }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 88px; }
+  .page-intro { margin-bottom: 36px; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--cobalt);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .page-intro h1 { margin: 0 0 10px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+  .page-intro p { margin: 0; color: var(--ink-2); font-size: 15.5px; max-width: 720px; }
+
+  .case-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 34px;
+    margin-bottom: 28px;
+    scroll-margin-top: 76px;
+  }
+  @media (max-width: 700px) { .case-section { padding: 22px 20px; } }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--stone);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+  }
+  .tag.blue { background: var(--cobalt-soft); color: var(--cobalt); border-color: rgba(27,77,255,0.22); }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(13,122,111,0.22); }
+
+  h2 { margin: 0 0 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.015em; }
+  h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+  p { margin: 0 0 14px; color: var(--ink-2); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+  @media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--stone);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .card.blue { background: var(--cobalt-soft); border-color: rgba(27,77,255,0.22); }
+
+  .slot {
+    margin-top: 18px;
+    padding: 20px 22px;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 10px;
+    background: #FAFBFD;
+  }
+  .slot-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-3);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .slot p { font-size: 13.8px; margin: 0; }
+
+  .bottom-nav {
+    margin-top: 34px;
+    padding: 22px 26px;
+    background: var(--dark);
+    color: #fff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .bottom-nav a {
+    padding: 9px 16px;
+    border-radius: 7px;
+    background: var(--cobalt);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="back-link" href="index.html">← 返回作品集首页</a>
+    <nav class="anchors">
+      <a href="#chatu">ChatU（2024）</a>
+      <a href="#ouyeyun">欧叶云零售</a>
+      <a href="#b2b">复杂 B 端精选</a>
+      <a href="oppo-ai-workflow.html">OPPO 旗舰五幕</a>
+      <a class="nav-pill" href="resume-draft.html">2 页简历 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-intro">
+    <div class="kicker">SELECTED WORKS · SUPPORTING PORTFOLIO</div>
+    <h1>早期 AI 探索与复杂 B 端设计底盘</h1>
+    <p>以下 3 组精选项目严控在 1 屏内精炼呈现，用以补充说明我早在 2024 年的 0→1 AI 产品实践，以及 6 年来在一线零售、跨省 SaaS 与金融运维领域的复杂系统功底。</p>
+  </div>
+
+  <!-- 02: CHATU -->
+  <section class="case-section" id="chatu">
+    <div class="tags">
+      <span class="tag">CASE 02 · 上海亿阁科技（2024 · 0→1）</span>
+      <span class="tag blue">公司年度创新项目奖</span>
+      <span class="tag">核心交互与界面设计</span>
+    </div>
+    <h2>ChatU · 高校招生智能体搭建平台</h2>
+    <p>2024 年早期 AI 能力阶段，我从 0 到 1 负责核心交互与界面设计——面向非技术背景的高校招生老师，打造<strong>轻量级工作流与招生知识库搭建平台</strong>，让高校自主搭出招生 AI 咨询机器人并投入真实院校试用。</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. 简单工作流与角色配置</h3>
+        <p style="font-size:13.8px;">围绕招生咨询高频问答，把早期基础工作流与机器人配置转化为清晰的低门槛界面，让老师不依赖研发即可独立上手。</p>
+      </div>
+      <div class="card">
+        <h3>2. 招生知识库自助维护</h3>
+        <p style="font-size:13.8px;">支持高校老师自主录入与更新本校招生简章、政策问答，并在后台直接试问确认答复效果。</p>
+      </div>
+      <div class="card">
+        <h3>3. 官网 / App / 小程序接入</h3>
+        <p style="font-size:13.8px;">配置完成后快速部署至学校官网、App 或招生小程序，作为高校 AI 招生机器人服务考生和家长。</p>
+      </div>
+    </div>
+
+    <div class="card blue" style="margin-top: 12px;">
+      <h3>为什么放进作品集：呈现真实的两年跨代演进</h3>
+      <p style="font-size:14px;">2024 年 AI 尚处早期，ChatU 本质上是轻量工作流与知识库搭建工具；到 2025–2026 年在 OPPO，我的实战已演进到多 Skill 路由、应对“AI 屎山代码”的规范固化、确定性布局门禁与 CCA 团队共脑。两段经历客观映照了我伴随 AI 代际升级的真实成长曲线。</p>
+    </div>
+
+    <div class="slot">
+      <div class="slot-head"><span>宽幅素材位 SLOT-06｜ChatU 搭建后台与高校官网/小程序界面</span><span>后续放入 2024 项目真图</span></div>
+      <p>此处宽幅展示 2–3 张核心页面（工作流与知识库搭建台 + 后台试问 + 官网/小程序招生咨询界面）。</p>
+    </div>
+  </section>
+
+  <!-- 03: OUYEYUN -->
+  <section class="case-section" id="ouyeyun">
+    <div class="tags">
+      <span class="tag">CASE 03 · OPPO 全球零售业务（2025.08 – 至今）</span>
+      <span class="tag teal">多角色复杂业务协同</span>
+    </div>
+    <h2>欧叶云 · 全球零售一线与组织协同平台</h2>
+    <p>在推动企业 AI 工作流的同时，我也深度负责 OPPO 全球零售一线业务与组织协同平台体验设计——单一产品需同时服务<strong>总部、代理商、区域经理、业务员、销售、导购与管理员</strong>等多类角色，打通出单、查库存、业绩追踪、经营数据以及背后的组织权限、流程配置与审批。</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>一线现场调研反哺交互判断</h3>
+        <p style="font-size:14px;">为避免闭门造车，我参与一线零售跟岗与访谈（团队累计<strong>走访 20+ 家门店、覆盖 30+ 位一线用户</strong>），在边接待顾客边操作的碎片化场景里识别各角色信息密度与操作路径冲突，持续优化出单与查库存等高频路径。</p>
+      </div>
+      <div class="card">
+        <h3>与 AI 工作的双向反哺</h3>
+        <p style="font-size:14px;">正是因为长期泡在真实一线多角色业务里，我在 OPPO 做 UX Skill 时才敏锐发现“只给 AI 写‘导购’两个字根本还原不了真实工作”，进而推动沉淀项目特有用户画像与保留约束。</p>
+      </div>
+    </div>
+
+    <div class="slot">
+      <div class="slot-head"><span>宽幅素材位 SLOT-07｜欧叶云多角色工作台与高频业务流程界面</span><span>后续放入脱敏项目真图</span></div>
+      <p>此处宽幅展示多角色工作台信息架构对比、出单/查库存核心界面及脱敏调研洞察摘要。</p>
+    </div>
+  </section>
+
+  <!-- 04: B2B MASTERY -->
+  <section class="case-section" id="b2b">
+    <div class="tags">
+      <span class="tag">CASE 04 · 2020 – 2025</span>
+      <span class="tag">复杂 B 端交互底盘精选</span>
+    </div>
+    <h2>优代理 2.0 · 高考服务 SaaS · 金融智能运维（AIOps）</h2>
+    <p>这三段经历奠定了我在复杂对象关系建模、跨省规则模块化与高密度监控诊断上的核心交互基本功。</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="tags"><span class="tag blue">上海亿阁 · 多角色重构</span></div>
+        <h3>优代理 2.0</h3>
+        <p style="font-size:13.8px;">主导代理商、顾问与管理员三方业务对象关系及交互重构，消除跨页面重复流转，将一条高频核心任务操作路径从 <strong>6 步压缩至 2 步</strong>。</p>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:10px;">[素材位 SLOT-08：6 步→2 步链路对比]</p>
+      </div>
+      <div class="card">
+        <div class="tags"><span class="tag blue">上海亿阁 · 0→1 平台</span></div>
+        <h3>高考服务 SaaS</h3>
+        <p style="font-size:13.8px;">独立承担需求分析、交互原型、视觉规范至研发验收；围绕志愿填报梳理完整用户旅程与模块化可配置流程，支撑全国 <strong>30+ 省份</strong>院校数据接入。</p>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:10px;">[素材位 SLOT-09：模块化志愿填报界面]</p>
+      </div>
+      <div class="card">
+        <div class="tags"><span class="tag">上海擎创 · 2020–2022</span></div>
+        <h3>金融级智能运维 AIOps</h3>
+        <p style="font-size:13.8px;">服务银行等企业客户，参与全局状态面板、告警分级、状态追踪、异常诊断及可用性测试——这段经历与后来 TL 桌面优先级判断及 Bridge 门禁一脉相承。</p>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:10px;">[素材位 SLOT-10：监控与告警诊断脱敏图]</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-nav">
+    <div>
+      <strong>想重点看核心 AI 工作流实战？</strong>
+      <div style="font-size:13px;color:rgba(255,255,255,0.72);">回到 OPPO 企业级 AI-Native 设计交付体系五幕深度拆解</div>
+    </div>
+    <a href="oppo-ai-workflow.html">阅读 OPPO 旗舰五幕 →</a>
+  </div>
+</main>
+
+</body>
+</html>
