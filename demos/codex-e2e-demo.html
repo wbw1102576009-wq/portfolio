@@ -258,8 +258,8 @@
   .visual-zone::-webkit-scrollbar,
   .eng-body::-webkit-scrollbar { width: 5px; height: 5px; }
   .chat-feed::-webkit-scrollbar-thumb,
-  .visual-zone::-webkit-scrollbar-thumb { background: #D2DAE6; border-radius: 99px; }
-  .eng-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+  .visual-zone::-webkit-scrollbar-thumb,
+  .eng-body::-webkit-scrollbar-thumb { background: #CFD8E5; border-radius: 99px; }
 
   /* Subtle stage divider inside chat */
   .chat-divider {
@@ -498,18 +498,23 @@
   }
   .ext-link:hover { text-decoration: underline; }
 
-  /* 1-Line Plain-Chinese Highlight Strip (Instant 3-sec Value Clarity) */
+  /* 1-Line Plain-Chinese Highlight Strip (Crisp Single Line) */
   .value-strip {
     flex-shrink: 0;
-    padding: 8px 16px;
+    padding: 7px 16px;
     background: #FAFBFD;
     border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 12px;
+    gap: 10px;
+    font-size: 11.8px;
     color: var(--ink-2);
+    min-width: 0;
+  }
+  .value-strip > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .value-strip strong { color: var(--ink); font-weight: 800; margin-right: 4px; }
   .vs-badge {
@@ -520,10 +525,10 @@
     white-space: nowrap; flex-shrink: 0;
   }
 
-  /* UPPER 70% VISUAL RESULT ZONE */
+  /* UPPER VISUAL RESULT ZONE (Gets 95% full height when drawer collapsed!) */
   .visual-zone {
     flex: 1;
-    min-height: 0;
+    min-height: 120px;
     overflow-y: auto;
     padding: 14px 16px 18px;
     display: flex;
@@ -531,81 +536,199 @@
     gap: 12px;
   }
 
-  /* LOWER 30% LIVE REAL ENGINEERING CONSOLE (Expandable!) */
+  /* LOWER LIGHT-IDE RESIZABLE COLLAPSIBLE DRAWER (Figma Dev Mode / GitHub Light) */
   .eng-console {
-    height: 204px;
+    position: relative;
+    height: 42px;
     flex-shrink: 0;
-    background: var(--term-bg);
-    border-top: 1px solid #1E293B;
+    background: #FFFFFF;
+    border-top: 1px solid #DCE3EE;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.04);
     display: flex;
     flex-direction: column;
-    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
   }
-  .eng-console.expanded { height: 56%; }
+  .eng-console.dragging { transition: none; }
+  .eng-console.flash {
+    border-top-color: var(--cobalt);
+    background: #F4F7FF;
+  }
+  .eng-resizer {
+    position: absolute;
+    top: -5px; left: 0; right: 0;
+    height: 11px;
+    cursor: ns-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 8;
+  }
+  .eng-resizer i {
+    width: 36px; height: 3.5px;
+    border-radius: 99px;
+    background: #CBD5E1;
+    transition: background 0.14s ease, width 0.14s ease;
+  }
+  .eng-resizer:hover i,
+  .eng-console.dragging .eng-resizer i {
+    background: var(--cobalt);
+    width: 52px;
+  }
+  .eng-console:not(.open) .eng-resizer i { opacity: 0.45; }
+  .eng-console:not(.open) .eng-resizer:hover i { opacity: 1; }
+
   .eng-head {
-    height: 34px;
+    height: 41px;
     flex-shrink: 0;
-    padding: 0 12px;
-    background: var(--term-head);
-    border-bottom: 1px solid var(--term-line);
+    padding: 0 14px;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
+    user-select: none;
   }
-  .eng-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .eng-console:not(.open) .eng-head { cursor: pointer; }
+  .eng-console:not(.open) .eng-head:hover { background: #F8FAFD; }
+  .eng-console.open .eng-head {
+    border-bottom: 1px solid var(--line);
+    background: #FFFFFF;
+  }
+
+  /* Collapsed Live Ticker */
+  .eng-ticker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    font-family: var(--mono);
+    font-size: 11.2px;
+    color: var(--ink-2);
+  }
+  .eng-console.open .eng-ticker { display: none; }
+  .eng-code-ic {
+    font-weight: 800;
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--subtle);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .eng-pulse-dot {
+    width: 6.5px; height: 6.5px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(14, 124, 102, 0.14);
+  }
+  .eng-ticker-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .eng-ticker-txt b { color: var(--ink); font-weight: 700; }
+
+  /* Expanded File Tabs */
+  .eng-tabs {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .eng-console.open .eng-tabs { display: flex; }
   .eng-tabs::-webkit-scrollbar { display: none; }
   .eng-tab {
-    border: none; background: transparent;
-    padding: 4px 9px; border-radius: 5px;
-    font-family: var(--mono); font-size: 10.8px; font-weight: 600;
-    color: #94A3B8; cursor: pointer; white-space: nowrap;
-  }
-  .eng-tab:hover { color: #E2E8F0; }
-  .eng-tab.on { background: rgba(255, 255, 255, 0.09); color: #F8FAFC; }
-  .eng-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .eng-live {
-    font-family: var(--mono); font-size: 9.8px; color: #6EE7B7;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .eng-live i { width: 6px; height: 6px; border-radius: 50%; background: #34D399; }
-  .eng-exp-btn {
-    border: 1px solid rgba(148,163,184,0.28);
-    background: transparent; color: #CBD5E1;
-    padding: 2px 7px; border-radius: 4px;
-    font-family: var(--mono); font-size: 10px;
-    cursor: pointer;
-  }
-  .eng-exp-btn:hover { border-color: #94A3B8; color: #fff; }
-  .eng-cap {
-    padding: 5px 13px;
-    background: rgba(30, 41, 59, 0.55);
-    border-bottom: 1px solid var(--term-line);
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: var(--mono);
     font-size: 11px;
-    color: #94A3B8;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
+    font-weight: 700;
+    color: var(--ink-3);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
   }
-  .eng-cap b { color: #E2E8F0; font-weight: 700; }
+  .eng-tab:hover { color: var(--ink); background: var(--subtle); }
+  .eng-tab.on {
+    background: var(--cobalt-soft);
+    border-color: var(--cobalt-border);
+    color: var(--cobalt-deep);
+  }
+
+  .eng-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .eng-drag-hint {
+    display: none;
+    font-size: 10.6px;
+    color: var(--ink-4);
+    white-space: nowrap;
+  }
+  .eng-console.open .eng-drag-hint { display: inline; }
+  .eng-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--ink-2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .eng-toggle-btn:hover {
+    border-color: var(--cobalt);
+    color: var(--cobalt-deep);
+    background: var(--cobalt-soft);
+  }
+
+  .eng-cap {
+    display: none;
+    padding: 6px 14px;
+    background: #FAFBFD;
+    border-bottom: 1px solid var(--line);
+    font-size: 11.2px;
+    color: var(--ink-3);
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .eng-console.open .eng-cap { display: flex; }
+  .eng-cap b { color: var(--ink); font-weight: 700; }
+
   .eng-body {
+    display: none;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 10px 14px;
+    padding: 11px 16px 14px;
+    background: #F7F9FC;
     font-family: var(--mono);
-    font-size: 11.2px;
-    line-height: 1.56;
-    color: #D6E2F5;
+    font-size: 11.3px;
+    line-height: 1.62;
+    color: #1E293B;
   }
+  .eng-console.open .eng-body { display: block; }
   .eng-pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
-  .c-dim { color: #64748B; }
-  .c-key { color: #7DD3FC; }
-  .c-str { color: #86EFAC; }
-  .c-num { color: #FDE68A; }
-  .c-del { display: block; background: rgba(239, 68, 68, 0.16); color: #FCA5A5; padding: 1px 6px; border-radius: 3px; }
-  .c-add { display: block; background: rgba(16, 185, 129, 0.16); color: #6EE7B7; padding: 1px 6px; border-radius: 3px; }
-  .c-hi { display: block; background: rgba(59, 130, 246, 0.18); color: #F8FAFC; padding: 1px 6px; border-radius: 3px; }
+  /* GitHub Light / Figma Dev Mode Syntax Palette */
+  .c-dim { color: #6E7781; }
+  .c-key { color: #0550AE; font-weight: 600; }
+  .c-str { color: #0A6640; }
+  .c-num { color: #9A5B13; font-weight: 600; }
+  .c-del { display: block; background: #FFEBE9; color: #A40E26; border-left: 2.5px solid #CF222E; padding: 1px 8px; border-radius: 0 3px 3px 0; }
+  .c-add { display: block; background: #E6FFEC; color: #116329; border-left: 2.5px solid #1A7F37; padding: 1px 8px; border-radius: 0 3px 3px 0; }
+  .c-hi  { display: block; background: #EEF4FF; color: #0F2360; border-left: 2.5px solid #1B4DFF; padding: 1px 8px; border-radius: 0 3px 3px 0; }
 
   /* ==================== CLEAN ARCHITECTURAL CARDS INSIDE VISUAL ZONE ==================== */
   .card {
@@ -988,13 +1111,19 @@
       <!-- Upper 70%: Spacious Visual / Interactive Canvas -->
       <div class="visual-zone" id="visualZone"></div>
 
-      <!-- Lower 30%: Authentic Live Engineering & Code Console -->
+      <!-- Lower Collapsible & Vertically Resizable Light-IDE Engineering Drawer -->
       <div class="eng-console" id="engConsole">
-        <div class="eng-head">
+        <div class="eng-resizer" id="engResizer" title="按住上下拖拽自由调节源码区高度"><i></i></div>
+        <div class="eng-head" id="engHead">
+          <div class="eng-ticker" id="engTicker">
+            <span class="eng-code-ic">&lt;/&gt;</span>
+            <span class="eng-pulse-dot" aria-hidden="true"></span>
+            <span class="eng-ticker-txt" id="engTickerTxt">后台工程实况 · events.jsonl</span>
+          </div>
           <div class="eng-tabs" id="engTabs"></div>
           <div class="eng-right">
-            <span class="eng-live"><i></i>LIVE TRACE</span>
-            <button type="button" class="eng-exp-btn" id="engExpandBtn">⤢ 放大源码</button>
+            <span class="eng-drag-hint">↕ 拖拽顶边可调高度</span>
+            <button type="button" class="eng-toggle-btn" id="engToggleBtn">⌃ 展开源码</button>
           </div>
         </div>
         <div class="eng-cap" id="engCap"></div>
@@ -1020,7 +1149,7 @@
 
 const STAGE_META = {
   deepdesign: {
-    highlight: '<strong>核心亮点 · 反套路深度共创：</strong>拒绝 AI 代写答案，用有效字数闸门 + 第一人称角色代入挖出真痛点，并用私有追加账本（events.jsonl）锁死下游硬约束。',
+    highlight: '<strong>反套路深度共创：</strong>拒绝 AI 代写答案，用字数闸门 + 角色代入挖出真痛点，并用私有账本锁死下游硬约束。',
     badge: 'STAGE 1 · 显式 @DeepDesign',
     subTabs: [
       { id: 'evo', label: '思维推翻与约束锁' },
@@ -1033,7 +1162,7 @@ const STAGE_META = {
     ]
   },
   ux: {
-    highlight: '<strong>核心亮点 · 默认后台托管 + 80 分基线：</strong>自然语言自动拉起 ux-skill，只问 2 个零术语业务确认，按 ISO 9241 原则清单锁死控件结构，产出双方案真原型。',
+    highlight: '<strong>后台默认托管 + 80 分基线：</strong>自然语言自动拉起 ux-skill，只问 2 个业务确认，用 ISO 9241 锁死控件并出双方案原型。',
     badge: 'STAGE 2 · 后台默认 ux-skill',
     subTabs: [
       { id: 'checklist', label: 'ISO 9241 约束核查' },
@@ -1045,7 +1174,7 @@ const STAGE_META = {
     ]
   },
   ui: {
-    highlight: '<strong>核心亮点 · 风格自治 × 双视口门禁：</strong>首次读仓固化 AntD v5 Design Token，100% 继承上游 6 分类平铺 Tab；Playwright 门禁拦截 0px 塌陷并打 Git Diff 自愈。',
+    highlight: '<strong>风格自治 × 双视口门禁：</strong>首次读仓固化 AntD v5 Token 且 100% 继承平铺 Tab，Playwright 拦截 0px 塌陷并打补丁自愈。',
     badge: 'STAGE 3 · 后台默认 ui-skill + 门禁',
     subTabs: [
       { id: 'render', label: '工程实渲工作台（双仓换肤）' },
@@ -1058,7 +1187,7 @@ const STAGE_META = {
     ]
   },
   cca: {
-    highlight: '<strong>核心亮点 · 破解个人 AI 暴强后的团队失忆：</strong>Git 存版本正文 + SQLite 管审核态与 5 节点交接回执，支持多角色查进度派单与每日 17:30 群聊会议去噪。',
+    highlight: '<strong>终结团队上下文断层：</strong>Git 存版本正文 + SQLite 管审核与 5 节点回执，支持多角色拉进度派单与 17:30 群聊日报。',
     badge: 'STAGE 4 · 显式 @CCA 中枢',
     subTabs: [
       { id: 'queue', label: '待办审核池' },
@@ -1360,7 +1489,8 @@ let timer = null;
 let activeStage = 'deepdesign';
 let stageSubTab = { deepdesign: 'evo', ux: 'checklist', ui: 'render', cca: 'queue' };
 let stageEngTab = { deepdesign: 'events', ux: 'contract', ui: 'tokens', cca: 'runtime' };
-let engExpanded = false;
+let engOpen = false;
+let engHeightPx = 276;
 
 // Interactive TL Prototype & UI State (shared across UX & UI to prove 100% parity!)
 let uxScheme = 'A';
@@ -1675,32 +1805,62 @@ function renderRightCanvas() {
         <button type="button" class="seg-tab em ${isEm?'on':''}" id="skinEmerald">零售仓翡翠青</button>
       </div>
     `;
-    document.getElementById('skinCobalt').onclick = () => { uiSquad = 'cobalt'; renderRightCanvas(); };
-    document.getElementById('skinEmerald').onclick = () => { uiSquad = 'emerald'; renderRightCanvas(); };
+    document.getElementById('skinCobalt').onclick = () => { uiSquad = 'cobalt'; flashEngBar(); renderRightCanvas(); };
+    document.getElementById('skinEmerald').onclick = () => { uiSquad = 'emerald'; flashEngBar(); renderRightCanvas(); };
   } else {
     subRight.innerHTML = `<span class="vs-badge">${meta.badge}</span>`;
   }
 
   // 2. 1-Line Value Strip
   document.getElementById('valueStrip').innerHTML = `
-    <div>${meta.highlight}</div>
+    <div title="${meta.highlight.replace(/<[^>]+>/g,'')}">${meta.highlight}</div>
   `;
 
-  // 3. Upper 70% Visual Zone
+  // 3. Upper Visual Zone
   if (activeStage === 'deepdesign') renderVisualDD(curSub);
   else if (activeStage === 'ux') renderVisualUX(curSub);
   else if (activeStage === 'ui') renderVisualUI(curSub);
   else renderVisualCCA(curSub);
 
-  // 4. Lower 30% Live Authentic Engineering Console
+  // 4. Lower Collapsible & Resizable Light-IDE Engineering Drawer
   const engTabsEl = document.getElementById('engTabs');
   engTabsEl.innerHTML = meta.engTabs.map(t =>
     `<button type="button" class="eng-tab ${curEng === t.id ? 'on' : ''}" data-etab="${t.id}">${t.label}</button>`
   ).join('');
   engTabsEl.querySelectorAll('[data-etab]').forEach(b => {
-    b.onclick = () => { stageEngTab[activeStage] = b.dataset.etab; renderRightCanvas(); };
+    b.onclick = (e) => { e.stopPropagation(); stageEngTab[activeStage] = b.dataset.etab; renderRightCanvas(); };
   });
   renderEngConsole(activeStage, curEng);
+  updateEngTicker(activeStage);
+}
+
+function updateEngTicker(stage) {
+  const el = document.getElementById('engTickerTxt');
+  if (!el) return;
+  const r = Math.max(0, maxRound);
+  if (stage === 'deepdesign') {
+    const seq = r === 0 ? 1 : r === 1 ? 4 : r === 2 ? 6 : 8;
+    const words = r === 0 ? 0 : r === 1 ? '1,386' : '2,546';
+    el.innerHTML = `<b>events.jsonl (0o600)</b> · seq=${seq} · 有效字数 ${words}/2,000 · POST /v1/review`;
+  } else if (stage === 'ux') {
+    el.innerHTML = `<b>ux-contract.json</b> · 方案 ${uxScheme} / ${tlCat} · 锁死 categoryControl: "horizontal-tabs"`;
+  } else if (stage === 'ui') {
+    const isEm = uiSquad === 'emerald';
+    el.innerHTML = `<b>design-tokens.json (AntD v5)</b> · ${isEm ? '零售仓 #0E7C66 (8px)' : '研发仓 #1B4DFF (4px)'} · Playwright ${gateFixed ? '74/74 PASS' : '0px 塌陷拦截中'}`;
+  } else {
+    const last = ccaRuntimeLogs[ccaRuntimeLogs.length - 1];
+    el.innerHTML = `<b>Git + SQLite + MCP</b> · [${last.ts}] ${last.msg}`;
+  }
+}
+
+let flashTimer = null;
+function flashEngBar() {
+  if (engOpen) return;
+  const box = document.getElementById('engConsole');
+  if (!box) return;
+  box.classList.add('flash');
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => box.classList.remove('flash'), 700);
 }
 
 /* ---------- VISUAL ZONE: STAGE 1 @DeepDesign ---------- */
@@ -1877,7 +2037,7 @@ function renderVisualUI(sub) {
         </div>
       </div>
     `;
-    document.getElementById('toggleGateBtn').onclick = () => { gateFixed = !gateFixed; renderRightCanvas(); };
+    document.getElementById('toggleGateBtn').onclick = () => { gateFixed = !gateFixed; flashEngBar(); renderRightCanvas(); };
   }
 }
 
@@ -2053,6 +2213,7 @@ function renderVisualCCA(sub) {
           hi: true
         });
         stageEngTab.cca = 'runtime';
+        flashEngBar();
         renderRightCanvas();
       };
     });
@@ -2099,6 +2260,7 @@ function renderVisualCCA(sub) {
       t.pinged = true;
       ccaRuntimeLogs.push({ ts: tsNow(), msg: `im_cli.send_dm(task="${t.id}", to="${t.owner}") -> receipt_ack=true (0 dup)`, hi: true });
       stageEngTab.cca = 'runtime';
+      flashEngBar();
       renderRightCanvas();
     });
   } else if (sub === 'digest') {
@@ -2353,10 +2515,79 @@ document.getElementById('fastBtn').addEventListener('click', (e) => {
 
 document.getElementById('replayBtn').addEventListener('click', resetDemo);
 
-document.getElementById('engExpandBtn').addEventListener('click', (e) => {
-  engExpanded = !engExpanded;
-  document.getElementById('engConsole').classList.toggle('expanded', engExpanded);
-  e.currentTarget.textContent = engExpanded ? '⤡ 收起源码' : '⤢ 放大源码';
+/* Collapsible + Vertically Draggable Light-IDE Engineering Drawer */
+const engConsoleEl = document.getElementById('engConsole');
+const engToggleBtn = document.getElementById('engToggleBtn');
+const engHeadEl = document.getElementById('engHead');
+const engResizerEl = document.getElementById('engResizer');
+const canvasPaneEl = document.querySelector('.canvas-pane');
+
+function applyEngDrawer(open, customPx) {
+  engOpen = open;
+  if (typeof customPx === 'number') engHeightPx = customPx;
+  engConsoleEl.classList.toggle('open', engOpen);
+  if (engOpen) {
+    const maxH = Math.max(220, Math.round(canvasPaneEl.clientHeight * 0.76));
+    const h = Math.max(148, Math.min(maxH, engHeightPx));
+    engHeightPx = h;
+    engConsoleEl.style.height = `${h}px`;
+    engToggleBtn.textContent = '⌄ 收起源码';
+  } else {
+    engConsoleEl.style.height = '42px';
+    engToggleBtn.textContent = '⌃ 展开源码';
+  }
+}
+
+engToggleBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  applyEngDrawer(!engOpen);
+});
+
+engHeadEl.addEventListener('click', () => {
+  if (!engOpen) applyEngDrawer(true);
+});
+
+// Smooth vertical pointer drag resizing (works both from open and collapsed!)
+let isDraggingEng = false;
+let dragStartY = 0;
+let dragStartH = 42;
+
+engResizerEl.addEventListener('pointerdown', (e) => {
+  isDraggingEng = true;
+  dragStartY = e.clientY;
+  dragStartH = engConsoleEl.getBoundingClientRect().height;
+  engConsoleEl.classList.add('dragging');
+  document.body.style.userSelect = 'none';
+  document.body.style.cursor = 'ns-resize';
+  if (engResizerEl.setPointerCapture) engResizerEl.setPointerCapture(e.pointerId);
+});
+
+window.addEventListener('pointermove', (e) => {
+  if (!isDraggingEng) return;
+  const deltaY = dragStartY - e.clientY; // dragging UP increases height
+  const rawH = dragStartH + deltaY;
+  const maxH = Math.max(220, Math.round(canvasPaneEl.clientHeight * 0.78));
+  if (rawH < 88) {
+    engConsoleEl.classList.remove('open');
+    engConsoleEl.style.height = '42px';
+    engToggleBtn.textContent = '⌃ 展开源码';
+    engOpen = false;
+  } else {
+    const clamped = Math.max(132, Math.min(maxH, Math.round(rawH)));
+    engConsoleEl.classList.add('open');
+    engConsoleEl.style.height = `${clamped}px`;
+    engToggleBtn.textContent = '⌄ 收起源码';
+    engOpen = true;
+    engHeightPx = clamped;
+  }
+});
+
+window.addEventListener('pointerup', () => {
+  if (!isDraggingEng) return;
+  isDraggingEng = false;
+  engConsoleEl.classList.remove('dragging');
+  document.body.style.userSelect = '';
+  document.body.style.cursor = '';
 });
 
 document.addEventListener('keydown', (e) => {
