@@ -4321,6 +4321,417 @@
   .act-body .pitfall-grid { margin: 0; }
   .act-body .cca-intro-grid { margin: 0; }
   .act-body .cca-subsec { margin: 0; }
+
+  /* ==================== V4 PRECISION VISUAL UPGRADES (OVERVIEW 03 + HOVER POPOVER + UX V1-V3 + ACT 03 MATRIX + CCA) ==================== */
+
+  /* Overview 03: Stark Ownership vs Outcome Contrast */
+  .role-grid-v2 {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 780px) { .role-grid-v2 { grid-template-columns: 1fr; } }
+  .role-card-own {
+    background: #FFFFFF;
+    border: 1.5px solid #B7CEFF;
+    border-top: 4px solid var(--cobalt);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 28px rgba(27, 77, 255, 0.06);
+  }
+  .role-card-res {
+    background: linear-gradient(155deg, #08122D 0%, #10245C 100%);
+    border: 1px solid rgba(116, 164, 255, 0.34);
+    border-top: 4px solid #34D399;
+    border-radius: 14px;
+    padding: 22px 24px;
+    color: #FFFFFF;
+    box-shadow: 0 14px 36px rgba(8, 18, 45, 0.14);
+    display: flex;
+    flex-direction: column;
+  }
+  .rc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .rc-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--cobalt);
+    color: #FFFFFF;
+  }
+  .rc-badge.res {
+    background: rgba(52, 211, 153, 0.22);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #6EE7B7;
+  }
+  .rc-sub-k {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
+  .role-card-res .rc-sub-k { color: rgba(191, 219, 254, 0.72); }
+  .role-card-own h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; color: var(--ink); }
+  .role-card-res h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; color: #FFFFFF; }
+  .res-kpi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    flex: 1;
+  }
+  .res-kpi-row {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+  }
+  .res-kpi-row.hi {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.34);
+  }
+  .rkr-num {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 800;
+    color: #6EE7B7;
+    margin-bottom: 3px;
+  }
+  .res-kpi-row p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.58;
+    color: rgba(235, 244, 255, 0.88);
+  }
+  .res-kpi-row strong { color: #FFFFFF; }
+
+  /* Act 02 TL Screenshot: Compact Hover Frosted-Glass Popovers Directly on Image (Fits in 1 Screen!) */
+  .annotated-shot.v2 {
+    margin-bottom: 0;
+    overflow: visible;
+    border-radius: 10px;
+  }
+  .annotated-shot.v2 img {
+    border-radius: 10px;
+  }
+  .anno-hotspot {
+    position: absolute;
+    z-index: 8;
+    transform: translate(-50%, -50%);
+  }
+  .anno-hotspot .anno-pin {
+    position: relative;
+    transform: none;
+    left: auto;
+    top: auto;
+  }
+  .anno-hotspot:hover .anno-pin,
+  .anno-hotspot.is-open .anno-pin {
+    transform: scale(1.16);
+    background: #B91C1C;
+  }
+  .anno-glass-pop {
+    position: absolute;
+    width: 280px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(12, 18, 36, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    box-shadow: 0 16px 38px rgba(7, 12, 27, 0.42);
+    color: #F8FAFC;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px) scale(0.97);
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
+    z-index: 20;
+    text-align: left;
+  }
+  .anno-hotspot:hover .anno-glass-pop,
+  .anno-hotspot.is-open .anno-glass-pop {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+  .anno-glass-pop.pos-bl { top: calc(100% + 10px); right: -16px; }
+  .anno-glass-pop.pos-rt { top: 50%; left: calc(100% + 12px); transform: translateY(-50%) translateX(-4px) scale(0.97); }
+  .anno-hotspot:hover .anno-glass-pop.pos-rt,
+  .anno-hotspot.is-open .anno-glass-pop.pos-rt { transform: translateY(-50%) translateX(0) scale(1); }
+  .anno-glass-pop.pos-tr { bottom: calc(100% + 10px); left: -10px; }
+  .agp-k {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 800;
+    color: #FCA5A5;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  .agp-t {
+    font-size: 13.4px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 5px;
+    line-height: 1.35;
+  }
+  .agp-p {
+    font-size: 12px;
+    line-height: 1.56;
+    color: rgba(226, 232, 240, 0.88);
+  }
+  @media (max-width: 680px) {
+    .anno-glass-pop { width: 220px; padding: 10px 11px; }
+  }
+
+  /* Act 02 UX Skill Deep 4-Stage WWQ Grid */
+  .wwq-deep-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 18px;
+  }
+  @media (max-width: 780px) { .wwq-deep-grid { grid-template-columns: 1fr; } }
+  .wwq-deep-card {
+    padding: 15px 16px;
+    border-radius: 11px;
+    background: #F8FAFE;
+    border: 1px solid #DDE5F3;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .wdc-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wdc-char {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--cobalt);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .wdc-head b { font-size: 14.2px; color: var(--ink); line-height: 1.3; }
+  .wdc-head small { display: block; font-family: var(--mono); font-size: 9.8px; color: var(--cobalt); font-weight: 700; }
+  .wwq-deep-card p {
+    margin: 0;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+  .wwq-deep-card strong { color: var(--ink); }
+
+  /* Act 02 UX Skill Progressive V1 -> V2 -> V3 Iteration Flow with Connecting Arrows */
+  .ux-evo-flow {
+    display: grid;
+    grid-template-columns: 1fr 26px 1fr 26px 1fr;
+    gap: 6px;
+    align-items: stretch;
+  }
+  @media (max-width: 880px) {
+    .ux-evo-flow { grid-template-columns: 1fr; gap: 10px; }
+    .uef-arrow { transform: rotate(90deg); height: 22px; }
+  }
+  .uef-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cobalt);
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .uef-card {
+    background: #FAFBFD;
+    border: 1px solid #DCE3F0;
+    border-radius: 11px;
+    padding: 15px 15px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .uef-card.final {
+    background: linear-gradient(180deg, #F1F6FF 0%, #FFFFFF 100%);
+    border: 1.5px solid var(--cobalt);
+    box-shadow: 0 8px 22px rgba(27, 77, 255, 0.08);
+  }
+  .uef-ver {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ink-3);
+  }
+  .uef-card.final .uef-ver { color: var(--cobalt); }
+  .uef-card h4 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .uef-row {
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 12.4px;
+    line-height: 1.56;
+    color: var(--ink-2);
+  }
+  .uef-row.do { background: #F1F5FD; border-left: 2.5px solid var(--cobalt); }
+  .uef-row.wall { background: #FFF5F5; border-left: 2.5px solid #DC2626; margin-top: auto; }
+  .uef-row.win { background: #ECFDF5; border-left: 2.5px solid #059669; margin-top: auto; }
+  .uef-row b { margin-right: 4px; }
+  .uef-row.do b { color: var(--cobalt-deep); }
+  .uef-row.wall b { color: var(--red); }
+  .uef-row.win b { color: #047857; }
+
+  /* Act 03: 3-Column Red-Line -> Solution + Added Capabilities Matrix */
+  .scale-matrix-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 820px) { .scale-matrix-3 { grid-template-columns: 1fr; } }
+  .sm3-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .sm3-red {
+    flex: 1;
+    padding: 14px 15px;
+    border-radius: 10px;
+    background: #FFF8F8;
+    border: 1px solid rgba(200, 35, 51, 0.26);
+    border-top: 3px solid var(--red);
+  }
+  .sm3-red small { display: block; font-family: var(--mono); font-size: 9.8px; font-weight: 800; color: var(--red); margin-bottom: 4px; }
+  .sm3-red b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+  .sm3-red span { display: block; font-size: 12.4px; color: var(--ink-2); line-height: 1.55; }
+  .sm3-sol {
+    padding: 14px 15px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #1E52FF 0%, #143DD1 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(27, 77, 255, 0.14);
+  }
+  .sm3-sol small { display: block; font-family: var(--mono); font-size: 9.8px; font-weight: 800; color: rgba(214, 232, 255, 0.9); margin-bottom: 4px; }
+  .sm3-sol b { display: block; font-size: 13.8px; color: #FFFFFF; margin-bottom: 4px; }
+  .sm3-sol span { display: block; font-size: 12.2px; color: rgba(235, 244, 255, 0.88); line-height: 1.52; }
+
+  /* Act 04 CCA Deep Pain Cards, Entry Bar, 5-Capability Grid & Progress Mock */
+  .cca-pains-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 1020px) { .cca-pains-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 580px) { .cca-pains-5 { grid-template-columns: 1fr; } }
+  .cp5-card {
+    padding: 13px 13px 12px;
+    border-radius: 10px;
+    background: #FFF9F9;
+    border: 1px solid rgba(200, 35, 51, 0.24);
+    border-top: 3px solid var(--red);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cp5-card small { font-family: var(--mono); font-size: 9.6px; font-weight: 800; color: var(--red); }
+  .cp5-card b { font-size: 13.2px; color: var(--ink); line-height: 1.35; }
+  .cp5-card span { font-size: 12px; color: var(--ink-2); line-height: 1.52; }
+
+  .cca-entries-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  @media (max-width: 960px) { .cca-entries-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ceb-item {
+    padding: 10px 11px;
+    border-radius: 8px;
+    background: #F4F7FE;
+    border: 1px solid #D6E2FA;
+    font-size: 11.8px;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+  .ceb-item b { display: block; font-size: 12.4px; color: var(--cobalt-deep); margin-bottom: 2px; }
+
+  .cca-caps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 820px) { .cca-caps-grid { grid-template-columns: 1fr; } }
+  .ccap-card {
+    padding: 16px 18px;
+    border-radius: 11px;
+    background: #FAFBFD;
+    border: 1px solid #DDE4F2;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ccap-card.span2 {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #F3F7FF 0%, #FFFFFF 100%);
+    border-color: #BDD2FF;
+  }
+  .ccap-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ccap-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+  }
+  .ccap-top small { font-family: var(--mono); font-size: 9.8px; color: var(--ink-3); font-weight: 700; }
+  .ccap-card h4 { margin: 0; font-size: 14.8px; font-weight: 800; color: var(--ink); }
+  .ccap-card p { margin: 0; font-size: 12.8px; line-height: 1.62; color: var(--ink-2); }
+  .ccap-card strong { color: var(--ink); }
+  .cca-progress-sample {
+    margin-top: 4px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #0B1533;
+    color: #DCE8FF;
+    font-family: var(--mono);
+    font-size: 11.4px;
+    line-height: 1.68;
+  }
+  .cca-progress-sample b { color: #7DD3FC; }
+  .cca-progress-sample em { font-style: normal; color: #6EE7B7; }
+  .cca-honest-bar {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: #065F46;
+  }
+  .cca-honest-bar strong { color: #064E3B; }
 </style>
 </head>
 <body>
@@ -4717,14 +5128,13 @@
               <span class="fz-title now">6 阶段 AI-Native 端到端协同工作流</span>
             </div>
             <div class="flow-mode-switch" role="tablist" aria-label="按需求复杂度切换工作流路径">
-              <button type="button" class="fm-btn active" data-flow-mode="all">全部视图</button>
+              <button type="button" class="fm-btn active" data-flow-mode="complex">复杂需求全链</button>
               <button type="button" class="fm-btn" data-flow-mode="simple">简单需求直通</button>
-              <button type="button" class="fm-btn" data-flow-mode="complex">复杂需求全链</button>
             </div>
           </div>
 
           <div class="now-sub-bar">
-            <span class="now-route-note" id="flowRouteNote"><strong>全量覆盖：</strong>设计从被动中游执行前移为主导 ②③④⑥ 四个核心枢纽，点右上角切换查看「简单需求」与「复杂需求」的动态流转路径。</span>
+            <span class="now-route-note" id="flowRouteNote"><strong>复杂需求全链（① → ② → ③ → ④ → ⑤ → ⑥）：</strong>核心多角色业务经 ② 阶段借 UX / DeepDesign 深度追问、锁死约束与多方案拍板，再向下无缝流转。</span>
             <div class="flow-legend">
               <span class="lg-item"><i class="lg-dot" style="background:var(--cobalt);"></i>设计主导枢纽</span>
               <span class="lg-item"><i class="lg-dot" style="background:var(--teal);"></i>AI 主导</span>
@@ -4841,26 +5251,41 @@
       <span class="chap-tag">OVERVIEW 03 · 角色边界与核心成果</span>
       <h2 style="margin-bottom:20px;">我具体主导了什么？拿到了什么结果？</h2>
 
-      <div class="role-grid">
-        <div class="panel primary">
-          <div class="panel-kicker">DIRECT OWNERSHIP · 0→1 直接主导</div>
+      <div class="role-grid-v2">
+        <div class="role-card-own">
+          <div class="rc-head">
+            <span class="rc-badge">0→1 我直接主导建设</span>
+            <span class="rc-sub-k">DIRECT OWNERSHIP</span>
+          </div>
           <h3>设计侧 AI-Native 核心能力与工程接入</h3>
           <ul class="clean-list">
-            <li><strong>UI Skill 三代演进：</strong>实现 Design Token 首次读仓固化，<strong>4–5 分钟出码、3 轮内确认交付研发</strong>。</li>
-            <li><strong>UX Skill 体验赋能：</strong>沉淀「望·闻·问·切」知识树、改动范围锁与《设计依据》，拉齐无设计产品 80 分基线。</li>
-            <li><strong>代码仓接入与门禁：</strong>打通源码交接契约与自动化布局门禁，让生成代码可直接合入业务仓。</li>
-            <li><strong>知识库共治与培训：</strong>带领 3 位同事维护知识库并开展部门培训（带动衍生出 UR 用户研究 Skill）。</li>
+            <li><strong>UI Skill 三代演进：</strong>实现 Design Token 首次读仓固化，稳定达到 <strong>4–5 分钟出码、3 轮内确认交付研发</strong>。</li>
+            <li><strong>UX Skill 体验赋能：</strong>沉淀部门画像库、「望·闻·问·切」知识树、改动范围锁与《设计依据》，拉齐全量 80 分基线。</li>
+            <li><strong>代码仓接入与门禁：</strong>打通源码交接契约与 Playwright 双视口自动化布局门禁，让生成代码可直接合入业务仓。</li>
+            <li><strong>知识库共治与培训：</strong>带领 3 位同事分工维护业务知识库并开展部门培训（带动衍生出 UR 用户研究 Skill）。</li>
           </ul>
         </div>
 
-        <div class="panel">
-          <div class="panel-kicker">ORG IMPACT · 组织级落地规模</div>
-          <h3>从设计单点外溢至全公司协同试点</h3>
-          <ul class="clean-list">
-            <li><strong>首月试点大盘：</strong>覆盖 <strong>8 部门、30+ 战队</strong>、200+ 需求（3,000+ AI 任务），后台统计<strong>平均提效 72%</strong>。</li>
-            <li><strong>生产代码合入：</strong>多条真实业务需求跑通全链，生成源码已通过研发评审正式合仓。</li>
-            <li><strong>主导 CCA 协作中枢：</strong>搭建四态生命周期、审核卡与多角色视图，并与终端 OS 设计团队深化产设研试点。</li>
-          </ul>
+        <div class="role-card-res">
+          <div class="rc-head">
+            <span class="rc-badge res">★ 最终拿到的业务结果</span>
+            <span class="rc-sub-k">VERIFIED OUTCOMES</span>
+          </div>
+          <h3>从单点提效外溢至多部门协同试点</h3>
+          <div class="res-kpi-list">
+            <div class="res-kpi-row hi">
+              <div class="rkr-num">8 部门 · 30+ 战队 · 平均提效 72%</div>
+              <p>首月试点大盘覆盖 <strong>200+ 完整需求拆解（3,000+ AI 任务）</strong>，后台实测平均交付效率提升 72%。</p>
+            </div>
+            <div class="res-kpi-row">
+              <div class="rkr-num">生产代码正式合仓上线</div>
+              <p>多条真实业务需求跑通「交互原型 → 规范出码 → 布局门禁」全链，生成前端源码已通过研发评审正式合仓。</p>
+            </div>
+            <div class="res-kpi-row">
+              <div class="rkr-num">主导 CCA 协作中枢 × ColorOS 团队共创</div>
+              <p>已在 7 人先锋小组跑通可信上下文闭环，并正与 <strong>OPPO ColorOS 设计团队</strong>深化真实产设研交接试点。</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -5038,33 +5463,41 @@
             <div class="diag-box" id="tlDiagBox">
               <div class="diag-head">
                 <h4>真实翻车复盘：TL 桌面初版截图三大体验硬伤</h4>
-                <span>悬停或点击图中 ①②③ 红点，定位对应问题</span>
+                <span>悬停或点击图中 ①②③ 红点，浮现对应体验硬伤详情</span>
               </div>
 
-              <div class="annotated-shot" data-zoom-src="assets/tl-before-real.jpg" data-zoom-cap="TL 桌面初版真实生成页面（无标注原图）· 视觉完整度达标，但存在指标顺位倒挂、导航按单据切碎、宣传词污染工具栏三大体验问题">
+              <div class="annotated-shot v2" data-zoom-src="assets/tl-before-real.jpg" data-zoom-cap="TL 桌面初版真实生成页面（无标注原图）· 视觉完整度达标，但存在指标顺位倒挂、导航按单据切碎、宣传词污染工具栏三大体验问题">
                 <img src="assets/tl-before-real.jpg" alt="TL 桌面初版真实页面截图及问题标注" loading="lazy">
-                <div class="anno-box is-hot" data-diag-box="1" style="left:55.0%;top:9.2%;width:33.5%;height:19.8%;">
-                  <span class="anno-label pos-top">① 顺位倒挂：39 待处理 / 16 逾期被压后排</span>
+
+                <div class="anno-box" data-diag-box="1" style="left:55.0%;top:9.2%;width:33.5%;height:19.8%;"></div>
+                <div class="anno-hotspot" data-diag-hot="1" style="left:71.8%;top:19.0%;">
+                  <button type="button" class="anno-pin" aria-label="查看体验硬伤 1：风险顺位倒挂">1</button>
+                  <div class="anno-glass-pop pos-bl">
+                    <div class="agp-k">体验硬伤 ① · 信息优先级错位</div>
+                    <div class="agp-t">风险顺位倒挂</div>
+                    <div class="agp-p">低紧急的「今日新增」占了前排，最紧迫的「全部待处理 39 / 已逾期 16」反被挤到右上角边缘，违背 TL 晨间先扫风险的习惯。</div>
+                  </div>
                 </div>
-                <button type="button" class="anno-pin is-hot" data-diag-pin="1" style="left:71.8%;top:19.0%;" aria-label="查看体验硬伤 1：风险顺位倒挂">1</button>
 
-                <div class="anno-box" data-diag-box="2" style="left:3.6%;top:15.0%;width:15.6%;height:32.0%;">
-                  <span class="anno-label pos-in-tr">② 左侧按单据机械切碎</span>
+                <div class="anno-box" data-diag-box="2" style="left:3.6%;top:15.0%;width:15.6%;height:32.0%;"></div>
+                <div class="anno-hotspot" data-diag-hot="2" style="left:11.4%;top:31.0%;">
+                  <button type="button" class="anno-pin" aria-label="查看体验硬伤 2：导航机械切碎">2</button>
+                  <div class="anno-glass-pop pos-rt">
+                    <div class="agp-k">体验硬伤 ② · 信息架构割裂</div>
+                    <div class="agp-t">左侧按单据机械切碎</div>
+                    <div class="agp-p">按整机缺陷 / 核查项 / 需求 / 任务平铺拆菜单，把同一成员的待办切得支离破碎，割裂 TL「先扫全局风险 → 再按人钻取」心智。</div>
+                  </div>
                 </div>
-                <button type="button" class="anno-pin" data-diag-pin="2" style="left:11.4%;top:31.0%;" aria-label="查看体验硬伤 2：导航机械切碎">2</button>
 
-                <div class="anno-box" data-diag-box="3" style="left:21.4%;top:46.0%;width:5.2%;height:5.6%;">
-                  <span class="anno-label pos-bottom">③ “亮点功能”误入高频操作栏</span>
+                <div class="anno-box" data-diag-box="3" style="left:21.4%;top:46.0%;width:5.2%;height:5.6%;"></div>
+                <div class="anno-hotspot" data-diag-hot="3" style="left:24.0%;top:48.8%;">
+                  <button type="button" class="anno-pin" aria-label="查看体验硬伤 3：宣传词污染工具栏">3</button>
+                  <div class="anno-glass-pop pos-tr">
+                    <div class="agp-k">体验硬伤 ③ · 脱离真实业务语境</div>
+                    <div class="agp-t">宣传词污染高频工具栏</div>
+                    <div class="agp-p">把需求文档里的「亮点功能」文案直接照搬进高频批量操作栏，一眼露馅不懂真实研发协作场景。</div>
+                  </div>
                 </div>
-                <button type="button" class="anno-pin" data-diag-pin="3" style="left:24.0%;top:48.8%;" aria-label="查看体验硬伤 3：宣传词污染工具栏">3</button>
-
-                <span class="ef-zoom-pill">点击空白处查看无标注原图 ⤢</span>
-              </div>
-
-              <div class="diag-points">
-                <div class="dp-item diag-active" data-diag-card="1"><b><i class="dp-num">1</i>风险顺位倒挂</b>低紧急的「今日新增」占前排，最紧迫的「待处理 39 / 逾期 16」被挤到边缘。</div>
-                <div class="dp-item" data-diag-card="2"><b><i class="dp-num">2</i>导航机械切碎</b>左侧按单据类型平铺切分，割裂 TL「先扫全局风险 → 再按人钻取」心智。</div>
-                <div class="dp-item" data-diag-card="3"><b><i class="dp-num">3</i>宣传词污染工具栏</b>把需求里的「亮点功能」照搬进高频批量操作栏，一眼露馅不懂业务。</div>
               </div>
             </div>
           </div>
@@ -5099,40 +5532,58 @@
             </div>
           </div>
 
-          <!-- Step 04: How We Built UX Skill (WWQ + Tree + 3 Pitfalls) -->
+          <!-- Step 04: Deep Mechanism of UX Skill -->
           <div class="spine-step">
             <span class="spine-num">04</span>
             <div class="spine-head">
-              <h3>落地方法：沉淀「望 · 闻 · 问 · 切」知识树与三次关键纠偏</h3>
-              <small>FRAMEWORK &amp; 3 KEY OPTIMIZATIONS</small>
+              <h3>落地机制：读仓 + 部门画像匹配 + 竞品原则检索 + 多方案对比</h3>
+              <small>DEEP UX SKILL ARCHITECTURE</small>
+            </div>
+            <p class="spine-lead">
+              UX Skill 不是简单的 Prompt 提问模板，而是围绕<strong>「读代码仓现状 → 匹配已有部门调研库 / 多轮补齐未知场景 → 检索内外部案例与交互原则 → 输出多方案 Demo 与设计依据」</strong>搭建的完整推理链路：
+            </p>
+
+            <div class="wwq-deep-grid">
+              <div class="wwq-deep-card">
+                <div class="wdc-head">
+                  <span class="wdc-char">望</span>
+                  <div><small>STEP 01 · REPO &amp; CONTEXT MATCH</small><b>先读代码仓 + 自动匹配分部门调研与画像库</b></div>
+                </div>
+                <p>先扫描业务代码仓摸清既有结构，再自动匹配按部门沉淀的<strong>全量历史调研资料与 8 类角色画像库</strong>——读到不同部门需求立刻挂载对应真实用户场景，绝不“产品说什么就画什么”。</p>
+              </div>
+
+              <div class="wwq-deep-card">
+                <div class="wdc-head">
+                  <span class="wdc-char">闻</span>
+                  <div><small>STEP 02 · GAP PROBE &amp; MULTI-TURN QA</small><b>知识库外新项目：触发多轮轻量场景对话</b></div>
+                </div>
+                <p>若命中知识库尚未覆盖的新项目，不靠 AI 凭空臆造——基于 <code>question.md</code> 与产品展开<strong>多轮零术语对话</strong>，逐层问清目标用户、高频使用场景、任务主链路与业务真实卡点。</p>
+              </div>
+
+              <div class="wwq-deep-card">
+                <div class="wdc-head">
+                  <span class="wdc-char">问</span>
+                  <div><small>STEP 03 · SCOPE LOCK &amp; 3-SOURCE RETRIEVAL</small><b>前置圈定改动边界 + 三维知识联合检索</b></div>
+                </div>
+                <p>动笔前先由用户锁定改动边界（微调 / 模块 / 重构）杜绝掀翻存量导航；随后联合检索<strong>公司内部案例库 + 市场同类优秀竞品 + ISO 9241（7 条交互 + 6 条信息原则）</strong>推导最优交互解。</p>
+              </div>
+
+              <div class="wwq-deep-card">
+                <div class="wdc-head">
+                  <span class="wdc-char">切</span>
+                  <div><small>STEP 04 · MULTI-DEMO &amp; DESIGN RATIONALE</small><b>多套可交互 Demo 对比 + 附《设计依据》</b></div>
+                </div>
+                <p>不只给单一静图，而是同步输出<strong>多套可交互 Demo 对比方案</strong>，并把每处布局与控件取舍背后的<strong>《设计依据与推导原因》</strong>写进方案，帮产品在评审会上有理有据对齐业务多方。</p>
+              </div>
             </div>
 
-            <div class="wwq-grid">
-              <div class="wwq-card">
-                <div class="wwq-char"><em>望</em><span>读仓看现状</span></div>
-                <p>先扫代码仓与既有结构，拒绝凭空画饼。</p>
-              </div>
-              <div class="wwq-card">
-                <div class="wwq-char"><em>闻</em><span>拆角色卡点</span></div>
-                <p>按「用户→场景→主链路」拆解，调内置画像库。</p>
-              </div>
-              <div class="wwq-card">
-                <div class="wwq-char"><em>问</em><span>轻追问锁边界</span></div>
-                <p>零术语问业务决策、前置圈定改动范围。</p>
-              </div>
-              <div class="wwq-card">
-                <div class="wwq-char"><em>切</em><span>双方案+依据</span></div>
-                <p>按 ISO 9241 原则出双原型与《设计依据》。</p>
-              </div>
-            </div>
-
-            <div class="ux-showcase" style="margin-bottom:18px;">
+            <div class="ux-showcase">
               <div class="ux-tree-card">
                 <div class="ux-tree-head">
                   <b>UX Skill 模块结构树</b>
                   <span>CONTEXT · DIAGNOSIS · ISO 9241 原则 · DEMO</span>
                 </div>
-                <div class="ux-tree-media" data-zoom-src="assets/ux-skill-tree.jpg" data-zoom-cap="UX Skill 完整模块结构树：涵盖用户场景（Context / 8 类角色画像库）、问题诊断（Diagnosis）、解决方案知识库（内外部案例 + 7 条交互原则 & 6 条信息原则）、Design Goals 与 Demo 输出">
+                <div class="ux-tree-media" data-zoom-src="assets/ux-skill-tree.jpg" data-zoom-cap="UX Skill 完整模块结构树：涵盖用户场景（Context / 8 类角色画像库）、问题诊断（Diagnosis）、解决方案知识库（内部案例库 + 行业案例库 + 外部研究方法 + 7 条交互原则 & 6 条信息原则）、Design Goals 与 Demo 输出">
                   <img src="assets/ux-skill-tree.jpg" alt="UX Skill 知识模块与结构树总览" loading="lazy">
                   <span class="ef-zoom-pill">点击放大结构树 ⤢</span>
                 </div>
@@ -5159,27 +5610,39 @@
                 </div>
               </div>
             </div>
+          </div>
 
-            <div class="pitfall-grid">
-              <div class="pf-card">
-                <div class="pf-dim">纠偏 01 · 输入降槛</div>
-                <h4>放弃“填长表冲 95 分”，瞄准 80 分基线</h4>
-                <div class="pf-bad"><b>踩坑：</b>要求产品填大量画像与 UX 前置表，门槛太高用不起来。</div>
-                <div class="pf-fix"><b>优化：</b>精简为核心通用追问，重点项目调研沉淀为<strong>内置画像自动按需调用</strong>。</div>
+          <!-- Step 05: Progressive V1 -> V2 -> V3 Evolution (No Pitfall in Final V3!) -->
+          <div class="spine-step">
+            <span class="spine-num">05</span>
+            <div class="spine-head">
+              <h3>版本渐进演进：从 V1 填表弃用 → V2 降槛读仓 → V3 稳定定型</h3>
+              <small>PROGRESSIVE EVOLUTION · V1 → V2 → V3</small>
+            </div>
+            <div class="ux-evo-flow">
+              <div class="uef-card">
+                <div class="uef-ver"><span>V1 · 第 1 版</span><span>重度表单探索</span></div>
+                <h4>前置填长表，试图一步冲 95 分</h4>
+                <div class="uef-row do"><b>初版做法：</b>要求产品填写详尽用户画像、场景矩阵与 UX 前置问卷后再出方案。</div>
+                <div class="uef-row wall"><b>遇到问题：</b>输入门槛太高，产品根本填不动，实际推广几乎用不起来。</div>
               </div>
 
-              <div class="pf-card">
-                <div class="pf-dim">纠偏 02 · 边界控改</div>
-                <h4>先读仓圈定改动范围，杜绝掀翻整页</h4>
-                <div class="pf-bad"><b>踩坑：</b>AI 改小功能顺手重构存量导航，改造成本与迁移成本失控。</div>
-                <div class="pf-fix"><b>优化：</b>前置扫描代码仓，由用户自选改动边界（微调 / 模块 / 重构）。</div>
+              <div class="uef-arrow" aria-hidden="true">→</div>
+
+              <div class="uef-card">
+                <div class="uef-ver"><span>V2 · 第 2 版</span><span>降槛 + 自动读仓</span></div>
+                <h4>内置部门画像 + 读仓直出 Demo</h4>
+                <div class="uef-row do"><b>针对优化：</b>把历史调研沉淀为内置画像自动匹配、精简通用追问，并直接扫描代码仓出交互原型。</div>
+                <div class="uef-row wall"><b>新冒问题：</b>AI 改小功能常顺手掀翻存量导航；且只给单一 Demo 不给理由，评审容易被单一业务方带偏。</div>
               </div>
 
-              <div class="pf-card">
-                <div class="pf-dim">纠偏 03 · 输出补据</div>
-                <h4>原型内嵌「评审引导 + 设计依据」</h4>
-                <div class="pf-bad"><b>踩坑：</b>只给 Demo 不给理由，产品评审容易被单一业务方带偏。</div>
-                <div class="pf-fix"><b>优化：</b>输出双方案比选原型并内嵌《设计依据》，让产品有底气对齐多方。</div>
+              <div class="uef-arrow" aria-hidden="true">→</div>
+
+              <div class="uef-card final">
+                <div class="uef-ver"><span>V3 · 现行定型</span><span>★ 稳定可用</span></div>
+                <h4>改动范围锁 + 多方案对比与《设计依据》</h4>
+                <div class="uef-row do"><b>终态升级：</b>前置锁定改动边界（微调 / 模块 / 重构），联合内外部案例与 ISO 9241 原则输出双方案可交互 Demo 及《设计依据》。</div>
+                <div class="uef-row win"><b>最终效果：</b>零门槛覆盖无设计产品线，把全量基础体验稳拉上 <strong>80 分基线</strong>，产品有理有据高效过评审。</div>
               </div>
             </div>
           </div>
@@ -5202,11 +5665,63 @@
 
       <div class="act-body">
         <div class="story-spine">
-          <!-- Step 01: Layout Gate -->
-          <div class="spine-step">
+          <!-- Step 01: 3 Red Lines -> 3 Solutions & Added Capabilities Matrix FIRST -->
+          <div class="spine-step crisis-step">
             <span class="spine-num">01</span>
             <div class="spine-head">
-              <h3>破解「肉眼走查崩盘」：代码仓接入 + 确定性布局门禁</h3>
+              <h3>总览：3 道规模化红线，一一对应新增了哪些能力？</h3>
+              <small>3 RED LINES ↓ 3 ADDED CAPABILITIES</small>
+            </div>
+            <div class="scale-matrix-3">
+              <div class="sm3-col">
+                <div class="sm3-red">
+                  <small>规模红线 01 · 验收失守</small>
+                  <b>肉眼走查彻底崩盘</b>
+                  <span>AI 高频改码导致间距塌陷、样式回退静默入仓，单靠设计师肉眼走查根本拦不住。</span>
+                </div>
+                <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
+                <div class="sm3-sol">
+                  <small>解法 01 · 新增工程门禁能力</small>
+                  <b>代码仓契约 + Playwright 布局门禁</b>
+                  <span>新增双视口确定性几何断言，机器自动拦下 0px 塌陷与截断，强制守住交付底线。</span>
+                </div>
+              </div>
+
+              <div class="sm3-col">
+                <div class="sm3-red">
+                  <small>规模红线 02 · 规范熵增</small>
+                  <b>“AI 屎山”与跨战队视觉冲突</b>
+                  <span>30+ 战队视觉基因各异，高频 AI 迭代把老仓写脏，动态扫仓会越扫越偏。</span>
+                </div>
+                <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
+                <div class="sm3-sol">
+                  <small>解法 02 · 新增双轨抗熵增能力</small>
+                  <b>首次 Token 冻结 + 8 部门盘点矩阵</b>
+                  <span>新增「存量仓首次冻结 Token / 新项目高标模板兜底」双轨策略，配 1 对 4 战队推广。</span>
+                </div>
+              </div>
+
+              <div class="sm3-col">
+                <div class="sm3-red">
+                  <small>规模红线 03 · 单点瓶颈</small>
+                  <b>维护与推广体量突破个人上限</b>
+                  <span>跨 8 部门几十个战队的知识库维护与答疑远超单人精力上限，随时可能停摆。</span>
+                </div>
+                <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
+                <div class="sm3-sol">
+                  <small>解法 03 · 新增组织共治能力</small>
+                  <b>3 人知识库分工共治 + 部门培训外溢</b>
+                  <span>建立知识分类命名制度由 3 位同事共治，通过实战培训催化团队自发衍生 UR Skill。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 02: Layout Gate Proof -->
+          <div class="spine-step">
+            <span class="spine-num">02</span>
+            <div class="spine-head">
+              <h3>实证 ① · 代码仓接入与双视口布局门禁（故障注入压测）</h3>
               <small>DETERMINISTIC LAYOUT GATE</small>
             </div>
             <p class="spine-lead">
@@ -5236,11 +5751,11 @@
             </div>
           </div>
 
-          <!-- Step 02: Anti-Entropy Scaling -->
+          <!-- Step 03: Anti-Entropy Scaling Proof -->
           <div class="spine-step">
-            <span class="spine-num">02</span>
+            <span class="spine-num">03</span>
             <div class="spine-head">
-              <h3>破解「AI 屎山与视觉冲突」：8 部门双轨规范解耦与 1 对 4 矩阵</h3>
+              <h3>实证 ② · 8 部门双轨规范解耦与 1 对 4 推广矩阵</h3>
               <small>8-DEPT ANTI-ENTROPY MATRIX</small>
             </div>
             <p class="spine-lead">
@@ -5258,11 +5773,11 @@
             </figure>
           </div>
 
-          <!-- Step 03: Team Co-Governance -->
+          <!-- Step 04: Team Co-Governance Proof -->
           <div class="spine-step">
-            <span class="spine-num">03</span>
+            <span class="spine-num">04</span>
             <div class="spine-head">
-              <h3>破解「个人推广天花板」：3 位同事分工共治 + 内部培训外溢</h3>
+              <h3>实证 ③ · 知识库分工共治与内部培训能力外溢</h3>
               <small>TEAM CO-GOVERNANCE &amp; ORG LEVERAGE</small>
             </div>
             <div class="story-flow" style="margin-bottom:0;">
@@ -5286,107 +5801,139 @@
     <section class="act-sheet" id="sec-act4" style="margin-bottom:32px;">
       <div class="act-cap crisis">
         <div class="ac-meta">
-          <span class="ac-kicker">ACT 03 ──▶ ACT 04 · 前沿压轴（CCA 上下文协作中枢）</span>
-          <span class="ac-badge">终结个人 AI 暴强后的团队失联</span>
+          <span class="ac-kicker">ACT 03 ──▶ ACT 04 · 前沿压轴（CCA 团队上下文协同助理）</span>
+          <span class="ac-badge">破解单点 AI 暴涨后的团队全面失联</span>
         </div>
-        <h2>当每个岗位的个人 AI 都提效了几十倍，跨角色协作反而成了最大瓶颈</h2>
+        <h2>当每个岗位的个人 AI 都提效了几十倍，跨角色上下文断层成了最致命的瓶颈</h2>
         <p>
-          产品、设计、研发各自用 AI 产出极快，但决策理由、适用范围和最新进度散落在聊天群与个人对话里——由此启动 <strong>CCA 上下文协作中枢</strong>，让每个人和他的 AI 共享同一份真相。
+          单人出图出码已经快到分钟级，但整个团队反而越来越乱：<strong>上下文输入输出对不上、代码与规范写法各行其是、知识散落过期、交接发完即失联、进度全靠群里人肉追问</strong>——由此启动 <strong>CCA（Collaborative Context Assistant）</strong>。
         </p>
       </div>
 
       <div class="act-body">
         <div class="story-spine">
-          <!-- Step 01: Front-Door 30-Second CCA Overview -->
-          <div class="spine-step">
+          <!-- Step 01: 5 Sharp Real Pain Points -->
+          <div class="spine-step crisis-step">
             <span class="spine-num">01</span>
             <div class="spine-head">
-              <h3>认识 CCA：它是什么、如何打通上下游、现在做到什么程度</h3>
-              <small>CCA IN 30 SECONDS</small>
+              <h3>深度痛点：为什么单点 AI 越快，团队协同越容易在半路断掉？</h3>
+              <small>5 SYSTEMIC COLLABORATION BREAKDOWNS</small>
             </div>
-            <div class="cca-intro-grid">
-              <div class="cig-card prob">
-                <div class="cig-k">它是什么 &amp; 为什么做</div>
-                <h4>公司级共享上下文底座</h4>
-                <p><strong>CCA（Context Collaboration Assistant）</strong>把散落在群聊、会议、个人 Codex 与仓库里的决策和进度沉淀为唯一可信版本库，消除团队失忆。</p>
+            <div class="cca-pains-5">
+              <div class="cp5-card">
+                <small>断点 01 · 上下游割裂</small>
+                <b>输入输出口径彻底断链</b>
+                <span>产品意图、交互约束与研发代码各锁在个人 AI 对话里；下游看不到上游决策理由，代码写法与规范越改越偏。</span>
               </div>
-              <div class="cig-card hub">
-                <div class="cig-k">如何打通真实上下游</div>
-                <h4>接通任务流接口 · 按需取数 + 推任务</h4>
-                <p>打通<strong>企业 IM、会议纪要、代码仓与各环节任务流接口</strong>：每人都在库中按角色拿专属真相，同时自动<strong>派发审批卡、推送任务并同步项目状态</strong>。</p>
+              <div class="cp5-card">
+                <small>断点 02 · 知识库失管</small>
+                <b>现有知识散落、版本打架</b>
+                <span>业务规则、调研与设计规范散落各平台，分不清哪版生效、适用哪条线；个人 AI 频繁拿着过期规范干活。</span>
               </div>
-              <div class="cig-card stat">
-                <div class="cig-k">现在做到什么程度</div>
-                <h4>7 人先锋闭环 + 跨部门共创</h4>
-                <p>已在 <strong>7 人先锋小组</strong>跑通共享仓远端核验、17:30 群聊提炼、IM 回执与审核卡闭环，并正与<strong>终端 OS 设计团队</strong>共创真实产设研交接试点。</p>
+              <div class="cp5-card">
+                <small>断点 03 · 决议被污染</small>
+                <b>口头拍板缺边界、新聊盖旧版</b>
+                <span>会上一句“先这么看”未区分探索还是正式立项，极易被下游误泛化；新群聊轻易覆盖旧的正式共识。</span>
+              </div>
+              <div class="cp5-card">
+                <small>断点 04 · 交接黑洞</small>
+                <b>文档发完即失联，接续全靠吼</b>
+                <span>文件扔进群 ≠ 接收人看到 ≠ 他的 AI 读对了新版；跨人、跨天、人机交接每天重复人工复述背景。</span>
+              </div>
+              <div class="cp5-card">
+                <small>断点 05 · 进度黑盒</small>
+                <b>谁都在人工追问进度与卡点</b>
+                <span>个人不清自己卡在哪等谁、负责人摸不清全局阻塞与待拍板项，大量精力耗在群里催进度、核版本。</span>
               </div>
             </div>
           </div>
 
-          <!-- Step 02: Before vs After Collaboration Loop -->
+          <!-- Step 02: What CCA Is + 5 Everyday Entries -->
           <div class="spine-step">
             <span class="spine-num">02</span>
             <div class="spine-head">
-              <h3>协作重塑：从「人工传话死循环」到「五步证据闭环」</h3>
-              <small>BEFORE → AFTER</small>
+              <h3>CCA 定位与全景形态：把「现有知识 + 协作脉络 + 个人进度」拧成闭环</h3>
+              <small>COLLABORATIVE CONTEXT ASSISTANT · 5 ENTRY POINTS</small>
             </div>
-            <div class="cca-before-strip">
-              <div class="cbs-label">
-                <span>过去：靠人反复搬运背景与追问版本</span>
-                <small>BEFORE · MANUAL PING-PONG</small>
-              </div>
-              <div class="cbs-flow">
-                <span class="cbs-step">① 产品传稿</span><span class="cbs-arrow">→</span>
-                <span class="cbs-step">② 设计追问哪版</span><span class="cbs-arrow">→</span>
-                <span class="cbs-step">③ 个人 AI 做完再传</span><span class="cbs-arrow">→</span>
-                <span class="cbs-step">④ 研发追问交付了吗</span><span class="cbs-arrow">→</span>
-                <span class="cbs-step">⑤ 丢背景/误泛化返工</span>
-              </div>
-              <div class="cbs-insight">
-                <strong>核心破局点：</strong>上传文件 ≠ 接收人看到 ≠ 下游 AI 读对版本；必须用统一共享库 + 任务流接口自动把变更送达对的人和他的 AI。
-              </div>
+            <p class="spine-lead">
+              <strong>CCA（以可信上下文为核心的团队 AI 协同助理）</strong>统一连接团队已有知识库、会议沟通、研发项目系统与成员的个人 Codex，实现<strong>「知识找得到、决定说得清、交接接得住、进度有依据、工作接得下去」</strong>，并无缝嵌入团队 5 大日常入口：
+            </p>
+            <div class="cca-entries-bar">
+              <div class="ceb-item"><b>① 企业 IM 入口</b>私聊/群内问进度与知识、收提醒、一键确认待办与交接通知。</div>
+              <div class="ceb-item"><b>② Codex 个人 AI</b>选项目一键拉取当前生效上下文与约束，干完直接回传成果。</div>
+              <div class="ceb-item"><b>③ 会议协作入口</b>会前看变化卡、会中按需追问、会后自动核对决议与行动项。</div>
+              <div class="ceb-item"><b>④ CCA 协同工作台</b>查看跨项目议题链、交接状态、知识来源目录与版本变更。</div>
+              <div class="ceb-item"><b>⑤ 专业 Skill 接口</b>向 UX / UI / 研发 Skill 按项目与角色供给结构化上下文与回执。</div>
             </div>
+          </div>
 
-            <div class="cca-after-wrap">
-              <div class="cca-pipe-flow" aria-label="CCA 重塑后的五步协作流转">
-                <div class="cpf-node"><div class="cpf-num">01</div><b>多源采集</b><span>汇集授权 IM、会议与个人 AI 产物，留出处。</span></div>
-                <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">02</div><b>去噪比对</b><span>查重判冲突，来源不全显式留缺口不脑补。</span></div>
-                <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">03</div><b>审核卡签收</b><span>推责任人 30 秒拍板、退回写理由或派单。</span></div>
-                <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">04</div><b>版本入仓</b><span>带适用范围锁升入 Main，旧版留 Archive。</span></div>
-                <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">05</div><b>推任务与接手</b><span>对接任务流推送提醒，下游 AI 核验新版执行。</span></div>
+          <!-- Step 03: CCA 5 Core Capabilities (Rich, Concrete, Authentic!) -->
+          <div class="spine-step">
+            <span class="spine-num">03</span>
+            <div class="spine-head">
+              <h3>五大核心能力设计：从统一管知识库，到人人可问工作进度</h3>
+              <small>5 CORE CAPABILITIES OF CCA</small>
+            </div>
+            <div class="cca-caps-grid">
+              <div class="ccap-card">
+                <div class="ccap-top"><span class="ccap-num">能力 01</span><small>KNOWLEDGE HUB</small></div>
+                <h4>统一接入与管理现有知识库（不强迫搬迁）</h4>
+                <p>建立跨库目录，登记业务规则、调研、UI/UX 规范与代码说明的<strong>维护者、版本与适用范围</strong>。成员跨库提问时附来源与适用理由、暴露文档冲突；自动识别过期/重复知识，同时精准喂给各专业 Skill 执行工作。</p>
               </div>
-              <div class="cca-evidence-bar">
-                <strong>五节点证据链：</strong>将交接拆解为 <strong>通知发出 → 本人已读 → 个人 AI 拉取 → 开始处理 → 提交复验</strong>，全程状态同步可溯源。
+
+              <div class="ccap-card">
+                <div class="ccap-top"><span class="ccap-num">能力 02</span><small>TRUSTED CONSENSUS</small></div>
+                <h4>理解讨论意图，五区 + 三级审核防污染</h4>
+                <p>从授权会议与企业 IM 中精准区分「建议 / 探索 / 局部同意 / 正式决定」，保留前提与适用范围。采用<strong>默认安静 → 发现断点提醒 → 受邀积极协助</strong>三档介入，以 <code>Candidate → Exploration → Pending → Main / Archive</code> 与 L1/L2/L3 审核杜绝新聊覆盖旧决议。</p>
+              </div>
+
+              <div class="ccap-card">
+                <div class="ccap-top"><span class="ccap-num">能力 03</span><small>HANDOFF &amp; 5-NODE RECEIPT</small></div>
+                <h4>四类标准工作交接包 &amp; 全程状态回执</h4>
+                <p>覆盖<strong>人↔人、跨天自接续、人↔个人 AI、系统↔系统</strong>四类交接：自动打包目标、已确认约束、阻塞点与版本链接；分别追踪<strong>准备 → 发出 → 已读 → AI 拉取 → 执行 → 提交复验</strong>回执，并把成果自动关联回研发项目系统工作项。</p>
+              </div>
+
+              <div class="ccap-card">
+                <div class="ccap-top"><span class="ccap-num">能力 04</span><small>CONTINUOUS MEETINGS &amp; FEEDBACK</small></div>
+                <h4>让两次会议之间连续推进 &amp; 业务结果回流</h4>
+                <p>会前自动生成「上次决定 / 本次新增 / 仍有分歧 / 本次待拍板」变化卡，告别每次开会从头复盘背景；上线后将使用数据、用户反馈关联回最初方案取舍，直接驱动下一轮研究与迭代。</p>
+              </div>
+
+              <div class="ccap-card span2">
+                <div class="ccap-top"><span class="ccap-num">能力 05 · 高频日常主入口</span><small>PERSONAL &amp; TEAM PROGRESS QA</small></div>
+                <h4>每个人都能自然语言直接问自己的工作进度（按权限隔离、绝不编造）</h4>
+                <p>成员随时在企业 IM 或 Codex 中提问：<em>“我现在负责哪些事做到哪一步了？卡在哪里等谁？上周之后有什么新变化？帮我准备周报或交接包”</em>——CCA 结合研发系统记录、交接回执与会议决定，输出带<strong>「系统已验证 / 待确认 / 信息缺口」</strong>可信来源标的结构化回答：</p>
+                <div class="cca-progress-sample">
+                  <b>事项：</b>组件继承机制验证 &nbsp;|&nbsp; <b>当前状态：</b>方案已提交，等待负责人确认取舍 <em>[系统已验证]</em><br>
+                  <b>最近进展：</b>新增两套方案与对照测试结果 &nbsp;|&nbsp; <b>当前阻塞：</b>开发方向尚未拍板<br>
+                  <b>我的下一步：</b>补充两套方案维护成本说明 &nbsp;|&nbsp; <b>需谁处理：</b>负责人确认是否准入开发<br>
+                  <b>可追溯依据：</b>任务记录 #TASK-301 · 成果版本 v1.3 · 最近一次评审会议决议
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Step 03: Core Governance -->
+          <!-- Step 04: Before -> After Flow + Honest Pilot Status -->
           <div class="spine-step">
-            <span class="spine-num">03</span>
+            <span class="spine-num">04</span>
             <div class="spine-head">
-              <h3>核心治理规则：防草稿污染 × 人机权责 × 角色按需取数</h3>
-              <small>CORE GOVERNANCE</small>
+              <h3>流程重塑闭环与当前真实试点进展</h3>
+              <small>BEFORE → AFTER &amp; CURRENT PILOT</small>
             </div>
-            <div class="cca-2col">
-              <div class="cca-arch-panel">
-                <div class="cap-head"><h4>五区生命周期 + 三级审核权责</h4><small>防新聊天覆盖旧决议</small></div>
-                <div class="spec-rows">
-                  <div class="spec-row"><div class="spec-k">五区流转</div><span><code>Candidate</code> 线索 → <code>Exploration</code> 备选 → <code>Pending</code> 待审 → <strong><code>Main</code> 生效</strong>（旧版入 <code>Archive</code>），新会议绝不自动覆盖旧决议。</span></div>
-                  <div class="spec-row"><div class="spec-k accent">三级审核</div><span><strong>L1</strong> 系统自动同步 · <strong>L2</strong> 领域责任人核对 · <strong>L3</strong> 方向与规则变更须负责人签署。</span></div>
-                </div>
+            <div class="cca-after-wrap">
+              <div class="cca-pipe-flow" aria-label="CCA 重塑后的五步协作流转">
+                <div class="cpf-node"><div class="cpf-num">01</div><b>多源感知接入</b><span>连接现有知识库、授权 IM、会议与研发系统。</span></div>
+                <div class="cpf-arrow" aria-hidden="true">→</div>
+                <div class="cpf-node"><div class="cpf-num">02</div><b>意图校验比对</b><span>区分探索/决议，查冲突、显式留缺口不脑补。</span></div>
+                <div class="cpf-arrow" aria-hidden="true">→</div>
+                <div class="cpf-node"><div class="cpf-num">03</div><b>审核卡签收</b><span>推责任人 30 秒拍板、退回写理由或派发交接。</span></div>
+                <div class="cpf-arrow" aria-hidden="true">→</div>
+                <div class="cpf-node"><div class="cpf-num">04</div><b>版本与范围入仓</b><span>带适用范围锁升入 Main，旧版留 Archive 溯源。</span></div>
+                <div class="cpf-arrow" aria-hidden="true">→</div>
+                <div class="cpf-node"><div class="cpf-num">05</div><b>问答/派单/回流</b><span>个人查进度、AI 核验拉取、结果回流下一轮。</span></div>
               </div>
-
-              <div class="cca-arch-panel">
-                <div class="cap-head"><h4>同一真相源 × 角色按需取数与派单</h4><small>人人都拿得到想要的</small></div>
-                <div class="spec-rows">
-                  <div class="spec-row"><div class="spec-k accent">按角色取数</div><span>同一生效底座自动滤噪——负责人看拍板项、产品看业务缺口、设计看约束、研发直接拿过检版本。</span></div>
-                  <div class="spec-row"><div class="spec-k">任务流联动</div><span>每日 17:30 自动汇总群聊推审批人，审批通过后联动任务流接口自动派单并回传状态。</span></div>
-                </div>
+              <div class="cca-honest-bar">
+                <strong>当前落地进展边界（客观口径）：</strong>上方完整体系为当前产品方案与演进蓝图；实际落地已在 <strong>7 人先锋小组</strong>跑通共享仓远端核验、17:30 群聊提炼分支、企业 IM 回执与审核卡状态闭环，并正与 <strong>OPPO ColorOS 设计团队</strong>深化真实产设研交接试点。
               </div>
             </div>
           </div>
@@ -5614,7 +6161,7 @@
 
   /* ==================== RESTRAINED WEB MICRO-INTERACTIONS ==================== */
 
-  /* 1. Overview 02: AGO vs NOW Dynamic Path Switcher (All / Simple / Complex) */
+  /* 1. Overview 02: AGO vs NOW Dynamic Path Switcher (Complex Full Chain vs Simple Direct) */
   (function initFlowModeSwitch() {
     const board = document.getElementById('flowBoard');
     const noteEl = document.getElementById('flowRouteNote');
@@ -5624,14 +6171,13 @@
     const bridges = Array.from(board.querySelectorAll('.transform-bridge-row .map-bridge'));
 
     const NOTES = {
-      all: '<strong>全量覆盖：</strong>设计从被动中游执行前移为主导 ②③④⑥ 四个核心枢纽，点右上角切换查看「简单需求」与「复杂需求」的动态流转路径。',
-      simple: '<strong>简单需求直通（① → ③ → ④ → ⑤ → ⑥）：</strong>常规业务需求可跳过重度调研，直接借固化 UI Skill + Token 产出高规范源码并过机器门禁。',
-      complex: '<strong>复杂需求全链（① → ② → ③ → ④ → ⑤ → ⑥）：</strong>核心多角色业务必须经 ② 阶段借 UX / DeepDesign 深度追问、锁死硬约束与双方案拍板，再向下流转。'
+      complex: '<strong>复杂需求全链（① → ② → ③ → ④ → ⑤ → ⑥）：</strong>核心多角色业务经 ② 阶段借 UX / DeepDesign 深度追问、锁死约束与多方案拍板，再向下无缝流转。',
+      simple: '<strong>简单需求直通（① → ③ → ④ → ⑤ → ⑥）：</strong>常规业务需求可跳过重度调研，直接借固化 UI Skill + Token 产出高规范源码并过机器门禁。'
     };
 
     function setFlowMode(mode) {
       btns.forEach(b => b.classList.toggle('active', b.dataset.flowMode === mode));
-      noteEl.innerHTML = NOTES[mode] || NOTES.all;
+      noteEl.innerHTML = NOTES[mode] || NOTES.complex;
       cards.forEach(c => {
         const col = Number(c.dataset.flowCol);
         c.classList.toggle('is-dim', mode === 'simple' && col === 2);
@@ -5644,6 +6190,7 @@
     }
 
     btns.forEach(b => b.addEventListener('click', () => setFlowMode(b.dataset.flowMode)));
+    setFlowMode('complex');
   })();
 
   /* 2. Act 01: UI Skill Differentiated Segmented Stepper (V1 / V2 / V3) */
@@ -5666,33 +6213,39 @@
     selectVer('v1');
   })();
 
-  /* 3. Act 02: TL Screenshot Pulsing Hotspots <-> Diagnosis Cards Sync */
+  /* 3. Act 02: TL Screenshot Hover & Tap Frosted-Glass Hotspots (Default Clean View!) */
   (function initTlHotspots() {
     const wrap = document.getElementById('tlDiagBox');
     if (!wrap) return;
-    const pins = Array.from(wrap.querySelectorAll('[data-diag-pin]'));
+    const hots = Array.from(wrap.querySelectorAll('[data-diag-hot]'));
     const boxes = Array.from(wrap.querySelectorAll('[data-diag-box]'));
-    const cards = Array.from(wrap.querySelectorAll('[data-diag-card]'));
+    let lockedId = null;
 
-    function activateDiag(id) {
-      pins.forEach(p => p.classList.toggle('is-hot', p.dataset.diagPin === id));
-      boxes.forEach(b => b.classList.toggle('is-hot', b.dataset.diagBox === id));
-      cards.forEach(c => {
-        c.classList.toggle('diag-active', c.dataset.diagCard === id);
-        c.classList.toggle('diag-dim', c.dataset.diagCard !== id);
-      });
+    function syncHot(id) {
+      hots.forEach(h => h.classList.toggle('is-open', !!id && h.dataset.diagHot === id));
+      boxes.forEach(b => b.classList.toggle('is-hot', !!id && b.dataset.diagBox === id));
     }
 
-    pins.forEach(p => {
-      p.addEventListener('mouseenter', () => activateDiag(p.dataset.diagPin));
-      p.addEventListener('click', (e) => {
-        e.stopPropagation(); // Keep click on pin from triggering image zoom lightbox
-        activateDiag(p.dataset.diagPin);
+    hots.forEach(h => {
+      const id = h.dataset.diagHot;
+      h.addEventListener('mouseenter', () => {
+        if (!lockedId) syncHot(id);
+      });
+      h.addEventListener('mouseleave', () => {
+        if (!lockedId) syncHot(null);
+      });
+      h.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lockedId = (lockedId === id) ? null : id;
+        syncHot(lockedId);
       });
     });
-    cards.forEach(c => {
-      c.addEventListener('mouseenter', () => activateDiag(c.dataset.diagCard));
-      c.addEventListener('click', () => activateDiag(c.dataset.diagCard));
+
+    document.addEventListener('click', (e) => {
+      if (lockedId && !wrap.contains(e.target)) {
+        lockedId = null;
+        syncHot(null);
+      }
     });
   })();
 
