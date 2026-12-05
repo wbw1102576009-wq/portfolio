@@ -833,15 +833,29 @@
   }
   @media (max-width: 760px) { .pain-grid { grid-template-columns: 1fr; } }
   .pain-card {
-    background: var(--paper);
-    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #FFFBFB 0%, #FFFFFF 100%);
+    border: 1px solid rgba(200, 35, 51, 0.22);
+    border-left: 3.5px solid var(--red);
     border-radius: 10px;
-    padding: 18px 20px;
+    padding: 17px 19px;
     position: relative;
   }
   .pain-card.core {
-    border-color: rgba(200, 35, 51, 0.28);
-    background: linear-gradient(180deg, #FFFBFB 0%, #FFFFFF 100%);
+    border-color: rgba(200, 35, 51, 0.36);
+    background: linear-gradient(180deg, #FFF5F5 0%, #FFFFFF 100%);
+    box-shadow: 0 6px 18px rgba(200, 35, 51, 0.06);
+  }
+  .goal-link-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #FEF2F2;
+    color: var(--red);
+    border: 1px solid rgba(200, 35, 51, 0.22);
+    margin-bottom: 5px;
   }
   .pain-idx {
     display: flex;
@@ -2572,6 +2586,124 @@
   }
   .act-twist.scale .at-next-cue { color: #BFDBFE; }
 
+  /* Cross-Screen Problem (Red) -> Solution (Blue) Explicit Linker Strip */
+  .ps-bridge {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #FFF9F9;
+    border: 1px solid rgba(200, 35, 51, 0.22);
+    margin-bottom: 12px;
+    font-size: 12.2px;
+    line-height: 1.45;
+  }
+  .ps-prob {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #991B1B;
+    font-weight: 700;
+  }
+  .ps-prob i {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #FEE2E2;
+    color: var(--red);
+  }
+  .ps-arr {
+    font-family: var(--mono);
+    font-weight: 800;
+    color: var(--ink-3);
+  }
+  .ps-sol {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cobalt-deep);
+    font-weight: 700;
+  }
+  .ps-sol i {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+  }
+
+  /* CCA Front-Door 3-Column Overview Grid */
+  .cca-intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+  @media (max-width: 820px) { .cca-intro-grid { grid-template-columns: 1fr; } }
+  .cig-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 16px 18px;
+  }
+  .cig-card.prob {
+    background: linear-gradient(180deg, #FFFBFB 0%, #FFFFFF 100%);
+    border-color: rgba(200, 35, 51, 0.24);
+    border-top: 3px solid var(--red);
+  }
+  .cig-card.hub {
+    background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%);
+    border-color: var(--cobalt-border);
+    border-top: 3px solid var(--cobalt);
+  }
+  .cig-card.stat {
+    border-top: 3px solid var(--teal);
+  }
+  .cig-k {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .cig-card.prob .cig-k { color: var(--red); }
+  .cig-card.hub .cig-k { color: var(--cobalt); }
+  .cig-card.stat .cig-k { color: var(--teal); }
+  .cig-card h4 { margin: 0 0 6px; font-size: 14.8px; font-weight: 800; color: var(--ink); }
+  .cig-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.62; }
+
+  /* Unified Deep-Crimson Problem Transition Cards (All transitions carry clear problem focus) */
+  .act-twist.scale {
+    background: linear-gradient(125deg, #091127 0%, #19132E 58%, #261224 100%);
+    border-color: rgba(248, 113, 113, 0.34);
+  }
+  .act-twist.scale::before {
+    background: linear-gradient(180deg, #F87171 0%, #DC2626 100%);
+  }
+  .act-twist.scale .at-kicker { color: #FCA5A5; }
+  .act-twist.scale .at-next-cue { color: #FECACA; }
+  .at-prob-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(248, 113, 113, 0.18);
+    border: 1px solid rgba(248, 113, 113, 0.36);
+    color: #FCA5A5;
+    margin-bottom: 6px;
+  }
+
   /* ==================== ARCHITECTURE CHOICE (PLATFORM VS CODEX PLUGIN) ==================== */
   .arch-vs {
     display: grid;
@@ -3537,10 +3669,10 @@
           <span>4 GOALS</span>
         </div>
         <div class="goal-cols">
-          <div class="goal-item"><b><small>01</small>统一契约</b>打通上下游背景、决策与源码承接。</div>
-          <div class="goal-item"><b><small>02</small>固化防漂移</b>用 Token 与组件复用锁住长期一致性。</div>
-          <div class="goal-item"><b><small>03</small>全量 80 分</b>让无设计师的基础需求也稳上体验基线。</div>
-          <div class="goal-item"><b><small>04</small>人定规则</b>人做判断与拍板，AI 负责规范执行与门禁。</div>
+          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 01</span><b><small>01</small>统一契约</b>打通上下游背景、决策与源码承接。</div>
+          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 02</span><b><small>02</small>固化防漂移</b>用 Token 与组件复用锁住长期一致性。</div>
+          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 03</span><b><small>03</small>全量 80 分</b>让无设计师的基础需求也稳上体验基线。</div>
+          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 04</span><b><small>04</small>人定规则</b>人做判断与拍板，AI 负责规范执行与门禁。</div>
         </div>
       </div>
     </section>
@@ -3854,46 +3986,41 @@
       </div>
     </section>
 
-    <!-- ==================== PART 2 ENTRY: MACRO EVOLUTIONARY ROADMAP ==================== -->
-    <div class="story-bridge">
-      <div class="sb-kicker">PART 2 · EVOLUTIONARY ARC（0 → 1 → 10 → N）</div>
-      <blockquote>“其实一开始，我也没想得这么完善。”</blockquote>
-      <p>这套体系不是拍脑袋画的蓝图，而是从<strong>个人单点 → 无设计产品线 → 8 个部门</strong>，每撞上一堵业务真墙倒逼生长出来的四幕演进：</p>
-
-      <div class="macro-track" aria-label="四大幕演进路线总览">
-        <a class="mt-step" href="#sec-act1">
-          <div class="mt-scale"><span>ACT 01 · 0→1</span><span>先攻 阶段③</span></div>
-          <b>UI Skill 三代演进</b>
-          <span>4–5min 出码 · Token 首次固化</span>
-        </a>
-        <div class="mt-arrow" aria-hidden="true">→</div>
-        <a class="mt-step" href="#sec-act2">
-          <div class="mt-scale"><span>ACT 02 · 1→10</span><span>反推 阶段②</span></div>
-          <b>UX Skill 与 TL 原型</b>
-          <span>80% 摸底反转 → 赋能双 80 分</span>
-        </a>
-        <div class="mt-arrow" aria-hidden="true">→</div>
-        <a class="mt-step" href="#sec-act3">
-          <div class="mt-scale"><span>ACT 03 · 10→N</span><span>补齐 阶段④</span></div>
-          <b>规模化交付保障</b>
-          <span>布局门禁 · 抗熵增 · 团队共治</span>
-        </a>
-        <div class="mt-arrow" aria-hidden="true">→</div>
-        <a class="mt-step" href="#sec-act4">
-          <div class="mt-scale"><span>ACT 04 · 前沿</span><span>闭环 阶段⑥</span></div>
-          <b>CCA 协作中枢</b>
-          <span>终结个人 AI 暴强后的交接断层</span>
-        </a>
+    <!-- ==================== PART 2 OPENING BRIDGE: OVERVIEW -> ACT 01 (UI SKILL) ==================== -->
+    <section class="act-twist" aria-label="从全貌总图切入第一幕 UI Skill 的衔接页">
+      <div class="at-kicker">OVERVIEW ──▶ ACT 01 · 演进实录起点：为什么最先从 UI Skill 破局？</div>
+      <h3>“其实一开始，我也没想得这么完善。”</h3>
+      <div class="at-cols">
+        <div class="at-cell">
+          <span class="at-prob-tag">起点真问题</span>
+          <b>各岗位各自用 AI 出页，风格彻底失控</b>
+          当时研发和产品已经开始用 AI 直接写页面，但不认业务组件、页面长得千奇百怪——这是最先爆发、最火烧眉毛的 1 号痛点。
+        </div>
+        <div class="at-cell">
+          <span class="at-prob-tag">破局切口</span>
+          <b>决定先做 UI Skill，打通规范出码</b>
+          先不做庞大平台，而是瞄准最贴近研发落地的「规范生成前端源码」单点切入，让 AI 写出来的页面能直接合进业务仓。
+        </div>
+        <div class="at-cell">
+          <span class="at-prob-tag">接下来展开</span>
+          <b>3 个真实业务问题驱动的大版本演进</b>
+          下文拆解 UI Skill 如何一步步撞上「慢贵不认业务组件 → 跨战队皮肤冲突与脏仓漂移」，最终迭代出 <strong>4–5 分钟固化出码</strong>终态。
+        </div>
       </div>
 
       <div class="sb-e2e-bar">
         <div class="sb-e2e-copy">
-          <b>想直接看这套工作流在 Codex 桌面端真实跑起来的效果？</b>
+          <b>想先直观体验这套工作流在 Codex 桌面端真实跑起来的效果？</b>
           <span>12 轮可交互实录：@DeepDesign（4轮）→ 后台 ux-skill（3轮）→ ui-skill &amp; 门禁（2轮）→ @CCA 驾驶舱（3轮）。</span>
         </div>
         <a class="sb-e2e-btn" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">▶ 打开 Skill 全景工作流演示 ↗</a>
       </div>
-    </div>
+
+      <div class="at-next-cue">
+        <span>先从最痛的「规范出码」单点破局：进入第一幕 UI Skill 三代演进</span>
+        <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 01 ↓</span>
+      </div>
+    </section>
 
     <!-- ==================== ACT 01: UI SKILL EVOLUTION ==================== -->
     <section class="chapter" id="sec-act1">
@@ -3901,56 +4028,53 @@
         <span class="chap-tag">ACT 01 · 0→1 个人破局（UI SKILL 三代演进）</span>
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ③ 规范与源码生成</a>
       </div>
-      <h2>从全量读库到 Design Token 首次固化：4–5 分钟交付工程代码</h2>
+      <h2>UI Skill 三代演进：被真实业务问题一步步倒逼出的终态</h2>
 
-      <div class="q-hook">
-        <small>INITIAL QUESTION · 破局起点</small>
-        <p>“研发与产品都在用 AI 生成页面，但不认业务组件、风格失控——如何用 UI Skill 直接产出符合规范的可合仓源码？”</p>
+      <div class="ps-bridge">
+        <span class="ps-prob"><i>承接起点问题</i>研发/产品用 AI 自出页面，不认业务组件、样式失控</span>
+        <span class="ps-arr">→</span>
+        <span class="ps-sol"><i>破局解法</i>用 3 轮问题驱动迭代，把规范压缩成「首次读仓固化 Design Token」</span>
       </div>
 
-      <p class="chap-intro">
-        初版单页视觉就已经能看；真正决定企业级落地的，是<strong>速度、Token 成本、业务组件复用优先级，以及多战队风格自治</strong>。经过三代迭代：
-      </p>
-
-      <!-- Structured Scannable V1 -> V2 -> V3 Matrix -->
+      <!-- Problem-Driven V1 -> V2 -> V3 Evolution Cards (Zero dry pros/cons table) -->
       <div class="evo-struct-grid">
         <div class="es-card">
           <div class="es-head">
-            <div class="es-ver"><span>V1 · 起步验证</span><span>已迭代</span></div>
-            <h4>全量加载公共规范库</h4>
+            <div class="es-ver"><span>V1 · 首次跑通</span><span>第 1 代</span></div>
+            <h4>全量喂入公共规范库</h4>
           </div>
           <div class="es-rows">
-            <div class="es-row"><span class="es-k">做法</span><span>公共组件与视觉规范全文塞进上下文生成。</span></div>
-            <div class="es-row"><span class="es-k pro">优点</span><span>单页视觉达标，跑通 AI 直接出源码。</span></div>
-            <div class="es-row"><span class="es-k con">瓶颈</span><span><strong>耗时久、Token 贵</strong>，且忽略仓内现成业务组件。</span></div>
+            <div class="es-row"><span class="es-k con">遇到问题</span><span>AI 生成页面毫无规范、无法直接进代码仓。</span></div>
+            <div class="es-row"><span class="es-k res">迭代做法</span><span>把公共组件与视觉文档全文塞入上下文，率先跑通 AI 直出前端源码。</span></div>
+            <div class="es-row"><span class="es-k con">撞上新墙</span><span><strong>生成慢、Token 耗费极高</strong>，且总爱硬套基础组件，把仓内现成业务组件全丢了。</span></div>
           </div>
-          <div class="es-foot">结论：查库顺位与上下文信噪比错了。</div>
+          <div class="es-foot">倒逼进入 V2 → 解决查库顺位与速度成本</div>
         </div>
 
         <div class="es-card">
           <div class="es-head">
-            <div class="es-ver"><span>V2 · 工程提速</span><span>过渡态</span></div>
+            <div class="es-ver"><span>V2 · 复用提速</span><span>第 2 代</span></div>
             <h4>仓内分级复用 + 按需读库</h4>
           </div>
           <div class="es-rows">
-            <div class="es-row"><span class="es-k">做法</span><span>确立<strong>仓内高阶 &gt; 业务 &gt; 基础组件</strong>顺位，按需查库。</span></div>
-            <div class="es-row"><span class="es-k pro">优点</span><span>大幅提速降耗，优先复用存量业务代码。</span></div>
-            <div class="es-row"><span class="es-k con">瓶颈</span><span>跨战队强推统一皮肤受阻，脏代码仓越扫越偏。</span></div>
+            <div class="es-row"><span class="es-k con">承接问题</span><span>解决 V1 耗时贵、不认存量业务组件的硬伤。</span></div>
+            <div class="es-row"><span class="es-k res">迭代做法</span><span>立死<strong>仓内高阶 &gt; 业务组件 &gt; 公共兜底</strong>三级顺位，拆解知识库按需读取。</span></div>
+            <div class="es-row"><span class="es-k con">撞上新墙</span><span>推广到多战队后强推统一皮肤受阻；且 AI 高频改码把仓写脏，<strong>每次实时扫仓越扫越偏</strong>。</span></div>
           </div>
-          <div class="es-foot">结论：规范必须轻量化并与脏代码仓解耦。</div>
+          <div class="es-foot">倒逼进入 V3 → 规范必须轻量化且与脏仓解耦</div>
         </div>
 
         <div class="es-card final">
           <div class="es-head">
-            <div class="es-ver"><span>V3 · 现行终态</span><span>★ 稳定落地</span></div>
+            <div class="es-ver"><span>V3 · 现行终态</span><span>★ 第 3 代定型</span></div>
             <h4>Design Token 首次读仓固化</h4>
           </div>
           <div class="es-rows">
-            <div class="es-row"><span class="es-k">做法</span><span>只约束全局 <strong>Design Token 变量维度</strong>，首次读仓定制固化专属规范。</span></div>
-            <div class="es-row"><span class="es-k pro">优点</span><span>允许各战队保留自有风格，同时锁死交互与样式稳定。</span></div>
-            <div class="es-row"><span class="es-k res">产出</span><span><strong>4–5 分钟</strong>出源码，<strong>≤3 轮对话</strong>确认交付研发。</span></div>
+            <div class="es-row"><span class="es-k con">承接问题</span><span>解决 V2 跨战队视觉基因冲突与脏代码仓漂移。</span></div>
+            <div class="es-row"><span class="es-k res">终态做法</span><span>放弃一刀切管皮肤，只定义全局 <strong>Design Token 变量维度</strong>；首次读仓自动定制固化专属规范，后续直接复用。</span></div>
+            <div class="es-row"><span class="es-k pro">最终形态</span><span><strong>4–5 分钟出工程源码 · ≤3 轮对话交付</strong>，各战队风格自治且跨迭代零漂移。</span></div>
           </div>
-          <div class="es-foot">核心：放弃一刀切管审美，用变量契约守底线。</div>
+          <div class="es-foot">沉淀定型 → 下方白板与代码切片还原推演过程</div>
         </div>
       </div>
 
@@ -4027,30 +4151,34 @@
       </div>
     </section>
 
-    <!-- ==================== SCENE TRANSITION 1: PHENOMENON -> FIREFIGHTING -> 80% INQUIRY -> REFLECTION ==================== -->
+    <!-- ==================== SCENE TRANSITION 1: ACT 01 -> ACT 02 (FIREFIGHTING & 80% CRISIS) ==================== -->
     <section class="act-twist" id="sec-twist" aria-label="第一幕到第二幕的关键反转">
-      <div class="at-kicker">ACT 01 ──▶ ACT 02 · 一次紧急救火，挖出 80% 战队的共性危机</div>
-      <h3>本以为 UI Skill 够基础系统用了，直到一次紧急救火推翻了判断</h3>
+      <div class="at-kicker">ACT 01 ──▶ ACT 02 · 承上启下：UI 跑通后，一次紧急救火暴露了 80% 战队的共性危机</div>
+      <h3>本以为 UI Skill 够基础系统用了，直到一次紧急救火彻底推翻了判断</h3>
       <div class="at-cols four">
         <div class="at-cell">
+          <span class="at-prob-tag">原有误判</span>
           <b>01 · 原本预期</b>
           大量系统此前从未有过设计师，原以为用 UI Skill 拉升视觉与组件规范就够用。
         </div>
         <div class="at-cell">
+          <span class="at-prob-tag">危机爆发</span>
           <b>02 · 3 人救火 1 天</b>
           某产品视觉变好看却在评审会因“不好用”被否，紧急调 <strong>3 名交互花 1 天彻底重构</strong>。
         </div>
         <div class="at-cell">
+          <span class="at-prob-tag">共性真问题</span>
           <b>03 · 摸底 80% 吐槽</b>
           逐一回访合作 AI 战队，发现 <strong>80% 都有同样“好看不好用”的吐槽</strong>，只是没当场翻脸。
         </div>
         <div class="at-cell">
-          <b>04 · 破局转向</b>
-          技术壁垒消失后业务会自带 Demo 反杀——必须用 <strong>UX Skill</strong> 帮产品拉齐<strong>双 80 分</strong>。
+          <span class="at-prob-tag">转向下一幕</span>
+          <b>04 · 反推前移破局</b>
+          技术壁垒消失后业务会自带 Demo 反杀——必须前移做 <strong>UX Skill</strong>，把体验拉齐<strong>双 80 分</strong>。
         </div>
       </div>
       <div class="at-next-cue">
-        <span>从个案救火 → 摸底 80% → 架构前移：UX Skill 由此诞生</span>
+        <span>针对「80% 战队好看但不好用」的共性痛点：进入第二幕 UX Skill 交互赋能</span>
         <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 02 ↓</span>
       </div>
     </section>
@@ -4062,6 +4190,12 @@
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ② 体验决策与高阶设计</a>
       </div>
       <h2>UX Skill：帮无设计师的产品，把体验深度稳拉上 80 分</h2>
+
+      <div class="ps-bridge">
+        <span class="ps-prob"><i>承接反转问题</i>UI 好看但 80% 战队吐槽“不好用”，产品不懂如何重构交互框架</span>
+        <span class="ps-arr">→</span>
+        <span class="ps-sol"><i>破局解法</i>把交互专家的「望·闻·问·切」与 ISO 9241 原则沉淀为低门槛 UX Skill</span>
+      </div>
 
       <!-- Block 1: Real TL Fail Red-Box Anatomy -->
       <div class="diag-box" style="margin-top:16px;">
@@ -4192,26 +4326,29 @@
       </div>
     </section>
 
-    <!-- ==================== SCENE TRANSITION 2: SCALE SHOCK ==================== -->
+    <!-- ==================== SCENE TRANSITION 2: ACT 02 -> ACT 03 (SCALE SHOCK) ==================== -->
     <section class="act-twist scale" id="sec-scale-shock" aria-label="第二幕到第三幕的规模化冲击">
-      <div class="at-kicker">ACT 02 ──▶ ACT 03 · 推向 8 个部门后的规模冲击</div>
-      <h3>当需求吞吐量暴涨数十倍，个体工具瞬间撞上三道天花板</h3>
+      <div class="at-kicker">ACT 02 ──▶ ACT 03 · 承上启下：UI + UX 推向 8 个部门后的规模冲击</div>
+      <h3>当需求吞吐量暴涨数十倍，个体工具瞬间撞上 3 道规模化红线</h3>
       <div class="at-cols">
         <div class="at-cell">
-          <b>01 · 肉眼走查崩盘</b>
+          <span class="at-prob-tag">规模问题 01</span>
+          <b>肉眼走查彻底崩盘</b>
           AI 高频改码导致样式回退与布局塌陷静默入仓，单靠设计师肉眼完全管不住。
         </div>
         <div class="at-cell">
-          <b>02 · “AI 屎山”与跨部门冲突</b>
+          <span class="at-prob-tag">规模问题 02</span>
+          <b>“AI 屎山”与跨部门冲突</b>
           30+ 战队视觉基因各异，高频 AI 迭代让代码仓变脏，动态扫仓迅速失效。
         </div>
         <div class="at-cell">
-          <b>03 · 突破个人天花板</b>
+          <span class="at-prob-tag">规模问题 03</span>
+          <b>推广体量突破个人上限</b>
           知识维护与跨部门推广远超单人上限，必须建立分工共治与方法论外溢。
         </div>
       </div>
       <div class="at-next-cue">
-        <span>先用三项规模化保障接住数十倍产能，再解决跨角色上下文协同</span>
+        <span>下文 3 项规模化保障与上方「规模问题 01 / 02 / 03」一一对应破局</span>
         <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 03 ↓</span>
       </div>
     </section>
@@ -4222,10 +4359,15 @@
         <span class="chap-tag">ACT 03 · 10→N 规模化交付保障</span>
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ④ 工程验收 &amp; 规模推广</a>
       </div>
-      <h2>规模化保障：机器守底线 · 规范抗熵增 · 团队共沉淀</h2>
+      <h2>一一破解 3 道规模化红线：机器守底线 · 规范抗熵增 · 团队共沉淀</h2>
 
       <!-- Safeguard 1: Engineering Handoff & Layout Gate -->
       <div class="defense-block">
+        <div class="ps-bridge">
+          <span class="ps-prob"><i>对应规模问题 01</i>AI 高频改码，肉眼走查崩盘、间距塌陷静默入仓</span>
+          <span class="ps-arr">→</span>
+          <span class="ps-sol"><i>解法 01</i>代码仓契约接入 + 双视口自动化布局门禁</span>
+        </div>
         <div class="db-head">
           <div class="db-title">
             <span class="db-badge">保障 01 · 机器门禁</span>
@@ -4263,6 +4405,11 @@
 
       <!-- Safeguard 2: Cross-Dept Spec Anti-Entropy -->
       <div class="defense-block">
+        <div class="ps-bridge">
+          <span class="ps-prob"><i>对应规模问题 02</i>30+ 战队视觉基因各异 + AI 屎山代码导致越扫越偏</span>
+          <span class="ps-arr">→</span>
+          <span class="ps-sol"><i>解法 02</i>首次读仓固化 Design Token 双轨解耦 + 8 部门盘点矩阵</span>
+        </div>
         <div class="db-head">
           <div class="db-title">
             <span class="db-badge">保障 02 · 抗熵增</span>
@@ -4288,6 +4435,11 @@
 
       <!-- Safeguard 3: Team Empowerment & Co-Governance -->
       <div class="defense-block">
+        <div class="ps-bridge">
+          <span class="ps-prob"><i>对应规模问题 03</i>覆盖数十战队远超单人维护与推广天花板</span>
+          <span class="ps-arr">→</span>
+          <span class="ps-sol"><i>解法 03</i>3 位同事分工共治知识库 + 部门 AI 培训催化新 Skill</span>
+        </div>
         <div class="db-head">
           <div class="db-title">
             <span class="db-badge">保障 03 · 团队赋能</span>
@@ -4309,17 +4461,58 @@
       </div>
     </section>
 
+    <!-- ==================== SCENE TRANSITION 3: ACT 03 -> ACT 04 (ORG CONTEXT COLLISION) ==================== -->
+    <section class="act-twist" aria-label="第三幕到第四幕 CCA 的承上启下转场">
+      <div class="at-kicker">ACT 03 ──▶ ACT 04 · 承上启下：交付保障跑顺后，撞上更深的组织协同壁垒</div>
+      <h3>当每个岗位的个人 AI 都提效了几十倍，跨角色协作反而成了最大瓶颈</h3>
+      <div class="at-cols">
+        <div class="at-cell">
+          <span class="at-prob-tag">协同问题 01</span>
+          <b>个人 AI 各自孤岛，信息断层</b>
+          产品、设计、研发各自用 AI 产出极快，但为什么改方案、哪些边界暂不支持，全锁在个人对话与聊天群里。
+        </div>
+        <div class="at-cell">
+          <span class="at-prob-tag">协同问题 02</span>
+          <b>口头拍板缺范围，下游误泛化</b>
+          会议一句“这版可以”若没绑定适用范围和版本，下游个人 AI 极易把局部特例误当全公司规范。
+        </div>
+        <div class="at-cell">
+          <span class="at-prob-tag">协同问题 03</span>
+          <b>传完文档即失联，状态不同步</b>
+          文件扔进群或仓库不代表接收人看到了、更不代表他的 AI 读对了新版，每天都在人工催进度、核版本。
+        </div>
+      </div>
+      <div class="at-next-cue">
+        <span>要打通真实上下游让每个人和 AI 共享同一份真相：由此启动 CCA 上下文协作中枢</span>
+        <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 04 ↓</span>
+      </div>
+    </section>
+
     <!-- ==================== ACT 04: STANDALONE FRONTIER — CCA CONTEXT COLLABORATION HUB ==================== -->
     <section class="chapter" id="sec-act4">
       <div class="chap-head-row">
         <span class="chap-tag">ACT 04 · 前沿压轴（CCA 上下文协作中枢）</span>
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ⑥ 共脑回流与组织协作</a>
       </div>
-      <h2>CCA 上下文协作中枢：破解个人 AI 暴强后的团队失忆</h2>
+      <h2>CCA 上下文协作中枢：让每个人的 AI 接上同一件工作的来龙去脉</h2>
 
-      <div class="q-hook">
-        <small>THE NEXT FRONTIER · AI 时代组织级头号痛点</small>
-        <p>“个人 AI 让每个岗位吞吐暴涨数十倍，但产设研之间的传话、版本核对与需求流转反而更乱——如何让每个人的 AI 接上同一件工作的来龙去脉？”</p>
+      <!-- Front-Door 30-Second CCA Overview (What / Why / How It Connects / Current Maturity) -->
+      <div class="cca-intro-grid">
+        <div class="cig-card prob">
+          <div class="cig-k">01 · 它是什么 &amp; 为什么做</div>
+          <h4>公司级共享上下文底座</h4>
+          <p><strong>CCA（Context Collaboration Assistant）</strong>专为解决「个人 AI 吞吐暴涨数十倍后的团队失忆」而生——把散落在群聊、会议、个人 Codex 与仓库里的决策和进度沉淀为唯一可信版本库。</p>
+        </div>
+        <div class="cig-card hub">
+          <div class="cig-k">02 · 如何打通真实上下游</div>
+          <h4>接通各任务流接口 · 按需取数 + 推任务</h4>
+          <p>横向打通<strong>企业 IM、会议纪要、代码仓与各环节任务流接口</strong>：每个角色直接在个人 Codex 里就能从库中要到专属真相，同时自动<strong>拆解推送任务、派发审批卡并实时同步项目状态</strong>。</p>
+        </div>
+        <div class="cig-card stat">
+          <div class="cig-k">03 · 现在做到什么程度</div>
+          <h4>7 人先锋闭环 + 跨部门共创</h4>
+          <p>已在 <strong>7 人先锋小组</strong>跑通共享仓远端核验、17:30 群聊提炼分支、IM 回执与审核卡状态闭环，并正与<strong>终端 OS 设计团队</strong>共创真实产设研交接试点（规划延伸至长期设计资产关联）。</p>
+        </div>
       </div>
 
       <!-- SUBSECTION 1: BEFORE vs AFTER -->
@@ -4331,7 +4524,7 @@
 
         <div class="cca-before-strip">
           <div class="cbs-label">
-            <span>过去 · 个人 AI 越强，人工搬运与版本错乱越严重</span>
+            <span>对应协同问题 · 过去靠人反复搬运背景与追问版本</span>
             <small>BEFORE · MANUAL PING-PONG</small>
           </div>
           <div class="cbs-flow">
@@ -4342,7 +4535,7 @@
             <span class="cbs-step">⑤ 丢背景/误泛化返工</span>
           </div>
           <div class="cbs-insight">
-            <strong>核心洞察：</strong>上传文件 ≠ 接收人看到 ≠ 下游 AI 读对版本；缺乏适用范围的口头拍板更会被下游 AI 误泛化成全公司规范。
+            <strong>核心破局点：</strong>上传文件 ≠ 接收人看到 ≠ 下游 AI 读对版本；必须用统一共享库 + 任务流接口自动把变更送达对的人和他的 AI。
           </div>
         </div>
 
@@ -4356,37 +4549,35 @@
             <div class="cpf-arrow" aria-hidden="true">→</div>
             <div class="cpf-node"><div class="cpf-num">04</div><b>版本入仓</b><span>带适用范围锁升入 Main，旧版留 Archive。</span></div>
             <div class="cpf-arrow" aria-hidden="true">→</div>
-            <div class="cpf-node"><div class="cpf-num">05</div><b>AI 核验接手</b><span>下游个人 AI 核验最新生效版后直接执行。</span></div>
+            <div class="cpf-node"><div class="cpf-num">05</div><b>推任务与接手</b><span>对接任务流推送提醒，下游 AI 核验新版执行。</span></div>
           </div>
           <div class="cca-evidence-bar">
-            <strong>五节点证据链：</strong>将交接拆解为 <strong>通知发出 → 本人已读 → 个人 AI 拉取 → 开始处理 → 提交复验</strong>，每一步可核验。
+            <strong>五节点证据链：</strong>将交接拆解为 <strong>通知发出 → 本人已读 → 个人 AI 拉取 → 开始处理 → 提交复验</strong>，全程状态同步可溯源。
           </div>
         </div>
       </div>
 
-      <!-- SUBSECTION 2: 4 COMPACT CORE MECHANISMS -->
+      <!-- SUBSECTION 2: CORE GOVERNANCE -->
       <div class="cca-subsec">
         <div class="cca-sub-head">
-          <h3>二、核心机制与真实试点进展</h3>
-          <span>GOVERNANCE &amp; PILOT</span>
+          <h3>二、核心治理规则：防草稿污染 × 人机权责 × 角色按需取数</h3>
+          <span>CORE MECHANISMS</span>
         </div>
 
         <div class="cca-2col">
           <div class="cca-arch-panel">
-            <div class="cap-head"><h4>五区生命周期 + 三级审核权责</h4><small>防草稿污染 &amp; 人机边界</small></div>
+            <div class="cap-head"><h4>五区生命周期 + 三级审核权责</h4><small>防新聊天覆盖旧决议</small></div>
             <div class="spec-rows">
               <div class="spec-row"><div class="spec-k">五区流转</div><span><code>Candidate</code> 线索 → <code>Exploration</code> 备选 → <code>Pending</code> 待审 → <strong><code>Main</code> 生效</strong>（旧版入 <code>Archive</code>），新会议绝不自动覆盖旧决议。</span></div>
               <div class="spec-row"><div class="spec-k accent">三级审核</div><span><strong>L1</strong> 系统自动同步 · <strong>L2</strong> 领域责任人核对 · <strong>L3</strong> 方向与规则变更须负责人签署。</span></div>
-              <div class="spec-row"><div class="spec-k">角色视图</div><span>同一生效底座按角色过滤噪音——负责人看决策、产品看缺口、设计看约束、研发看版本。</span></div>
             </div>
           </div>
 
           <div class="cca-arch-panel">
-            <div class="cap-head"><h4>当前实证 vs 跨部门演进</h4><small>7 人共创 · 终端 OS 联动</small></div>
+            <div class="cap-head"><h4>同一真相源 × 角色按需取数与派单</h4><small>人人都拿得到想要的</small></div>
             <div class="spec-rows">
-              <div class="spec-row"><div class="spec-k accent">已跑通</div><span>7 人先锋小组验证远端仓核验只读、17:30 群聊提炼分支、IM 提醒回执与审核卡状态回查。</span></div>
-              <div class="spec-row"><div class="spec-k">跨部门共创</div><span>正与<strong>终端 OS 设计团队</strong>共创「产品提 PRD → 设计核对/退回 → 研发接手生效版」真实交接试点。</span></div>
-              <div class="spec-row"><div class="spec-k">长期演进</div><span>探索三层上下文压缩与设计稿/画像/用研全链路资产关联。</span></div>
+              <div class="spec-row"><div class="spec-k accent">按角色取数</div><span>同一生效底座自动滤噪——负责人看拍板项、产品看业务缺口、设计看约束、研发直接拿过检版本。</span></div>
+              <div class="spec-row"><div class="spec-k">任务流联动</div><span>每日 17:30 自动汇总群聊推审批人，审批通过后联动任务流接口自动派单并回传状态。</span></div>
             </div>
           </div>
         </div>
