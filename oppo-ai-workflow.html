@@ -426,10 +426,18 @@
     position: fixed;
     left: 14px;
     top: calc(50% + 30px);
-    transform: translateY(-50%);
+    transform: translate(-16px, -50%);
+    opacity: 0;
+    pointer-events: none;
     z-index: 58;
     display: flex;
     align-items: center;
+    transition: opacity 0.34s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .evo-rail.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0, -50%);
   }
 
   /* Default Compact Timeline Dock (No top icon, pure timeline + right hover expand zone) */
@@ -797,7 +805,8 @@
     .rail-node span { font-size: 11.5px; }
   }
   @media (max-width: 760px) {
-    .evo-rail { top: auto; bottom: 18px; left: 14px; transform: none; }
+    .evo-rail { top: auto; bottom: 18px; left: 14px; transform: translateY(14px); }
+    .evo-rail.visible { transform: translateY(0); }
     .rail-dock { display: none; }
     .rail-mobile-btn { display: inline-flex; }
     .evo-rail.open .rail-mobile-btn { opacity: 0; pointer-events: none; }
@@ -3346,7 +3355,7 @@
     </div>
     <h1>OPPO 企业级 AI-Native 设计研发工作流</h1>
     <p class="hero-lead">
-      当 AI 席卷企业研发，设计师的出路不是“画图更快”，而是<strong>把体验判断、规范体系与确定性验收编织进公司 Agent 研发主链路</strong>。这是一个从 1 个 UI Skill 起步，在真实业务不断踩坑、溯源与协同中，生长为覆盖多部门的设计研发协同体系的完整故事。
+      当 AI 让实现不再稀缺，设计师的核心壁垒不是画图更快，而是<strong>把体验判断、规范契约与确定性门禁编织进公司 Agent 研发主链路</strong>。
     </p>
 
     <div class="hero-stats">
@@ -3482,68 +3491,56 @@
 
     <!-- ==================== PART 1.1: BACKGROUND & STRATEGIC INSIGHT ==================== -->
     <section class="chapter" id="sec-bg">
-      <span class="chap-tag">OVERVIEW 01 · 项目背景与重塑目标</span>
-      <h2>AI 时代单点提效，为什么反而让产研设流程更混乱？</h2>
+      <span class="chap-tag">OVERVIEW 01 · 项目背景与破局判断</span>
+      <h2>单点用 AI 提效，为什么反而让产研设更混乱？</h2>
       <p class="chap-intro">
-        作为 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，我们不局限在某一条固定业务线，而是横向支撑全公司各部门产品的视觉、交互与 AI 能力落地。在推动 AI-Native 重塑之前，公司传统研发流程横跨 <strong>13 个串行环节</strong>（需求分析 → 概要设计 → 原型 → UED → 澄清 → 计划 → 详设 → 用例 → 开发 → 测试 → 验收 → 发布 → 运营）。大模型普及后，产品、设计、研发开始各自用 AI 局部提效——但很快暴露了四个深层结构性矛盾：
+        作为 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，我们横向支撑全公司多业务线。传统研发横跨 <strong>13 个串行环节</strong>；AI 普及后各岗位局部提效，反而暴露了 4 个结构性痛点：
       </p>
 
       <div class="pain-grid">
         <div class="pain-card">
           <div class="pain-idx"><span>PAIN 01 · 上下文断层</span><span>INPUT / OUTPUT</span></div>
-          <h4>上下游输入输出不一致，信息沿链路丢失</h4>
-          <p>上游（如产品）输入了用户背景与使用习惯后，直接用 AI 生成 HTML 或高/低保真原型扔给开发；<strong>背后的用户背景与体验决策并未结构化传递给下游</strong>，导致代码写法混乱、体验严重脱节、反复返工。</p>
+          <h4>上下游输入输出割裂</h4>
+          <p>产品用 AI 出原型后直接扔给开发，背后的用户背景与决策理由全丢失，下游只能反复返工。</p>
         </div>
 
         <div class="pain-card">
           <div class="pain-idx"><span>PAIN 02 · 规范失控</span><span>STYLE DRIFT</span></div>
-          <h4>无组件约束与「AI 风格漂移」，后期极难维护</h4>
-          <p>原本没有设计介入的系统开始自行生成页面上传，导致整个部门产品长得千奇百怪；更致命的是 <strong>AI 生成自带风格漂移</strong>——跑 1~2 个需求看不出问题，迭代 8~9 次后整个系统样式彻底跑偏，维护成本失控。</p>
+          <h4>无约束生成 + AI 风格漂移</h4>
+          <p>无设计系统自行出图导致风格失控；且 AI 迭代 8–9 轮后样式持续漂移，后期极难维护。</p>
         </div>
 
         <div class="pain-card core">
-          <div class="pain-idx"><span>PAIN 03 · 体验挑战加剧</span><span>CORE SHIFT</span></div>
-          <h4>业务方越来越频繁地挑战产研体验与专业口碑</h4>
-          <p>过去“能开发出来、功能能用”就是壁垒，业务方就满足；如今业务方自己也能用 AI 跑 Demo，开始高频质疑<strong>“根本不符合使用习惯、不懂用户背景、不好用”</strong>，直接冲击产研团队的信任度与专业口碑。</p>
+          <div class="pain-idx"><span>PAIN 03 · 体验反转</span><span>CORE SHIFT</span></div>
+          <h4>业务方高频挑战“不好用”</h4>
+          <p>如今业务方自己也能用 AI 跑 Demo，开始当场质疑产研方案不懂业务习惯、冲击专业口碑。</p>
         </div>
 
         <div class="pain-card">
-          <div class="pain-idx"><span>PAIN 04 · 流程摩擦</span><span>EFFICIENCY</span></div>
-          <h4>传统 13 环节串行沉重，局部提效治标不治本</h4>
-          <p>单点用 AI 提速反而放大了环节交接处的摩擦与返工；同时旧模式下设计资源有限，大量简单需求根本顾不过来，急需一套可复用的端到端协同基建。</p>
+          <div class="pain-idx"><span>PAIN 04 · 流程沉重</span><span>EFFICIENCY</span></div>
+          <h4>13 环节串行摩擦被放大</h4>
+          <p>单点加速放大了交接损耗，而设计人力顾不上大量基础需求，亟需可复用的 AI 协同基建。</p>
         </div>
       </div>
 
       <div class="watershed-box">
-        <div class="wb-kicker">STRATEGIC INSIGHT · 为什么 AI 时代设计反而站在更主导的位置？</div>
-        <h3>当技术实现不再是壁垒，“好不好用”成了拉开差距的唯一分水岭</h3>
+        <div class="wb-kicker">CORE THESIS · 设计的新锚点</div>
+        <h3>技术壁垒消失后，“好不好用”成了唯一分水岭</h3>
         <p>
-          在人人都能用 AI 实现同一个功能、甚至套用现成开源样式的时代，<strong>“能不能做出来”已经不再稀缺</strong>。同一个功能大家都能做，用户凭什么选你的产品？归根结底看的是<strong>是否理解真实业务背景、是否贴合操作习惯、是否足够好用</strong>。因此，设计在 AI-Native 时代不是被替代，而是从过去中游的“被动执行者”，跃迁为定义体验上限与规范底线的核心主导者。
+          人人都能用 AI 做出同样功能的时代，<strong>能不能做出来不再稀缺</strong>——胜负取决于是否懂业务、贴合习惯。设计不再是中游被动画图，而是前置定义体验上限与规范底线的核心枢纽。
         </p>
       </div>
 
       <div class="goal-strip">
         <div class="goal-strip-head">
-          <strong>我们的重塑目标：把 13 个割裂环节重塑为崭新的 AI-Native 端到端交付工作流</strong>
-          <span>REMODELING GOALS</span>
+          <strong>重塑目标：13 环节串行 → 6 阶段 AI-Native 端到端交付</strong>
+          <span>4 GOALS</span>
         </div>
         <div class="goal-cols">
-          <div class="goal-item">
-            <b><small>01</small>统一输入输出契约</b>
-            打通上下游制品标准，让用户背景、体验决策与代码实现无缝承接。
-          </div>
-          <div class="goal-item">
-            <b><small>02</small>固化规范防风格漂移</b>
-            将设计体系与组件复用沉淀进 Skill，让系统历经多轮迭代依然统一可控。
-          </div>
-          <div class="goal-item">
-            <b><small>03</small>拉高全量需求体验水位</b>
-            借助 AI 提效，不再只顾得上复杂项目，让简单需求同样具备高体验水准。
-          </div>
-          <div class="goal-item">
-            <b><small>04</small>端到端精简提效</b>
-            人定义意图与体验判断，AI 主导规范执行与机器门禁自检，消除反复返工。
-          </div>
+          <div class="goal-item"><b><small>01</small>统一契约</b>打通上下游背景、决策与源码承接。</div>
+          <div class="goal-item"><b><small>02</small>固化防漂移</b>用 Token 与组件复用锁住长期一致性。</div>
+          <div class="goal-item"><b><small>03</small>全量 80 分</b>让无设计师的基础需求也稳上体验基线。</div>
+          <div class="goal-item"><b><small>04</small>人定规则</b>人做判断与拍板，AI 负责规范执行与门禁。</div>
         </div>
       </div>
     </section>
@@ -3817,12 +3814,12 @@
 
         <div class="flow-takeaways">
           <div class="ft-box blue">
-            <b>为什么设计在这个流程里是不可替代的锚点？</b>
-            简单需求直通 ③ 生成复用也能守住体验基线；复杂跨角色需求必须经过 ② 体验决策防止“高速跑偏”，最终在 ④ 由机器门禁守住视觉与布局底线，再由 ⑥ 把经验沉淀给下一次执行。
+            <b>设计的不可替代锚点</b>
+            复杂需求经 ② 体验决策防跑偏 → ③ 固化出码 → ④ 机器门禁兜底 → ⑥ 上下文回流反哺下一轮。
           </div>
           <div class="ft-box">
-            <b>清晰的人机边界：不再靠“人盯细节”，而是“人定规则”</b>
-            人不再浪费精力在重复切图、核对像素和反复口头对齐上，而是专注定义意图、做体验取舍、纠偏 AI 发散和拍板关键共识。
+            <b>人机边界：人定规则，AI 跑执行</b>
+            人不再浪费精力切图对齐，而是专注定义意图、体验取舍与关键共识拍板。
           </div>
         </div>
       </div>
@@ -3830,28 +3827,28 @@
 
     <!-- ==================== PART 1.3: MY ROLE & REAL OUTCOMES ==================== -->
     <section class="chapter" id="sec-role">
-      <span class="chap-tag">OVERVIEW 03 · 角色边界与落地成果</span>
-      <h2 style="margin-bottom:20px;">在这套大体系里，我具体主导了什么？拿到了什么结果？</h2>
+      <span class="chap-tag">OVERVIEW 03 · 角色边界与核心成果</span>
+      <h2 style="margin-bottom:20px;">我具体主导了什么？拿到了什么结果？</h2>
 
       <div class="role-grid">
         <div class="panel primary">
-          <div class="panel-kicker">DIRECT OWNERSHIP · 我从 0 到 1 直接主导</div>
+          <div class="panel-kicker">DIRECT OWNERSHIP · 0→1 直接主导</div>
           <h3>设计侧 AI-Native 核心能力与工程接入</h3>
           <ul class="clean-list">
-            <li><strong>UI Skill 三代演进与极简固化：</strong>从初版跑通到仓内组件优先与按需读库，最终演进至 <strong>Design Token 级规范首次读仓定制固化</strong>——现今读仓生成工程代码仅需 <strong>4–5 分钟</strong>，基本 <strong>3 轮对话内</strong> 确认即可交付研发。</li>
-            <li><strong>UX Skill 体验赋能主导：</strong>面向全公司无设计师覆盖的产品线，沉淀「望·闻·问·切」知识树、低门槛 80 分基线、改动范围圈定与《设计依据》评审闭环，产出双方案可交互原型。</li>
-            <li><strong>设计侧代码仓工程接入：</strong>面向吞吐量暴涨数十倍后的质量兜底，打通源码交接契约与自动化布局验收门禁，让生成代码可被研发直接审核合入。</li>
-            <li><strong>知识库分工与部门 AI 赋能：</strong>带领 3 位同事分工维护业务知识库，在设计部门开展 AI 培训并沉淀方法论（带动受训同事衍生出用户研究 UR Skill）。</li>
+            <li><strong>UI Skill 三代演进：</strong>实现 Design Token 首次读仓固化，<strong>4–5 分钟出码、3 轮内确认交付研发</strong>。</li>
+            <li><strong>UX Skill 体验赋能：</strong>沉淀「望·闻·问·切」知识树、改动范围锁与《设计依据》，拉齐无设计产品 80 分基线。</li>
+            <li><strong>代码仓接入与门禁：</strong>打通源码交接契约与自动化布局门禁，让生成代码可直接合入业务仓。</li>
+            <li><strong>知识库共治与培训：</strong>带领 3 位同事维护知识库并开展部门培训（带动衍生出 UR 用户研究 Skill）。</li>
           </ul>
         </div>
 
         <div class="panel">
-          <div class="panel-kicker">ORG IMPACT · 融入公司工作流的大盘规模</div>
-          <h3>从设计单点验证，外溢至跨部门规模试点</h3>
+          <div class="panel-kicker">ORG IMPACT · 组织级落地规模</div>
+          <h3>从设计单点外溢至全公司协同试点</h3>
           <ul class="clean-list">
-            <li><strong>首月试点大盘数据：</strong>工作流首月覆盖 <strong>8 个部门、30+ 业务战队</strong>，承接 <strong>200+ 完整需求</strong>（拆解为 3,000+ AI 执行任务），后台统计<strong>平均提效 72%</strong>。</li>
-            <li><strong>真实业务代码合入：</strong>联合设计同事在多条真实业务需求中跑通完整链路，生成的界面代码已通过研发评审并正式合入业务代码仓。</li>
-            <li><strong>引领跨角色协作前沿（CCA）：</strong>面向 AI 时代各岗位信息吞吐暴涨数十倍带来的交接断裂，主导 <strong>CCA 上下文协作中枢</strong>整条技术与治理链路（四态生命周期 + 三级审核卡 + 角色视图），并正与终端 OS 设计团队深化产设研交接试点。</li>
+            <li><strong>首月试点大盘：</strong>覆盖 <strong>8 部门、30+ 战队</strong>、200+ 需求（3,000+ AI 任务），后台统计<strong>平均提效 72%</strong>。</li>
+            <li><strong>生产代码合入：</strong>多条真实业务需求跑通全链，生成源码已通过研发评审正式合仓。</li>
+            <li><strong>主导 CCA 协作中枢：</strong>搭建四态生命周期、审核卡与多角色视图，并与终端 OS 设计团队深化产设研试点。</li>
           </ul>
         </div>
       </div>
@@ -3859,40 +3856,40 @@
 
     <!-- ==================== PART 2 ENTRY: MACRO EVOLUTIONARY ROADMAP ==================== -->
     <div class="story-bridge">
-      <div class="sb-kicker">PART 2 · FROM INDIVIDUAL TO ENTERPRISE SCALE（0 → 1 → 10 → N）</div>
+      <div class="sb-kicker">PART 2 · EVOLUTIONARY ARC（0 → 1 → 10 → N）</div>
       <blockquote>“其实一开始，我也没想得这么完善。”</blockquote>
-      <p>上面这套 6 阶段体系不是第一天画在 PPT 上的蓝图，而是随着推广范围从<strong>个人单点 → 无设计师产品线 → 全公司 8 个部门</strong>，每一步撞上真实业务墙后，一步步倒逼生长出来的演进长链：</p>
+      <p>这套体系不是拍脑袋画的蓝图，而是从<strong>个人单点 → 无设计产品线 → 8 个部门</strong>，每撞上一堵业务真墙倒逼生长出来的四幕演进：</p>
 
       <div class="macro-track" aria-label="四大幕演进路线总览">
         <a class="mt-step" href="#sec-act1">
           <div class="mt-scale"><span>ACT 01 · 0→1</span><span>先攻 阶段③</span></div>
           <b>UI Skill 三代演进</b>
-          <span>4–5min 读仓出码 · Design Token 首次固化</span>
+          <span>4–5min 出码 · Token 首次固化</span>
         </a>
         <div class="mt-arrow" aria-hidden="true">→</div>
         <a class="mt-step" href="#sec-act2">
           <div class="mt-scale"><span>ACT 02 · 1→10</span><span>反推 阶段②</span></div>
-          <b>UX Skill 与 TL Demo</b>
-          <span>撞墙后前移补齐体验决策 → 赋能双 80 分</span>
+          <b>UX Skill 与 TL 原型</b>
+          <span>80% 摸底反转 → 赋能双 80 分</span>
         </a>
         <div class="mt-arrow" aria-hidden="true">→</div>
         <a class="mt-step" href="#sec-act3">
           <div class="mt-scale"><span>ACT 03 · 10→N</span><span>补齐 阶段④</span></div>
           <b>规模化交付保障</b>
-          <span>吞吐暴涨后的布局门禁、规范抗熵增与团队赋能</span>
+          <span>布局门禁 · 抗熵增 · 团队共治</span>
         </a>
         <div class="mt-arrow" aria-hidden="true">→</div>
         <a class="mt-step" href="#sec-act4">
-          <div class="mt-scale"><span>ACT 04 · 组织前沿</span><span>闭环 阶段⑥</span></div>
-          <b>CCA 上下文协作中枢</b>
-          <span>破解个人 AI 暴强后的跨角色交接与记忆断层</span>
+          <div class="mt-scale"><span>ACT 04 · 前沿</span><span>闭环 阶段⑥</span></div>
+          <b>CCA 协作中枢</b>
+          <span>终结个人 AI 暴强后的交接断层</span>
         </a>
       </div>
 
       <div class="sb-e2e-bar">
         <div class="sb-e2e-copy">
-          <b>想先看这套工作流在 Codex 桌面端里“真实跑起来”是什么样子？</b>
-          <span>12 轮完整实录演示：@DeepDesign（4轮字数闸门与角色代入）→ 后台默认 ux-skill（3轮望闻问切与原型）→ ui-skill &amp; 双视口门禁（2轮出码自愈）→ @CCA（3轮审核卡、跨角色派单与 17:30 群聊日报）。</span>
+          <b>想直接看这套工作流在 Codex 桌面端真实跑起来的效果？</b>
+          <span>12 轮可交互实录：@DeepDesign（4轮）→ 后台 ux-skill（3轮）→ ui-skill &amp; 门禁（2轮）→ @CCA 驾驶舱（3轮）。</span>
         </div>
         <a class="sb-e2e-btn" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">▶ 打开 Skill 全景工作流演示 ↗</a>
       </div>
@@ -3904,15 +3901,15 @@
         <span class="chap-tag">ACT 01 · 0→1 个人破局（UI SKILL 三代演进）</span>
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ③ 规范与源码生成</a>
       </div>
-      <h2>从“全量读库”到 Design Token 定制固化：4–5 分钟交付工程代码</h2>
+      <h2>从全量读库到 Design Token 首次固化：4–5 分钟交付工程代码</h2>
 
       <div class="q-hook">
-        <small>INITIAL QUESTION · 一切从这个最朴素的痛点开始</small>
-        <p>“研发和产品都在自己用 AI 生成页面，但做出来的东西完全不认业务组件、风格乱成一锅粥——能不能做一个 UI Skill，让 AI 生成的页面直接符合规范并进入代码仓？”</p>
+        <small>INITIAL QUESTION · 破局起点</small>
+        <p>“研发与产品都在用 AI 生成页面，但不认业务组件、风格失控——如何用 UI Skill 直接产出符合规范的可合仓源码？”</p>
       </div>
 
       <p class="chap-intro">
-        实事求是地说，<strong>初版与终版在单次视觉效果上差距并不大——初版页面就已经能看</strong>；真正拉开工程级差距、决定能否在企业里大规模落地的，是<strong>生成速度、Token 消耗、业务代码复用优先级，以及多战队推广后的风格自治</strong>。经过大量实验与白板推演，UI Skill 最终走过三代演进：
+        初版单页视觉就已经能看；真正决定企业级落地的，是<strong>速度、Token 成本、业务组件复用优先级，以及多战队风格自治</strong>。经过三代迭代：
       </p>
 
       <!-- Structured Scannable V1 -> V2 -> V3 Matrix -->
@@ -3923,11 +3920,11 @@
             <h4>全量加载公共规范库</h4>
           </div>
           <div class="es-rows">
-            <div class="es-row"><span class="es-k">做法</span><span>把公共组件与视觉规范全文塞入上下文直接生成。</span></div>
-            <div class="es-row"><span class="es-k pro">优点</span><span>单页视觉效果已达标，验证了 AI 直接出前端源码的可行性。</span></div>
-            <div class="es-row"><span class="es-k con">瓶颈</span><span><strong>耗时久、Token 消耗高</strong>；经常硬套公共基础组件，把业务仓现成专用组件全丢了。</span></div>
+            <div class="es-row"><span class="es-k">做法</span><span>公共组件与视觉规范全文塞进上下文生成。</span></div>
+            <div class="es-row"><span class="es-k pro">优点</span><span>单页视觉达标，跑通 AI 直接出源码。</span></div>
+            <div class="es-row"><span class="es-k con">瓶颈</span><span><strong>耗时久、Token 贵</strong>，且忽略仓内现成业务组件。</span></div>
           </div>
-          <div class="es-foot">沉淀结论：不是模型不会写，是查库顺位与上下文信噪比错了。</div>
+          <div class="es-foot">结论：查库顺位与上下文信噪比错了。</div>
         </div>
 
         <div class="es-card">
@@ -3936,24 +3933,24 @@
             <h4>仓内分级复用 + 按需读库</h4>
           </div>
           <div class="es-rows">
-            <div class="es-row"><span class="es-k">做法</span><span>确立<strong>仓内高阶 &gt; 业务组件 &gt; 公共基础组件</strong>顺位；重构知识库命名按需读取、增量自查。</span></div>
-            <div class="es-row"><span class="es-k pro">优点</span><span>大幅提速、显著降低 Token 消耗，优先复用存量业务代码。</span></div>
-            <div class="es-row"><span class="es-k con">瓶颈</span><span>推广至多战队后强推统一视觉皮肤遇阻；且高频 AI 迭代让代码仓变脏，<strong>每次实时扫仓越扫越偏</strong>。</span></div>
+            <div class="es-row"><span class="es-k">做法</span><span>确立<strong>仓内高阶 &gt; 业务 &gt; 基础组件</strong>顺位，按需查库。</span></div>
+            <div class="es-row"><span class="es-k pro">优点</span><span>大幅提速降耗，优先复用存量业务代码。</span></div>
+            <div class="es-row"><span class="es-k con">瓶颈</span><span>跨战队强推统一皮肤受阻，脏代码仓越扫越偏。</span></div>
           </div>
-          <div class="es-foot">沉淀结论：规范必须“轻量化”且与脏代码仓解耦。</div>
+          <div class="es-foot">结论：规范必须轻量化并与脏代码仓解耦。</div>
         </div>
 
         <div class="es-card final">
           <div class="es-head">
             <div class="es-ver"><span>V3 · 现行终态</span><span>★ 稳定落地</span></div>
-            <h4>极简 Design Token 首次读仓固化</h4>
+            <h4>Design Token 首次读仓固化</h4>
           </div>
           <div class="es-rows">
-            <div class="es-row"><span class="es-k">做法</span><span>简化 UI Skill，<strong>只定义全局 Design Token 变量维度</strong>（色板/字号/间距/圆角/状态等）；首次运行时自动扫描该战队代码仓定制生成并<strong>固化专属规范</strong>。</span></div>
-            <div class="es-row"><span class="es-k pro">优点</span><span>后续每次直接复用固化规范，<strong>允许各战队保留自有视觉风格</strong>，同时守住交互一致易用与整体风格稳定。</span></div>
-            <div class="es-row"><span class="es-k res">产出</span><span><strong>4–5 分钟</strong>读仓生成工程代码，<strong>3 轮对话内</strong>确认交付开发。</span></div>
+            <div class="es-row"><span class="es-k">做法</span><span>只约束全局 <strong>Design Token 变量维度</strong>，首次读仓定制固化专属规范。</span></div>
+            <div class="es-row"><span class="es-k pro">优点</span><span>允许各战队保留自有风格，同时锁死交互与样式稳定。</span></div>
+            <div class="es-row"><span class="es-k res">产出</span><span><strong>4–5 分钟</strong>出源码，<strong>≤3 轮对话</strong>确认交付研发。</span></div>
           </div>
-          <div class="es-foot">为什么最终长成这样：放弃一刀切管审美，转而用全局变量契约守住一致性底线。</div>
+          <div class="es-foot">核心：放弃一刀切管审美，用变量契约守底线。</div>
         </div>
       </div>
 
@@ -3961,18 +3958,18 @@
       <div class="outcome-bar" aria-label="UI Skill 现行交付水准">
         <div class="ob-item">
           <div class="ob-val">4–5 min</div>
-          <div class="ob-lbl">读仓生成工程化代码</div>
-          <div class="ob-sub">基于固化 Design Token 与仓内组件直接产出可合入前端源码</div>
+          <div class="ob-lbl">读仓生成工程代码</div>
+          <div class="ob-sub">基于固化 Token 与仓内组件直出源码</div>
         </div>
         <div class="ob-item">
           <div class="ob-val">≤ 3 轮对话</div>
-          <div class="ob-lbl">快速确认交付研发</div>
-          <div class="ob-sub">绝大多数需求 3 轮内收敛样式与交互细节，告别反复返工</div>
+          <div class="ob-lbl">收敛交付研发</div>
+          <div class="ob-sub">样式与交互快速定稿，减少返工</div>
         </div>
         <div class="ob-item">
           <div class="ob-val">风格自治 × 零漂移</div>
-          <div class="ob-lbl">多战队规模化友好</div>
-          <div class="ob-sub">尊重各业务原有视觉基因，同时保障交互一致性与跨迭代风格稳定</div>
+          <div class="ob-lbl">多战队平滑推广</div>
+          <div class="ob-sub">尊重原有视觉基因，跨迭代不跑偏</div>
         </div>
       </div>
 
@@ -4019,9 +4016,9 @@
       <!-- Contextual Deep-Link into Full Workflow Demo (Stage 3: UI Skill & Layout Gate) -->
       <div class="demo-cta-strip" style="margin-top:20px;">
         <div class="dcs-copy">
-          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景工作流 · 直达 STAGE 3（UI SKILL &amp; 门禁）</span></div>
-          <h4>直观体验：在 Codex 实景台看 Design Token 固化、L1 复用出码与 74/74 门禁自愈</h4>
-          <p>一键空降全景工作流 UI 阶段，切换研发仓（深钴蓝）与零售仓（翡翠青）Token 换肤，同时检验与上游 UX 100% 同构的 6 分类平铺 Tab。</p>
+          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景演示 · STAGE 3（UI SKILL &amp; 门禁）</span></div>
+          <h4>体验 Token 固化换肤与 74/74 门禁自愈</h4>
+          <p>切换研发仓深钴蓝 / 零售仓翡翠青，验证与上游 UX 100% 同构的 6 分类平铺 Tab。</p>
         </div>
         <a class="dlc-btn" href="demos/codex-e2e-demo.html?stage=ui" target="_blank" rel="noopener">
           <span>直达 UI Skill 实景演示</span>
@@ -4032,28 +4029,28 @@
 
     <!-- ==================== SCENE TRANSITION 1: PHENOMENON -> FIREFIGHTING -> 80% INQUIRY -> REFLECTION ==================== -->
     <section class="act-twist" id="sec-twist" aria-label="第一幕到第二幕的关键反转">
-      <div class="at-kicker">ACT 01 ──▶ ACT 02 · 从一次紧急救火，挖出 80% 战队的共性危机</div>
-      <h3>本以为 UI Skill 已经够基础系统用了，直到一次紧急救火彻底推翻了我们的判断</h3>
+      <div class="at-kicker">ACT 01 ──▶ ACT 02 · 一次紧急救火，挖出 80% 战队的共性危机</div>
+      <h3>本以为 UI Skill 够基础系统用了，直到一次紧急救火推翻了判断</h3>
       <div class="at-cols four">
         <div class="at-cell">
-          <b>01 · 原本的预期</b>
-          公司大量内部系统此前甚至<strong>从未有设计师参与</strong>。我们一度以为，只要用 UI Skill 把视觉审美和组件规范拉起来，对大多数基础业务就已经足够用了。
+          <b>01 · 原本预期</b>
+          大量系统此前从未有过设计师，原以为用 UI Skill 拉升视觉与组件规范就够用。
         </div>
         <div class="at-cell">
-          <b>02 · 突发救火：3 人 1 天重构</b>
-          某天一位产品同学紧急求助：页面视觉确实变好看了，但业务痛批“根本不好用”，评审会上他被怼得体无完肤、自己又不知怎么调交互框架。需求极急，我们只能<strong>紧急派 3 名交互设计师花一整天彻底重构</strong>。
+          <b>02 · 3 人救火 1 天</b>
+          某产品视觉变好看却在评审会因“不好用”被否，紧急调 <strong>3 名交互花 1 天彻底重构</strong>。
         </div>
         <div class="at-cell">
-          <b>03 · 追问摸底：80% 战队都在吐槽</b>
-          救完火我们没有就此翻篇，而是去挨个回访合作的所有 AI 战队——结果发现 <strong>80% 都有同样吐槽（好看但不好用）</strong>，只是其他业务的脾气没这么暴躁、没当场翻脸而已。
+          <b>03 · 摸底 80% 吐槽</b>
+          逐一回访合作 AI 战队，发现 <strong>80% 都有同样“好看不好用”的吐槽</strong>，只是没当场翻脸。
         </div>
         <div class="at-cell">
-          <b>04 · 深度反思：壁垒消失后的破局</b>
-          过去 IT 掌握技术壁垒，难用业务也得忍；AI 时代业务自己能跑 Demo 现场 battle 产品。我们不能要求所有产品都精通交互，但必须用 <strong>UX Skill</strong> 帮产品在 UI 之外，<strong>把体验深度也拉到 80 分</strong>。
+          <b>04 · 破局转向</b>
+          技术壁垒消失后业务会自带 Demo 反杀——必须用 <strong>UX Skill</strong> 帮产品拉齐<strong>双 80 分</strong>。
         </div>
       </div>
       <div class="at-next-cue">
-        <span>从个案救火 → 摸底 80% 战队 → 架构重心前移：UX Skill 由此应运而生</span>
+        <span>从个案救火 → 摸底 80% → 架构前移：UX Skill 由此诞生</span>
         <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 02 ↓</span>
       </div>
     </section>
@@ -4064,13 +4061,13 @@
         <span class="chap-tag">ACT 02 · 1→10 赋能产品体验（UX SKILL 破局与同场景闭环）</span>
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ② 体验决策与高阶设计</a>
       </div>
-      <h2>UX Skill：帮没有设计师的产品，把体验深度也稳稳拉到 80 分</h2>
+      <h2>UX Skill：帮无设计师的产品，把体验深度稳拉上 80 分</h2>
 
       <!-- Block 1: Real TL Fail Red-Box Anatomy -->
       <div class="diag-box" style="margin-top:16px;">
         <div class="diag-head">
-          <h4>一、复盘翻车现场：TL 桌面初版真图三大体验硬伤拆解</h4>
-          <span>视觉与组件 90 分 · 但违背 TL 晨间巡查真实心智</span>
+          <h4>一、翻车复盘：TL 桌面初版真实截图三大硬伤</h4>
+          <span>视觉 90 分 · 却违背 TL 晨间巡查心智</span>
         </div>
 
         <div class="annotated-shot" data-zoom-src="assets/tl-before-real.jpg" data-zoom-cap="TL 桌面初版真实生成页面（无标注原图）· 视觉完整度达标，但存在指标顺位倒挂、导航按单据切碎、宣传词污染工具栏三大体验问题">
@@ -4088,30 +4085,30 @@
         </div>
 
         <div class="diag-points">
-          <div class="dp-item"><b><i class="dp-num">1</i>风险优先级彻底倒挂</b>按通用仪表盘模板把低紧急的「今日新增 5」「本周已完成 0」放前排高亮，反而把 TL 最紧迫的「全部待处理 39」「已逾期 16」挤到右侧边缘。</div>
-          <div class="dp-item"><b><i class="dp-num">2</i>导航按工作项类型机械切碎</b>左侧将「整机缺陷 / 核查项 / 需求 / 任务 / 市场反馈问题」机械平铺切分，割裂了 TL 晨间「先扫全局风险 → 再按人/项目钻取」的连续心智。</div>
-          <div class="dp-item"><b><i class="dp-num">3</i>宣传词污染严肃操作栏</b>机械照搬需求文案中的宣传词，把「亮点功能」四个字直接摆在高频批量操作按钮之前，一眼露馅不懂业务。</div>
+          <div class="dp-item"><b><i class="dp-num">1</i>风险顺位倒挂</b>低紧急的「今日新增」占前排，最紧迫的「待处理 39 / 逾期 16」被挤到边缘。</div>
+          <div class="dp-item"><b><i class="dp-num">2</i>导航机械切碎</b>左侧按单据类型平铺切分，割裂 TL「先扫全局风险 → 再按人钻取」心智。</div>
+          <div class="dp-item"><b><i class="dp-num">3</i>宣传词污染工具栏</b>把需求里的「亮点功能」照搬进高频批量操作栏，一眼露馅不懂业务。</div>
         </div>
       </div>
 
       <!-- Block 2: UX Skill Thinking Chain + Structure Tree & Stepped Whiteboard Cascade -->
-      <h3 style="margin:28px 0 8px;font-size:17.5px;font-weight:800;">二、UX Skill 体系架构：把「望 · 闻 · 问 · 切」与交互原则沉淀为知识树</h3>
+      <h3 style="margin:28px 0 8px;font-size:17.5px;font-weight:800;">二、体系架构：把「望 · 闻 · 问 · 切」沉淀为知识树</h3>
       <div class="wwq-grid">
         <div class="wwq-card">
-          <div class="wwq-char"><em>望</em><span>看清系统现状</span></div>
-          <p>先读业务代码仓与既有交互结构，摸清真实边界，拒绝脱离现实凭空画饼。</p>
+          <div class="wwq-char"><em>望</em><span>读仓看现状</span></div>
+          <p>先扫代码仓与既有结构，拒绝凭空画饼。</p>
         </div>
         <div class="wwq-card">
-          <div class="wwq-char"><em>闻</em><span>拆解角色与卡点</span></div>
-          <p>按「主要用户 → 使用场景 → 主链路卡点」拆解任务，按需调用内置角色画像库。</p>
+          <div class="wwq-char"><em>闻</em><span>拆角色卡点</span></div>
+          <p>按「用户→场景→主链路」拆解，调内置画像库。</p>
         </div>
         <div class="wwq-card">
-          <div class="wwq-char"><em>问</em><span>轻量追问锁边界</span></div>
-          <p>不抛专业术语长表，只问关键业务决策并前置圈定改动范围，未知项显式留白。</p>
+          <div class="wwq-char"><em>问</em><span>轻追问锁边界</span></div>
+          <p>零术语问业务决策、前置圈定改动范围。</p>
         </div>
         <div class="wwq-card">
-          <div class="wwq-char"><em>切</em><span>双方案 + 设计依据</span></div>
-          <p>调用交互/信息原则输出可比选的交互原型，内嵌评审指引与《设计依据》。</p>
+          <div class="wwq-char"><em>切</em><span>双方案+依据</span></div>
+          <p>按 ISO 9241 原则出双原型与《设计依据》。</p>
         </div>
       </div>
 
@@ -4151,52 +4148,36 @@
       </div>
 
       <!-- Block 3: 3 Real Pitfalls & Optimization Paths (Input -> Boundary -> Output) -->
-      <h3 style="margin:28px 0 8px;font-size:17.5px;font-weight:800;">三、从踩坑到好用：打磨 UX Skill 的三次关键纠偏（输入 → 边界 → 输出）</h3>
+      <h3 style="margin:28px 0 8px;font-size:17.5px;font-weight:800;">三、三次关键纠偏（输入 → 边界 → 输出）</h3>
       <div class="pitfall-grid">
         <div class="pf-card">
-          <div class="pf-dim">OPTIMIZATION 01 · 输入降槛</div>
-          <h4>放弃“95 分完美填表”，瞄准全量 80 分体验基线</h4>
-          <div class="pf-bad"><b>踩坑：</b>早期想打磨到极致，要求用户填写大量用户画像、系统背景和 UX 前置知识——对大量中小需求来说门槛太高，产品根本用不起来。</div>
-          <div class="pf-fix"><b>优化：</b>明确目标不是单点 95 分而是<strong>拉齐全量 80 分基线</strong>：精简为只问核心通用深问（主要用户 / 场景 / 主链路），并把已有重点项目的历史调研沉淀为<strong>默认内置画像与知识库，生成时自动按需调用</strong>。</div>
+          <div class="pf-dim">01 · 输入降槛</div>
+          <h4>放弃“填长表冲 95 分”，瞄准 80 分基线</h4>
+          <div class="pf-bad"><b>踩坑：</b>要求产品填大量画像与 UX 前置表，门槛太高用不起来。</div>
+          <div class="pf-fix"><b>优化：</b>精简为核心通用追问，重点项目调研沉淀为<strong>内置画像自动按需调用</strong>。</div>
         </div>
 
         <div class="pf-card">
-          <div class="pf-dim">OPTIMIZATION 02 · 边界控改</div>
-          <h4>杜绝“改小功能掀翻整页”，前置扫描并圈定改动范围</h4>
-          <div class="pf-bad"><b>踩坑：</b>AI 过于聚焦当前这个小需求，给出的方案局部很理想，却把现有项目的存量结构改得面目全非——在多角色共用系统里改造成本和用户迁移成本完全行不通。</div>
-          <div class="pf-fix"><b>优化：</b>生成前<strong>先扫描现有代码仓结构</strong>，增加<strong>改动范围前置圈定机制</strong>，让用户按需自由选择改动边界（局部微调 / 模块优化 / 整页重构），在理想体验与现实落地成本间精准平衡。</div>
+          <div class="pf-dim">02 · 边界控改</div>
+          <h4>先读仓圈定改动范围，杜绝掀翻整页</h4>
+          <div class="pf-bad"><b>踩坑：</b>AI 改小功能顺手重构存量导航，改造成本与迁移成本失控。</div>
+          <div class="pf-fix"><b>优化：</b>前置扫描代码仓，由用户自选改动边界（微调 / 模块 / 重构）。</div>
         </div>
 
         <div class="pf-card">
-          <div class="pf-dim">OPTIMIZATION 03 · 输出补据</div>
-          <h4>不止给 Demo，同步内嵌「方案讲解 + 设计依据」</h4>
-          <div class="pf-bad"><b>踩坑：</b>早期只输出交互 Demo，没有设计理由支撑——产品拿去评审说不清背后的取舍，极易被单一业务方牵着鼻子走，破坏多角色共用系统的通盘一致性。</div>
-          <div class="pf-fix"><b>优化：</b>在双方案 Demo 内直接嵌入<strong>分步交互评审引导与《设计依据》决策说明</strong>，让产品在评审会上能清晰讲透多角色通盘考量，从容应对业务挑战。</div>
+          <div class="pf-dim">03 · 输出补据</div>
+          <h4>原型内嵌「评审引导 + 设计依据」</h4>
+          <div class="pf-bad"><b>踩坑：</b>只给 Demo 不给理由，产品评审容易被单一业务方带偏。</div>
+          <div class="pf-fix"><b>优化：</b>输出双方案比选原型并内嵌《设计依据》，让产品有底气对齐多方。</div>
         </div>
       </div>
 
       <!-- Block 4: Concise UX Skill Outcomes + Minimal TL Demo Launch Strip -->
-      <h3 style="margin:26px 0 8px;font-size:17.5px;font-weight:800;">四、最终落地成效：相同的需求，经过 UX Skill 会变成什么样？</h3>
-      <div class="ux-outcomes">
-        <div class="uo-card">
-          <b>低门槛拉齐 80 分体验基线</b>
-          <span>无需专业交互背景，产品按轻量提问即可调用团队沉淀的角色画像与 13 条人因交互原则。</span>
-        </div>
-        <div class="uo-card">
-          <b>贴合存量仓，落地成本可控</b>
-          <span>先读代码仓再按圈定范围局部优化，既解决核心体验硬伤，又不破坏现有系统的用户习惯。</span>
-        </div>
-        <div class="uo-card">
-          <b>自带设计依据，评审更有底气</b>
-          <span>输出可操作的比选原型并内嵌评审引导与决策理由，帮产品通盘对齐多角色业务方。</span>
-        </div>
-      </div>
-
-      <div class="demo-cta-strip">
+      <div class="demo-cta-strip" style="margin-top:20px;">
         <div class="dcs-copy">
-          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景工作流（STAGE 2） &amp; 完整业务真原型</span></div>
-          <h4>在全景工作台看 UX Skill 望闻问切规则树，或全屏操作 TL 桌面双方案真原型</h4>
-          <p>既可空降全景台看「读仓诊断 → 2 步业务追问 → ISO 9241 规则树审计」全过程，也可直接全屏体验完整版 TL 双方案交互原型（数据已脱敏）。</p>
+          <div class="dcs-kicker"><span class="live-dot"></span><span>同场景对比验证 · UX SKILL &amp; TL 真原型</span></div>
+          <h4>相同需求经 UX Skill 重构后长什么样？直接上手操作</h4>
+          <p>在全景台看 ISO 9241 规则树审计，或全屏体验脱敏版 TL 双方案可交互真原型。</p>
         </div>
         <div class="dcs-btns">
           <a class="dlc-btn ghost" href="demos/codex-e2e-demo.html?stage=ux" target="_blank" rel="noopener">
@@ -4213,24 +4194,24 @@
 
     <!-- ==================== SCENE TRANSITION 2: SCALE SHOCK ==================== -->
     <section class="act-twist scale" id="sec-scale-shock" aria-label="第二幕到第三幕的规模化冲击">
-      <div class="at-kicker">ACT 02 ──▶ ACT 03 · 推向全公司后的规模冲击 · SCALE SHOCK</div>
-      <h3>当 UI + UX 推向 8 个部门、30+ 战队，业务需求量暴涨数十倍后——个体工具撑不住了</h3>
+      <div class="at-kicker">ACT 02 ──▶ ACT 03 · 推向 8 个部门后的规模冲击</div>
+      <h3>当需求吞吐量暴涨数十倍，个体工具瞬间撞上三道天花板</h3>
       <div class="at-cols">
         <div class="at-cell">
-          <b>冲击 01 · 需求量翻数十倍，肉眼走查彻底崩盘</b>
-          AI 让页面开发效率成倍跃升，代码每天都在高频生成与修改；过去 1 名设计师靠肉眼走查 1~2 个项目的模式彻底失效，<strong>样式回退与布局塌陷开始静默流进代码仓</strong>。
+          <b>01 · 肉眼走查崩盘</b>
+          AI 高频改码导致样式回退与布局塌陷静默入仓，单靠设计师肉眼完全管不住。
         </div>
         <div class="at-cell">
-          <b>冲击 02 · 多部门并行，“AI 屎山”与审美冲突加剧</b>
-          跨 8 个部门落地后，既有各战队原有视觉风格的差异，又有高频 AI 写码堆积出的脏代码结构，任何依赖实时扫仓或人工维护的笨重规范都会迅速失控。
+          <b>02 · “AI 屎山”与跨部门冲突</b>
+          30+ 战队视觉基因各异，高频 AI 迭代让代码仓变脏，动态扫仓迅速失效。
         </div>
         <div class="at-cell">
-          <b>冲击 03 · 推广体量远超个人上限</b>
-          覆盖数十个战队后，知识库维护与一线赋能绝不能只靠 1 名设计师单点硬扛，必须建立团队分工共治与方法论复制机制。
+          <b>03 · 突破个人天花板</b>
+          知识维护与跨部门推广远超单人上限，必须建立分工共治与方法论外溢。
         </div>
       </div>
       <div class="at-next-cue">
-        <span>先用三项规模化交付保障接住数十倍产能，再迎战更大的跨角色协同命题</span>
+        <span>先用三项规模化保障接住数十倍产能，再解决跨角色上下文协同</span>
         <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 03 ↓</span>
       </div>
     </section>
@@ -4241,41 +4222,41 @@
         <span class="chap-tag">ACT 03 · 10→N 规模化交付保障</span>
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ④ 工程验收 &amp; 规模推广</a>
       </div>
-      <h2>规模化交付保障：让机器守底线、让规范抗熵增、让团队共沉淀</h2>
+      <h2>规模化保障：机器守底线 · 规范抗熵增 · 团队共沉淀</h2>
 
       <!-- Safeguard 1: Engineering Handoff & Layout Gate -->
       <div class="defense-block">
         <div class="db-head">
           <div class="db-title">
-            <span class="db-badge">保障 01 · 工程底线</span>
-            <h3>代码仓交接契约 + 自动化布局门禁（应对数十倍吞吐下的高频改码）</h3>
+            <span class="db-badge">保障 01 · 机器门禁</span>
+            <h3>代码仓接入 + 确定性布局门禁</h3>
           </div>
-          <a class="wf-anchor-pill" href="#sec-flow"><i></i>阶段 ④ 开发自测与布局门禁</a>
+          <a class="wf-anchor-pill" href="#sec-flow"><i></i>阶段 ④ 布局门禁</a>
         </div>
         <p class="db-lead">
-          当需求量暴涨数十倍、AI 每天高频改码时，<strong>常规研发测试只关心“接口通不通、组件在不在、控制台报不报错”，对“间距塌了、按钮挤在一起”完全盲区</strong>。因此我们推动设计侧直接接入公司 Agent 代码仓契约，把设计底线转译为<strong>确定性自动化布局门禁</strong>——本地故障注入压测验证，故意删掉一处关键 <code>16px</code> 间距后，两层常规工程校验全部漏过，只有布局门禁完成硬熔断：
+          常规单测只查报错与组件存在，对间距塌陷完全盲区。故障注入压测中故意删掉一处关键 <code>16px</code> 间距，两层常规校验全漏过，<strong>唯有双视口布局门禁硬拦截</strong>：
         </p>
 
         <div class="gate-terminal" style="margin:0;" aria-label="布局门禁故障注入验证记录">
           <div class="gt-top">
             <span>FAULT-INJECTION VERIFICATION · 自动化布局门禁拦截验证</span>
-            <span>TARGET: DELETE 16px CRITICAL GAP</span>
+            <span>DELETE 16px CRITICAL GAP</span>
           </div>
           <div class="gt-row">
-            <span>[Check 01] Component Integrity Check（组件存在性与结构校验）</span>
-            <span class="gt-pill ok">PASS（常规测试漏过）</span>
+            <span>[Check 01] Component Integrity（组件存在性校验）</span>
+            <span class="gt-pill ok">PASS（漏检）</span>
           </div>
           <div class="gt-row">
-            <span>[Check 02] Runtime &amp; Console Check（运行时与脚本报错校验）</span>
-            <span class="gt-pill ok">PASS（无报错漏过）</span>
+            <span>[Check 02] Runtime &amp; Console（运行时报错校验）</span>
+            <span class="gt-pill ok">PASS（漏检）</span>
           </div>
           <div class="gt-row fail">
-            <span>[Check 03] Deterministic Layout Gate（双视口确定性布局门禁） → 实测间距 0px &lt; 16px</span>
-            <span class="gt-pill bad">FAIL · 机器自动拦截</span>
+            <span>[Check 03] Deterministic Layout Gate（双视口几何门禁） → 实测 0px &lt; 16px</span>
+            <span class="gt-pill bad">FAIL · 机器拦截</span>
           </div>
           <div class="gt-row pass-final">
-            <span>[Re-run] 恢复 16px 间距复验 → 13 场景 · 26 状态 · 74 项布局规则全量通过</span>
-            <span class="gt-pill ok">ALL 74 CHECKS PASSED</span>
+            <span>[Re-run] 恢复 16px 复验 → 13 场景 · 26 状态 · 74 项规则全过</span>
+            <span class="gt-pill ok">74 / 74 PASSED</span>
           </div>
         </div>
       </div>
@@ -4284,13 +4265,13 @@
       <div class="defense-block">
         <div class="db-head">
           <div class="db-title">
-            <span class="db-badge">保障 02 · 规范抗熵增</span>
-            <h3>8 部门推广矩阵：用 Design Token 定制固化穿越“AI 屎山代码”</h3>
+            <span class="db-badge">保障 02 · 抗熵增</span>
+            <h3>8 部门双轨规范解耦与 1 对 4 推广矩阵</h3>
           </div>
-          <a class="wf-anchor-pill" href="#sec-flow"><i></i>阶段 ③ 规模化规范治理</a>
+          <a class="wf-anchor-pill" href="#sec-flow"><i></i>阶段 ③ 规模规范</a>
         </div>
         <p class="db-lead">
-          推广至 8 个部门后，我们彻底放弃“强推统一皮肤”与“每次动态扫仓”，落地<strong>双轨规范解耦机制</strong>：有存量代码仓的战队在<strong>首次运行时自动提取并固化专属 Design Token 规范</strong>，此后生成彻底与高频迭代滋生的脏代码仓解耦；无仓新项目则提供高水准默认骨架模板兜底。配合按 8 个部门梳理的 DT / 业务组件 / 页面模板盘点矩阵与 1 对 4 深入战队策略，实现低阻力跨部门推广。
+          存量仓<strong>首次运行冻结专属 Design Token</strong>，与高频 AI 滋生的脏代码解耦；新项目提供高水准默认模板兜底，配合 8 部门盘点矩阵低阻力落地。
         </p>
 
         <figure class="evidence-figure" style="margin:0;">
@@ -4299,7 +4280,7 @@
             <span class="ef-zoom-pill">点击放大查看白板细节 ⤢</span>
           </div>
           <figcaption class="ef-caption">
-            <span><strong>真实白板推演：</strong>跨 8 部门推广盘点矩阵（按部门梳理 DT / 业务组件 / 页面模板，制定 1 对 4 深入战队的推广策略）</span>
+            <span><strong>真实白板：</strong>跨 8 部门 DT / 业务组件 / 页面模板盘点与 1 对 4 深入战队策略</span>
             <span class="ef-tag">REAL WHITEBOARD · 8-DEPT SCALING</span>
           </figcaption>
         </figure>
@@ -4310,19 +4291,19 @@
         <div class="db-head">
           <div class="db-title">
             <span class="db-badge">保障 03 · 团队赋能</span>
-            <h3>把个人突破变成团队能力：知识库分工共治与内部 AI 培训</h3>
+            <h3>知识库分工共治与内部 AI 培训外溢</h3>
           </div>
         </div>
         <div class="story-flow" style="margin-bottom:0;">
           <div class="sf-card">
-            <div class="sf-label">TEAM COLLABORATION · 分工共治</div>
-            <h4>带队维护业务知识库，消除单点依赖</h4>
-            <p>制定清晰的知识分类与命名规范，带领 <strong>3 位同事分工维护业务知识库</strong>，让规范更新与 Skill 演进成为可持续运转的团队日常，而非一人硬扛。</p>
+            <div class="sf-label">TEAM CO-GOVERNANCE</div>
+            <h4>3 位同事分工维护业务知识库</h4>
+            <p>制定分类与命名规范，让规范演进成为团队可持续运转机制，消除单点依赖。</p>
           </div>
           <div class="sf-card">
-            <div class="sf-label">ORG LEVERAGE · 方法论外溢</div>
-            <h4>开展部门 AI 培训，催化衍生新 Skill</h4>
-            <p>在设计部门内部持续做 AI 工作流实操培训与案例拆解，降低全员上手门槛，并直接带动受训同事将这套方法迁移至用户研究领域，自发孵化出 <strong>UR（用户调研）Skill</strong>。</p>
+            <div class="sf-label">ORG LEVERAGE</div>
+            <h4>部门培训催化衍生 UR Skill</h4>
+            <p>持续开展 AI 工作流实战培训，带动受训同事自发孵化出用户研究 <strong>UR Skill</strong>。</p>
           </div>
         </div>
       </div>
@@ -4334,262 +4315,89 @@
         <span class="chap-tag">ACT 04 · 前沿压轴（CCA 上下文协作中枢）</span>
         <a class="wf-anchor-pill" href="#sec-flow" title="查看在 6 阶段全景图中的位置"><i></i>锚定新工作流 · 阶段 ⑥ 共脑回流与组织协作</a>
       </div>
-      <h2>CCA 上下文协作中枢：当个人 AI 变强，如何重塑多角色协作流转？</h2>
+      <h2>CCA 上下文协作中枢：破解个人 AI 暴强后的团队失忆</h2>
 
       <div class="q-hook">
-        <small>THE NEXT FRONTIER · AI 时代组织级头号深水区</small>
-        <p>“UI 和 UX 让每个岗位的信息吞吐量都暴涨了数十倍——个人 AI 跑得飞快，但产品、设计、研发之间的消息传递、版本核对与需求流转反而越来越混乱。怎样让团队每个人的 AI 都接上同一件工作的来龙去脉？”</p>
+        <small>THE NEXT FRONTIER · AI 时代组织级头号痛点</small>
+        <p>“个人 AI 让每个岗位吞吐暴涨数十倍，但产设研之间的传话、版本核对与需求流转反而更乱——如何让每个人的 AI 接上同一件工作的来龙去脉？”</p>
       </div>
 
-      <!-- SUBSECTION 1: BEFORE — WHAT THE OLD WORKFLOW LOOKED LIKE & WHY IT BROKE -->
+      <!-- SUBSECTION 1: BEFORE vs AFTER -->
       <div class="cca-subsec">
         <div class="cca-sub-head">
-          <h3>一、以前跨角色怎么协作？为什么个人 AI 越强反而越混乱？</h3>
-          <span>BEFORE · 人工搬运与上下文断层</span>
+          <h3>一、协作重塑：从「人工传话死循环」到「五步证据闭环」</h3>
+          <span>BEFORE → AFTER</span>
         </div>
-        <p class="cca-sub-lead">
-          一次正常的需求流转往往跨越企业 IM 讨论、会议调整、个人 AI 多方案推演、负责人拍板与研发实现。真正决定质量的不仅是最终文件，还包括<strong>为何选这一版、哪些情况暂不支持、谁提出了风险、哪项仍在等确认</strong>——但在传统模式里，这些信息全散落在多人聊天与各自 AI 对话中。
-        </p>
 
         <div class="cca-before-strip">
           <div class="cbs-label">
-            <span>真实一线跨部门访谈暴露的“人工搬运死循环”</span>
+            <span>过去 · 个人 AI 越强，人工搬运与版本错乱越严重</span>
             <small>BEFORE · MANUAL PING-PONG</small>
           </div>
           <div class="cbs-flow">
-            <span class="cbs-step">① 产品：材料已上传</span><span class="cbs-arrow">→</span>
-            <span class="cbs-step">② 设计：人工确认是否真传 / 哪一版</span><span class="cbs-arrow">→</span>
-            <span class="cbs-step">③ 拉进个人 AI 做完再上传</span><span class="cbs-arrow">→</span>
-            <span class="cbs-step">④ 研发：跑来追问交付了吗</span><span class="cbs-arrow">→</span>
-            <span class="cbs-step">⑤ 传错版本 / 丢失背景 · 来回返工</span>
+            <span class="cbs-step">① 产品传稿</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">② 设计追问哪版</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">③ 个人 AI 做完再传</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">④ 研发追问交付了吗</span><span class="cbs-arrow">→</span>
+            <span class="cbs-step">⑤ 丢背景/误泛化返工</span>
           </div>
           <div class="cbs-insight">
-            <strong>最核心的断层认知：</strong>把文件上传到仓库，不等于接收人找到了它，更不等于下游成员的个人 AI 已经加载了正确版本；交接仍然高度依赖人工复制粘贴与口头追问。
+            <strong>核心洞察：</strong>上传文件 ≠ 接收人看到 ≠ 下游 AI 读对版本；缺乏适用范围的口头拍板更会被下游 AI 误泛化成全公司规范。
           </div>
         </div>
-
-        <div class="cca-3col">
-          <div class="cca-flat-card">
-            <div class="cfc-k">PAIN 01 · 人工搬运加剧</div>
-            <h4>单点提效反而放大交接成本</h4>
-            <p>个人 AI 产出极快导致版本变化与交接频次激增，成员每次仍需从 IM、会议纪要手动复制背景，再反复解释给自己的 AI。</p>
-          </div>
-          <div class="cca-flat-card">
-            <div class="cfc-k">PAIN 02 · 结论丢失范围</div>
-            <h4>“这个方案可以”被下游误泛化</h4>
-            <p>口头拍板往往只针对某次演示或某类用户；缺少适用范围与推演依据时，下游 AI 极易把特例误当成全公司正式规范。</p>
-          </div>
-          <div class="cca-flat-card">
-            <div class="cfc-k">PAIN 03 · 接手版本错乱</div>
-            <h4>新人与新对话极易沿用旧稿</h4>
-            <p>跨多天、多人协作时，早期脑暴、旧版文件与当前有效约束混杂在一起，接手人根本分不清哪份是最新生效结论。</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUBSECTION 2: AFTER — HOW CCA RESHAPES THE WORKFLOW -->
-      <div class="cca-subsec">
-        <div class="cca-sub-head">
-          <h3>二、接入 CCA 后，跨角色工作流如何重塑？</h3>
-          <span>AFTER · 证据化五步闭环流转</span>
-        </div>
-        <p class="cca-sub-lead">
-          我作为 CCA 整条上下文与技术链路的核心维护者，推动构建 <strong>CCA（Context Collaboration Assistant · 共享上下文协作中枢）</strong>：不替代员工熟悉的 IM、会议与个人 AI，而是把它们之间的信息流转升级为<strong>有来源、有状态、有版本、可追溯的五步闭环</strong>：
-        </p>
 
         <div class="cca-after-wrap">
           <div class="cca-pipe-flow" aria-label="CCA 重塑后的五步协作流转">
-            <div class="cpf-node">
-              <div class="cpf-num">STEP 01</div>
-              <b>多源授权采集</b>
-              <span>在授权范围内汇集企业 IM 讨论、会议纪要、仓库版本与个人 AI 阶段产物，保留出处与时间。</span>
-            </div>
+            <div class="cpf-node"><div class="cpf-num">01</div><b>多源采集</b><span>汇集授权 IM、会议与个人 AI 产物，留出处。</span></div>
             <div class="cpf-arrow" aria-hidden="true">→</div>
-            <div class="cpf-node">
-              <div class="cpf-num">STEP 02</div>
-              <b>提炼查重与冲突比对</b>
-              <span>判断属于重复证据、新进展、备选探索还是变更了既有决定；来源不全处显式保留缺口，严禁 AI 脑补。</span>
-            </div>
+            <div class="cpf-node"><div class="cpf-num">02</div><b>去噪比对</b><span>查重判冲突，来源不全显式留缺口不脑补。</span></div>
             <div class="cpf-arrow" aria-hidden="true">→</div>
-            <div class="cpf-node">
-              <div class="cpf-num">STEP 03</div>
-              <b>派发审核卡签收</b>
-              <span>需要核对或拍板时，向责任人推送带明确变更点与影响范围的审核卡，支持确认、退回写原因或分派下一步。</span>
-            </div>
+            <div class="cpf-node"><div class="cpf-num">03</div><b>审核卡签收</b><span>推责任人 30 秒拍板、退回写理由或派单。</span></div>
             <div class="cpf-arrow" aria-hidden="true">→</div>
-            <div class="cpf-node">
-              <div class="cpf-num">STEP 04</div>
-              <b>版本化沉淀入仓</b>
-              <span>核准后的结论携带适用范围、责任人与原始出处进入共享上下文仓，完整保留新旧替代与历史追溯关系。</span>
-            </div>
+            <div class="cpf-node"><div class="cpf-num">04</div><b>版本入仓</b><span>带适用范围锁升入 Main，旧版留 Archive。</span></div>
             <div class="cpf-arrow" aria-hidden="true">→</div>
-            <div class="cpf-node">
-              <div class="cpf-num">STEP 05</div>
-              <b>个人 AI 核验接手</b>
-              <span>提醒下游接收人，在其个人 AI 中先核验远端最新版本再拉取背景直接执行，产出结果核对后回流闭环。</span>
-            </div>
+            <div class="cpf-node"><div class="cpf-num">05</div><b>AI 核验接手</b><span>下游个人 AI 核验最新生效版后直接执行。</span></div>
           </div>
-
           <div class="cca-evidence-bar">
-            <strong>流转范式升级：</strong>CCA 不再把“上传成功”当成交接完成，而是将<strong>「通知发出 → 本人收到 → 个人 AI 实际读取 → 开始处理 → 提交复验」</strong>拆成独立可核验节点，让每一步流转都有据可查。
+            <strong>五节点证据链：</strong>将交接拆解为 <strong>通知发出 → 本人已读 → 个人 AI 拉取 → 开始处理 → 提交复验</strong>，每一步可核验。
           </div>
         </div>
       </div>
 
-      <!-- SUBSECTION 3: CORE GOVERNANCE & NEW CAPABILITIES -->
+      <!-- SUBSECTION 2: 4 COMPACT CORE MECHANISMS -->
       <div class="cca-subsec">
         <div class="cca-sub-head">
-          <h3>三、核心治理规则与新增功能拆解</h3>
-          <span>CORE MECHANISMS &amp; NEW CAPABILITIES</span>
-        </div>
-
-        <!-- Row 1: 4-State Lifecycle + 3-Tier Approval -->
-        <div class="cca-2col">
-          <div class="cca-arch-panel">
-            <div class="cap-head">
-              <h4>能力 01 · 四态知识生命周期 + 历史归档</h4>
-              <small>LIFECYCLE GOVERNANCE</small>
-            </div>
-            <p class="cap-note">严格区分「代码仓库分支」与「业务知识生效状态」——待审文件可先入仓留痕，但未经核准绝不污染正式规范；且较晚的会议时间不能自动覆盖仍有效的旧决定。</p>
-            <div class="spec-rows">
-              <div class="spec-row">
-                <div class="spec-k">Candidate<small>候选线索</small></div>
-                <span>从 IM 或会议初步收集的工作线索，尚待筛选与核实。</span>
-              </div>
-              <div class="spec-row">
-                <div class="spec-k">Exploration<small>探索备选</small></div>
-                <span>带有明确适用范围的个人或团队假设与多方案推演。</span>
-              </div>
-              <div class="spec-row">
-                <div class="spec-k">Pending<small>待确认</small></div>
-                <span>已形成可供核对的明确版本，等待对应责任人核查拍板。</span>
-              </div>
-              <div class="spec-row">
-                <div class="spec-k accent">Main<small>生效共识</small></div>
-                <span><strong>具备适用范围、出处证据与权责确认的当前有效约束。</strong></span>
-              </div>
-              <div class="spec-row">
-                <div class="spec-k">Archive<small>历史归档</small></div>
-                <span>保存被替代、撤回的旧版本关系，日常折叠、争议时可回溯。</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="cca-arch-panel">
-            <div class="cap-head">
-              <h4>能力 02 · 三级审核权责分级（L1 / L2 / L3）</h4>
-              <small>HUMAN-AI DECISION BOUNDARY</small>
-            </div>
-            <p class="cap-note">清晰划定人机边界：<strong>AI 负责筛选、关联、摘要与冲突提醒；涉及方向取舍、范围扩大与正式规则发布，必须由有权方签署确认。</strong></p>
-            <div class="spec-rows">
-              <div class="spec-row narrow-k">
-                <div class="spec-k">L1 级<small>自动同步</small></div>
-                <span>适用于可由可信系统自动核实的低风险客观状态变化，须具备明确校验条件。</span>
-              </div>
-              <div class="spec-row narrow-k">
-                <div class="spec-k">L2 级<small>领域核对</small></div>
-                <span>交给具体议题或领域责任人核对（如交互规则补证、UI 问题复现与复测验证）。</span>
-              </div>
-              <div class="spec-row narrow-k">
-                <div class="spec-k accent">L3 级<small>强权审批</small></div>
-                <span><strong>涉及正式方向取舍、适用范围扩大或既有约束变更，必须由对应负责人或多方联合拍板。</strong></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 2: Review Card Interaction + Role-Based Views -->
-        <div class="cca-2col">
-          <div class="cca-arch-panel">
-            <div class="cap-head">
-              <h4>能力 03 · 新增「审核卡」决策交互</h4>
-              <small>REVIEW CARD ANATOMY</small>
-            </div>
-            <p class="cap-note">不再把冗长聊天记录直接甩给审核人，而是提炼为结构化审核卡，让责任人在几十秒内看清变更全貌并留下带理由的操作痕迹：</p>
-            <div class="review-card-mock" aria-label="CCA 审核卡信息结构示意">
-              <div class="rcm-top">
-                <span>结构化审核卡 · 5 项核心决策要素</span>
-                <small>STATIC SPEC PREVIEW</small>
-              </div>
-              <div class="rcm-grid">
-                <div><b>① 现行版本：</b>当前生效结论与编号</div>
-                <div><b>② 拟改内容：</b>本次精准差异与变化</div>
-                <div><b>③ 原始出处：</b>关联 IM / 会议 / 产物链接</div>
-                <div><b>④ 影响范围：</b>涉及项目、角色与后果</div>
-              </div>
-              <div class="rcm-actions">
-                <span>批准生效</span>
-                <span>退回并填写原因</span>
-                <span>暂缓 / 要求补证</span>
-                <span>保留版本修订链</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="cca-arch-panel">
-            <div class="cap-head">
-              <h4>能力 04 · 同一真相源 × 角色化精准视图</h4>
-              <small>ROLE-BASED CONTEXT ROUTING</small>
-            </div>
-            <p class="cap-note">不同角色关注的颗粒度不同，但严格引用同一事项与同一生效版本——管理摘要可随时向下展开到设计与研发所需的底层证据：</p>
-            <div class="spec-rows">
-              <div class="spec-row narrow-k">
-                <div class="spec-k">负责人</div>
-                <span>精简决策事项、备选方案、影响范围与待拍板项。</span>
-              </div>
-              <div class="spec-row narrow-k">
-                <div class="spec-k">产品</div>
-                <span>当前需求版本、未清业务缺口、设计退回原因与交接进度。</span>
-              </div>
-              <div class="spec-row narrow-k">
-                <div class="spec-k">交互 / UI</div>
-                <span>用户任务规则、权限与异常路径、项目规范版本及复测证据。</span>
-              </div>
-              <div class="spec-row narrow-k">
-                <div class="spec-k">研发 / 新人</div>
-                <span>已确认生效版本、正式约束、关键历史取舍与责任人索引。</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUBSECTION 4: HONEST VERIFIED PROGRESS & CROSS-DEPT EVOLUTION -->
-      <div class="cca-subsec">
-        <div class="cca-sub-head">
-          <h3>四、当前落地实证与跨部门深化演进</h3>
-          <span>VERIFIED PILOT VS NEXT HORIZON</span>
+          <h3>二、核心机制与真实试点进展</h3>
+          <span>GOVERNANCE &amp; PILOT</span>
         </div>
 
         <div class="cca-2col">
-          <div class="cca-stage-card">
-            <div class="csc-tag">VERIFIED · 7 人先锋共创小组已跑通</div>
-            <h4>核心技术与治理链路完成闭环实测</h4>
-            <ul>
-              <li><strong>共享仓远端核验与全文只读：</strong>个人 AI 读取前先校验远端最新版本，支持检索团队分工、版本变化与完整背景包。</li>
-              <li><strong>IM 线索提炼 + 定时日报与回执：</strong>已跑通群工作消息提炼、每日定时将待审摘要写入独立分支，以及单聊提醒 → 本人确认 → 结果回传闭环。</li>
-              <li><strong>本地审核卡治理演练：</strong>完成批准、退回写原因及后端状态回查的最小闭环验证。</li>
-            </ul>
+          <div class="cca-arch-panel">
+            <div class="cap-head"><h4>五区生命周期 + 三级审核权责</h4><small>防草稿污染 &amp; 人机边界</small></div>
+            <div class="spec-rows">
+              <div class="spec-row"><div class="spec-k">五区流转</div><span><code>Candidate</code> 线索 → <code>Exploration</code> 备选 → <code>Pending</code> 待审 → <strong><code>Main</code> 生效</strong>（旧版入 <code>Archive</code>），新会议绝不自动覆盖旧决议。</span></div>
+              <div class="spec-row"><div class="spec-k accent">三级审核</div><span><strong>L1</strong> 系统自动同步 · <strong>L2</strong> 领域责任人核对 · <strong>L3</strong> 方向与规则变更须负责人签署。</span></div>
+              <div class="spec-row"><div class="spec-k">角色视图</div><span>同一生效底座按角色过滤噪音——负责人看决策、产品看缺口、设计看约束、研发看版本。</span></div>
+            </div>
           </div>
 
-          <div class="cca-stage-card next">
-            <div class="csc-tag">EVOLVING · 跨部门共创与长期资产治理</div>
-            <h4>向真实产设研交接与长期设计资产延伸</h4>
-            <ul>
-              <li><strong>跨部门真实交接试点：</strong>已与<strong>终端 OS 设计团队</strong>展开深度共创，瞄准「产品提交 PRD → 设计收到提醒并核对/退回 → 研发接手生效版本」真实场景验证减负效果。</li>
-              <li><strong>三层渐进式上下文压缩：</strong>面向材料长期增长，探索「原始来源索引 / 阶段提炼 / 现行精炼知识」分层管理与旧项目折叠，确保日常高效读取且可溯源。</li>
-              <li><strong>团队设计资产全链路关联：</strong>规划进一步关联设计稿、原型、角色画像与用研证据，实现“问一个任务即可精准找齐背景、版本与决策理由”。</li>
-            </ul>
+          <div class="cca-arch-panel">
+            <div class="cap-head"><h4>当前实证 vs 跨部门演进</h4><small>7 人共创 · 终端 OS 联动</small></div>
+            <div class="spec-rows">
+              <div class="spec-row"><div class="spec-k accent">已跑通</div><span>7 人先锋小组验证远端仓核验只读、17:30 群聊提炼分支、IM 提醒回执与审核卡状态回查。</span></div>
+              <div class="spec-row"><div class="spec-k">跨部门共创</div><span>正与<strong>终端 OS 设计团队</strong>共创「产品提 PRD → 设计核对/退回 → 研发接手生效版」真实交接试点。</span></div>
+              <div class="spec-row"><div class="spec-k">长期演进</div><span>探索三层上下文压缩与设计稿/画像/用研全链路资产关联。</span></div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Contextual Deep-Link into Full Workflow Demo (Stage 4: CCA Cockpit) -->
-      <div class="demo-cta-strip" style="margin-top:24px;">
+      <div class="demo-cta-strip" style="margin-top:20px;">
         <div class="dcs-copy">
-          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景工作流 · 直达 STAGE 4（CCA 协作驾驶舱）</span></div>
-          <h4>体验完整 CCA 协作驾驶舱：待办审核池、4 角色拉进度派单、17:30 群聊日报与 5 区状态池</h4>
-          <p>亲手点击审核卡「批准 / 退回 / 暂缓」，实时联动 4 角色个人 Codex 进度简报、企业 IM 子任务派发与共享仓 Main / Archive 流转。</p>
+          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景演示 · STAGE 4（CCA 协作驾驶舱）</span></div>
+          <h4>亲手操作 CCA 四大能力：审核入库、4 角色问答派单、17:30 群聊推审批与 5 区池</h4>
+          <p>点击审核卡「批准 / 退回」或日报审批按钮，实时看各角色个人 AI 回答与共享仓状态联动。</p>
         </div>
         <a class="dlc-btn" href="demos/codex-e2e-demo.html?stage=cca" target="_blank" rel="noopener">
           <span>直达 CCA 协作驾驶舱演示</span>
@@ -4601,23 +4409,23 @@
     <!-- ==================== PART 3: REFLECTIONS ==================== -->
     <section class="chapter" id="sec-ref" style="margin-bottom:0;">
       <span class="chap-tag">PART 3 · 复盘沉淀</span>
-      <h2>这一年一线实战，我最笃定的 3 条 AI 产品体验认知</h2>
+      <h2>一线实战最笃定的 3 条 AI 体验认知</h2>
 
       <div class="insight-grid">
         <div class="in-card">
           <div class="in-num">INSIGHT 01</div>
-          <h4>技术壁垒消失后，“80 分全量体验”远比单点完美值钱</h4>
-          <p>业务现场掏出 AI Demo 反杀产品证明：AI 让实现趋近于零，体验成了唯一分水岭。设计团队的破局点不是死磕单点 95 分，而是用低门槛 UX Skill 把全量无设计师产品稳稳拉上 80 分基线。</p>
+          <h4>“80 分全量体验”远比单点完美值钱</h4>
+          <p>AI 抹平技术壁垒后，体验成唯一分水岭；破局点不是死磕单点 95 分，而是用低门槛 UX Skill 把全量产品稳拉上 80 分。</p>
         </div>
         <div class="in-card">
           <div class="in-num">INSIGHT 02</div>
           <h4>用确定性约束管住概率性生成</h4>
-          <p>大模型本质是概率系统，想进入企业生产环境，必须用 Design Token 首次固化、改动范围前置圈定与机器布局门禁把设计标准写进工程流水线，守住体验一致性底线。</p>
+          <p>通过 Design Token 首次固化、改动范围锁与双视口布局门禁，把设计底线写进工程流水线。</p>
         </div>
         <div class="in-card">
           <div class="in-num">INSIGHT 03</div>
-          <h4>规模化的终局从来不是 Prompt，而是上下文与组织治理</h4>
-          <p>从 1 个人用到 8 个部门、吞吐量暴涨数十倍，真正决定天花板的是如何对抗代码熵增（AI 屎山）、解决跨会失忆（CCA 共脑），并让方法论真正赋能整个团队。</p>
+          <h4>规模化的终局是上下文与组织治理</h4>
+          <p>从 1 人到 8 部门，真正决定天花板的是对抗代码熵增、破解跨角色上下文断层（CCA）与赋能团队共治。</p>
         </div>
       </div>
 
@@ -4748,7 +4556,15 @@
     }
   });
 
+  const heroSection = document.querySelector('.case-hero');
+
   function updateRailSpy() {
+    if (heroSection && evoRail) {
+      const pastHero = window.scrollY > Math.max(240, heroSection.offsetHeight * 0.56);
+      evoRail.classList.toggle('visible', pastHero);
+      if (!pastHero && evoRail.classList.contains('open')) setRailOpen(false);
+    }
+
     const y = window.scrollY + 150;
     let current = trackedSecs[0];
     for (const sec of trackedSecs) {
