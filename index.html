@@ -6,13 +6,11 @@
 <title>文博文｜AI 产品体验设计师 · PORTFOLIO 2026</title>
 <style>
   :root {
-    --obsidian: #03060E;
-    --night: #060B18;
-    --night-2: #0C1428;
+    --night: #070C1B;
+    --night-2: #0D152C;
     --cobalt: #1B4DFF;
     --cobalt-bright: #3B6BFF;
     --cobalt-glow: #74A4FF;
-    --ice: #58C4FF;
     --bg: #F6F7FA;
     --paper: #FFFFFF;
     --stone: #F0F2F7;
@@ -107,546 +105,143 @@
   }
   .kicker.light { color: var(--cobalt); margin-bottom: 8px; }
 
-  /* ==================== SCREEN 1: A+B FUSION KINETIC COVER (CHAOS->ORDER + ORBITAL ASTROLABE) ==================== */
+  /* ==================== SCREEN 1: 100VH PURE EDITORIAL COVER ==================== */
   .cover {
     position: relative;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 86px 48px 34px;
+    padding: 96px 48px 46px;
     color: #fff;
     overflow: hidden;
     background:
-      radial-gradient(760px 640px at 70% 48%, rgba(27, 77, 255, 0.22) 0%, rgba(16, 48, 160, 0.08) 46%, transparent 74%),
-      radial-gradient(560px 460px at 18% 72%, rgba(88, 196, 255, 0.11) 0%, transparent 68%),
-      radial-gradient(1100px 700px at 50% 0%, #091229 0%, var(--obsidian) 72%);
+      radial-gradient(920px 680px at 78% 18%, rgba(84, 152, 255, 0.52) 0%, rgba(27, 77, 255, 0.22) 45%, transparent 72%),
+      radial-gradient(840px 620px at 14% 76%, rgba(164, 212, 255, 0.42) 0%, rgba(45, 114, 255, 0.20) 42%, transparent 70%),
+      linear-gradient(152deg, #0A2599 0%, #0D35CF 36%, #071968 72%, #060C24 100%);
   }
-  /* Hairline architectural blueprint grid + vertical guide rails (Ref 1 precision) */
   .cover::before {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(148, 184, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 184, 255, 0.045) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
     background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 88% 82% at 54% 48%, #000 32%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
     pointer-events: none;
-    z-index: 1;
   }
-  /* Subtle vertical architectural rule lines */
-  .cover-rails {
-    position: absolute;
-    inset: 0;
-    max-width: 1220px;
-    margin: 0 auto;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .cover-rails i {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(180deg, transparent 0%, rgba(148, 184, 255, 0.10) 20%, rgba(148, 184, 255, 0.10) 80%, transparent 100%);
-  }
-  .cover-rails i:nth-child(1) { left: 48px; }
-  .cover-rails i:nth-child(2) { left: 46%; opacity: 0.65; }
-  .cover-rails i:nth-child(3) { right: 48px; }
-
-  /* Full-bleed 60fps Chaos->Order Interactive Canvas */
-  .ai-field-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    z-index: 2;
-    pointer-events: none;
-    will-change: opacity, transform;
-  }
-
-  /* Subtle mouse-following ambient aura */
   .cover-halo {
     position: absolute;
-    width: 580px;
-    height: 580px;
+    width: 680px;
+    height: 680px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(88, 196, 255, 0.12) 0%, rgba(27, 77, 255, 0.07) 40%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(125, 180, 255, 0.08) 40%, transparent 70%);
     pointer-events: none;
     transform: translate(-50%, -50%);
-    left: 66%;
-    top: 48%;
-    transition: left 0.35s ease-out, top 0.35s ease-out;
-    filter: blur(18px);
-    z-index: 1;
+    left: 24%;
+    top: 56%;
+    transition: left 0.45s ease-out, top 0.45s ease-out;
+    filter: blur(10px);
   }
-
-  /* Main 2-Column Editorial + Orbital Astrolabe Stage */
-  .cover-stage {
+  .cover-top, .cover-center, .cover-bottom {
     position: relative;
-    z-index: 5;
-    max-width: 1180px;
+    z-index: 2;
+    max-width: 1160px;
     width: 100%;
-    margin: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
-    align-items: center;
-    gap: 28px;
-    padding: 20px 0 18px;
-    will-change: transform, opacity;
+    margin: 0 auto;
   }
-
-  /* LEFT: Sharp Editorial Lockup with Electric Cobalt Vertical Accent (Ref 1 + Ref 2 subtle decode) */
-  .cover-copy {
-    position: relative;
-    z-index: 6;
-    will-change: transform, opacity;
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 12px;
   }
-  .cover-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px 5px 10px;
-    border-radius: 999px;
-    background: rgba(15, 26, 58, 0.72);
-    border: 1px solid rgba(116, 164, 255, 0.28);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  .cover-edition {
     font-family: var(--mono);
-    font-size: 10.8px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: #B7D4FF;
-    margin-bottom: 24px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.86);
+    text-transform: uppercase;
   }
-  .cover-status-pill .sp-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ice);
-    box-shadow: 0 0 10px var(--ice), 0 0 0 3px rgba(88, 196, 255, 0.22);
-    animation: spPulse 2.4s ease-in-out infinite;
+  .cover-edition strong {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    line-height: 1.15;
+    margin-top: 4px;
   }
-  @keyframes spPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(0.85); }
-  }
-
-  .cover-title-block {
-    position: relative;
-    padding-left: 22px;
-    margin-bottom: 24px;
-  }
-  .cover-title-block::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 6px;
-    bottom: 6px;
-    width: 5px;
-    border-radius: 99px;
-    background: linear-gradient(180deg, var(--ice) 0%, var(--cobalt) 62%, rgba(27, 77, 255, 0.2) 100%);
-    box-shadow: 0 0 22px rgba(27, 77, 255, 0.65);
-  }
-  .cover-sub-kicker {
+  .cover-coord {
+    text-align: right;
     font-family: var(--mono);
     font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: rgba(173, 206, 255, 0.78);
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.7;
   }
+  .cover-center { padding: 44px 0 36px; }
   .cover-display {
     margin: 0;
-    font-size: clamp(44px, 6.2vw, 78px);
+    font-size: clamp(58px, 10.6vw, 136px);
     font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
-    color: #FFFFFF;
+    letter-spacing: -0.045em;
+    line-height: 0.94;
+    color: #fff;
+    text-shadow: 0 24px 60px rgba(4, 10, 42, 0.35);
     user-select: none;
   }
-  .cover-display .cd-line {
+  .cover-display span {
     display: block;
-  }
-  .cover-display .cd-line.glow {
-    background: linear-gradient(92deg, #FFFFFF 12%, #A8D4FF 56%, #58C4FF 100%);
+    padding-left: clamp(0px, 9vw, 128px);
+    background: linear-gradient(180deg, #FFFFFF 20%, rgba(196, 222, 255, 0.78) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 8px 28px rgba(27, 77, 255, 0.36));
   }
-
-  .cover-cn-identity {
-    margin-bottom: 24px;
-    max-width: 540px;
-  }
-  .cover-cn-head {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-  .cover-cn-head strong {
-    font-size: 24px;
-    font-weight: 800;
-    color: #FFFFFF;
-    letter-spacing: 0.04em;
-  }
-  .cover-cn-head span {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #8FB8FF;
-  }
-  .cover-thesis {
-    margin: 0;
-    font-size: 16.5px;
-    font-weight: 500;
-    line-height: 1.68;
-    color: rgba(232, 240, 255, 0.86);
-  }
-  .cover-thesis em {
-    font-style: normal;
-    color: #FFFFFF;
-    font-weight: 700;
-  }
-  .cover-thesis small {
-    display: block;
-    margin-top: 8px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
-    color: rgba(164, 188, 232, 0.66);
-  }
-
-  /* Clean Action Row */
-  .cover-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .btn-hero-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #275BFF 0%, #1B4DFF 100%);
-    color: #FFFFFF;
-    font-size: 13.6px;
-    font-weight: 700;
-    text-decoration: none;
-    border: 1px solid rgba(147, 197, 253, 0.36);
-    box-shadow: 0 10px 28px rgba(27, 77, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  }
-  .btn-hero-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px rgba(27, 77, 255, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  }
-  .btn-hero-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 11.5px 19px;
-    border-radius: 999px;
-    background: rgba(12, 22, 48, 0.68);
-    color: #D8E6FF;
-    font-size: 13.4px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid rgba(148, 184, 255, 0.28);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.2s ease;
-  }
-  .btn-hero-ghost:hover {
-    border-color: var(--ice);
-    color: #FFFFFF;
-    background: rgba(27, 77, 255, 0.22);
-    transform: translateY(-2px);
-  }
-
-  /* RIGHT: Concentric Orbital Astrolabe Lens + 4 Interactive Work Star-Nodes (Ref 4 + Ref 1) */
-  .orbital-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 900px;
-    will-change: transform, opacity;
-  }
-  .orbital-rig {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.24s ease-out;
-  }
-  .orbital-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .orb-spin-slow {
-    transform-origin: 250px 250px;
-    animation: orbSpin 42s linear infinite;
-  }
-  .orb-spin-rev {
-    transform-origin: 250px 250px;
-    animation: orbSpinRev 28s linear infinite;
-  }
-  .orb-sweep {
-    transform-origin: 250px 250px;
-    animation: orbSpin 11s linear infinite;
-  }
-  @keyframes orbSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @keyframes orbSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-
-  /* Center Order Core Readout inside the Lens */
-  .orbital-core {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 158px;
-    height: 158px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 38% 34%, rgba(27, 77, 255, 0.28) 0%, rgba(8, 16, 40, 0.88) 66%, rgba(4, 9, 24, 0.94) 100%);
-    border: 1px solid rgba(116, 164, 255, 0.36);
-    box-shadow: 0 0 46px rgba(27, 77, 255, 0.28), inset 0 0 24px rgba(88, 196, 255, 0.14);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px;
-    pointer-events: none;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .orbital-core.is-hovering {
-    border-color: rgba(88, 196, 255, 0.72);
-    box-shadow: 0 0 60px rgba(88, 196, 255, 0.34), inset 0 0 28px rgba(88, 196, 255, 0.22);
-  }
-  .oc-kicker {
-    font-family: var(--mono);
-    font-size: 9.2px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--ice);
-    margin-bottom: 5px;
-  }
-  .oc-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #FFFFFF;
-    line-height: 1.3;
-    margin-bottom: 4px;
-  }
-  .oc-metric {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: rgba(183, 212, 255, 0.78);
-    line-height: 1.35;
-  }
-
-  /* 4 Interactive Work Star-Nodes Placed on Outer Orbital Ring */
-  .orb-node {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    color: #FFFFFF;
-    z-index: 8;
-    cursor: pointer;
-    padding: 4px;
-  }
-  .orb-node .on-dot {
-    position: relative;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #0C1A3D;
-    border: 2px solid var(--ice);
-    box-shadow: 0 0 14px rgba(88, 196, 255, 0.75);
-    flex-shrink: 0;
-    transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
-  }
-  .orb-node.primary .on-dot {
-    width: 16px;
-    height: 16px;
-    background: var(--cobalt);
-    border-color: #FFFFFF;
-    box-shadow: 0 0 22px rgba(88, 196, 255, 0.95), 0 0 0 5px rgba(27, 77, 255, 0.28);
-  }
-  .orb-node .on-dot::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 1px solid rgba(88, 196, 255, 0.55);
-    animation: orbPing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  }
-  .orb-node:nth-child(2) .on-dot::after { animation-delay: 0.6s; }
-  .orb-node:nth-child(3) .on-dot::after { animation-delay: 1.2s; }
-  .orb-node:nth-child(4) .on-dot::after { animation-delay: 1.8s; }
-  @keyframes orbPing {
-    0% { transform: scale(0.75); opacity: 0.9; }
-    100% { transform: scale(1.9); opacity: 0; }
-  }
-  .on-card {
-    padding: 6px 11px;
-    border-radius: 8px;
-    background: rgba(8, 15, 34, 0.82);
-    border: 1px solid rgba(116, 164, 255, 0.28);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-    white-space: nowrap;
-    transition: all 0.22s ease;
-  }
-  .on-card small {
-    display: block;
-    font-family: var(--mono);
-    font-size: 9.2px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--ice);
-    line-height: 1.2;
-  }
-  .on-card b {
-    display: block;
-    font-size: 12.2px;
-    font-weight: 700;
-    color: #F2F7FF;
-    line-height: 1.3;
-    margin-top: 1px;
-  }
-  .orb-node:hover .on-dot,
-  .orb-node:focus-visible .on-dot {
-    transform: scale(1.26);
-    background: var(--ice);
-    border-color: #FFFFFF;
-    box-shadow: 0 0 26px rgba(88, 196, 255, 1);
-  }
-  .orb-node:hover .on-card,
-  .orb-node:focus-visible .on-card {
-    border-color: var(--ice);
-    background: rgba(15, 30, 68, 0.94);
-    transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(27, 77, 255, 0.34);
-  }
-  .orb-node.align-left { flex-direction: row-reverse; text-align: right; }
-
-  /* Subtle floating HUD micro-telemetry inside orbital frame */
-  .hud-tick {
-    position: absolute;
-    font-family: var(--mono);
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: rgba(148, 184, 255, 0.46);
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  .hud-tick.tl { top: 8px; left: 10px; }
-  .hud-tick.br { bottom: 8px; right: 10px; }
-
-  /* Bottom Bar with Ref 4 Centered Circular Scroll-To-Explore Cue */
-  .cover-bottom {
-    position: relative;
-    z-index: 6;
-    max-width: 1180px;
-    width: 100%;
-    margin: 0 auto;
+  .cover-author-row {
+    margin-top: 44px;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto 1fr;
+    gap: 36px;
+    align-items: end;
+    max-width: 880px;
+  }
+  @media (max-width: 760px) {
+    .cover { padding: 86px 24px 36px; }
+    .cover-author-row { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+    .cover-coord { display: none; }
+  }
+  .cover-author {
+    padding-right: 32px;
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  @media (max-width: 760px) { .cover-author { border-right: 0; padding-right: 0; } }
+  .cover-author-name { font-size: 26px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; }
+  .cover-author-role { margin-top: 4px; font-size: 13.5px; color: rgba(255, 255, 255, 0.78); letter-spacing: 0.04em; }
+  .cover-thesis { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.62; color: rgba(255, 255, 255, 0.94); }
+  .cover-thesis small { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 400; color: rgba(255, 255, 255, 0.68); }
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(148, 184, 255, 0.12);
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
     font-family: var(--mono);
-    font-size: 10.6px;
-    letter-spacing: 0.12em;
-    color: rgba(173, 200, 245, 0.54);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.66);
   }
-  .cb-right { text-align: right; }
-  .scroll-orb-cue {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-    color: rgba(255, 255, 255, 0.86);
-    font-weight: 700;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    transition: color 0.2s ease;
-  }
-  .scroll-orb-cue:hover { color: var(--ice); }
-  .soc-ring {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(148, 184, 255, 0.42);
-    background: rgba(12, 22, 48, 0.72);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    color: #FFFFFF;
-    box-shadow: 0 0 18px rgba(27, 77, 255, 0.34);
-    transition: all 0.2s ease;
-  }
-  .scroll-orb-cue:hover .soc-ring {
-    border-color: var(--ice);
-    background: rgba(27, 77, 255, 0.35);
-    transform: translateY(2px);
-  }
+  .scroll-cue { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; }
   .scroll-arrow { display: inline-block; animation: nudge 1.9s ease-in-out infinite; }
-  @keyframes nudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
-  /* Seamless Cobalt Horizon Divider into Screen 2 */
   .seam-strip {
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(27, 77, 255, 0.38) 22%, rgba(88, 196, 255, 0.78) 50%, rgba(27, 77, 255, 0.38) 78%, transparent 100%);
-    box-shadow: 0 0 24px rgba(27, 77, 255, 0.45);
-  }
-
-  /* Responsive Cover Adaptation */
-  @media (max-width: 980px) {
-    .cover { padding: 84px 28px 28px; }
-    .cover-stage { grid-template-columns: 1fr; gap: 26px; padding: 12px 0; }
-    .orbital-wrap { max-width: 390px; }
-    .cover-rails i:nth-child(2) { display: none; }
-  }
-  @media (max-width: 640px) {
-    .cover { padding: 78px 20px 24px; }
-    .cover-rails { display: none; }
-    .orbital-wrap { max-width: 320px; }
-    .on-card { padding: 4px 8px; }
-    .on-card b { font-size: 11px; }
-    .cover-bottom { grid-template-columns: 1fr; text-align: center; gap: 10px; }
-    .cb-left, .cb-right { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .orb-spin-slow, .orb-spin-rev, .orb-sweep, .orb-node .on-dot::after, .scroll-arrow, .sp-dot {
-      animation: none !important;
-    }
+    height: 22px;
+    background: linear-gradient(90deg, #070C1B 0% 14%, #122A7E 14% 25%, #070C1B 25% 42%, #1B4DFF 42% 50%, #070C1B 50% 70%, #122A7E 70% 82%, #070C1B 82% 100%);
+    opacity: 0.9;
   }
 
   /* ==================== SCREEN 2: DEDICATED ABOUT ME (AIRY & PERSON-FIRST) ==================== */
@@ -1607,150 +1202,40 @@
   </div>
 </nav>
 
-<!-- ==================== SCREEN 1: A+B FUSION KINETIC COVER ==================== -->
+<!-- ==================== SCREEN 1: 100VH PURE EDITORIAL COVER ==================== -->
 <section class="cover" id="cover">
-  <div class="cover-rails" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cover-halo" id="coverHalo" aria-hidden="true"></div>
-  <canvas class="ai-field-canvas" id="aiFieldCanvas" aria-hidden="true"></canvas>
 
-  <div class="cover-stage" id="coverStage">
-    <!-- LEFT: Editorial AI-Native Lockup -->
-    <div class="cover-copy" id="coverCopy">
-      <div class="cover-status-pill">
-        <span class="sp-dot" aria-hidden="true"></span>
-        <span>AI-NATIVE EXPERIENCE DESIGN · 2026 EDITION</span>
-      </div>
-
-      <div class="cover-title-block">
-        <div class="cover-sub-kicker">CHAOS TO ORDER · SYSTEM ARCHITECTURE</div>
-        <h1 class="cover-display" aria-label="From Chaos To Order">
-          <span class="cd-line" data-scramble="FROM CHAOS">FROM CHAOS</span>
-          <span class="cd-line glow" data-scramble="TO ORDER.">TO ORDER.</span>
-        </h1>
-      </div>
-
-      <div class="cover-cn-identity">
-        <div class="cover-cn-head">
-          <strong>文博文</strong>
-          <span>高级交互设计师 · AI 产品体验 · 6+ Years</span>
-        </div>
-        <p class="cover-thesis">
-          用<em>确定性的体验架构与工程约束</em>，驾驭概率性的 AI 生成。
-          <small>OPPO 集团 IT 设计中枢 · 复杂 B 端建模 · UI/UX Skill · CCA 多角色协同</small>
-        </p>
-      </div>
-
-      <div class="cover-actions">
-        <a class="btn-hero-primary" href="#works">浏览 4 个精选作品 <span aria-hidden="true">↓</span></a>
-        <a class="btn-hero-ghost" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">体验 OPPO AI 实景沙盒 <span aria-hidden="true">↗</span></a>
-      </div>
+  <div class="cover-top">
+    <div class="cover-edition">
+      SENIOR AI EXPERIENCE DESIGN
+      <strong>2026 EDITION</strong>
     </div>
-
-    <!-- RIGHT: Concentric Orbital Astrolabe Lens + 4 Interactive Work Star-Nodes -->
-    <div class="orbital-wrap" id="orbitalWrap">
-      <span class="hud-tick tl" id="hudCoord">GRID: 16PX · LOCKED</span>
-      <span class="hud-tick br">4 WORKS · ORBITAL INDEX</span>
-
-      <div class="orbital-rig" id="orbitalRig">
-        <svg class="orbital-svg" viewBox="0 0 500 500" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="orbArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#58C4FF" stop-opacity="0.95"/>
-              <stop offset="48%" stop-color="#1B4DFF" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#1B4DFF" stop-opacity="0"/>
-            </linearGradient>
-            <radialGradient id="orbInnerGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#1B4DFF" stop-opacity="0.22"/>
-              <stop offset="68%" stop-color="#1B4DFF" stop-opacity="0.04"/>
-              <stop offset="100%" stop-color="#1B4DFF" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-
-          <!-- Soft radial depth aura -->
-          <circle cx="250" cy="250" r="215" fill="url(#orbInnerGlow)"/>
-
-          <!-- Crosshair axes inside lens -->
-          <line x1="250" y1="36" x2="250" y2="464" stroke="rgba(148,184,255,0.10)" stroke-width="1" stroke-dasharray="3 6"/>
-          <line x1="36" y1="250" x2="464" y2="250" stroke="rgba(148,184,255,0.10)" stroke-width="1" stroke-dasharray="3 6"/>
-
-          <!-- Outer Precision Orbital Ring (R=190) -->
-          <circle cx="250" cy="250" r="190" stroke="rgba(148,184,255,0.22)" stroke-width="1"/>
-          <g class="orb-spin-slow">
-            <circle cx="250" cy="250" r="190" stroke="rgba(88,196,255,0.42)" stroke-width="1.2" stroke-dasharray="26 52 6 52"/>
-            <circle cx="250" cy="250" r="212" stroke="rgba(148,184,255,0.11)" stroke-width="1" stroke-dasharray="2 10"/>
-          </g>
-
-          <!-- Middle Architectural Ring (R=140) -->
-          <g class="orb-spin-rev">
-            <circle cx="250" cy="250" r="140" stroke="rgba(116,164,255,0.24)" stroke-width="1" stroke-dasharray="14 14 2 14"/>
-          </g>
-
-          <!-- Radar Energy Sweep Arc -->
-          <g class="orb-sweep">
-            <path d="M 250 60 A 190 190 0 0 1 432 195" stroke="url(#orbArcGrad)" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-
-          <!-- Active Node Focus Beam (updated on hover) -->
-          <line id="orbFocusRay" x1="250" y1="250" x2="339" y2="82" stroke="rgba(88,196,255,0.55)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.28"/>
-
-          <!-- Inner Precision Blueprint Ring (R=96) -->
-          <circle cx="250" cy="250" r="96" stroke="rgba(88,196,255,0.24)" stroke-width="1"/>
-        </svg>
-
-        <!-- Center Dynamic Order Core Readout -->
-        <div class="orbital-core" id="orbitalCore">
-          <span class="oc-kicker" id="ocKicker">ORDER ENGINE</span>
-          <span class="oc-title" id="ocTitle">AI 设计约束核</span>
-          <span class="oc-metric" id="ocMetric">悬停星点预览作品</span>
-        </div>
-
-        <!-- 4 Clickable Work Star-Nodes Mapped Precisely onto R=190 Ring -->
-        <a class="orb-node primary" href="oppo-ai-workflow.html" style="left:67.8%;top:16.4%;"
-           data-orb-kicker="01 · CORE FLAGSHIP"
-           data-orb-title="OPPO AI 工作流"
-           data-orb-metric="8 部门 · 72% 提效"
-           data-orb-x="339" data-orb-y="82">
-          <span class="on-dot"></span>
-          <span class="on-card"><small>01 / FLAGSHIP</small><b>OPPO AI 工作流</b></span>
-        </a>
-
-        <a class="orb-node align-left" href="case-chatu.html" style="left:79.9%;top:73.4%;"
-           data-orb-kicker="02 · AI AGENT"
-           data-orb-title="ChatU 智能体"
-           data-orb-metric="0→1 · 年度创新奖"
-           data-orb-x="400" data-orb-y="367">
-          <span class="on-dot"></span>
-          <span class="on-card"><small>02 / AGENT</small><b>ChatU 智能体</b></span>
-        </a>
-
-        <a class="orb-node" href="case-ouyeyun.html" style="left:20.1%;top:73.4%;"
-           data-orb-kicker="03 · GLOBAL RETAIL"
-           data-orb-title="欧叶云全球零售"
-           data-orb-metric="7 角色 · 20+ 门店"
-           data-orb-x="100" data-orb-y="367">
-          <span class="on-dot"></span>
-          <span class="on-card"><small>03 / RETAIL</small><b>欧叶云协同</b></span>
-        </a>
-
-        <a class="orb-node" href="case-b2b.html" style="left:20.1%;top:26.6%;"
-           data-orb-kicker="04 · B2B MASTERY"
-           data-orb-title="复杂 B 端底盘"
-           data-orb-metric="6→2 步 · 30+ 省"
-           data-orb-x="100" data-orb-y="133">
-          <span class="on-dot"></span>
-          <span class="on-card"><small>04 / B2B</small><b>复杂系统合集</b></span>
-        </a>
-      </div>
+    <div class="cover-coord">
+      AI-NATIVE WORKFLOW · DESIGN SYSTEMS<br>
+      COMPLEX B2B · ENGINEERING DELIVERY
     </div>
   </div>
 
-  <div class="cover-bottom" id="coverBottom">
-    <span class="cb-left">CHAOS → ORDER FIELD · MOVE OR CLICK TO INTERACT</span>
-    <a class="scroll-orb-cue" href="#about" aria-label="向下滚动进入个人介绍">
-      <span>SCROLL TO EXPLORE</span>
-      <span class="soc-ring"><span class="scroll-arrow">↓</span></span>
-    </a>
-    <span class="cb-right">PORTFOLIO 2020 — 2026</span>
+  <div class="cover-center">
+    <h1 class="cover-display" aria-label="Portfolio">
+      PORT<span>FOLIO</span>
+    </h1>
+    <div class="cover-author-row">
+      <div class="cover-author">
+        <div class="cover-author-name">文博文</div>
+        <div class="cover-author-role">AI 产品体验设计师 · 6+ Years</div>
+      </div>
+      <p class="cover-thesis">
+        AI 不应该只是画页面，而是要重塑整个企业工作流。
+        <small>将体验判断、设计规范与工程门禁编织进企业交付链路</small>
+      </p>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <span>SELECTED WORKS · 2020 — 2026</span>
+    <a class="scroll-cue" href="#about">SCROLL TO EXPLORE <span class="scroll-arrow">↓</span></a>
   </div>
 </section>
 
@@ -2065,437 +1550,17 @@
 
 <script>
   const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 48);
+  }, { passive: true });
+
   const cover = document.getElementById('cover');
   const halo = document.getElementById('coverHalo');
-  const coverCopy = document.getElementById('coverCopy');
-  const coverBottom = document.getElementById('coverBottom');
-  const orbitalWrap = document.getElementById('orbitalWrap');
-  const orbitalRig = document.getElementById('orbitalRig');
-  const orbitalCore = document.getElementById('orbitalCore');
-  const orbFocusRay = document.getElementById('orbFocusRay');
-  const ocKicker = document.getElementById('ocKicker');
-  const ocTitle = document.getElementById('ocTitle');
-  const ocMetric = document.getElementById('ocMetric');
-  const hudCoord = document.getElementById('hudCoord');
-  const fieldCanvas = document.getElementById('aiFieldCanvas');
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ==================== 1. 0.65s SUBTLE TEXT SCRAMBLE DECODE ON LOAD ==================== */
-  if (!reduceMotion) {
-    const GLYPHS = '01/+-_<>#%';
-    document.querySelectorAll('[data-scramble]').forEach((el, lineIdx) => {
-      const target = el.dataset.scramble;
-      const startDelay = lineIdx * 130;
-      const duration = 560;
-      setTimeout(() => {
-        const t0 = performance.now();
-        function step(now) {
-          const prog = Math.min(1, (now - t0) / duration);
-          const locked = Math.floor(prog * target.length);
-          let out = '';
-          for (let i = 0; i < target.length; i++) {
-            const ch = target[i];
-            if (ch === ' ' || i < locked) {
-              out += ch;
-            } else {
-              out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-            }
-          }
-          el.textContent = out;
-          if (prog < 1) requestAnimationFrame(step);
-          else el.textContent = target;
-        }
-        requestAnimationFrame(step);
-      }, startDelay);
-    });
-  }
-
-  /* ==================== 2. ORBITAL ASTROLABE 4-WORK STAR INTERACTION ==================== */
-  const DEFAULT_CORE = {
-    kicker: 'ORDER ENGINE',
-    title: 'AI 设计约束核',
-    metric: '悬停星点预览作品'
-  };
-  document.querySelectorAll('.orb-node').forEach(node => {
-    const activate = () => {
-      orbitalCore.classList.add('is-hovering');
-      ocKicker.textContent = node.dataset.orbKicker;
-      ocTitle.textContent = node.dataset.orbTitle;
-      ocMetric.textContent = node.dataset.orbMetric;
-      if (orbFocusRay) {
-        orbFocusRay.setAttribute('x2', node.dataset.orbX);
-        orbFocusRay.setAttribute('y2', node.dataset.orbY);
-        orbFocusRay.setAttribute('opacity', '0.92');
-      }
-    };
-    const reset = () => {
-      orbitalCore.classList.remove('is-hovering');
-      ocKicker.textContent = DEFAULT_CORE.kicker;
-      ocTitle.textContent = DEFAULT_CORE.title;
-      ocMetric.textContent = DEFAULT_CORE.metric;
-      if (orbFocusRay) orbFocusRay.setAttribute('opacity', '0.28');
-    };
-    node.addEventListener('mouseenter', activate);
-    node.addEventListener('focus', activate);
-    node.addEventListener('mouseleave', reset);
-    node.addEventListener('blur', reset);
+  cover.addEventListener('pointermove', (e) => {
+    const r = cover.getBoundingClientRect();
+    halo.style.left = (e.clientX - r.left) + 'px';
+    halo.style.top = (e.clientY - r.top) + 'px';
   });
-
-  /* ==================== 3. CHAOS -> ORDER 60FPS CANVAS ENGINE ==================== */
-  let canvasRunning = !reduceMotion;
-  let canvasVisible = true;
-  const pointer = { x: -9999, y: -9999, active: false };
-  const pulses = [];
-
-  (function initChaosToOrderField() {
-    if (!fieldCanvas || !cover) return;
-    const ctx = fieldCanvas.getContext('2d');
-    if (!ctx) return;
-
-    let W = 0, H = 0, dpr = 1;
-    let lensX = 0, lensY = 0, lensR = 190;
-    const GRID = 32;
-    const COUNT = window.innerWidth < 760 ? 64 : 112;
-    const particles = [];
-
-    function measure() {
-      const cr = cover.getBoundingClientRect();
-      W = cr.width;
-      H = cr.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      fieldCanvas.width = Math.round(W * dpr);
-      fieldCanvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      if (orbitalWrap) {
-        const prevT = orbitalWrap.style.transform;
-        orbitalWrap.style.transform = 'none';
-        const or = orbitalWrap.getBoundingClientRect();
-        lensX = (or.left - cr.left) + or.width / 2;
-        lensY = (or.top - cr.top) + or.height / 2;
-        lensR = or.width * 0.38;
-        orbitalWrap.style.transform = prevT;
-      } else {
-        lensX = W * 0.68;
-        lensY = H * 0.5;
-        lensR = Math.min(W, H) * 0.28;
-      }
-    }
-
-    function seedParticles() {
-      particles.length = 0;
-      for (let i = 0; i < COUNT; i++) {
-        const inLensSeed = i < COUNT * 0.36;
-        let x, y;
-        if (inLensSeed) {
-          const a = Math.random() * Math.PI * 2;
-          const r = Math.sqrt(Math.random()) * lensR * 0.92;
-          x = lensX + Math.cos(a) * r;
-          y = lensY + Math.sin(a) * r;
-        } else {
-          x = Math.random() * W;
-          y = Math.random() * H;
-        }
-        particles.push({
-          x, y,
-          px: x, py: y,
-          vx: (Math.random() - 0.5) * 0.72 + 0.16,
-          vy: (Math.random() - 0.5) * 0.62,
-          phase: Math.random() * Math.PI * 2,
-          size: 1.3 + Math.random() * 1.6,
-          cyan: Math.random() > 0.45,
-          lock: inLensSeed ? 0.9 : 0
-        });
-      }
-    }
-
-    measure();
-    seedParticles();
-
-    let resizeTimer = null;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        measure();
-        if (reduceMotion) drawFrame(0);
-      }, 120);
-    });
-
-    cover.addEventListener('pointermove', (e) => {
-      const r = cover.getBoundingClientRect();
-      const mx = e.clientX - r.left;
-      const my = e.clientY - r.top;
-      pointer.x = mx;
-      pointer.y = my;
-      pointer.active = true;
-
-      if (halo) {
-        halo.style.left = mx + 'px';
-        halo.style.top = my + 'px';
-      }
-      if (orbitalRig && !reduceMotion) {
-        const dx = Math.max(-1, Math.min(1, (mx - lensX) / 420));
-        const dy = Math.max(-1, Math.min(1, (my - lensY) / 360));
-        orbitalRig.style.transform = `rotateY(${(dx * 7.5).toFixed(2)}deg) rotateX(${(-dy * 6.5).toFixed(2)}deg)`;
-      }
-      if (hudCoord) {
-        const gx = String(Math.max(0, Math.round(mx / 16))).padStart(3, '0');
-        const gy = String(Math.max(0, Math.round(my / 16))).padStart(3, '0');
-        const inside = Math.hypot(mx - lensX, my - lensY) <= lensR;
-        hudCoord.textContent = inside
-          ? `GRID: 16PX · LOCKED [${gx},${gy}]`
-          : `ENTROPY FIELD · [${gx},${gy}]`;
-      }
-    });
-
-    cover.addEventListener('pointerleave', () => {
-      pointer.active = false;
-      if (orbitalRig) orbitalRig.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      if (hudCoord) hudCoord.textContent = 'GRID: 16PX · LOCKED';
-    });
-
-    cover.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
-      const r = cover.getBoundingClientRect();
-      pulses.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 8, maxR: 280, alpha: 0.65 });
-    });
-
-    function drawFrame(time) {
-      ctx.clearRect(0, 0, W, H);
-      const t = time * 0.001;
-
-      // Subtle architectural grid blueprint etched exclusively inside the Design Constraint Lens
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(lensX, lensY, lensR, 0, Math.PI * 2);
-      ctx.clip();
-
-      const startX = Math.floor((lensX - lensR) / GRID) * GRID;
-      const startY = Math.floor((lensY - lensR) / GRID) * GRID;
-      ctx.strokeStyle = 'rgba(88, 196, 255, 0.075)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let gx = startX; gx <= lensX + lensR; gx += GRID) {
-        ctx.moveTo(gx + 0.5, lensY - lensR);
-        ctx.lineTo(gx + 0.5, lensY + lensR);
-      }
-      for (let gy = startY; gy <= lensY + lensR; gy += GRID) {
-        ctx.moveTo(lensX - lensR, gy + 0.5);
-        ctx.lineTo(lensX + lensR, gy + 0.5);
-      }
-      ctx.stroke();
-      ctx.restore();
-
-      // Update particles: Chaos outside lens -> Magnetic Order Lock inside lens
-      const lockedNodes = [];
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.px = p.x;
-        p.py = p.y;
-
-        const dLens = Math.hypot(p.x - lensX, p.y - lensY);
-        const inside = dLens < lensR * 0.96;
-
-        if (inside) {
-          p.lock += (1 - p.lock) * 0.08;
-          // Snap toward nearest 32px blueprint intersection inside the lens
-          const tx = Math.round(p.x / GRID) * GRID;
-          const ty = Math.round(p.y / GRID) * GRID;
-          p.vx += (tx - p.x) * 0.018;
-          p.vy += (ty - p.y) * 0.018;
-          p.vx *= 0.84;
-          p.vy *= 0.84;
-          // Gentle deterministic drift so particles eventually cycle out and new chaotic ones enter
-          p.vx += Math.cos(t * 0.5 + p.phase) * 0.035;
-          p.vy += Math.sin(t * 0.5 + p.phase) * 0.035;
-          lockedNodes.push(p);
-        } else {
-          p.lock += (0 - p.lock) * 0.07;
-          // Smooth organic chaotic curl drift outside the lens
-          p.vx += Math.cos(t * 0.75 + p.y * 0.008 + p.phase) * 0.022;
-          p.vy += Math.sin(t * 0.75 + p.x * 0.008 + p.phase) * 0.022;
-          // Gentle rightward flow bias (Chaos on left -> Order Lens on right)
-          p.vx += 0.008;
-          const spd = Math.hypot(p.vx, p.vy);
-          if (spd > 1.15) {
-            p.vx = (p.vx / spd) * 1.15;
-            p.vy = (p.vy / spd) * 1.15;
-          }
-        }
-
-        // Interactive cursor magnetic wave
-        if (pointer.active) {
-          const mdx = p.x - pointer.x;
-          const mdy = p.y - pointer.y;
-          const md = Math.hypot(mdx, mdy);
-          if (md > 1 && md < 135) {
-            const force = (1 - md / 135) * (inside ? 0.35 : 0.9);
-            p.vx += (mdx / md) * force;
-            p.vy += (mdy / md) * force;
-          }
-        }
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Soft wrap around edges
-        if (p.x > W + 24) { p.x = -16; p.px = p.x; }
-        if (p.x < -24) { p.x = W + 16; p.px = p.x; }
-        if (p.y > H + 24) { p.y = -16; p.py = p.y; }
-        if (p.y < -24) { p.y = H + 16; p.py = p.y; }
-      }
-
-      // Draw orthogonal precision circuit traces between neighboring locked nodes inside the lens
-      ctx.lineWidth = 1;
-      for (let i = 0; i < lockedNodes.length; i++) {
-        const a = lockedNodes[i];
-        let links = 0;
-        for (let j = i + 1; j < lockedNodes.length && links < 2; j++) {
-          const b = lockedNodes[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist > 14 && dist < 76) {
-            const alpha = (1 - dist / 76) * 0.28 * Math.min(a.lock, b.lock);
-            ctx.strokeStyle = `rgba(88, 196, 255, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            // Crisp L-shaped right-angle blueprint routing
-            ctx.lineTo(b.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-            links++;
-          }
-        }
-      }
-
-      // Draw delicate subtle links among close outer chaotic particles (very restrained)
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        if (a.lock > 0.35) continue;
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          if (b.lock > 0.35) continue;
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 78) {
-            const alpha = (1 - dist / 78) * 0.11;
-            ctx.strokeStyle = `rgba(59, 107, 255, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Render particles: chaotic trails outside vs crisp blueprint crosshairs/nodes inside
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        if (p.lock > 0.5) {
-          // Ordered precision node
-          const a = 0.45 + p.lock * 0.48;
-          ctx.fillStyle = `rgba(176, 226, 255, ${a.toFixed(2)})`;
-          ctx.fillRect(p.x - 1.8, p.y - 1.8, 3.6, 3.6);
-          if (i % 4 === 0) {
-            ctx.strokeStyle = `rgba(88, 196, 255, ${(a * 0.45).toFixed(2)})`;
-            ctx.beginPath();
-            ctx.moveTo(p.x - 5, p.y); ctx.lineTo(p.x + 5, p.y);
-            ctx.moveTo(p.x, p.y - 5); ctx.lineTo(p.x, p.y + 5);
-            ctx.stroke();
-          }
-        } else {
-          // Chaotic drifting particle + soft velocity streak
-          ctx.strokeStyle = p.cyan ? 'rgba(88, 196, 255, 0.32)' : 'rgba(59, 107, 255, 0.38)';
-          ctx.lineWidth = p.size * 0.75;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x - p.vx * 8, p.y - p.vy * 8);
-          ctx.stroke();
-
-          ctx.fillStyle = p.cyan ? 'rgba(130, 212, 255, 0.78)' : 'rgba(84, 134, 255, 0.78)';
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Render click-triggered Constraint Pulse Waves
-      for (let i = pulses.length - 1; i >= 0; i--) {
-        const pl = pulses[i];
-        pl.r += 5.5;
-        pl.alpha *= 0.95;
-        ctx.strokeStyle = `rgba(88, 196, 255, ${pl.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(pl.x, pl.y, pl.r, 0, Math.PI * 2);
-        ctx.stroke();
-        if (pl.r >= pl.maxR || pl.alpha < 0.02) pulses.splice(i, 1);
-      }
-    }
-
-    function loop(time) {
-      if (!canvasRunning || !canvasVisible || document.hidden) return;
-      drawFrame(time);
-      requestAnimationFrame(loop);
-    }
-
-    if (reduceMotion) {
-      drawFrame(0);
-    } else {
-      requestAnimationFrame(loop);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && canvasRunning && canvasVisible) requestAnimationFrame(loop);
-    });
-
-    /* ==================== 4. SCROLL-OUT CHOREOGRAPHY (KINETIC -> CLEAN READING MODE) ==================== */
-    let scrollTicking = false;
-    function applyScrollChoreography() {
-      scrollTicking = false;
-      const y = window.scrollY;
-      nav.classList.toggle('scrolled', y > 48);
-
-      const h = cover.offsetHeight || window.innerHeight;
-      const p = Math.max(0, Math.min(1, y / (h * 0.85)));
-
-      // Pause 60fps canvas loop completely once cover scrolled out (0% CPU while reading!)
-      const shouldBeVisible = y < h + 80;
-      if (shouldBeVisible !== canvasVisible) {
-        canvasVisible = shouldBeVisible;
-        if (canvasVisible && canvasRunning && !document.hidden) requestAnimationFrame(loop);
-      }
-
-      if (reduceMotion) return;
-
-      // Aperture expansion & fade on Orbital Astrolabe
-      if (orbitalWrap) {
-        const sc = 1 + p * 0.26;
-        const rot = p * 14;
-        const ty = -p * 34;
-        orbitalWrap.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
-        orbitalWrap.style.opacity = String(Math.max(0, 1 - p * 1.25).toFixed(3));
-      }
-      // Subtle upward parallax & calm clear on Left Typography
-      if (coverCopy) {
-        coverCopy.style.transform = `translate3d(0, ${(-p * 38).toFixed(1)}px, 0)`;
-        coverCopy.style.opacity = String(Math.max(0, 1 - p * 1.15).toFixed(3));
-      }
-      // Fade down particle field smoothly into calm Screen 2
-      if (fieldCanvas) {
-        fieldCanvas.style.opacity = String(Math.max(0, 1 - p * 1.18).toFixed(3));
-      }
-      if (coverBottom) {
-        coverBottom.style.opacity = String(Math.max(0, 1 - p * 2.0).toFixed(3));
-      }
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        scrollTicking = true;
-        requestAnimationFrame(applyScrollChoreography);
-      }
-    }, { passive: true });
-    applyScrollChoreography();
-  })();
 
   document.querySelectorAll('.copy-chip').forEach(btn => {
     btn.addEventListener('click', () => {
