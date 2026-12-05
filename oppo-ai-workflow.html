@@ -3786,16 +3786,20 @@
   .ps-matrix-4 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 0 14px;
     margin: 0 0 20px;
     align-items: stretch;
   }
-  @media (max-width: 960px) { .ps-matrix-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .ps-matrix-4 { grid-template-columns: 1fr; } }
   .psm-col {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
   }
+  @media (max-width: 960px) {
+    .ps-matrix-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+    .psm-col { display: flex; flex-direction: column; grid-row: auto; }
+  }
+  @media (max-width: 560px) { .ps-matrix-4 { grid-template-columns: 1fr; } }
   .psm-pain {
     flex: 1;
     background: linear-gradient(180deg, #FFF9F9 0%, #FFFFFF 100%);
@@ -4602,12 +4606,17 @@
   .scale-matrix-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 0 14px;
+    align-items: stretch;
   }
-  @media (max-width: 820px) { .scale-matrix-3 { grid-template-columns: 1fr; } }
   .sm3-col {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  @media (max-width: 820px) {
+    .scale-matrix-3 { grid-template-columns: 1fr; gap: 14px; }
+    .sm3-col { display: flex; flex-direction: column; grid-row: auto; }
   }
   .sm3-red {
     flex: 1;
@@ -4955,19 +4964,19 @@
         作为 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，我们横向支撑全公司多业务线。传统研发横跨 <strong>13 个串行环节</strong>；AI 普及后各岗位局部提效，反而暴露了 4 个结构性痛点——每个痛点都对应清晰的破局解法：
       </p>
 
-      <!-- 4-Column Vertical PAIN (Red) -> SOLUTION (Primary Brand Cobalt) Direct Pairing -->
+      <!-- 4-Column Vertical PAIN (Red) -> SOLUTION (Refined Frosted Cobalt) Direct Pairing -->
       <div class="ps-matrix-4">
         <div class="psm-col">
           <div class="psm-pain">
             <span class="psm-k">PAIN 01 · 上下文断层</span>
             <h4>上下游输入输出割裂</h4>
-            <p>产品用 AI 出原型后直接扔给开发，背后的用户背景与决策理由全丢失，下游反复返工。</p>
+            <p>产品用 AI 出原型后直接扔给开发，用户背景与决策理由全丢失，下游只能反复返工。</p>
           </div>
           <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
           <div class="psm-sol">
             <span class="psm-sol-k">SOLUTION 01 · 破局解法</span>
             <h5>统一上下游契约</h5>
-            <p>打通意图、体验决策依据、代码仓契约与 CCA 共享底座，让上下文不断链。</p>
+            <p>打通意图、体验依据、代码仓契约与 CCA 共享底座，让上下游上下文不断链。</p>
           </div>
         </div>
 
@@ -4975,13 +4984,13 @@
           <div class="psm-pain">
             <span class="psm-k">PAIN 02 · 规范失控</span>
             <h4>无约束生成 + AI 漂移</h4>
-            <p>无设计系统自行出图导致风格失控；且 AI 迭代 8–9 轮后样式持续漂移，极难维护。</p>
+            <p>无设计系统自行出图致风格失控，且 AI 迭代 8–9 轮后样式持续漂移，后期难维护。</p>
           </div>
           <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
           <div class="psm-sol">
             <span class="psm-sol-k">SOLUTION 02 · 破局解法</span>
             <h5>Token 固化防漂移</h5>
-            <p>仓内分级复用 + 首次读仓固化 Design Token，多战队风格自治且跨迭代零跑偏。</p>
+            <p>仓内分级复用叠加首次读仓固化 Token，实现多战队风格自治且跨迭代零跑偏。</p>
           </div>
         </div>
 
@@ -4989,7 +4998,7 @@
           <div class="psm-pain core">
             <span class="psm-k">PAIN 03 · 体验反转</span>
             <h4>业务高频挑战“不好用”</h4>
-            <p>如今业务方自己也能用 AI 跑 Demo，当场质疑产研方案不懂业务习惯、冲击口碑。</p>
+            <p>如今业务方自己也能用 AI 跑 Demo，当场质疑方案不懂业务习惯，冲击产研口碑。</p>
           </div>
           <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
           <div class="psm-sol">
@@ -5003,13 +5012,13 @@
           <div class="psm-pain">
             <span class="psm-k">PAIN 04 · 流程沉重</span>
             <h4>13 环节串行摩擦放大</h4>
-            <p>单点加速放大了交接损耗，而设计人力顾不上大量基础需求，亟需可复用协同基建。</p>
+            <p>单点加速放大了交接损耗，设计人力顾不上大量基础需求，亟需可复用协同基建。</p>
           </div>
           <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
           <div class="psm-sol">
             <span class="psm-sol-k">SOLUTION 04 · 破局解法</span>
             <h5>人定规则，AI 跑执行</h5>
-            <p>设计师从被动画图前移为规则与枢纽定义者，AI 承担规范出码与自动化门禁。</p>
+            <p>设计师前移定义体验规则与核心枢纽，AI 负责规范出码与自动化门禁兜底。</p>
           </div>
         </div>
       </div>
