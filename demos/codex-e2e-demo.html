@@ -261,6 +261,80 @@
   .visual-zone::-webkit-scrollbar-thumb,
   .eng-body::-webkit-scrollbar-thumb { background: #CFD8E5; border-radius: 99px; }
 
+  /* Subtle non-blocking workflow orientation card (top of chat + topbar popover) */
+  .intro-card {
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: #F8FAFD;
+    border: 1px solid #DDE5F2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.58;
+  }
+  .ic-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ic-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--cobalt-deep);
+  }
+  .ic-close {
+    border: none; background: transparent; padding: 0 4px;
+    color: var(--ink-4); font-size: 12px; font-weight: 700;
+    cursor: pointer; border-radius: 4px;
+  }
+  .ic-close:hover { color: var(--ink); background: var(--subtle); }
+  .intro-card h4 { margin: 0; font-size: 13.4px; font-weight: 800; color: var(--ink); }
+  .intro-card p { margin: 0; }
+  .ic-how {
+    padding-top: 6px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 11.4px;
+    color: var(--ink-3);
+  }
+  .ic-how b { color: var(--ink-2); }
+
+  .about-pop {
+    position: fixed;
+    top: 60px;
+    right: 16px;
+    width: min(410px, calc(100vw - 32px));
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 15px 16px;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16);
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 12.2px;
+    color: var(--ink-2);
+    line-height: 1.58;
+  }
+  .about-pop.open { display: flex; }
+  .about-pop h4 { margin: 0; font-size: 13.8px; font-weight: 800; color: var(--ink); }
+  .about-pop p { margin: 0; }
+  .ap-steps {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    font-size: 11.4px;
+  }
+  .ap-step {
+    padding: 7px 9px; border-radius: 7px;
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .ap-step b { display: block; color: var(--ink); font-size: 11.6px; margin-bottom: 1px; }
+  .ap-step span { color: var(--ink-3); font-size: 10.8px; }
+
   /* Subtle stage divider inside chat */
   .chat-divider {
     display: flex; align-items: center; gap: 10px;
@@ -1128,7 +1202,7 @@
     <div class="tb-left">
       <div class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <a class="tb-back" href="../oppo-ai-workflow.html">← 返回案例</a>
-      <span class="tb-title"><strong>TL 桌面 · 本周计划</strong> 全景实录</span>
+      <span class="tb-title"><strong>OPPO AI 需求流转演示</strong> · TL 桌面</span>
     </div>
 
     <nav class="master-stepper" aria-label="4 阶段 12 轮统一总控导航">
@@ -1171,12 +1245,30 @@
 
     <div class="tb-right">
       <span class="round-chip" id="roundChip">R01 / 12</span>
+      <button type="button" class="tb-ctl" id="aboutBtn" title="查看本演示台背景与操作说明">? 说明</button>
       <button type="button" class="tb-ctl" id="fastBtn" title="跳过流式打字动效">⚡ 极速</button>
       <button type="button" class="tb-ctl" id="replayBtn" title="从第 1 轮重播">↺ 重播</button>
     </div>
 
     <div class="top-progress-track"><div class="top-progress-fill" id="topProgressFill"></div></div>
   </header>
+
+  <!-- Anytime Popover: What This Demo Shows -->
+  <div class="about-pop" id="aboutPop" role="dialog" aria-label="演示说明">
+    <div class="ic-top">
+      <span class="ic-kicker">OPPO AI-NATIVE WORKFLOW · 演示说明</span>
+      <button type="button" class="ic-close" id="closeAboutBtn" aria-label="关闭说明">✕</button>
+    </div>
+    <h4>本沙盒演示：OPPO 企业级 AI 完整需求流转工作流</h4>
+    <p>基于桌面端 Codex 实景还原，用 <strong>1 条脱敏真实需求（TL 桌面 · 本周计划）</strong> 完整串联 4 套核心 Skill，展示设计如何在 AI-Native 时代主导上下游一致交付：</p>
+    <div class="ap-steps">
+      <div class="ap-step"><b>① @DeepDesign（显式）</b><span>字数闸门 + 角色代入，拒绝 AI 代写，锁死硬约束</span></div>
+      <div class="ap-step"><b>② ux-skill（后台默认）</b><span>望闻问切 + ISO 9241 清单，出双方案真原型</span></div>
+      <div class="ap-step"><b>③ ui-skill &amp; 门禁（后台）</b><span>Token 固化防漂移 + Playwright 74/74 门禁自愈</span></div>
+      <div class="ap-step"><b>④ @CCA 中枢（显式）</b><span>审核入库、4 角色查进度派单、17:30 群聊推审批</span></div>
+    </div>
+    <div class="ic-how"><b>怎么操作：</b>无需打字，直接点左下角「▶ 发送下一步」（或按回车）推进 12 轮；也可点顶部 4 阶段圆点任意跳步。右侧原型、双仓换肤、审核卡与底部源码抽屉均可真实点击与拖拽。</div>
+  </div>
 
   <!-- ==================== 2-COLUMN SPLIT STUDIO ==================== -->
   <main class="studio">
@@ -1734,7 +1826,26 @@ function syncAll() {
 }
 
 /* ==================== STREAMING ENGINE ==================== */
+function prependIntroCard() {
+  if (document.getElementById('introCard')) return;
+  const card = document.createElement('div');
+  card.className = 'intro-card';
+  card.id = 'introCard';
+  card.innerHTML = `
+    <div class="ic-top">
+      <span class="ic-kicker">OPPO AI-NATIVE WORKFLOW · 端到端实景演示（脱敏仿真）</span>
+      <button type="button" class="ic-close" id="dismissIntroBtn" title="收起此说明">收起 ×</button>
+    </div>
+    <h4>一条真实需求，在 OPPO 如何走完 4 套 Skill 完整流转？</h4>
+    <p>本工作台还原 OPPO 集团 IT 设计中枢基于桌面端 Codex 的完整 AI 需求流转：以「TL 桌面 · 本周计划」为例，串演 <strong>① @DeepDesign</strong>（深度共创锁约束）→ <strong>② ux-skill</strong>（后台自动出双方案）→ <strong>③ ui-skill &amp; 门禁</strong>（后台固化 Token 出码 + 74/74 自愈）→ <strong>④ @CCA</strong>（审核入库、多角色派单与 17:30 群聊日报）。</p>
+    <div class="ic-how"><b>操作提示：</b>已预置全部 12 轮真实问答，无需打字——点下方 <b>▶ 发送下一步</b>（或按 Enter）逐步推演，点顶部圆点可秒跳任意阶段；右侧原型、换肤、审核卡与底部源码抽屉均可真实操作。</div>
+  `;
+  chatFeed.prepend(card);
+  document.getElementById('dismissIntroBtn').onclick = () => card.remove();
+}
+
 function appendTurn(rd, instant) {
+  if (rd.id === 0) prependIntroCard();
   if (rd.divider) {
     const d = document.createElement('div');
     d.className = 'chat-divider';
@@ -2779,6 +2890,25 @@ document.getElementById('fastBtn').addEventListener('click', (e) => {
 });
 
 document.getElementById('replayBtn').addEventListener('click', resetDemo);
+
+/* Topbar ? 说明 Popover */
+const aboutBtnEl = document.getElementById('aboutBtn');
+const aboutPopEl = document.getElementById('aboutPop');
+const closeAboutBtnEl = document.getElementById('closeAboutBtn');
+function setAboutOpen(open) {
+  aboutPopEl.classList.toggle('open', open);
+  aboutBtnEl.classList.toggle('on', open);
+}
+aboutBtnEl.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setAboutOpen(!aboutPopEl.classList.contains('open'));
+});
+closeAboutBtnEl.addEventListener('click', () => setAboutOpen(false));
+document.addEventListener('click', (e) => {
+  if (aboutPopEl.classList.contains('open') && !aboutPopEl.contains(e.target) && e.target !== aboutBtnEl) {
+    setAboutOpen(false);
+  }
+});
 
 /* Collapsible + Vertically Draggable Light-IDE Engineering Drawer */
 const engConsoleEl = document.getElementById('engConsole');
