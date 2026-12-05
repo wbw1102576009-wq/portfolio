@@ -66,9 +66,9 @@
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
     padding: 0 16px;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 14px;
     z-index: 30;
   }
@@ -82,13 +82,13 @@
   }
   .top-progress-fill {
     height: 100%;
-    width: 8.33%;
+    width: 0%;
     background: linear-gradient(90deg, var(--cobalt) 0%, #5B82FF 100%);
     transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .tb-left { display: flex; align-items: center; gap: 10px; }
-  .mac-dots { display: flex; gap: 6px; padding-right: 2px; }
+  .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mac-dots { display: flex; gap: 6px; padding-right: 2px; flex-shrink: 0; }
   .mac-dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
   .mac-dots i:nth-child(1) { background: #FF5F56; border: 0.5px solid #E0443E; }
   .mac-dots i:nth-child(2) { background: #FFBD2E; border: 0.5px solid #DEA123; }
@@ -99,20 +99,39 @@
     border: 1px solid var(--line); background: #fff;
     color: var(--ink-2); font-size: 12px; font-weight: 700;
     text-decoration: none; transition: all 0.14s ease;
+    white-space: nowrap; flex-shrink: 0;
   }
   .tb-back:hover { border-color: var(--ink-3); color: var(--ink); }
   .tb-title {
-    font-size: 12.2px;
+    font-size: 12.4px;
     color: var(--ink-3);
     white-space: nowrap;
   }
   .tb-title strong { color: var(--ink); font-weight: 800; }
+  .tb-about-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3.5px 9px; border-radius: 99px;
+    border: 1px solid #D5DFEE; background: #F5F8FE;
+    color: var(--cobalt-deep); font-family: inherit;
+    font-size: 11.4px; font-weight: 700;
+    cursor: pointer; transition: all 0.14s ease;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .tb-about-pill:hover { border-color: var(--cobalt); background: var(--cobalt-soft); }
+  .tb-about-pill.on { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 
-  /* THE SINGLE MASTER STAGE + ROUND STEPPER */
+  /* THE SINGLE MASTER STAGE + ROUND STEPPER (RIGHT-ALIGNED) */
+  .tb-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+  }
   .master-stepper {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -177,24 +196,14 @@
   .ms-dot.cur { background: var(--cobalt); transform: scale(1.25); box-shadow: 0 0 0 2px rgba(27, 77, 255, 0.22); }
   .ms-sep { color: #CBD5E1; font-size: 11px; user-select: none; }
 
-  .tb-right { display: flex; align-items: center; gap: 7px; }
   .round-chip {
     font-family: var(--mono);
     font-size: 11px; font-weight: 700;
     padding: 4px 9px; border-radius: 6px;
     background: var(--subtle); border: 1px solid var(--line);
     color: var(--ink-2);
+    white-space: nowrap; flex-shrink: 0;
   }
-  .tb-ctl {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 5px 10px; border-radius: 6px;
-    border: 1px solid var(--line); background: #fff;
-    color: var(--ink-2); font-family: inherit;
-    font-size: 11.8px; font-weight: 700;
-    cursor: pointer; transition: all 0.14s ease;
-  }
-  .tb-ctl:hover { border-color: var(--ink-3); color: var(--ink); }
-  .tb-ctl.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 
   /* ==================== GOLDEN 2-COLUMN CANVAS WORKBENCH ==================== */
   .studio {
@@ -226,8 +235,33 @@
   }
   .ph-left {
     display: flex; align-items: center; gap: 8px;
-    font-size: 12.5px; font-weight: 800; color: var(--ink);
-    min-width: 0;
+    font-size: 12.2px; font-weight: 800; color: var(--ink);
+    min-width: 0; letter-spacing: 0.01em;
+  }
+  .pane-num {
+    font-family: var(--mono);
+    font-size: 10px; font-weight: 800;
+    padding: 2px 6px; border-radius: 5px;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .pane-num.left {
+    background: #111827; color: #FFFFFF;
+  }
+  .pane-num.right {
+    background: var(--cobalt-soft); color: var(--cobalt-deep);
+    border: 1px solid #CFDCFF;
+  }
+  .pane-role-lbl {
+    font-size: 12px; font-weight: 800; color: var(--ink);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .pane-div {
+    width: 1px; height: 16px; background: var(--line-strong);
+    flex-shrink: 0;
+  }
+  .canvas-sub-left {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
   }
   .runtime-pill {
     font-family: var(--mono);
@@ -243,6 +277,7 @@
     background: var(--cobalt); display: inline-block;
   }
   .runtime-pill.auto i { background: var(--ok); }
+  .runtime-pill.idle i { background: #94A3B8; }
 
   .chat-feed {
     flex: 1;
@@ -306,8 +341,8 @@
   .about-pop {
     position: fixed;
     top: 60px;
-    right: 16px;
-    width: min(410px, calc(100vw - 32px));
+    left: 20px;
+    width: min(420px, calc(100vw - 32px));
     background: #FFFFFF;
     border: 1px solid var(--line-strong);
     border-radius: 12px;
@@ -530,23 +565,97 @@
   }
   .dock-sec:hover { border-color: var(--cobalt); color: var(--cobalt); }
 
-  /* ---------- RIGHT COLUMN: 70% VISUAL HERO + 30% LIVE REAL ENGINEERING CONSOLE ---------- */
+  /* ---------- RIGHT COLUMN: VISUAL CANVAS (COOL TINT TO DISTINGUISH FROM WHITE CHAT) ---------- */
   .canvas-pane {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    background: #F4F6FA;
+    background: #EFF3FA;
   }
   .canvas-subbar {
     height: 42px;
     flex-shrink: 0;
     padding: 0 16px;
-    background: #FFFFFF;
-    border-bottom: 1px solid var(--line);
+    background: #F8FAFE;
+    border-bottom: 1px solid #DDE4F0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+  }
+  /* Standby Overview Canvas & Left Standby Hint */
+  .standby-cue {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 13px; border-radius: 9px;
+    background: #F4F7FF; border: 1px dashed #B9CBFF;
+    color: var(--cobalt-deep); font-size: 12px; font-weight: 600;
+  }
+  .standby-hero {
+    background: #FFFFFF;
+    border: 1px solid #DCE3EE;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .sh-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .sh-kicker {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+    color: var(--cobalt-deep); letter-spacing: 0.06em; margin-bottom: 4px;
+  }
+  .sh-head h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .sh-head p { margin: 5px 0 0; font-size: 12.6px; color: var(--ink-3); line-height: 1.6; }
+  .sh-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  .sh-card {
+    text-align: left;
+    border: 1px solid var(--line);
+    background: #FAFCFF;
+    border-radius: 11px;
+    padding: 13px 14px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 5px;
+    font-family: inherit;
+  }
+  .sh-card:hover {
+    border-color: var(--cobalt);
+    background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(27, 77, 255, 0.09);
+    transform: translateY(-1px);
+  }
+  .sh-c-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .sh-step {
+    font-family: var(--mono); font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: 99px;
+    background: var(--cobalt-soft); color: var(--cobalt-deep);
+  }
+  .sh-rounds { font-family: var(--mono); font-size: 10.2px; color: var(--ink-4); font-weight: 700; }
+  .sh-card strong { font-size: 13.4px; color: var(--ink); font-weight: 800; }
+  .sh-card span { font-size: 11.8px; color: var(--ink-3); line-height: 1.5; }
+  .sh-split-guide {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .sh-guide-box {
+    padding: 10px 12px; border-radius: 9px;
+    background: #F8FAFC; border: 1px solid var(--line);
+    font-size: 11.8px; color: var(--ink-2); line-height: 1.55;
+  }
+  .sh-guide-box b { color: var(--ink); display: block; margin-bottom: 2px; font-size: 12px; }
+  .sh-cta-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 10px;
+    background: #F3F6FF; border: 1px solid #D3E0FF;
+  }
+  .sh-cta-row span { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  .dock-send.ready-cta {
+    box-shadow: 0 4px 14px rgba(27, 77, 255, 0.28);
   }
   .seg-tabs {
     display: inline-flex;
@@ -1203,51 +1312,48 @@
       <div class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <a class="tb-back" href="../oppo-ai-workflow.html">← 返回案例</a>
       <span class="tb-title"><strong>OPPO AI 需求流转演示</strong> · TL 桌面</span>
+      <button type="button" class="tb-about-pill" id="aboutBtn" title="查看本演示台背景与操作说明">? 说明</button>
     </div>
 
-    <nav class="master-stepper" aria-label="4 阶段 12 轮统一总控导航">
-      <div class="ms-stage" data-stage="deepdesign">
-        <button type="button" class="ms-lbl" data-jump-stage="deepdesign"><span class="ms-idx">1</span>@DeepDesign</button>
-        <div class="ms-dots">
-          <button type="button" class="ms-dot" data-jump-round="0" title="第 1 轮：立规与建账"></button>
-          <button type="button" class="ms-dot" data-jump-round="1" title="第 2 轮：字数闸门与尖锐挑刺"></button>
-          <button type="button" class="ms-dot" data-jump-round="2" title="第 3 轮：角色代入与 3 方向"></button>
-          <button type="button" class="ms-dot" data-jump-round="3" title="第 4 轮：组合升级与契约收口"></button>
-        </div>
-      </div>
-      <span class="ms-sep">→</span>
-      <div class="ms-stage" data-stage="ux">
-        <button type="button" class="ms-lbl" data-jump-stage="ux"><span class="ms-idx">2</span>ux-skill</button>
-        <div class="ms-dots">
-          <button type="button" class="ms-dot" data-jump-round="4" title="第 5 轮：望闻读仓与轻量追问"></button>
-          <button type="button" class="ms-dot" data-jump-round="5" title="第 6 轮：ISO 9241 约束核查"></button>
-          <button type="button" class="ms-dot" data-jump-round="6" title="第 7 轮：双方案真原型落盘"></button>
-        </div>
-      </div>
-      <span class="ms-sep">→</span>
-      <div class="ms-stage" data-stage="ui">
-        <button type="button" class="ms-lbl" data-jump-stage="ui"><span class="ms-idx">3</span>ui-skill &amp; 门禁</button>
-        <div class="ms-dots">
-          <button type="button" class="ms-dot" data-jump-round="7" title="第 8 轮：Token 固化与 AntD v5 出码"></button>
-          <button type="button" class="ms-dot" data-jump-round="8" title="第 9 轮：Playwright 门禁拦截与自愈"></button>
-        </div>
-      </div>
-      <span class="ms-sep">→</span>
-      <div class="ms-stage" data-stage="cca">
-        <button type="button" class="ms-lbl" data-jump-stage="cca"><span class="ms-idx">4</span>@CCA 中枢</button>
-        <div class="ms-dots">
-          <button type="button" class="ms-dot" data-jump-round="9" title="第 10 轮：入仓比对与 L3 审核卡"></button>
-          <button type="button" class="ms-dot" data-jump-round="10" title="第 11 轮：4 角色查进度与自动派单"></button>
-          <button type="button" class="ms-dot" data-jump-round="11" title="第 12 轮：17:30 群聊日报与 5 区池"></button>
-        </div>
-      </div>
-    </nav>
-
     <div class="tb-right">
-      <span class="round-chip" id="roundChip">R01 / 12</span>
-      <button type="button" class="tb-ctl" id="aboutBtn" title="查看本演示台背景与操作说明">? 说明</button>
-      <button type="button" class="tb-ctl" id="fastBtn" title="跳过流式打字动效">⚡ 极速</button>
-      <button type="button" class="tb-ctl" id="replayBtn" title="从第 1 轮重播">↺ 重播</button>
+      <nav class="master-stepper" aria-label="4 阶段 12 轮统一总控导航">
+        <div class="ms-stage" data-stage="deepdesign">
+          <button type="button" class="ms-lbl" data-jump-stage="deepdesign"><span class="ms-idx">1</span>@DeepDesign</button>
+          <div class="ms-dots">
+            <button type="button" class="ms-dot" data-jump-round="0" title="第 1 轮：立规与建账"></button>
+            <button type="button" class="ms-dot" data-jump-round="1" title="第 2 轮：字数闸门与尖锐挑刺"></button>
+            <button type="button" class="ms-dot" data-jump-round="2" title="第 3 轮：角色代入与 3 方向"></button>
+            <button type="button" class="ms-dot" data-jump-round="3" title="第 4 轮：组合升级与契约收口"></button>
+          </div>
+        </div>
+        <span class="ms-sep">→</span>
+        <div class="ms-stage" data-stage="ux">
+          <button type="button" class="ms-lbl" data-jump-stage="ux"><span class="ms-idx">2</span>ux-skill</button>
+          <div class="ms-dots">
+            <button type="button" class="ms-dot" data-jump-round="4" title="第 5 轮：望闻读仓与轻量追问"></button>
+            <button type="button" class="ms-dot" data-jump-round="5" title="第 6 轮：ISO 9241 约束核查"></button>
+            <button type="button" class="ms-dot" data-jump-round="6" title="第 7 轮：双方案真原型落盘"></button>
+          </div>
+        </div>
+        <span class="ms-sep">→</span>
+        <div class="ms-stage" data-stage="ui">
+          <button type="button" class="ms-lbl" data-jump-stage="ui"><span class="ms-idx">3</span>ui-skill &amp; 门禁</button>
+          <div class="ms-dots">
+            <button type="button" class="ms-dot" data-jump-round="7" title="第 8 轮：Token 固化与 AntD v5 出码"></button>
+            <button type="button" class="ms-dot" data-jump-round="8" title="第 9 轮：Playwright 门禁拦截与自愈"></button>
+          </div>
+        </div>
+        <span class="ms-sep">→</span>
+        <div class="ms-stage" data-stage="cca">
+          <button type="button" class="ms-lbl" data-jump-stage="cca"><span class="ms-idx">4</span>@CCA 中枢</button>
+          <div class="ms-dots">
+            <button type="button" class="ms-dot" data-jump-round="9" title="第 10 轮：入仓比对与 L3 审核卡"></button>
+            <button type="button" class="ms-dot" data-jump-round="10" title="第 11 轮：4 角色查进度与自动派单"></button>
+            <button type="button" class="ms-dot" data-jump-round="11" title="第 12 轮：17:30 群聊日报与 5 区池"></button>
+          </div>
+        </div>
+      </nav>
+      <span class="round-chip" id="roundChip">00 / 12</span>
     </div>
 
     <div class="top-progress-track"><div class="top-progress-fill" id="topProgressFill"></div></div>
@@ -1267,16 +1373,16 @@
       <div class="ap-step"><b>③ ui-skill &amp; 门禁（后台）</b><span>Token 固化防漂移 + Playwright 74/74 门禁自愈</span></div>
       <div class="ap-step"><b>④ @CCA 中枢（显式）</b><span>审核入库、4 角色查进度派单、17:30 群聊推审批</span></div>
     </div>
-    <div class="ic-how"><b>怎么操作：</b>无需打字，直接点左下角「▶ 发送下一步」（或按回车）推进 12 轮；也可点顶部 4 阶段圆点任意跳步。右侧原型、双仓换肤、审核卡与底部源码抽屉均可真实点击与拖拽。</div>
+    <div class="ic-how"><b>怎么操作：</b>点击左下角「▶ 开始演示 / 发送下一步」逐步推演 12 轮；也可点右上角 4 阶段圆点直接跳到目标环节。右侧原型、双仓换肤、审核卡与底部源码抽屉均可真实操作与上下拖拽。</div>
   </div>
 
   <!-- ==================== 2-COLUMN SPLIT STUDIO ==================== -->
   <main class="studio">
     <!-- LEFT: PURE AUTHENTIC CODEX CONVERSATION -->
-    <section class="chat-pane" aria-label="Codex 真实对话窗口">
+    <section class="chat-pane" aria-label="01 · Codex 真实对话窗口">
       <div class="pane-head">
-        <div class="ph-left"><span>Codex 对话窗口</span></div>
-        <span class="runtime-pill" id="runtimePill"><i></i><span id="runtimeText">显式触发 · @DeepDesign</span></span>
+        <div class="ph-left"><span class="pane-num left">01</span><span>CODEX 对话窗口</span></div>
+        <span class="runtime-pill idle" id="runtimePill"><i></i><span id="runtimeText">待机就绪 · 等待启动</span></span>
       </div>
 
       <div class="chat-feed" id="chatFeed"></div>
@@ -1284,20 +1390,24 @@
       <!-- Clearly separated Out-Of-Character Demo Controller -->
       <div class="demo-dock">
         <div class="dock-bar">
-          <span class="dock-tag" id="dockTag"><i></i><span>演示控制 · 下一轮预设已就绪</span></span>
-          <span class="dock-tip">点击按钮或按 Enter 推进 · 点顶部圆点可任意跳步</span>
+          <span class="dock-tag" id="dockTag"><i></i><span>待机就绪 · 第 1 轮指令已预置</span></span>
         </div>
         <div class="dock-input-box" id="dockInputBox">
           <textarea id="dockTextarea" rows="2" readonly aria-label="预设下一轮输入"></textarea>
-          <button type="button" class="dock-send" id="dockSendBtn">▶ 发送下一步</button>
+          <button type="button" class="dock-send ready-cta" id="dockSendBtn">▶ 开始演示 · 发送第 1 轮</button>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT: 70% VISUAL HERO + 30% LIVE AUTHENTIC ENGINEERING CONSOLE -->
-    <section class="canvas-pane" aria-label="右侧可视化成果与后台工程实况台">
+    <!-- RIGHT: VISUAL HERO + COLLAPSIBLE RESIZABLE LIGHT-IDE ENGINEERING CONSOLE -->
+    <section class="canvas-pane" aria-label="02 · 实时可视化画布">
       <div class="canvas-subbar">
-        <div class="seg-tabs" id="canvasSubTabs"></div>
+        <div class="canvas-sub-left">
+          <span class="pane-num right">02</span>
+          <span class="pane-role-lbl">实时可视化画布</span>
+          <span class="pane-div" id="canvasSubDiv" aria-hidden="true"></span>
+          <div class="seg-tabs" id="canvasSubTabs"></div>
+        </div>
         <div id="canvasSubRight"></div>
       </div>
 
@@ -1767,8 +1877,59 @@ function tsNow() {
 }
 
 /* ==================== SYNC TOPBAR + DOCK + CANVAS ==================== */
+function enterStandby() {
+  clearTimeout(timer);
+  streaming = false;
+  curRound = -1;
+  maxRound = -1;
+  chatFeed.innerHTML = '';
+  prependIntroCard();
+
+  const cue = document.createElement('div');
+  cue.className = 'standby-cue';
+  cue.id = 'standbyCue';
+  cue.innerHTML = `<span>👇 第 1 轮指令已在下方预置完成，点击「开始演示」即可开启流式实景推演；也可随时点击右上角 4 阶段圆点直接跳步。</span>`;
+  chatFeed.appendChild(cue);
+
+  syncAll();
+}
+
 function syncAll() {
-  const r = Math.max(0, curRound);
+  const isIdle = curRound < 0;
+  const rp = document.getElementById('runtimePill');
+  const dockTag = document.getElementById('dockTag');
+  const dockBox = document.getElementById('dockInputBox');
+
+  if (isIdle) {
+    document.getElementById('roundChip').textContent = '00 / 12';
+    document.getElementById('topProgressFill').style.width = '0%';
+    document.querySelectorAll('.ms-stage').forEach(el => {
+      el.classList.remove('active', 'done');
+    });
+    document.querySelectorAll('.ms-dot').forEach(dot => {
+      dot.classList.remove('cur', 'passed');
+    });
+    rp.classList.remove('auto');
+    rp.classList.add('idle');
+    document.getElementById('runtimeText').textContent = '待机就绪 · 等待启动';
+
+    const first = ROUNDS[0];
+    dockTag.innerHTML = `<i></i><span>待机就绪 · 第 1 轮指令已预置（${first.runtimeText}）</span>`;
+    dockBox.innerHTML = `
+      <textarea id="dockTextarea" rows="2" readonly aria-label="预设第 1 轮输入"></textarea>
+      <button type="button" class="dock-send ready-cta" id="dockSendBtn">▶ 开始演示 · 发送第 1 轮</button>
+    `;
+    document.getElementById('dockTextarea').value = first.preset;
+    document.getElementById('dockSendBtn').onclick = () => {
+      const cue = document.getElementById('standbyCue');
+      if (cue) cue.remove();
+      playRound(0);
+    };
+    renderStandbyCanvas();
+    return;
+  }
+
+  const r = curRound;
   const rd = ROUNDS[r] || ROUNDS[0];
   activeStage = rd.stage;
 
@@ -1791,17 +1952,15 @@ function syncAll() {
   });
 
   // Left chat runtime pill
-  const rp = document.getElementById('runtimePill');
+  rp.classList.remove('idle');
   rp.classList.toggle('auto', !!rd.runtimeAuto);
   document.getElementById('runtimeText').textContent = rd.runtimeText;
 
   // Bottom Demo Dock
   const nextIdx = curRound + 1;
-  const dockTag = document.getElementById('dockTag');
-  const dockBox = document.getElementById('dockInputBox');
   if (nextIdx < ROUNDS.length) {
     const nxt = ROUNDS[nextIdx];
-    dockTag.innerHTML = `<i></i><span>演示控制 · 下一轮 R${nxt.roundNo}/12（${nxt.runtimeText}）</span>`;
+    dockTag.innerHTML = `<i></i><span>下一轮 R${nxt.roundNo}/12 · ${nxt.runtimeText}</span>`;
     dockBox.innerHTML = `
       <textarea id="dockTextarea" rows="2" readonly aria-label="预设下一轮输入"></textarea>
       <button type="button" class="dock-send" id="dockSendBtn">${streaming ? '运行中...' : `▶ 发送第 ${nxt.roundNo} 轮`}</button>
@@ -1811,7 +1970,7 @@ function syncAll() {
     btn.disabled = streaming;
     btn.onclick = () => playRound(nextIdx);
   } else {
-    dockTag.innerHTML = `<i style="background:var(--ok);"></i><span>全流程 12 轮已闭环 · 可在右侧自由点审审核卡、切换角色与放大源码</span>`;
+    dockTag.innerHTML = `<i style="background:var(--ok);"></i><span>全流程 12 轮已闭环 · 右侧可继续自由交互体验</span>`;
     dockBox.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;">
         <button type="button" class="dock-send" id="dockReplayBtn">↺ 从第 1 轮重播</button>
@@ -1819,10 +1978,98 @@ function syncAll() {
         <a class="dock-sec" href="../oppo-ai-workflow.html">← 返回案例全文</a>
       </div>
     `;
-    document.getElementById('dockReplayBtn').onclick = resetDemo;
+    document.getElementById('dockReplayBtn').onclick = () => resetDemo(true);
   }
 
   renderRightCanvas();
+}
+
+function renderStandbyCanvas() {
+  const subDiv = document.getElementById('canvasSubDiv');
+  const subWrap = document.getElementById('canvasSubTabs');
+  const subRight = document.getElementById('canvasSubRight');
+  if (subDiv) subDiv.style.display = 'none';
+  subWrap.style.display = 'none';
+  subWrap.innerHTML = '';
+  subRight.innerHTML = `<span class="vs-badge">待机总览 · 4 阶段 12 轮</span>`;
+
+  document.getElementById('valueStrip').innerHTML = `
+    <div><strong>全链路实景预览：</strong>左侧运行真实 Codex 交互会话，右侧同步渲染可视化成果、双方案原型与底层可展开工程日志。</div>
+  `;
+
+  visualZone.innerHTML = `
+    <div class="standby-hero">
+      <div class="sh-head">
+        <div>
+          <div class="sh-kicker">OPPO AI-NATIVE DESIGN-TO-CODE WORKFLOW · 实景工作台</div>
+          <h3>用 1 条真实需求，跑通 4 套核心 Skill 全链路</h3>
+          <p>本沙盒还原 OPPO 集团 IT 设计中枢基于桌面端 Codex 的完整需求流转（脱敏案例：<strong>研发协同台 · TL 桌面本周计划</strong>）。你可以从第 1 轮逐步体验，也可以点击下方任意阶段卡片直接切入：</p>
+        </div>
+      </div>
+
+      <div class="sh-grid">
+        <button type="button" class="sh-card" data-sb-stage="deepdesign">
+          <div class="sh-c-top"><span class="sh-step">STAGE 01 · 显式触发</span><span class="sh-rounds">R01 – R04</span></div>
+          <strong>@DeepDesign 深度共创</strong>
+          <span>字数闸门防 AI 代写，通过角色代入与尖锐挑刺，在私有账本中锁死下游不可漂移的硬约束。</span>
+        </button>
+        <button type="button" class="sh-card" data-sb-stage="ux">
+          <div class="sh-c-top"><span class="sh-step">STAGE 02 · 后台托管</span><span class="sh-rounds">R05 – R07</span></div>
+          <strong>ux-skill 交互与双方案真原型</strong>
+          <span>自然语言自动拉起，只做 2 项轻量业务确认，经 ISO 9241 约束核查输出可交互双方案原型。</span>
+        </button>
+        <button type="button" class="sh-card" data-sb-stage="ui">
+          <div class="sh-c-top"><span class="sh-step">STAGE 03 · 后台托管</span><span class="sh-rounds">R08 – R09</span></div>
+          <strong>ui-skill 固化出码 &amp; 布局门禁</strong>
+          <span>三级组件复用 + AntD v5 Token 固化防漂移；Playwright 双视口拦截 0px 塌陷并自动打补丁自愈。</span>
+        </button>
+        <button type="button" class="sh-card" data-sb-stage="cca">
+          <div class="sh-c-top"><span class="sh-step">STAGE 04 · 显式触发</span><span class="sh-rounds">R10 – R12</span></div>
+          <strong>@CCA 团队上下文协作中枢</strong>
+          <span>分级审核入库防污染、4 角色按权限查进度自动派单、每日 17:30 群聊降噪推送待审批。</span>
+        </button>
+      </div>
+
+      <div class="sh-split-guide">
+        <div class="sh-guide-box"><b>01 · 左侧纯白区：Codex 对话窗口</b>按真实工作顺序触发显式 Skill 与后台默认托管，完整展示思考工具链与对话交互。</div>
+        <div class="sh-guide-box"><b>02 · 右侧淡蓝区：实时可视化画布 + 源码抽屉</b>上方实时呈现交互原型、双仓换肤与审批台；底栏可点击展开或上下拖拽查看真实工程源码。</div>
+      </div>
+
+      <div class="sh-cta-row">
+        <span>准备好了吗？建议从第 1 轮开始体验完整上下游链路</span>
+        <button type="button" class="dock-send ready-cta" id="standbyStartBtn">▶ 开始第 1 轮演示</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('standbyStartBtn').onclick = () => {
+    const cue = document.getElementById('standbyCue');
+    if (cue) cue.remove();
+    playRound(0);
+  };
+  visualZone.querySelectorAll('[data-sb-stage]').forEach(btn => {
+    btn.onclick = () => {
+      const s = btn.dataset.sbStage;
+      const [startR] = STAGE_BOUNDS[s];
+      jumpToRound(startR, true);
+    };
+  });
+
+  // Standby state for collapsed bottom engineering drawer
+  document.getElementById('engTabs').innerHTML = `<button type="button" class="eng-tab on">workflow-artifacts.manifest</button>`;
+  document.getElementById('engCap').innerHTML = `<span><b>待机清单 · workflow-artifacts.manifest</b> — 启动后随对话轮次实时写入各阶段真实工程文件</span><span>IDLE · 0 / 12</span>`;
+  document.getElementById('engTickerTxt').innerHTML = `<b>等待启动</b> · 启动后实时同步 events.jsonl / ux-contract.json / AntD v5 Token / SQLite 日志`;
+  engBody.innerHTML = `<pre class="eng-pre"><span class="c-dim">// 启动演示后，底栏将实时流式写入各阶段对应的真实工程产物（可点击展开或拖拽调高）</span>
+{
+  <span class="c-key">"status"</span>: <span class="c-str">"standby_ready"</span>,
+  <span class="c-key">"workflow"</span>: <span class="c-str">"OPPO Enterprise AI-Native Design-to-Code"</span>,
+  <span class="c-key">"stages"</span>: [
+    <span class="c-str">"01 @DeepDesign  -> events.jsonl (0o600) + count_transcript.py + POST /v1/review"</span>,
+    <span class="c-str">"02 ux-skill     -> ux-contract.json + ISO 9241 checklist + Dual-Scheme Prototype"</span>,
+    <span class="c-str">"03 ui-skill     -> AntD v5 design-tokens.json + WeeklyPlan.tsx + Playwright 74/74 Gate"</span>,
+    <span class="c-str">"04 @CCA         -> Git versioned docs + SQLite 5-node receipt + Codex MCP + 17:30 Cron"</span>
+  ]
+}</pre>`;
 }
 
 /* ==================== STREAMING ENGINE ==================== */
@@ -1838,7 +2085,7 @@ function prependIntroCard() {
     </div>
     <h4>一条真实需求，在 OPPO 如何走完 4 套 Skill 完整流转？</h4>
     <p>本工作台还原 OPPO 集团 IT 设计中枢基于桌面端 Codex 的完整 AI 需求流转：以「TL 桌面 · 本周计划」为例，串演 <strong>① @DeepDesign</strong>（深度共创锁约束）→ <strong>② ux-skill</strong>（后台自动出双方案）→ <strong>③ ui-skill &amp; 门禁</strong>（后台固化 Token 出码 + 74/74 自愈）→ <strong>④ @CCA</strong>（审核入库、多角色派单与 17:30 群聊日报）。</p>
-    <div class="ic-how"><b>操作提示：</b>已预置全部 12 轮真实问答，无需打字——点下方 <b>▶ 发送下一步</b>（或按 Enter）逐步推演，点顶部圆点可秒跳任意阶段；右侧原型、换肤、审核卡与底部源码抽屉均可真实操作。</div>
+    <div class="ic-how"><b>操作提示：</b>已预置全部 12 轮真实问答，无需打字——点下方按钮逐步推演，或点右上角 4 阶段圆点直达任意环节；右侧画布与底栏源码抽屉均可真实操作。</div>
   `;
   chatFeed.prepend(card);
   document.getElementById('dismissIntroBtn').onclick = () => card.remove();
@@ -1944,14 +2191,14 @@ function streamMd(el, html, done) {
   let i = 0, acc = '';
   const tick = () => {
     if (fastMode) { el.innerHTML = html; done(); return; }
-    for (let c = 0; c < 6 && i < tokens.length; c++) {
+    for (let c = 0; c < 8 && i < tokens.length; c++) {
       acc += tokens[i++];
       while (i < tokens.length && tokens[i].startsWith('<')) acc += tokens[i++];
     }
     if (i < tokens.length) {
       el.innerHTML = acc + '<span class="caret"></span>';
       chatFeed.scrollTop = chatFeed.scrollHeight;
-      timer = setTimeout(tick, 18);
+      timer = setTimeout(tick, 14);
     } else {
       el.innerHTML = html;
       done();
@@ -1962,6 +2209,8 @@ function streamMd(el, html, done) {
 
 function playRound(idx) {
   if (streaming || idx < 0 || idx >= ROUNDS.length) return;
+  const cue = document.getElementById('standbyCue');
+  if (cue) cue.remove();
   curRound = idx;
   if (idx > maxRound) maxRound = idx;
   appendTurn(ROUNDS[idx], false);
@@ -1989,7 +2238,7 @@ function jumpToRound(targetIdx, animateLast = false) {
   }
 }
 
-function resetDemo() {
+function resetDemo(autoStartFirst = false) {
   clearTimeout(timer);
   streaming = false;
   curRound = -1;
@@ -2003,17 +2252,22 @@ function resetDemo() {
   ccaSubtasks.forEach(t => { t.pinged = false; });
   ccaRuntimeLogs = ccaRuntimeLogs.slice(0, 3);
   chatFeed.innerHTML = '';
-  playRound(0);
+  if (autoStartFirst) playRound(0);
+  else enterStandby();
 }
 
-/* ==================== RIGHT CANVAS RENDERER (70% VISUAL + 30% REAL CODE) ==================== */
+/* ==================== RIGHT CANVAS RENDERER (VISUAL + COLLAPSIBLE CODE) ==================== */
 function renderRightCanvas() {
+  if (curRound < 0) { renderStandbyCanvas(); return; }
   const meta = STAGE_META[activeStage];
   const curSub = stageSubTab[activeStage];
   const curEng = stageEngTab[activeStage];
 
   // 1. Contextual Sub-Tabs (ONLY for current stage — ZERO duplicate stage bar!)
+  const subDiv = document.getElementById('canvasSubDiv');
   const subWrap = document.getElementById('canvasSubTabs');
+  if (subDiv) subDiv.style.display = '';
+  subWrap.style.display = '';
   subWrap.innerHTML = meta.subTabs.map(t =>
     `<button type="button" class="seg-tab co ${curSub === t.id ? 'on' : ''}" data-csub="${t.id}">${t.label}</button>`
   ).join('');
@@ -2883,14 +3137,6 @@ document.querySelectorAll('[data-jump-round]').forEach(dot => {
   });
 });
 
-document.getElementById('fastBtn').addEventListener('click', (e) => {
-  fastMode = !fastMode;
-  e.currentTarget.classList.toggle('on', fastMode);
-  e.currentTarget.textContent = fastMode ? '⚡ 极速已开' : '⚡ 极速';
-});
-
-document.getElementById('replayBtn').addEventListener('click', resetDemo);
-
 /* Topbar ? 说明 Popover */
 const aboutBtnEl = document.getElementById('aboutBtn');
 const aboutPopEl = document.getElementById('aboutPop');
@@ -2998,10 +3244,10 @@ document.addEventListener('keydown', (e) => {
 (function init() {
   const params = new URLSearchParams(window.location.search);
   const stage = (params.get('stage') || '').toLowerCase();
-  if (stage === 'ux') jumpToRound(4, true);
-  else if (stage === 'ui') jumpToRound(7, true);
-  else if (stage === 'cca') jumpToRound(9, true);
-  else playRound(0);
+  if (stage === 'ux') jumpToRound(4, false);
+  else if (stage === 'ui') jumpToRound(7, false);
+  else if (stage === 'cca') jumpToRound(9, false);
+  else enterStandby();
 })();
 </script>
 </body>
