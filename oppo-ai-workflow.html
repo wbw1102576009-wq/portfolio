@@ -839,7 +839,16 @@
     border-radius: 10px;
     padding: 17px 19px;
     position: relative;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
   }
+  .pain-card:hover,
+  .pain-card.pair-active {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(200, 35, 51, 0.12), 0 10px 24px rgba(200, 35, 51, 0.10);
+    transform: translateY(-2px);
+  }
+  .pain-card.pair-dim { opacity: 0.48; }
   .pain-card.core {
     border-color: rgba(200, 35, 51, 0.36);
     background: linear-gradient(180deg, #FFF5F5 0%, #FFFFFF 100%);
@@ -940,7 +949,21 @@
   }
   @media (max-width: 820px) { .goal-cols { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .goal-cols { grid-template-columns: 1fr; } }
-  .goal-item { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .goal-item {
+    font-size: 13px; color: var(--ink-2); line-height: 1.6;
+    padding: 10px 11px; border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
+  }
+  .goal-item:hover,
+  .goal-item.pair-active {
+    background: #F1F6FF;
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px rgba(27, 77, 255, 0.12), 0 8px 18px rgba(27, 77, 255, 0.10);
+    transform: translateY(-2px);
+  }
+  .goal-item.pair-dim { opacity: 0.45; }
   .goal-item b {
     display: block;
     font-size: 13.5px;
@@ -1114,88 +1137,90 @@
     box-shadow: 0 10px 24px rgba(4, 12, 42, 0.36);
   }
 
-  /* ==================== CONNECTED 6-COLUMN BEFORE -> AFTER MAPPING FLOWCHART ==================== */
+  /* ==================== CONNECTED AGO vs NOW MAPPING FLOWCHART ==================== */
   .flow-board {
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px 22px 22px;
-    box-shadow: 0 10px 30px rgba(11, 16, 32, 0.04);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 34px rgba(11, 16, 32, 0.05);
   }
-  .flow-banner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 15px;
-    border-radius: 8px;
-    background: var(--cobalt-soft);
-    border-left: 3.5px solid var(--cobalt);
-    margin-bottom: 14px;
-    font-size: 13px;
-    color: var(--ink-2);
-  }
-  .flow-banner strong { color: var(--cobalt-deep); }
   .flow-legend {
     display: flex;
     gap: 11px;
     flex-wrap: wrap;
     font-size: 11.2px;
     font-weight: 700;
+    color: var(--ink-2);
   }
   .lg-item { display: inline-flex; align-items: center; gap: 5px; }
   .lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-  /* Simple vs Complex Demand Scope Note */
-  .scope-compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 18px;
+  /* ---------- ZONE 1: AGO (Sunken Low-Saturation Warm-Gray Dashed Zone) ---------- */
+  .flow-zone-ago {
+    background: #F4F2EE;
+    border: 1.5px dashed #CFC9BE;
+    border-radius: 12px;
+    padding: 15px 16px 14px;
+    position: relative;
   }
-  @media (max-width: 740px) { .scope-compare { grid-template-columns: 1fr; } }
-  .sc-pill {
-    padding: 9px 13px;
-    border-radius: 8px;
-    background: #F7F8FB;
-    border: 1px solid var(--line);
-    font-size: 12.5px;
-    color: var(--ink-2);
-    line-height: 1.55;
-  }
-  .sc-pill.now {
-    background: #F4F8FF;
-    border-color: var(--cobalt-border);
-  }
-  .sc-pill b { color: var(--ink); margin-right: 4px; }
-  .sc-pill.now b { color: var(--cobalt-deep); }
-
-  /* Complete Original 13-Step Sequential Waterfall Strip (Visual Before Shock) */
-  .legacy-full-bar {
-    background: #F7F8FB;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 13px 14px 12px;
-    margin-bottom: 14px;
-  }
-  .lf-head {
+  .fz-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--ink-2);
+    gap: 10px;
+    margin-bottom: 12px;
   }
-  .lf-head small {
+  .fz-head-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .fz-badge {
+    font-family: var(--mono);
+    font-size: 10.6px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .fz-badge.ago {
+    background: #EBE3E1;
+    color: #8E3131;
+    border: 1px solid #D7C1BD;
+  }
+  .fz-badge.now {
+    background: var(--cobalt);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(27, 77, 255, 0.25);
+  }
+  .fz-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #57534E;
+  }
+  .fz-title.now { color: var(--cobalt-deep); font-size: 13.8px; }
+  .fz-kicker {
     font-family: var(--mono);
     font-size: 10px;
     font-weight: 700;
-    color: var(--ink-3);
+    color: #8A847C;
     letter-spacing: 0.08em;
+  }
+
+  /* Complete Original 13-Step Sequential Waterfall Strip inside AGO */
+  .legacy-full-bar {
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid #DFDAD0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
   }
   .lf-groups {
     display: grid;
@@ -1207,118 +1232,103 @@
   .lf-grp {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
   .lf-grp-lbl {
     font-size: 10px;
     font-weight: 700;
-    color: var(--ink-3);
+    color: #78716C;
     text-align: center;
-    background: #EAEFF7;
+    background: #E8E4DC;
     border-radius: 4px;
     padding: 2px 6px;
   }
   .lf-chain {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
   .lf-step {
     flex: 1;
     min-width: 0;
-    padding: 5px 4px;
+    padding: 5px 3px;
     border-radius: 6px;
-    background: var(--paper);
-    border: 1px solid var(--line);
+    background: #FAF9F7;
+    border: 1px solid #DFDAD1;
     text-align: center;
-    font-size: 10.6px;
+    font-size: 10.4px;
     font-weight: 700;
-    color: var(--ink-2);
+    color: #57534E;
     line-height: 1.25;
   }
   .lf-step small {
     display: block;
     font-size: 9px;
     font-weight: 500;
-    color: var(--ink-3);
+    color: #8A847C;
     margin-top: 1px;
   }
   .lf-step.ued {
-    background: #FFF5F5;
-    border-color: rgba(200, 35, 51, 0.36);
-    color: var(--red);
+    background: #FCF0F0;
+    border-color: rgba(185, 28, 28, 0.34);
+    color: #9F2A2A;
   }
-  .lf-step.ued small { color: rgba(200, 35, 51, 0.78); }
+  .lf-step.ued small { color: rgba(159, 42, 42, 0.78); }
   .lf-sep {
     font-size: 10px;
-    color: #B4C0D6;
+    color: #BDB6AB;
     flex-shrink: 0;
   }
 
-  /* 6-Column Aligned Mapping Board */
-  .map-grid {
+  /* 6-Column Aligned AGO Clusters Row */
+  .ago-map-row,
+  .transform-bridge-row,
+  .now-map-row {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 11px;
+    gap: 10px;
     align-items: stretch;
   }
-  @media (max-width: 1020px) { .map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; } }
-  @media (max-width: 640px) { .map-grid { grid-template-columns: 1fr; gap: 14px; } }
-
-  .map-col {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-  /* Horizontal arrows across BOTH top legacy clusters and bottom 6 AI-Native stages */
-  .map-col:not(:last-child) .map-old::after {
-    content: "›";
-    position: absolute;
-    right: -9px;
-    top: 50%;
-    transform: translateY(-54%);
-    font-size: 14px;
-    font-weight: 700;
-    color: #C2CCE0;
-    z-index: 4;
-    pointer-events: none;
-  }
-  .map-col:not(:last-child) .map-new::after {
-    content: "›";
-    position: absolute;
-    right: -10px;
-    top: 46%;
-    transform: translateY(-50%);
-    font-size: 16px;
-    font-weight: 800;
-    color: #93B0E8;
-    z-index: 4;
-    pointer-events: none;
-  }
   @media (max-width: 1020px) {
-    .map-col:not(:last-child) .map-old::after,
-    .map-col:not(:last-child) .map-new::after { display: none; }
+    .ago-map-row, .now-map-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .transform-bridge-row { display: none; }
+  }
+  @media (max-width: 640px) {
+    .ago-map-row, .now-map-row { grid-template-columns: 1fr; }
   }
 
-  /* Top Legacy Cluster Box */
+  /* Top Legacy Cluster Box (Warm Gray Muted) */
   .map-old {
     position: relative;
-    min-height: 82px;
-    padding: 9px 10px;
+    min-height: 74px;
+    padding: 8px 9px;
     border-radius: 8px;
-    background: #F5F7FA;
-    border: 1px solid var(--line);
+    background: #FAF9F6;
+    border: 1px dashed #CBC4B8;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 5px;
+    transition: opacity 0.24s ease;
   }
+  .map-old:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-54%);
+    font-size: 13px;
+    font-weight: 700;
+    color: #B8B1A5;
+    pointer-events: none;
+  }
+  @media (max-width: 1020px) { .map-old:not(:last-child)::after { display: none; } }
   .map-old-lbl {
     font-family: var(--mono);
     font-size: 9.2px;
     font-weight: 700;
-    color: var(--ink-3);
-    letter-spacing: 0.06em;
+    color: #78716C;
+    letter-spacing: 0.05em;
   }
   .old-chips {
     display: flex;
@@ -1326,74 +1336,171 @@
     gap: 4px;
   }
   .old-chip {
-    font-size: 10.6px;
+    font-size: 10.4px;
     font-weight: 600;
-    padding: 2px 6px;
+    padding: 2px 5.5px;
     border-radius: 4px;
-    background: var(--paper);
-    border: 1px solid var(--line-strong);
-    color: var(--ink-2);
+    background: #F1EFEA;
+    border: 1px solid #DDD8CE;
+    color: #57534E;
     line-height: 1.3;
   }
   .old-chip.passive {
-    background: #FFF5F5;
-    border-color: rgba(200, 35, 51, 0.34);
-    color: var(--red);
+    background: #FCF0F0;
+    border-color: rgba(185, 28, 28, 0.32);
+    color: #9F2A2A;
   }
 
-  /* Vertical Mapping Connector Stem + Transform Verb */
+  /* ---------- WATERSHED TRANSITION BAND (AGO -> NOW) ---------- */
+  .transform-watershed {
+    padding: 8px 16px;
+    position: relative;
+  }
   .map-bridge {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 4px 0;
     position: relative;
+    transition: opacity 0.24s ease, transform 0.24s ease;
   }
+  .map-bridge.is-dim { opacity: 0.28; }
   .map-stem {
     width: 1.5px;
-    height: 10px;
-    background: var(--line-strong);
+    height: 9px;
+    background: #CBD5E1;
   }
-  .map-col.hub .map-stem { background: var(--cobalt); }
+  .map-bridge.hub .map-stem { background: var(--cobalt); }
   .map-verb {
     font-size: 10.2px;
     font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: var(--stone);
+    padding: 2.5px 8px;
+    border-radius: 99px;
+    background: #F1F5F9;
+    border: 1px solid #DCE3EE;
     color: var(--ink-2);
     white-space: nowrap;
     line-height: 1.35;
   }
-  .map-col.hub .map-verb {
-    background: var(--cobalt-soft);
+  .map-bridge.hub .map-verb {
+    background: #EAF0FF;
     color: var(--cobalt-deep);
-    border: 1px solid rgba(27, 77, 255, 0.22);
+    border-color: rgba(27, 77, 255, 0.3);
   }
   .map-tip {
     font-size: 9px;
     line-height: 1;
-    color: var(--line-strong);
+    color: #CBD5E1;
     margin-top: -1px;
   }
-  .map-col.hub .map-tip { color: var(--cobalt); }
+  .map-bridge.hub .map-tip { color: var(--cobalt); }
 
-  /* Bottom New AI-Native Stage Card */
+  /* ---------- ZONE 2: NOW (Luminous Cobalt-White Architectural Container) ---------- */
+  .flow-zone-now {
+    background: linear-gradient(180deg, #F0F5FF 0%, #F9FBFF 100%);
+    border: 1.5px solid #C4D6FF;
+    border-radius: 12px;
+    padding: 16px 16px 15px;
+    box-shadow: 0 10px 28px rgba(27, 77, 255, 0.06);
+  }
+  .flow-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 9px;
+    background: #E2EBFF;
+    border: 1px solid #C7D8FF;
+    gap: 2px;
+  }
+  .fm-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 6.5px;
+    font-family: inherit;
+    font-size: 11.6px;
+    font-weight: 700;
+    color: #36508A;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .fm-btn:hover { color: var(--cobalt-deep); }
+  .fm-btn.active {
+    background: #FFFFFF;
+    color: var(--cobalt-deep);
+    box-shadow: 0 2px 6px rgba(27, 77, 255, 0.14);
+  }
+  .now-sub-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #D9E5FF;
+    margin-bottom: 13px;
+    font-size: 12.2px;
+    color: var(--ink-2);
+  }
+  .now-route-note strong { color: var(--cobalt-deep); }
+
+  /* Bottom New AI-Native Stage Card (Luminous Floating White) */
   .map-new {
     flex: 1;
     position: relative;
-    border-radius: 9px;
-    border: 1px solid var(--line);
-    background: #FAFBFD;
+    border-radius: 10px;
+    border: 1px solid #D7E2F7;
+    background: #FFFFFF;
     padding: 12px 11px 11px;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: opacity 0.26s ease, transform 0.26s ease, border-color 0.24s ease, box-shadow 0.24s ease;
   }
-  .map-col.hub .map-new {
-    background: linear-gradient(180deg, #F3F7FF 0%, #FFFFFF 100%);
+  .map-new:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    right: -9px;
+    top: 46%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-weight: 800;
+    color: #88A9F0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  @media (max-width: 1020px) { .map-new:not(:last-child)::after { display: none; } }
+  .map-new.hub {
+    background: #FFFFFF;
     border: 1.5px solid var(--cobalt);
-    box-shadow: 0 8px 20px rgba(27, 77, 255, 0.08);
+    box-shadow: 0 8px 22px rgba(27, 77, 255, 0.10);
   }
+  .map-new.is-dim {
+    opacity: 0.34;
+    filter: grayscale(0.5);
+    transform: scale(0.985);
+    box-shadow: none;
+  }
+  .map-new.is-focus {
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px rgba(27, 77, 255, 0.16), 0 12px 26px rgba(27, 77, 255, 0.14);
+    transform: translateY(-2px);
+  }
+  .skip-pill {
+    display: none;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #F1F5F9;
+    color: var(--ink-3);
+    border: 1px dashed #CBD5E1;
+    text-align: center;
+  }
+  .map-new.is-dim .skip-pill { display: block; }
   .mn-top {
     display: flex;
     flex-direction: column;
@@ -1420,7 +1527,7 @@
     color: var(--ink);
     line-height: 1.3;
   }
-  .map-col.hub .mn-title { color: var(--cobalt-deep); }
+  .map-new.hub .mn-title { color: var(--cobalt-deep); }
   .st-rows {
     display: flex;
     flex-direction: column;
@@ -1692,7 +1799,17 @@
     font-size: 13px;
     color: var(--ink-2);
     line-height: 1.58;
+    cursor: pointer;
+    transition: all 0.2s ease;
   }
+  .dp-item:hover,
+  .dp-item.diag-active {
+    background: #FFF6F6;
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.11), 0 6px 16px rgba(220, 38, 38, 0.08);
+    transform: translateY(-1px);
+  }
+  .dp-item.diag-dim { opacity: 0.5; }
   .dp-item b { display: block; color: var(--ink); margin-bottom: 3px; font-size: 13.2px; }
 
   /* Fault-Injection Gate Terminal */
@@ -1711,12 +1828,35 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     padding-bottom: 10px;
     margin-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 11px;
     color: #93B8FF;
   }
+  .gt-sim-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(147, 184, 255, 0.45);
+    background: rgba(27, 77, 255, 0.28);
+    color: #FFFFFF;
+    font-family: var(--sans);
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .gt-sim-btn:hover:not(:disabled) {
+    background: var(--cobalt);
+    border-color: #93B8FF;
+    box-shadow: 0 4px 14px rgba(27, 77, 255, 0.36);
+  }
+  .gt-sim-btn:disabled { opacity: 0.6; cursor: wait; }
   .gt-row {
     display: flex;
     justify-content: space-between;
@@ -1726,6 +1866,19 @@
     border-radius: 7px;
     margin-bottom: 5px;
     background: rgba(255, 255, 255, 0.04);
+    transition: opacity 0.22s ease, transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+  }
+  .gt-row.sim-pending { opacity: 0.24; transform: translateX(-4px); }
+  .gt-row.sim-running {
+    opacity: 1;
+    background: rgba(96, 165, 250, 0.18);
+    border: 1px solid rgba(147, 184, 255, 0.4);
+  }
+  .gt-row.sim-shake { animation: gateShake 0.36s ease; }
+  @keyframes gateShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    65% { transform: translateX(5px); }
   }
   .gt-row.fail {
     background: rgba(200, 35, 51, 0.22);
@@ -1915,11 +2068,11 @@
     letter-spacing: 0.06em;
   }
 
-  /* ==================== ANNOTATED REAL SCREENSHOT (TL DESKTOP FAIL) ==================== */
+  /* ==================== INTERACTIVE HOTSPOT SCREENSHOT (TL DESKTOP FAIL) ==================== */
   .annotated-shot {
     position: relative;
     border: 1px solid var(--line-strong);
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
     background: #FFFFFF;
     margin-bottom: 14px;
@@ -1932,32 +2085,87 @@
   }
   .anno-box {
     position: absolute;
-    border: 2px solid #DC2626;
-    border-radius: 5px;
-    background: rgba(220, 38, 38, 0.06);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+    border: 1.5px dashed rgba(220, 38, 38, 0.42);
+    border-radius: 6px;
+    background: rgba(220, 38, 38, 0.02);
     pointer-events: none;
+    transition: all 0.22s ease;
+  }
+  .anno-box.is-hot {
+    border: 2px solid #DC2626;
+    background: rgba(220, 38, 38, 0.09);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 8px 20px rgba(220, 38, 38, 0.22);
+    z-index: 4;
+  }
+  .anno-pin {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: #DC2626;
+    color: #FFFFFF;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 6;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.42);
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .anno-pin::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid rgba(220, 38, 38, 0.52);
+    animation: pinPulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    pointer-events: none;
+  }
+  .anno-pin:hover,
+  .anno-pin.is-hot {
+    transform: translate(-50%, -50%) scale(1.16);
+    background: #B91C1C;
+    z-index: 8;
+  }
+  @keyframes pinPulse {
+    0% { transform: scale(0.88); opacity: 0.85; }
+    100% { transform: scale(1.62); opacity: 0; }
   }
   .anno-label {
     position: absolute;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 2.5px 8px;
-    border-radius: 4px;
-    background: #DC2626;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(153, 27, 27, 0.95);
+    backdrop-filter: blur(8px);
     color: #fff;
-    font-size: 11px;
+    font-size: 11.2px;
     font-weight: 700;
     line-height: 1.35;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.34);
+    box-shadow: 0 8px 20px rgba(153, 27, 27, 0.36);
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
   }
-  .anno-label.pos-top { bottom: calc(100% + 4px); left: -1px; }
-  .anno-label.pos-in-tr { top: 4px; right: 4px; }
-  .anno-label.pos-bottom { top: calc(100% + 4px); left: -1px; }
+  .anno-box.is-hot .anno-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .anno-label.pos-top { bottom: calc(100% + 6px); left: 0; }
+  .anno-label.pos-in-tr { top: 6px; left: calc(100% + 8px); }
+  .anno-label.pos-bottom { top: calc(100% + 6px); left: 0; }
   @media (max-width: 720px) {
-    .anno-label { font-size: 9.5px; padding: 1.5px 5px; }
+    .anno-label { font-size: 9.8px; padding: 2px 6px; }
+    .anno-pin { width: 22px; height: 22px; font-size: 10px; }
   }
   .dp-num {
     display: inline-flex;
@@ -2242,88 +2450,224 @@
     font-weight: 700;
   }
 
-  /* ==================== STRUCTURED SCANNABLE EVOLUTION MATRIX (UI SKILL V1->V3) ==================== */
-  .evo-struct-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+  /* ==================== INTERACTIVE 3-STEP EVOLUTION STAGE (UI SKILL V1->V3) ==================== */
+  .evo-stage-wrap {
     margin: 18px 0 16px;
-  }
-  @media (max-width: 860px) { .evo-struct-grid { grid-template-columns: 1fr; } }
-  .es-card {
     background: var(--paper);
     border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 28px rgba(11, 16, 32, 0.04);
+  }
+  .evo-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 760px) { .evo-tabs { grid-template-columns: 1fr; } }
+  .evo-tab-btn {
+    text-align: left;
+    padding: 11px 13px;
     border-radius: 10px;
-    padding: 18px 18px 16px;
-    display: flex;
-    flex-direction: column;
+    border: 1px solid var(--line);
+    background: #F8FAFD;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s ease;
+    position: relative;
   }
-  .es-card.final {
-    background: linear-gradient(180deg, #F3F7FF 0%, #FFFFFF 100%);
+  .evo-tab-btn:hover {
+    border-color: var(--cobalt-border);
+    background: #FFFFFF;
+  }
+  .evo-tab-btn.active {
+    background: linear-gradient(180deg, #F1F6FF 0%, #FFFFFF 100%);
     border: 1.5px solid var(--cobalt);
-    box-shadow: 0 10px 26px rgba(27, 77, 255, 0.08);
+    box-shadow: 0 6px 18px rgba(27, 77, 255, 0.10);
   }
-  .es-head {
-    padding-bottom: 11px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .es-ver {
+  .etb-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-family: var(--mono);
     font-size: 10.2px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--ink-3);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
-  .es-card.final .es-ver { color: var(--cobalt); }
-  .es-head h4 {
-    margin: 0;
-    font-size: 15.5px;
+  .evo-tab-btn.active .etb-top { color: var(--cobalt); }
+  .evo-tab-btn strong {
+    display: block;
+    font-size: 14px;
     font-weight: 800;
     color: var(--ink);
-    line-height: 1.35;
+    margin-bottom: 2px;
   }
-  .es-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    flex: 1;
+  .evo-tab-btn small {
+    display: block;
+    font-size: 11.4px;
+    color: var(--ink-3);
+    line-height: 1.4;
   }
-  .es-row {
+  .evo-detail-panel {
+    display: none;
+    border-radius: 11px;
+    border: 1px solid #DCE5F5;
+    background: #FAFBFD;
+    padding: 16px 18px;
+    animation: evoFade 0.24s ease;
+  }
+  .evo-detail-panel.active { display: block; }
+  .evo-detail-panel.final-panel {
+    background: linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%);
+    border-color: var(--cobalt-border);
+  }
+  @keyframes evoFade {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .edp-grid {
     display: grid;
-    grid-template-columns: 44px 1fr;
-    gap: 8px;
-    align-items: baseline;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 820px) { .edp-grid { grid-template-columns: 1fr; } }
+  .edp-box {
+    padding: 12px 13px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
     font-size: 13px;
-    line-height: 1.56;
+    line-height: 1.6;
     color: var(--ink-2);
   }
-  .es-row strong { color: var(--ink); }
-  .es-k {
-    font-size: 10.5px;
-    font-weight: 700;
-    text-align: center;
-    padding: 1.5px 0;
+  .edp-box.prob { border-left: 3px solid var(--red); background: #FFFDFD; }
+  .edp-box.sol { border-left: 3px solid var(--cobalt); }
+  .edp-box.wall { border-left: 3px solid #DC2626; background: #FFF8F8; }
+  .edp-box.win { border-left: 3px solid var(--teal); background: #F4FBF9; }
+  .edp-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1.5px 7px;
     border-radius: 4px;
-    background: var(--stone);
-    color: var(--ink-2);
+    margin-bottom: 6px;
   }
-  .es-k.pro { background: #E6F6F2; color: var(--teal); }
-  .es-k.con { background: #FEF2F2; color: var(--red); }
-  .es-k.res { background: var(--cobalt-soft); color: var(--cobalt-deep); }
-  .es-foot {
+  .edp-box.prob .edp-tag, .edp-box.wall .edp-tag { background: #FEF2F2; color: var(--red); }
+  .edp-box.sol .edp-tag { background: var(--cobalt-soft); color: var(--cobalt-deep); }
+  .edp-box.win .edp-tag { background: #E6F6F2; color: var(--teal); }
+  .edp-box strong { color: var(--ink); }
+  .edp-foot {
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px dashed var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
     font-size: 12.2px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.5;
+    font-weight: 700;
+    color: var(--ink-2);
   }
-  .es-card.final .es-foot { color: var(--cobalt-deep); }
+  .edp-next-btn {
+    border: 1px solid var(--cobalt-border);
+    background: #FFFFFF;
+    color: var(--cobalt-deep);
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-family: inherit;
+    font-size: 11.6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .edp-next-btn:hover { background: var(--cobalt); color: #FFFFFF; border-color: var(--cobalt); }
+  /* Linked Fan-Wall Spotlight when V1/V2/V3 is chosen */
+  .fan-stage.has-spotlight .fan-card:not(.fan-spot):not(:hover) {
+    opacity: 0.48;
+    filter: saturate(0.65);
+  }
+  .fan-stage.has-spotlight .fan-card.fan-spot {
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 2.5px rgba(27, 77, 255, 0.22), 0 22px 46px rgba(27, 77, 255, 0.20);
+    z-index: 8;
+  }
+  .fan-stage.has-spotlight .fan-card.c1.fan-spot { transform: rotate(-6deg) translateY(-4px) scale(1.03); }
+  .fan-stage.has-spotlight .fan-card.c2.fan-spot { transform: rotate(-2deg) translateY(-10px) scale(1.04); }
+  .fan-stage.has-spotlight .fan-card.c3.fan-spot { transform: rotate(0deg) translateY(-16px) scale(1.03); }
+  .fan-stage.has-spotlight .fan-card.c4.fan-spot { transform: rotate(2deg) translateY(-10px) scale(1.04); }
+  .fan-stage.has-spotlight .fan-card.c5.fan-spot { transform: rotate(6deg) translateY(-4px) scale(1.03); }
+  .fan-stage.has-spotlight .fan-card:hover {
+    z-index: 12;
+    opacity: 1;
+    filter: none;
+    transform: rotate(0deg) translateY(-16px) scale(1.05);
+  }
+
+  /* Unified Finale Panoramic Workflow CTA Card (End of Act 04) */
+  .finale-demo-card {
+    margin-top: 26px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #08122E 0%, #102563 60%, #16378E 100%);
+    border: 1px solid rgba(129, 174, 255, 0.35);
+    padding: 26px 28px;
+    color: #FFFFFF;
+    box-shadow: 0 18px 44px rgba(8, 18, 46, 0.20);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .fdc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .fdc-copy { max-width: 620px; }
+  .fdc-copy h4 { margin: 4px 0 7px; font-size: 20px; font-weight: 800; color: #FFFFFF; line-height: 1.35; }
+  .fdc-copy p { margin: 0; font-size: 13.6px; color: rgba(255, 255, 255, 0.82); line-height: 1.65; }
+  .fdc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--cobalt-deep);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(4, 12, 42, 0.32);
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .fdc-btn:hover {
+    background: #EEF4FF;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(4, 12, 42, 0.42);
+  }
+  .fdc-stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  @media (max-width: 780px) { .fdc-stages { grid-template-columns: repeat(2, 1fr); } }
+  .fdc-st {
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 11.6px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.45;
+  }
+  .fdc-st b { display: block; color: #FFFFFF; font-size: 12px; margin-bottom: 2px; }
 
   /* Crisp Current Delivery Outcome Bar */
   .outcome-bar {
@@ -3629,26 +3973,26 @@
         作为 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，我们横向支撑全公司多业务线。传统研发横跨 <strong>13 个串行环节</strong>；AI 普及后各岗位局部提效，反而暴露了 4 个结构性痛点：
       </p>
 
-      <div class="pain-grid">
-        <div class="pain-card">
+      <div class="pain-grid" id="painGrid">
+        <div class="pain-card" data-pain-pair="1">
           <div class="pain-idx"><span>PAIN 01 · 上下文断层</span><span>INPUT / OUTPUT</span></div>
           <h4>上下游输入输出割裂</h4>
           <p>产品用 AI 出原型后直接扔给开发，背后的用户背景与决策理由全丢失，下游只能反复返工。</p>
         </div>
 
-        <div class="pain-card">
+        <div class="pain-card" data-pain-pair="2">
           <div class="pain-idx"><span>PAIN 02 · 规范失控</span><span>STYLE DRIFT</span></div>
           <h4>无约束生成 + AI 风格漂移</h4>
           <p>无设计系统自行出图导致风格失控；且 AI 迭代 8–9 轮后样式持续漂移，后期极难维护。</p>
         </div>
 
-        <div class="pain-card core">
+        <div class="pain-card core" data-pain-pair="3">
           <div class="pain-idx"><span>PAIN 03 · 体验反转</span><span>CORE SHIFT</span></div>
           <h4>业务方高频挑战“不好用”</h4>
           <p>如今业务方自己也能用 AI 跑 Demo，开始当场质疑产研方案不懂业务习惯、冲击专业口碑。</p>
         </div>
 
-        <div class="pain-card">
+        <div class="pain-card" data-pain-pair="4">
           <div class="pain-idx"><span>PAIN 04 · 流程沉重</span><span>EFFICIENCY</span></div>
           <h4>13 环节串行摩擦被放大</h4>
           <p>单点加速放大了交接损耗，而设计人力顾不上大量基础需求，亟需可复用的 AI 协同基建。</p>
@@ -3666,13 +4010,13 @@
       <div class="goal-strip">
         <div class="goal-strip-head">
           <strong>重塑目标：13 环节串行 → 6 阶段 AI-Native 端到端交付</strong>
-          <span>4 GOALS</span>
+          <span>悬停或点击上方痛点 · 联动高亮对应解法</span>
         </div>
-        <div class="goal-cols">
-          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 01</span><b><small>01</small>统一契约</b>打通上下游背景、决策与源码承接。</div>
-          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 02</span><b><small>02</small>固化防漂移</b>用 Token 与组件复用锁住长期一致性。</div>
-          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 03</span><b><small>03</small>全量 80 分</b>让无设计师的基础需求也稳上体验基线。</div>
-          <div class="goal-item"><span class="goal-link-tag">破局 PAIN 04</span><b><small>04</small>人定规则</b>人做判断与拍板，AI 负责规范执行与门禁。</div>
+        <div class="goal-cols" id="goalCols">
+          <div class="goal-item" data-pain-pair="1"><span class="goal-link-tag">破局 PAIN 01</span><b><small>01</small>统一契约</b>打通上下游背景、决策与源码承接。</div>
+          <div class="goal-item" data-pain-pair="2"><span class="goal-link-tag">破局 PAIN 02</span><b><small>02</small>固化防漂移</b>用 Token 与组件复用锁住长期一致性。</div>
+          <div class="goal-item" data-pain-pair="3"><span class="goal-link-tag">破局 PAIN 03</span><b><small>03</small>全量 80 分</b>让无设计师的基础需求也稳上体验基线。</div>
+          <div class="goal-item" data-pain-pair="4"><span class="goal-link-tag">破局 PAIN 04</span><b><small>04</small>人定规则</b>人做判断与拍板，AI 负责规范执行与门禁。</div>
         </div>
       </div>
     </section>
@@ -3682,85 +4026,120 @@
       <span class="chap-tag">OVERVIEW 02 · 端到端流程重塑全景</span>
       <h2>流程重塑全景：传统 13 环节如何演进为 6 阶段 AI-Native 工作流？</h2>
 
-      <div class="flow-board">
-        <div class="flow-banner">
-          <span><strong>演进总览：</strong>传统 13 环节串行交付 ──▶ <strong>6 阶段 AI-Native 端到端协同工作流</strong></span>
-          <div class="flow-legend">
-            <span class="lg-item"><i class="lg-dot" style="background:var(--cobalt);"></i>设计主导枢纽</span>
-            <span class="lg-item"><i class="lg-dot" style="background:var(--teal);"></i>AI 主导</span>
-            <span class="lg-item"><i class="lg-dot" style="background:var(--amber);"></i>人主导 / 拍板</span>
+      <div class="flow-board" id="flowBoard">
+        <!-- ==================== ZONE 1: AGO (WARM-GRAY SUNKEN DASHED ZONE) ==================== -->
+        <div class="flow-zone-ago">
+          <div class="fz-head">
+            <div class="fz-head-left">
+              <span class="fz-badge ago">AGO · 过去</span>
+              <span class="fz-title">传统 13 环节串行瀑布（交接损耗大 · UED 被夹在中游被动出图）</span>
+            </div>
+            <span class="fz-kicker">LEGACY 13-STAGE WATERFALL</span>
           </div>
-        </div>
 
-        <!-- Complete Original 13-Step Traditional Waterfall -->
-        <div class="legacy-full-bar">
-          <div class="lf-head">
-            <span>过去 · 传统 13 环节完整串联链路（长链路交接损耗大，UED 被夹在中游被动出图）</span>
-            <small>LEGACY 13-STAGE WATERFALL</small>
-          </div>
-          <div class="lf-groups">
-            <div class="lf-grp">
-              <div class="lf-grp-lbl">需求阶段（5 环节）</div>
-              <div class="lf-chain">
-                <div class="lf-step">01 需求分析<small>PO/BA</small></div><span class="lf-sep">→</span>
-                <div class="lf-step">02 概要设计<small>架构师</small></div><span class="lf-sep">→</span>
-                <div class="lf-step">03 原型设计<small>PO/BA</small></div><span class="lf-sep">→</span>
-                <div class="lf-step ued">04 UED 设计<small>被动执行</small></div><span class="lf-sep">→</span>
-                <div class="lf-step">05 需求澄清<small>全员</small></div>
+          <div class="legacy-full-bar">
+            <div class="lf-groups">
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">需求阶段（5 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">01 需求分析<small>PO/BA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">02 概要设计<small>架构师</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">03 原型设计<small>PO/BA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step ued">04 UED 设计<small>被动执行</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">05 需求澄清<small>全员</small></div>
+                </div>
               </div>
-            </div>
-            <div class="lf-grp">
-              <div class="lf-grp-lbl">开发阶段（4 环节）</div>
-              <div class="lf-chain">
-                <div class="lf-step">06 计划<small>TL</small></div><span class="lf-sep">→</span>
-                <div class="lf-step">07 详设<small>开发</small></div><span class="lf-sep">→</span>
-                <div class="lf-step">08 用例<small>QA</small></div><span class="lf-sep">→</span>
-                <div class="lf-step">09 开发<small>开发</small></div>
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">开发阶段（4 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">06 计划<small>TL</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">07 详设<small>开发</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">08 用例<small>QA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">09 开发<small>开发</small></div>
+                </div>
               </div>
-            </div>
-            <div class="lf-grp">
-              <div class="lf-grp-lbl">测试验收（2 环节）</div>
-              <div class="lf-chain">
-                <div class="lf-step">10 测试<small>QA</small></div><span class="lf-sep">→</span>
-                <div class="lf-step ued">11 验收<small>PO/设计</small></div>
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">测试验收（2 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">10 测试<small>QA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step ued">11 验收<small>PO/设计</small></div>
+                </div>
               </div>
-            </div>
-            <div class="lf-grp">
-              <div class="lf-grp-lbl">发布运营（2 环节）</div>
-              <div class="lf-chain">
-                <div class="lf-step">12 发布<small>TL</small></div><span class="lf-sep">→</span>
-                <div class="lf-step">13 运营<small>运维</small></div>
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">发布运营（2 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">12 发布<small>TL</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">13 运营<small>运维</small></div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="scope-compare">
-          <div class="sc-pill">
-            <b>过去（简单 vs 复杂需求）：</b>简单需求仅在「UED 画稿 + 验收」被动兜底；复杂需求靠设计师在「需求分析 / 原型」阶段人肉调研并与产品口头讨论。
-          </div>
-          <div class="sc-pill now">
-            <b>现在（全量体验升级）：</b>固化通用 AI 工作流后，<strong>简单需求也能直通高规范体验产出</strong>；复杂需求在 ② 阶段由设计师主导深度追问与多方案决策。
-          </div>
-        </div>
-
-        <div class="map-grid">
-          <!-- COLUMN 1 -->
-          <div class="map-col">
+          <div class="ago-map-row">
             <div class="map-old">
-              <div class="map-old-lbl">过去 · 需求起步</div>
-              <div class="old-chips">
-                <span class="old-chip">需求分析</span>
-                <span class="old-chip">概要设计</span>
-              </div>
+              <div class="map-old-lbl">AGO · 需求起步</div>
+              <div class="old-chips"><span class="old-chip">需求分析</span><span class="old-chip">概要设计</span></div>
             </div>
-            <div class="map-bridge" aria-hidden="true">
-              <span class="map-stem"></span>
-              <span class="map-verb">意图结构化</span>
-              <span class="map-stem"></span>
-              <span class="map-tip">▼</span>
+            <div class="map-old">
+              <div class="map-old-lbl">AGO · 原型与澄清</div>
+              <div class="old-chips"><span class="old-chip">原型设计</span><span class="old-chip">复杂调研</span><span class="old-chip">需求澄清</span></div>
             </div>
-            <div class="map-new">
+            <div class="map-old">
+              <div class="map-old-lbl">AGO · 画稿与编码</div>
+              <div class="old-chips"><span class="old-chip passive">UED 画稿</span><span class="old-chip">计划</span><span class="old-chip">详设</span><span class="old-chip">开发</span></div>
+            </div>
+            <div class="map-old">
+              <div class="map-old-lbl">AGO · 测试与走查</div>
+              <div class="old-chips"><span class="old-chip">用例</span><span class="old-chip">测试</span><span class="old-chip passive">视觉/PO 验收</span></div>
+            </div>
+            <div class="map-old">
+              <div class="map-old-lbl">AGO · 上线发布</div>
+              <div class="old-chips"><span class="old-chip">发布（TL）</span></div>
+            </div>
+            <div class="map-old">
+              <div class="map-old-lbl">AGO · 运维与迭代</div>
+              <div class="old-chips"><span class="old-chip">运营 / 运维</span><span class="old-chip">NPS</span><span class="old-chip">持续迭代</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== WATERSHED: AGO ──▶ NOW TRANSFORM BRIDGE ==================== -->
+        <div class="transform-watershed" aria-hidden="true">
+          <div class="transform-bridge-row">
+            <div class="map-bridge" data-flow-col="1"><span class="map-stem"></span><span class="map-verb">意图结构化</span><span class="map-stem"></span><span class="map-tip">▼</span></div>
+            <div class="map-bridge hub" data-flow-col="2"><span class="map-stem"></span><span class="map-verb">设计前移主导</span><span class="map-stem"></span><span class="map-tip">▼</span></div>
+            <div class="map-bridge hub" data-flow-col="3"><span class="map-stem"></span><span class="map-verb">规范源码一体</span><span class="map-stem"></span><span class="map-tip">▼</span></div>
+            <div class="map-bridge hub" data-flow-col="4"><span class="map-stem"></span><span class="map-verb">自动化门禁</span><span class="map-stem"></span><span class="map-tip">▼</span></div>
+            <div class="map-bridge" data-flow-col="5"><span class="map-stem"></span><span class="map-verb">审核上线</span><span class="map-stem"></span><span class="map-tip">▼</span></div>
+            <div class="map-bridge hub" data-flow-col="6"><span class="map-stem"></span><span class="map-verb">共脑回流</span><span class="map-stem"></span><span class="map-tip">▼</span></div>
+          </div>
+        </div>
+
+        <!-- ==================== ZONE 2: NOW (LUMINOUS COBALT-WHITE AI-NATIVE WORKFLOW) ==================== -->
+        <div class="flow-zone-now">
+          <div class="fz-head">
+            <div class="fz-head-left">
+              <span class="fz-badge now">NOW · 现在</span>
+              <span class="fz-title now">6 阶段 AI-Native 端到端协同工作流</span>
+            </div>
+            <div class="flow-mode-switch" role="tablist" aria-label="按需求复杂度切换工作流路径">
+              <button type="button" class="fm-btn active" data-flow-mode="all">全部视图</button>
+              <button type="button" class="fm-btn" data-flow-mode="simple">简单需求直通</button>
+              <button type="button" class="fm-btn" data-flow-mode="complex">复杂需求全链</button>
+            </div>
+          </div>
+
+          <div class="now-sub-bar">
+            <span class="now-route-note" id="flowRouteNote"><strong>全量覆盖：</strong>设计从被动中游执行前移为主导 ②③④⑥ 四个核心枢纽，点右上角切换查看「简单需求」与「复杂需求」的动态流转路径。</span>
+            <div class="flow-legend">
+              <span class="lg-item"><i class="lg-dot" style="background:var(--cobalt);"></i>设计主导枢纽</span>
+              <span class="lg-item"><i class="lg-dot" style="background:var(--teal);"></i>AI 主导</span>
+              <span class="lg-item"><i class="lg-dot" style="background:var(--amber);"></i>人主导 / 拍板</span>
+            </div>
+          </div>
+
+          <div class="now-map-row">
+            <div class="map-new" data-flow-col="1">
               <div class="mn-top">
                 <span class="mn-badge muted">上游入口</span>
                 <span class="mn-title">① 需求意图规划</span>
@@ -3775,25 +4154,8 @@
                 <strong>出：</strong>结构化意图文档
               </div>
             </div>
-          </div>
 
-          <!-- COLUMN 2 (DESIGN HUB) -->
-          <div class="map-col hub">
-            <div class="map-old">
-              <div class="map-old-lbl">过去 · 原型与澄清</div>
-              <div class="old-chips">
-                <span class="old-chip">原型设计</span>
-                <span class="old-chip">复杂调研</span>
-                <span class="old-chip">需求澄清</span>
-              </div>
-            </div>
-            <div class="map-bridge" aria-hidden="true">
-              <span class="map-stem"></span>
-              <span class="map-verb">设计前移主导</span>
-              <span class="map-stem"></span>
-              <span class="map-tip">▼</span>
-            </div>
-            <div class="map-new">
+            <div class="map-new hub" data-flow-col="2">
               <div class="mn-top">
                 <span class="mn-badge">★ 设计核心枢纽</span>
                 <span class="mn-title">② 体验决策与高阶设计</span>
@@ -3808,27 +4170,10 @@
                 <strong>出：</strong>多方案原型与决策依据
               </div>
               <div class="st-skill">UX / DeepDesign Skill</div>
+              <span class="skip-pill">简单需求可跳过 · 直通 ③</span>
             </div>
-          </div>
 
-          <!-- COLUMN 3 (DESIGN HUB) -->
-          <div class="map-col hub">
-            <div class="map-old">
-              <div class="map-old-lbl">过去 · 画稿与编码</div>
-              <div class="old-chips">
-                <span class="old-chip passive">UED 画稿</span>
-                <span class="old-chip">计划</span>
-                <span class="old-chip">详设</span>
-                <span class="old-chip">开发</span>
-              </div>
-            </div>
-            <div class="map-bridge" aria-hidden="true">
-              <span class="map-stem"></span>
-              <span class="map-verb">规范源码一体</span>
-              <span class="map-stem"></span>
-              <span class="map-tip">▼</span>
-            </div>
-            <div class="map-new">
+            <div class="map-new hub" data-flow-col="3">
               <div class="mn-top">
                 <span class="mn-badge">★ 设计核心枢纽</span>
                 <span class="mn-title">③ 规范与源码生成</span>
@@ -3844,25 +4189,8 @@
               </div>
               <div class="st-skill">UI Skill（Token 定制固化）</div>
             </div>
-          </div>
 
-          <!-- COLUMN 4 (DESIGN HUB) -->
-          <div class="map-col hub">
-            <div class="map-old">
-              <div class="map-old-lbl">过去 · 测试与走查</div>
-              <div class="old-chips">
-                <span class="old-chip">用例</span>
-                <span class="old-chip">测试</span>
-                <span class="old-chip passive">视觉/PO 验收</span>
-              </div>
-            </div>
-            <div class="map-bridge" aria-hidden="true">
-              <span class="map-stem"></span>
-              <span class="map-verb">自动化门禁</span>
-              <span class="map-stem"></span>
-              <span class="map-tip">▼</span>
-            </div>
-            <div class="map-new">
+            <div class="map-new hub" data-flow-col="4">
               <div class="mn-top">
                 <span class="mn-badge">★ 设计工程接入</span>
                 <span class="mn-title">④ 开发自测与布局门禁</span>
@@ -3878,23 +4206,8 @@
               </div>
               <div class="st-skill">代码仓契约 &amp; 布局门禁</div>
             </div>
-          </div>
 
-          <!-- COLUMN 5 -->
-          <div class="map-col">
-            <div class="map-old">
-              <div class="map-old-lbl">过去 · 上线发布</div>
-              <div class="old-chips">
-                <span class="old-chip">发布（TL）</span>
-              </div>
-            </div>
-            <div class="map-bridge" aria-hidden="true">
-              <span class="map-stem"></span>
-              <span class="map-verb">审核上线</span>
-              <span class="map-stem"></span>
-              <span class="map-tip">▼</span>
-            </div>
-            <div class="map-new">
+            <div class="map-new" data-flow-col="5">
               <div class="mn-top">
                 <span class="mn-badge muted">发布把关</span>
                 <span class="mn-title">⑤ 发布与上线验证</span>
@@ -3908,25 +4221,8 @@
                 <strong>出：</strong>合入记录与线上版本
               </div>
             </div>
-          </div>
 
-          <!-- COLUMN 6 (DESIGN HUB) -->
-          <div class="map-col hub">
-            <div class="map-old">
-              <div class="map-old-lbl">过去 · 运维与迭代</div>
-              <div class="old-chips">
-                <span class="old-chip">运营 / 运维</span>
-                <span class="old-chip">NPS</span>
-                <span class="old-chip">持续迭代</span>
-              </div>
-            </div>
-            <div class="map-bridge" aria-hidden="true">
-              <span class="map-stem"></span>
-              <span class="map-verb">共脑回流</span>
-              <span class="map-stem"></span>
-              <span class="map-tip">▼</span>
-            </div>
-            <div class="map-new">
+            <div class="map-new hub" data-flow-col="6">
               <div class="mn-top">
                 <span class="mn-badge">★ 团队上下文</span>
                 <span class="mn-title">⑥ 运营与共脑资产回流</span>
@@ -4008,14 +4304,6 @@
         </div>
       </div>
 
-      <div class="sb-e2e-bar">
-        <div class="sb-e2e-copy">
-          <b>想先直观体验这套工作流在 Codex 桌面端真实跑起来的效果？</b>
-          <span>12 轮可交互实录：@DeepDesign（4轮）→ 后台 ux-skill（3轮）→ ui-skill &amp; 门禁（2轮）→ @CCA 驾驶舱（3轮）。</span>
-        </div>
-        <a class="sb-e2e-btn" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">▶ 打开 Skill 全景工作流演示 ↗</a>
-      </div>
-
       <div class="at-next-cue">
         <span>先从最痛的「规范出码」单点破局：进入第一幕 UI Skill 三代演进</span>
         <span style="font-family:var(--mono);font-size:11px;">ENTER ACT 01 ↓</span>
@@ -4033,48 +4321,63 @@
       <div class="ps-bridge">
         <span class="ps-prob"><i>承接起点问题</i>研发/产品用 AI 自出页面，不认业务组件、样式失控</span>
         <span class="ps-arr">→</span>
-        <span class="ps-sol"><i>破局解法</i>用 3 轮问题驱动迭代，把规范压缩成「首次读仓固化 Design Token」</span>
+        <span class="ps-sol"><i>破局解法</i>点击切换 V1 → V2 → V3，查看每代真实问题如何倒逼出终态，并联动高亮下方实证卡片</span>
       </div>
 
-      <!-- Problem-Driven V1 -> V2 -> V3 Evolution Cards (Zero dry pros/cons table) -->
-      <div class="evo-struct-grid">
-        <div class="es-card">
-          <div class="es-head">
-            <div class="es-ver"><span>V1 · 首次跑通</span><span>第 1 代</span></div>
-            <h4>全量喂入公共规范库</h4>
-          </div>
-          <div class="es-rows">
-            <div class="es-row"><span class="es-k con">遇到问题</span><span>AI 生成页面毫无规范、无法直接进代码仓。</span></div>
-            <div class="es-row"><span class="es-k res">迭代做法</span><span>把公共组件与视觉文档全文塞入上下文，率先跑通 AI 直出前端源码。</span></div>
-            <div class="es-row"><span class="es-k con">撞上新墙</span><span><strong>生成慢、Token 耗费极高</strong>，且总爱硬套基础组件，把仓内现成业务组件全丢了。</span></div>
-          </div>
-          <div class="es-foot">倒逼进入 V2 → 解决查库顺位与速度成本</div>
+      <!-- Interactive 3-Step Evolution Stage (Synced with Fan Wall Below) -->
+      <div class="evo-stage-wrap" id="uiEvoStage">
+        <div class="evo-tabs" role="tablist" aria-label="UI Skill 三代版本演进切换">
+          <button type="button" class="evo-tab-btn active" data-evo-ver="v1" role="tab" aria-selected="true">
+            <div class="etb-top"><span>V1 · 第 1 代</span><span>0 → 1 跑通</span></div>
+            <strong>全量喂入公共规范库</strong>
+            <small>跑通直出源码，但慢贵且不认业务组件</small>
+          </button>
+          <button type="button" class="evo-tab-btn" data-evo-ver="v2" role="tab" aria-selected="false">
+            <div class="etb-top"><span>V2 · 第 2 代</span><span>复用提速</span></div>
+            <strong>仓内分级复用 + 按需读库</strong>
+            <small>解决复用后，撞上多战队冲突与脏仓漂移</small>
+          </button>
+          <button type="button" class="evo-tab-btn" data-evo-ver="v3" role="tab" aria-selected="false">
+            <div class="etb-top"><span>V3 · 现行终态</span><span>★ 稳定定型</span></div>
+            <strong>Design Token 首次读仓固化</strong>
+            <small>4–5 分钟出码 · 风格自治且跨迭代零漂移</small>
+          </button>
         </div>
 
-        <div class="es-card">
-          <div class="es-head">
-            <div class="es-ver"><span>V2 · 复用提速</span><span>第 2 代</span></div>
-            <h4>仓内分级复用 + 按需读库</h4>
+        <div class="evo-detail-panel active" data-evo-panel="v1">
+          <div class="edp-grid">
+            <div class="edp-box prob"><span class="edp-tag">遇到真问题</span><br>研发与产品各自用 AI 写页面，<strong>毫无规范、无法直接合进业务代码仓</strong>。</div>
+            <div class="edp-box sol"><span class="edp-tag">V1 迭代做法</span><br>把公共组件与视觉规范文档全文塞进上下文，率先跑通 AI 直出合规前端源码。</div>
+            <div class="edp-box wall"><span class="edp-tag">撞上新墙</span><br><strong>生成慢、Token 耗费极高</strong>；且总爱硬套基础组件，把仓内现成业务组件全丢了。</div>
           </div>
-          <div class="es-rows">
-            <div class="es-row"><span class="es-k con">承接问题</span><span>解决 V1 耗时贵、不认存量业务组件的硬伤。</span></div>
-            <div class="es-row"><span class="es-k res">迭代做法</span><span>立死<strong>仓内高阶 &gt; 业务组件 &gt; 公共兜底</strong>三级顺位，拆解知识库按需读取。</span></div>
-            <div class="es-row"><span class="es-k con">撞上新墙</span><span>推广到多战队后强推统一皮肤受阻；且 AI 高频改码把仓写脏，<strong>每次实时扫仓越扫越偏</strong>。</span></div>
+          <div class="edp-foot">
+            <span>关联实证：下方已高亮「RAG 检索与文档拆分」与「四阶段红笔溯源白板」</span>
+            <button type="button" class="edp-next-btn" data-evo-jump="v2">撞墙后如何破局？看 V2 →</button>
           </div>
-          <div class="es-foot">倒逼进入 V3 → 规范必须轻量化且与脏仓解耦</div>
         </div>
 
-        <div class="es-card final">
-          <div class="es-head">
-            <div class="es-ver"><span>V3 · 现行终态</span><span>★ 第 3 代定型</span></div>
-            <h4>Design Token 首次读仓固化</h4>
+        <div class="evo-detail-panel" data-evo-panel="v2">
+          <div class="edp-grid">
+            <div class="edp-box prob"><span class="edp-tag">承接 V1 问题</span><br>必须压降生成耗时与成本，并让 AI <strong>优先复用代码仓里的存量业务组件</strong>。</div>
+            <div class="edp-box sol"><span class="edp-tag">V2 迭代做法</span><br>立死<strong>仓内高阶 &gt; 业务组件 &gt; 公共兜底</strong>三级顺位，并拆解知识库为按需读取。</div>
+            <div class="edp-box wall"><span class="edp-tag">撞上新墙</span><br>推向多战队后强推统一皮肤受阻；且 AI 高频改码把仓写脏，<strong>每次实时扫仓越扫越偏</strong>。</div>
           </div>
-          <div class="es-rows">
-            <div class="es-row"><span class="es-k con">承接问题</span><span>解决 V2 跨战队视觉基因冲突与脏代码仓漂移。</span></div>
-            <div class="es-row"><span class="es-k res">终态做法</span><span>放弃一刀切管皮肤，只定义全局 <strong>Design Token 变量维度</strong>；首次读仓自动定制固化专属规范，后续直接复用。</span></div>
-            <div class="es-row"><span class="es-k pro">最终形态</span><span><strong>4–5 分钟出工程源码 · ≤3 轮对话交付</strong>，各战队风格自治且跨迭代零漂移。</span></div>
+          <div class="edp-foot">
+            <span>关联实证：下方已高亮「UI SKILL.md 三级复用规则」与「四阶段核心白板」</span>
+            <button type="button" class="edp-next-btn" data-evo-jump="v3">如何解耦脏仓与皮肤冲突？看终态 V3 →</button>
           </div>
-          <div class="es-foot">沉淀定型 → 下方白板与代码切片还原推演过程</div>
+        </div>
+
+        <div class="evo-detail-panel final-panel" data-evo-panel="v3">
+          <div class="edp-grid">
+            <div class="edp-box prob"><span class="edp-tag">承接 V2 问题</span><br>30+ 战队视觉基因各异，必须彻底解耦「长期规范」与「高频改码滋生的脏代码」。</div>
+            <div class="edp-box sol"><span class="edp-tag">V3 终态做法</span><br>放弃一刀切管皮肤，只定义全局 <strong>Design Token 变量维度</strong>；首次读仓自动定制固化专属规范，后续直接复用。</div>
+            <div class="edp-box win"><span class="edp-tag">★ 最终定型形态</span><br><strong>4–5 分钟出工程源码 · ≤3 轮对话交付</strong>，各战队风格自治且跨多轮迭代零漂移。</div>
+          </div>
+          <div class="edp-foot">
+            <span>关联实证：下方已高亮「design-tokens.json 固化快照」与「跨季度演进路线研讨」</span>
+            <button type="button" class="edp-next-btn" data-evo-jump="v1">↺ 回到 V1 重看完整演进</button>
+          </div>
         </div>
       </div>
 
@@ -4101,53 +4404,40 @@
       <div class="fan-wall">
         <div class="fw-head">
           <h4>幕后实证：UI Skill 演进过程中的白板推演与机制切片</h4>
-          <span>REAL EXPERIMENTS &amp; ITERATION ARTIFACTS</span>
+          <span id="fanSpotNote">已联动高亮 · 点击任意卡片可放大查看原图</span>
         </div>
 
-        <div class="fan-stage">
+        <div class="fan-stage has-spotlight" id="uiFanStage">
           <!-- Card 1: RAG & Docs Whiteboard -->
-          <div class="fan-card c1" data-zoom-src="assets/wb-rag-arch.jpg" data-zoom-cap="真实白板推演 · Skill 知识库 RAG 按需检索、流程线框图与参考/选型文档拆分">
+          <div class="fan-card c1 fan-spot" data-fan-vers="v1" data-zoom-src="assets/wb-rag-arch.jpg" data-zoom-cap="真实白板推演 · Skill 知识库 RAG 按需检索、流程线框图与参考/选型文档拆分">
             <div class="fc-top"><b>RAG 检索与文档拆分</b><small>白板 01</small></div>
             <img class="fc-img" src="assets/wb-rag-arch.jpg" alt="Skill 知识库 RAG 与文档结构白板" loading="lazy">
           </div>
 
           <!-- Card 2: Design Token Frozen JSON (Ant Design v5 Schema Code Snapshot) -->
-          <div class="fan-card c2 code-shot" data-zoom-src="assets/code-design-tokens.svg" data-zoom-cap="脱敏参考配置 · Ant Design 风格 Design Token 首次读仓固化文件（仅约束全局变量维度，允许各战队保留自身视觉风格）">
+          <div class="fan-card c2 code-shot" data-fan-vers="v3" data-zoom-src="assets/code-design-tokens.svg" data-zoom-cap="脱敏参考配置 · Ant Design 风格 Design Token 首次读仓固化文件（仅约束全局变量维度，允许各战队保留自身视觉风格）">
             <div class="fc-top"><b>design-tokens.json</b><small>TOKEN 固化 ⤢</small></div>
             <img class="fc-img" src="assets/code-design-tokens.svg" alt="Design Token 全局变量固化配置代码快照" loading="lazy">
           </div>
 
           <!-- Card 3 (Center Hero): UI Skill 4-Stage Whiteboard -->
-          <div class="fan-card c3" data-zoom-src="assets/wb-ui-skill.jpg" data-zoom-cap="真实白板推演 · UI Skill 四阶段拆解、仓内代码优先复用与红笔压降 Token 消耗路径">
+          <div class="fan-card c3 fan-spot" data-fan-vers="v1,v2" data-zoom-src="assets/wb-ui-skill.jpg" data-zoom-cap="真实白板推演 · UI Skill 四阶段拆解、仓内代码优先复用与红笔压降 Token 消耗路径">
             <div class="fc-top"><b>UI Skill 四阶段拆解与红笔溯源</b><small>核心白板 ⤢</small></div>
             <img class="fc-img" src="assets/wb-ui-skill.jpg" alt="UI Skill 四阶段拆解与按需读库核心白板" loading="lazy">
           </div>
 
           <!-- Card 4: UI Skill Reuse Priority & Pipeline Rule Snapshot -->
-          <div class="fan-card c4 code-shot" data-zoom-src="assets/code-skill-rules.svg" data-zoom-cap="脱敏参考规范 · UI Skill 仓内三级组件复用顺位（高阶业务组件 > 公共封装 > 基础组件）与四阶段轻量出码契约">
+          <div class="fan-card c4 code-shot" data-fan-vers="v2" data-zoom-src="assets/code-skill-rules.svg" data-zoom-cap="脱敏参考规范 · UI Skill 仓内三级组件复用顺位（高阶业务组件 > 公共封装 > 基础组件）与四阶段轻量出码契约">
             <div class="fc-top"><b>UI SKILL.md 规则片段</b><small>业务优先 ⤢</small></div>
             <img class="fc-img" src="assets/code-skill-rules.svg" alt="UI Skill 业务代码复用顺位与四阶段规则代码快照" loading="lazy">
           </div>
 
           <!-- Card 5: Workshop Roadmap Whiteboard -->
-          <div class="fan-card c5" data-zoom-src="assets/wb-workshop.jpg" data-zoom-cap="团队研讨实景 · Skill 演进路线（研发 → 战队应用 → 向外赋能）与多轮红蓝笔推演">
+          <div class="fan-card c5" data-fan-vers="v3" data-zoom-src="assets/wb-workshop.jpg" data-zoom-cap="团队研讨实景 · Skill 演进路线（研发 → 战队应用 → 向外赋能）与多轮红蓝笔推演">
             <div class="fc-top"><b>跨季度演进路线研讨</b><small>研讨板书</small></div>
             <img class="fc-img" src="assets/wb-workshop.jpg" alt="团队跨季度 Skill 演进路线研讨白板" loading="lazy">
           </div>
         </div>
-      </div>
-
-      <!-- Contextual Deep-Link into Full Workflow Demo (Stage 3: UI Skill & Layout Gate) -->
-      <div class="demo-cta-strip" style="margin-top:20px;">
-        <div class="dcs-copy">
-          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景演示 · STAGE 3（UI SKILL &amp; 门禁）</span></div>
-          <h4>体验 Token 固化换肤与 74/74 门禁自愈</h4>
-          <p>切换研发仓深钴蓝 / 零售仓翡翠青，验证与上游 UX 100% 同构的 6 分类平铺 Tab。</p>
-        </div>
-        <a class="dlc-btn" href="demos/codex-e2e-demo.html?stage=ui" target="_blank" rel="noopener">
-          <span>直达 UI Skill 实景演示</span>
-          <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </section>
 
@@ -4197,31 +4487,37 @@
         <span class="ps-sol"><i>破局解法</i>把交互专家的「望·闻·问·切」与 ISO 9241 原则沉淀为低门槛 UX Skill</span>
       </div>
 
-      <!-- Block 1: Real TL Fail Red-Box Anatomy -->
-      <div class="diag-box" style="margin-top:16px;">
+      <!-- Block 1: Real TL Fail Interactive Hotspot Anatomy -->
+      <div class="diag-box" style="margin-top:16px;" id="tlDiagBox">
         <div class="diag-head">
           <h4>一、翻车复盘：TL 桌面初版真实截图三大硬伤</h4>
-          <span>视觉 90 分 · 却违背 TL 晨间巡查心智</span>
+          <span>悬停或点击图中 ①②③ 红点，定位对应体验硬伤</span>
         </div>
 
         <div class="annotated-shot" data-zoom-src="assets/tl-before-real.jpg" data-zoom-cap="TL 桌面初版真实生成页面（无标注原图）· 视觉完整度达标，但存在指标顺位倒挂、导航按单据切碎、宣传词污染工具栏三大体验问题">
           <img src="assets/tl-before-real.jpg" alt="TL 桌面初版真实页面截图及问题标注" loading="lazy">
-          <div class="anno-box" style="left:55.0%;top:9.2%;width:33.5%;height:19.8%;">
+          <div class="anno-box is-hot" data-diag-box="1" style="left:55.0%;top:9.2%;width:33.5%;height:19.8%;">
             <span class="anno-label pos-top">① 顺位倒挂：39 待处理 / 16 逾期被压后排</span>
           </div>
-          <div class="anno-box" style="left:3.6%;top:15.0%;width:15.6%;height:32.0%;">
-            <span class="anno-label pos-in-tr">② 按单据切碎</span>
+          <button type="button" class="anno-pin is-hot" data-diag-pin="1" style="left:71.8%;top:19.0%;" aria-label="查看体验硬伤 1：风险顺位倒挂">1</button>
+
+          <div class="anno-box" data-diag-box="2" style="left:3.6%;top:15.0%;width:15.6%;height:32.0%;">
+            <span class="anno-label pos-in-tr">② 左侧按单据机械切碎</span>
           </div>
-          <div class="anno-box" style="left:21.4%;top:46.0%;width:5.2%;height:5.6%;">
-            <span class="anno-label pos-bottom">③ “亮点功能”误入操作栏</span>
+          <button type="button" class="anno-pin" data-diag-pin="2" style="left:11.4%;top:31.0%;" aria-label="查看体验硬伤 2：导航机械切碎">2</button>
+
+          <div class="anno-box" data-diag-box="3" style="left:21.4%;top:46.0%;width:5.2%;height:5.6%;">
+            <span class="anno-label pos-bottom">③ “亮点功能”误入高频操作栏</span>
           </div>
-          <span class="ef-zoom-pill">点击查看无标注原图 ⤢</span>
+          <button type="button" class="anno-pin" data-diag-pin="3" style="left:24.0%;top:48.8%;" aria-label="查看体验硬伤 3：宣传词污染工具栏">3</button>
+
+          <span class="ef-zoom-pill">点击空白处查看无标注原图 ⤢</span>
         </div>
 
         <div class="diag-points">
-          <div class="dp-item"><b><i class="dp-num">1</i>风险顺位倒挂</b>低紧急的「今日新增」占前排，最紧迫的「待处理 39 / 逾期 16」被挤到边缘。</div>
-          <div class="dp-item"><b><i class="dp-num">2</i>导航机械切碎</b>左侧按单据类型平铺切分，割裂 TL「先扫全局风险 → 再按人钻取」心智。</div>
-          <div class="dp-item"><b><i class="dp-num">3</i>宣传词污染工具栏</b>把需求里的「亮点功能」照搬进高频批量操作栏，一眼露馅不懂业务。</div>
+          <div class="dp-item diag-active" data-diag-card="1"><b><i class="dp-num">1</i>风险顺位倒挂</b>低紧急的「今日新增」占前排，最紧迫的「待处理 39 / 逾期 16」被挤到边缘。</div>
+          <div class="dp-item" data-diag-card="2"><b><i class="dp-num">2</i>导航机械切碎</b>左侧按单据类型平铺切分，割裂 TL「先扫全局风险 → 再按人钻取」心智。</div>
+          <div class="dp-item" data-diag-card="3"><b><i class="dp-num">3</i>宣传词污染工具栏</b>把需求里的「亮点功能」照搬进高频批量操作栏，一眼露馅不懂业务。</div>
         </div>
       </div>
 
@@ -4306,23 +4602,17 @@
         </div>
       </div>
 
-      <!-- Block 4: Concise UX Skill Outcomes + Minimal TL Demo Launch Strip -->
+      <!-- Block 4: Focused Single CTA for Standalone Full-Screen TL Prototype -->
       <div class="demo-cta-strip" style="margin-top:20px;">
         <div class="dcs-copy">
-          <div class="dcs-kicker"><span class="live-dot"></span><span>同场景对比验证 · UX SKILL &amp; TL 真原型</span></div>
-          <h4>相同需求经 UX Skill 重构后长什么样？直接上手操作</h4>
-          <p>在全景台看 ISO 9241 规则树审计，或全屏体验脱敏版 TL 双方案可交互真原型。</p>
+          <div class="dcs-kicker"><span class="live-dot"></span><span>同场景对比验证 · TL 双方案真原型</span></div>
+          <h4>相同需求经 UX Skill 重构后长什么样？直接全屏体验</h4>
+          <p>对比方案 A（总览下钻）与方案 B（需关注优先），内置《设计依据》评审视角与真实联动操作。</p>
         </div>
-        <div class="dcs-btns">
-          <a class="dlc-btn ghost" href="demos/codex-e2e-demo.html?stage=ux" target="_blank" rel="noopener">
-            <span>直达 UX Skill 实景演示</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a class="dlc-btn" href="demos/tl-ux-demo.html" target="_blank" rel="noopener">
-            <span>打开全屏 TL 双方案真原型</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <a class="dlc-btn" href="demos/tl-ux-demo.html" target="_blank" rel="noopener">
+          <span>打开全屏 TL 双方案真原型</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
@@ -4379,24 +4669,24 @@
           常规单测只查报错与组件存在，对间距塌陷完全盲区。故障注入压测中故意删掉一处关键 <code>16px</code> 间距，两层常规校验全漏过，<strong>唯有双视口布局门禁硬拦截</strong>：
         </p>
 
-        <div class="gate-terminal" style="margin:0;" aria-label="布局门禁故障注入验证记录">
+        <div class="gate-terminal" id="gateTerminal" style="margin:0;" aria-label="布局门禁故障注入验证记录">
           <div class="gt-top">
             <span>FAULT-INJECTION VERIFICATION · 自动化布局门禁拦截验证</span>
-            <span>DELETE 16px CRITICAL GAP</span>
+            <button type="button" class="gt-sim-btn" id="runGateSimBtn">▶ 模拟删掉 16px 间距</button>
           </div>
-          <div class="gt-row">
+          <div class="gt-row" id="gateRow1">
             <span>[Check 01] Component Integrity（组件存在性校验）</span>
             <span class="gt-pill ok">PASS（漏检）</span>
           </div>
-          <div class="gt-row">
+          <div class="gt-row" id="gateRow2">
             <span>[Check 02] Runtime &amp; Console（运行时报错校验）</span>
             <span class="gt-pill ok">PASS（漏检）</span>
           </div>
-          <div class="gt-row fail">
+          <div class="gt-row fail" id="gateRow3">
             <span>[Check 03] Deterministic Layout Gate（双视口几何门禁） → 实测 0px &lt; 16px</span>
             <span class="gt-pill bad">FAIL · 机器拦截</span>
           </div>
-          <div class="gt-row pass-final">
+          <div class="gt-row pass-final" id="gateRow4">
             <span>[Re-run] 恢复 16px 复验 → 13 场景 · 26 状态 · 74 项规则全过</span>
             <span class="gt-pill ok">74 / 74 PASSED</span>
           </div>
@@ -4583,17 +4873,25 @@
         </div>
       </div>
 
-      <!-- Contextual Deep-Link into Full Workflow Demo (Stage 4: CCA Cockpit) -->
-      <div class="demo-cta-strip" style="margin-top:20px;">
-        <div class="dcs-copy">
-          <div class="dcs-kicker"><span class="live-dot"></span><span>SKILL 全景演示 · STAGE 4（CCA 协作驾驶舱）</span></div>
-          <h4>亲手操作 CCA 四大能力：审核入库、4 角色问答派单、17:30 群聊推审批与 5 区池</h4>
-          <p>点击审核卡「批准 / 退回」或日报审批按钮，实时看各角色个人 AI 回答与共享仓状态联动。</p>
+      <!-- Unified Finale Panoramic Workflow CTA Card (Single Grand Entry After Reading All 4 Acts) -->
+      <div class="finale-demo-card">
+        <div class="fdc-top">
+          <div class="fdc-copy">
+            <div class="dcs-kicker"><span class="live-dot"></span><span>FULL-CHAIN INTERACTIVE WORKBENCH · 完整 12 轮实景台</span></div>
+            <h4>看完全套体系，亲自走一遍 OPPO 完整 AI 需求流转工作流</h4>
+            <p>基于桌面端 Codex 1:1 仿真还原：用同一条真实需求串联四幕能力，支持逐步推进对话、双仓换肤、门禁自愈、审核卡签收与展开底层真实工程源码。</p>
+          </div>
+          <a class="fdc-btn" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">
+            <span>▶ 进入 Skill 全景工作流演示</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <a class="dlc-btn" href="demos/codex-e2e-demo.html?stage=cca" target="_blank" rel="noopener">
-          <span>直达 CCA 协作驾驶舱演示</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div class="fdc-stages">
+          <div class="fdc-st"><b>① @DeepDesign</b>4 轮反套路共创，字数闸门锁死上游硬约束</div>
+          <div class="fdc-st"><b>② ux-skill（后台）</b>3 轮望闻问切 + ISO 9241 输出双方案真原型</div>
+          <div class="fdc-st"><b>③ ui-skill &amp; 门禁</b>Token 固化换肤 + Playwright 74/74 拦截自愈</div>
+          <div class="fdc-st"><b>④ @CCA 协作中枢</b>审核入库、4 角色问答派单与 17:30 群聊推审批</div>
+        </div>
       </div>
     </section>
 
@@ -4790,6 +5088,188 @@
       setRailOpen(false);
     }
   });
+
+  /* ==================== 5 RESTRAINED WEB MICRO-INTERACTIONS ==================== */
+
+  /* 1. Overview 01: Pain Cards <-> Goal Cards Synchronous Highlight */
+  (function initPainGoalSync() {
+    const pains = Array.from(document.querySelectorAll('#painGrid [data-pain-pair]'));
+    const goals = Array.from(document.querySelectorAll('#goalCols [data-pain-pair]'));
+    if (!pains.length || !goals.length) return;
+    let lockedPair = null;
+
+    function applyPair(pairId) {
+      pains.forEach(el => {
+        el.classList.toggle('pair-active', !!pairId && el.dataset.painPair === pairId);
+        el.classList.toggle('pair-dim', !!pairId && el.dataset.painPair !== pairId);
+      });
+      goals.forEach(el => {
+        el.classList.toggle('pair-active', !!pairId && el.dataset.painPair === pairId);
+        el.classList.toggle('pair-dim', !!pairId && el.dataset.painPair !== pairId);
+      });
+    }
+
+    [...pains, ...goals].forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if (!lockedPair) applyPair(el.dataset.painPair);
+      });
+      el.addEventListener('mouseleave', () => {
+        if (!lockedPair) applyPair(null);
+      });
+      el.addEventListener('click', () => {
+        const id = el.dataset.painPair;
+        lockedPair = (lockedPair === id) ? null : id;
+        applyPair(lockedPair);
+      });
+    });
+  })();
+
+  /* 2. Overview 02: AGO vs NOW Dynamic Path Switcher (All / Simple / Complex) */
+  (function initFlowModeSwitch() {
+    const board = document.getElementById('flowBoard');
+    const noteEl = document.getElementById('flowRouteNote');
+    if (!board || !noteEl) return;
+    const btns = Array.from(board.querySelectorAll('[data-flow-mode]'));
+    const cards = Array.from(board.querySelectorAll('.now-map-row .map-new'));
+    const bridges = Array.from(board.querySelectorAll('.transform-bridge-row .map-bridge'));
+
+    const NOTES = {
+      all: '<strong>全量覆盖：</strong>设计从被动中游执行前移为主导 ②③④⑥ 四个核心枢纽，点右上角切换查看「简单需求」与「复杂需求」的动态流转路径。',
+      simple: '<strong>简单需求直通（① → ③ → ④ → ⑤ → ⑥）：</strong>常规业务需求可跳过重度调研，直接借固化 UI Skill + Token 产出高规范源码并过机器门禁。',
+      complex: '<strong>复杂需求全链（① → ② → ③ → ④ → ⑤ → ⑥）：</strong>核心多角色业务必须经 ② 阶段借 UX / DeepDesign 深度追问、锁死硬约束与双方案拍板，再向下流转。'
+    };
+
+    function setFlowMode(mode) {
+      btns.forEach(b => b.classList.toggle('active', b.dataset.flowMode === mode));
+      noteEl.innerHTML = NOTES[mode] || NOTES.all;
+      cards.forEach(c => {
+        const col = Number(c.dataset.flowCol);
+        c.classList.toggle('is-dim', mode === 'simple' && col === 2);
+        c.classList.toggle('is-focus', (mode === 'simple' && col === 3) || (mode === 'complex' && col === 2));
+      });
+      bridges.forEach(br => {
+        const col = Number(br.dataset.flowCol);
+        br.classList.toggle('is-dim', mode === 'simple' && col === 2);
+      });
+    }
+
+    btns.forEach(b => b.addEventListener('click', () => setFlowMode(b.dataset.flowMode)));
+  })();
+
+  /* 3. Act 01: UI Skill Interactive V1->V2->V3 Stage Linked to 5-Card Fan Wall */
+  (function initUiEvoStage() {
+    const stage = document.getElementById('uiEvoStage');
+    const fanStage = document.getElementById('uiFanStage');
+    const fanNote = document.getElementById('fanSpotNote');
+    if (!stage || !fanStage) return;
+
+    const tabs = Array.from(stage.querySelectorAll('[data-evo-ver]'));
+    const panels = Array.from(stage.querySelectorAll('[data-evo-panel]'));
+    const jumps = Array.from(stage.querySelectorAll('[data-evo-jump]'));
+    const fanCards = Array.from(fanStage.querySelectorAll('.fan-card'));
+    const FAN_NOTES = {
+      v1: '当前聚焦 V1 实证：RAG 检索拆分白板 + 四阶段红笔溯源 · 点击可放大',
+      v2: '当前聚焦 V2 实证：三级复用规则片段 + 四阶段核心白板 · 点击可放大',
+      v3: '当前聚焦 V3 终态实证：design-tokens.json 固化 + 跨季度路线 · 点击可放大'
+    };
+
+    function selectVer(ver) {
+      tabs.forEach(t => {
+        const on = t.dataset.evoVer === ver;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(p => p.classList.toggle('active', p.dataset.evoPanel === ver));
+      fanCards.forEach(fc => {
+        const vers = (fc.dataset.fanVers || '').split(',');
+        fc.classList.toggle('fan-spot', vers.includes(ver));
+      });
+      if (fanNote) fanNote.textContent = FAN_NOTES[ver] || '已联动高亮 · 点击任意卡片可放大';
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => selectVer(t.dataset.evoVer)));
+    jumps.forEach(j => j.addEventListener('click', () => selectVer(j.dataset.evoJump)));
+    selectVer('v1');
+  })();
+
+  /* 4. Act 02: TL Screenshot Pulsing Hotspots <-> Diagnosis Cards Sync */
+  (function initTlHotspots() {
+    const wrap = document.getElementById('tlDiagBox');
+    if (!wrap) return;
+    const pins = Array.from(wrap.querySelectorAll('[data-diag-pin]'));
+    const boxes = Array.from(wrap.querySelectorAll('[data-diag-box]'));
+    const cards = Array.from(wrap.querySelectorAll('[data-diag-card]'));
+
+    function activateDiag(id) {
+      pins.forEach(p => p.classList.toggle('is-hot', p.dataset.diagPin === id));
+      boxes.forEach(b => b.classList.toggle('is-hot', b.dataset.diagBox === id));
+      cards.forEach(c => {
+        c.classList.toggle('diag-active', c.dataset.diagCard === id);
+        c.classList.toggle('diag-dim', c.dataset.diagCard !== id);
+      });
+    }
+
+    pins.forEach(p => {
+      p.addEventListener('mouseenter', () => activateDiag(p.dataset.diagPin));
+      p.addEventListener('click', (e) => {
+        e.stopPropagation(); // Keep click on pin from triggering image zoom lightbox
+        activateDiag(p.dataset.diagPin);
+      });
+    });
+    cards.forEach(c => {
+      c.addEventListener('mouseenter', () => activateDiag(c.dataset.diagCard));
+      c.addEventListener('click', () => activateDiag(c.dataset.diagCard));
+    });
+  })();
+
+  /* 5. Act 03: Layout Gate Live Fault-Injection Replay Animation */
+  (function initGateSim() {
+    const btn = document.getElementById('runGateSimBtn');
+    const r1 = document.getElementById('gateRow1');
+    const r2 = document.getElementById('gateRow2');
+    const r3 = document.getElementById('gateRow3');
+    const r4 = document.getElementById('gateRow4');
+    if (!btn || !r1 || !r2 || !r3 || !r4) return;
+    const rows = [r1, r2, r3, r4];
+    let simTimers = [];
+
+    function runSim() {
+      simTimers.forEach(clearTimeout);
+      simTimers = [];
+      btn.disabled = true;
+      btn.textContent = '⏳ 正在注入 0px 塌陷故障...';
+
+      rows.forEach(r => {
+        r.classList.remove('sim-running', 'sim-shake');
+        r.classList.add('sim-pending');
+      });
+
+      simTimers.push(setTimeout(() => {
+        r1.classList.remove('sim-pending');
+        r1.classList.add('sim-running');
+      }, 120));
+
+      simTimers.push(setTimeout(() => {
+        r1.classList.remove('sim-running');
+        r2.classList.remove('sim-pending');
+        r2.classList.add('sim-running');
+      }, 480));
+
+      simTimers.push(setTimeout(() => {
+        r2.classList.remove('sim-running');
+        r3.classList.remove('sim-pending');
+        r3.classList.add('sim-shake');
+      }, 900));
+
+      simTimers.push(setTimeout(() => {
+        r4.classList.remove('sim-pending');
+        btn.disabled = false;
+        btn.textContent = '↺ 再次模拟拦截';
+      }, 1480));
+    }
+
+    btn.addEventListener('click', runSim);
+  })();
 </script>
 </body>
 </html>
