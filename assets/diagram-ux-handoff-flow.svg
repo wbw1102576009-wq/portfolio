@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420">
+  <defs>
+    <style>
+      .t-mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+      .t-sans { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="420" rx="16" fill="#FAFBFD" stroke="#E2E7F0" stroke-width="1.5"/>
+
+  <text x="36" y="38" class="t-mono" font-size="11.5" font-weight="700" fill="#1B4DFF" letter-spacing="1.2">UPSTREAM–DOWNSTREAM CONTEXT &amp; CODE LOOP · D2C &amp; C2D</text>
+  <text x="36" y="66" class="t-sans" font-size="20" font-weight="800" fill="#0B1020">设计师介入上下游流转：反向读仓理解 → 策略把关 → 代码与上下文双向回流</text>
+
+  <!-- 4 Horizontal Nodes -->
+  <rect x="36" y="96" width="224" height="190" rx="12" fill="#FFFFFF" stroke="#D5DFEE" stroke-width="1.5"/>
+  <text x="54" y="122" class="t-mono" font-size="11" font-weight="700" fill="#6B778D">01 · UPSTREAM INPUT</text>
+  <text x="54" y="148" class="t-sans" font-size="15.5" font-weight="800" fill="#0B1020">产品意图 + 存量代码仓</text>
+  <text x="54" y="176" class="t-sans" font-size="12.5" fill="#475569">• 读取既有页面路由与组件结构</text>
+  <text x="54" y="198" class="t-sans" font-size="12.5" fill="#475569">• 识别业务历史包袱与保留边界</text>
+  <text x="54" y="220" class="t-sans" font-size="12.5" fill="#475569">• 匹配对应部门 8 类用户画像</text>
+  <rect x="54" y="242" width="188" height="28" rx="6" fill="#F0F3F8"/>
+  <text x="148" y="260" text-anchor="middle" class="t-mono" font-size="11" font-weight="700" fill="#364155">Code → Context 反向理解</text>
+
+  <path d="M 266 190 L 294 190" stroke="#1B4DFF" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="292,184 302,190 292,196" fill="#1B4DFF"/>
+
+  <rect x="304" y="96" width="234" height="190" rx="12" fill="#EEF3FF" stroke="#1B4DFF" stroke-width="1.8"/>
+  <text x="322" y="122" class="t-mono" font-size="11" font-weight="700" fill="#1B4DFF">02 · UX SKILL + DESIGNER</text>
+  <text x="322" y="148" class="t-sans" font-size="15.5" font-weight="800" fill="#0B1020">多轮澄清与双方案裁决</text>
+  <text x="322" y="176" class="t-sans" font-size="12.5" fill="#364155">• 锁定微调 / 模块 / 重构范围</text>
+  <text x="322" y="198" class="t-sans" font-size="12.5" fill="#364155">• 输出可交互双方案 + 设计依据</text>
+  <text x="322" y="220" class="t-sans" font-size="12.5" fill="#364155">• 设计师介入把关复杂体验权衡</text>
+  <rect x="322" y="242" width="198" height="28" rx="6" fill="#1B4DFF"/>
+  <text x="421" y="260" text-anchor="middle" class="t-mono" font-size="11" font-weight="700" fill="#FFFFFF">Human-in-the-Loop 决策</text>
+
+  <path d="M 544 190 L 572 190" stroke="#1B4DFF" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="570,184 580,190 570,196" fill="#1B4DFF"/>
+
+  <rect x="582" y="96" width="234" height="190" rx="12" fill="#FFFFFF" stroke="#D5DFEE" stroke-width="1.5"/>
+  <text x="600" y="122" class="t-mono" font-size="11" font-weight="700" fill="#0D7A6F">03 · UI SKILL + GATE</text>
+  <text x="600" y="148" class="t-sans" font-size="15.5" font-weight="800" fill="#0B1020">规范直出源码与门禁验收</text>
+  <text x="600" y="176" class="t-sans" font-size="12.5" fill="#475569">• 读取仓级冻结 Design Token</text>
+  <text x="600" y="198" class="t-sans" font-size="12.5" fill="#475569">• 复用仓内真实业务组件出码</text>
+  <text x="600" y="220" class="t-sans" font-size="12.5" fill="#475569">• Playwright 74 项双视口拦截</text>
+  <rect x="600" y="242" width="198" height="28" rx="6" fill="#EDF9F6"/>
+  <text x="699" y="260" text-anchor="middle" class="t-mono" font-size="11" font-weight="700" fill="#0D7A6F">Design → Code 规范落地</text>
+
+  <path d="M 822 190 L 850 190" stroke="#0D7A6F" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="848,184 858,190 848,196" fill="#0D7A6F"/>
+
+  <rect x="860" y="96" width="224" height="190" rx="12" fill="#0B1228" stroke="#243564" stroke-width="1.5"/>
+  <text x="878" y="122" class="t-mono" font-size="11" font-weight="700" fill="#5EEAD4">04 · CONTEXT FEEDBACK</text>
+  <text x="878" y="148" class="t-sans" font-size="15.5" font-weight="800" fill="#FFFFFF">研发合仓与上下文回流</text>
+  <text x="878" y="176" class="t-sans" font-size="12.5" fill="#CBD5E1">• 生产改动反向更新组件与约束</text>
+  <text x="878" y="198" class="t-sans" font-size="12.5" fill="#CBD5E1">• 评审结论经审核卡升入 Main</text>
+  <text x="878" y="220" class="t-sans" font-size="12.5" fill="#CBD5E1">• 供下一轮产设研共享检索</text>
+  <rect x="878" y="242" width="188" height="28" rx="6" fill="#13224D"/>
+  <text x="972" y="260" text-anchor="middle" class="t-mono" font-size="11" font-weight="700" fill="#93B8FF">C2D &amp; D2C 持续闭环</text>
+
+  <!-- Bidirectional Loop Bar -->
+  <path d="M 972 292 L 972 332 Q 972 346 958 346 L 162 346 Q 148 346 148 332 L 148 296" fill="none" stroke="#1B4DFF" stroke-width="2" stroke-dasharray="6 5"/>
+  <polygon points="142,300 148,288 154,300" fill="#1B4DFF"/>
+  <rect x="372" y="330" width="376" height="32" rx="16" fill="#FFFFFF" stroke="#1B4DFF" stroke-width="1.5"/>
+  <text x="560" y="350" text-anchor="middle" class="t-sans" font-size="12.5" font-weight="700" fill="#1B4DFF">双向反哺环：代码仓实态回流 UX 约束 · 设计共识回流研发契约</text>
+
+  <text x="36" y="396" class="t-mono" font-size="10.8" fill="#6B778D">DESENSITIZED CONTEXT LOOP · DESIGN-TO-CODE &amp; CODE-TO-DESIGN BIDIRECTIONAL SYNC</text>
+</svg>

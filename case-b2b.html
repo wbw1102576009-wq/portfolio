@@ -7,6 +7,7 @@
 <style>
   :root {
     --dark: #070C1B;
+    --dark-2: #0F1832;
     --bg: #F6F7FA;
     --paper: #FFFFFF;
     --stone: #F0F2F7;
@@ -17,14 +18,24 @@
     --ink-3: #6C778C;
     --cobalt: #1B4DFF;
     --cobalt-soft: #EEF3FF;
+    --teal: #0D7A6F;
+    --teal-soft: #EDF9F6;
+    --red: #C82333;
+    --red-soft: #FEF2F2;
+    --amber: #D97706;
+    --amber-soft: #FFF8EB;
     --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
     --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.78; -webkit-font-smoothing: antialiased; }
+  html { overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.72; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   body.drawer-open { overflow: hidden; }
+  strong { color: var(--ink); }
+
+  /* Topbar & Drawer */
   .case-topbar { position: sticky; top: 0; z-index: 60; height: 60px; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 28px; gap: 16px; }
-  @media (max-width: 760px) { .case-topbar { padding: 0 16px; grid-template-columns: auto 1fr auto; } .tb-title { font-size: 13px; } }
+  @media (max-width: 760px) { .case-topbar { padding: 0 14px; grid-template-columns: auto 1fr auto; gap: 10px; } .tb-title { font-size: 13px; } .m-hide { display: none; } }
   .tb-back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 600; padding: 6px 10px 6px 6px; border-radius: 8px; transition: color 0.16s ease, background 0.16s ease; white-space: nowrap; }
   .tb-back:hover { color: var(--cobalt); background: var(--cobalt-soft); }
   .tb-title { justify-self: center; font-size: 14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -32,8 +43,8 @@
   .tb-more:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-soft); }
   .drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(7,12,27,0.48); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
   .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-  .works-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(440px, 92vw); background: var(--paper); box-shadow: -18px 0 48px rgba(7,12,27,0.22); transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); display: flex; flex-direction: column; }
-  .works-drawer.open { transform: translateX(0); }
+  .works-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(440px, 92vw); background: var(--paper); box-shadow: -18px 0 48px rgba(7,12,27,0.22); transform: translateX(100%); visibility: hidden; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), visibility 0.3s ease; display: flex; flex-direction: column; }
+  .works-drawer.open { transform: translateX(0); visibility: visible; }
   .wd-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
   .wd-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
   .wd-head small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.1em; margin-top: 2px; }
@@ -44,6 +55,10 @@
   .wd-group-label.sec { margin-top: 22px; }
   .wd-card { display: block; text-decoration: none; color: inherit; padding: 15px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 10px; transition: all 0.16s ease; }
   .wd-card:hover { border-color: var(--cobalt); transform: translateX(-2px); box-shadow: 0 8px 22px rgba(27,77,255,0.08); }
+  .wd-card.flagship { background: linear-gradient(135deg, #EEF4FF 0%, #FFFFFF 68%, #F2FBF9 100%); border: 1.5px solid rgba(27,77,255,0.34); border-left: 4px solid var(--cobalt); box-shadow: 0 6px 18px rgba(27,77,255,0.08); }
+  .wd-card.flagship h4 { color: var(--cobalt-deep); }
+  .wd-flag-kpis { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .wd-flag-kpis span { font-family: var(--mono); font-size: 10.2px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: rgba(27,77,255,0.09); color: var(--cobalt-deep); }
   .wd-card.active { background: var(--cobalt-soft); border: 1.5px solid var(--cobalt); cursor: default; }
   .wd-card.active:hover { transform: none; box-shadow: none; }
   .wd-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
@@ -56,34 +71,341 @@
   .wd-foot a { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line-strong); }
   .wd-foot a:hover { border-color: var(--cobalt); color: var(--cobalt); }
 
-  .hero { background: var(--dark); color: #fff; padding: 52px 24px 56px; border-bottom: 3px solid var(--cobalt); }
-  .hero-in { max-width: 1000px; margin: 0 auto; }
-  .kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: #93B8FF; margin-bottom: 10px; }
-  .hero h1 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
-  .hero p { margin: 0; font-size: 16px; color: rgba(255,255,255,0.78); max-width: 780px; }
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 82% 20%, rgba(27,77,255,0.28) 0%, transparent 55%),
+      radial-gradient(circle at 12% 85%, rgba(13,122,111,0.18) 0%, transparent 50%),
+      var(--dark);
+    color: #fff;
+    padding: 50px 24px 46px;
+    border-bottom: 2px solid rgba(116,164,255,0.45);
+  }
+  .hero-in { max-width: 1060px; margin: 0 auto; }
+  .kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #93B8FF; margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(25px, 3.6vw, 35px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.24; }
+  .hero-lead { margin: 0 0 24px; font-size: 15.5px; color: rgba(255,255,255,0.78); max-width: 820px; }
+  .hero-lead strong { color: #fff; }
+  .hero-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 760px) { .hero-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .hk-card { padding: 14px 16px; border-radius: 11px; background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.12); }
+  .hk-card.hi { background: rgba(27,77,255,0.24); border-color: rgba(147,184,255,0.48); }
+  .hk-val { font-family: var(--mono); font-size: 22px; font-weight: 800; color: #fff; line-height: 1.18; margin-bottom: 3px; }
+  .hk-card.hi .hk-val { color: #93C5FD; }
+  .hk-lbl { font-size: 12.6px; font-weight: 700; color: rgba(255,255,255,0.92); }
+  .hk-sub { font-size: 11px; color: rgba(255,255,255,0.56); margin-top: 2px; }
 
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 44px 24px 88px; }
-  .b2b-item { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 28px 30px; margin-bottom: 22px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 40px 24px 88px; }
+  @media (max-width: 760px) { .wrap { padding: 28px 16px 68px; } }
+  .b2b-item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 28px 28px 30px; margin-bottom: 28px; box-shadow: 0 8px 24px rgba(10,15,31,0.035); }
+  @media (max-width: 680px) { .b2b-item { padding: 20px 15px 22px; } }
   .b2b-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-  .b2b-top h2 { margin: 0; font-size: 21px; font-weight: 800; }
+  .b2b-top h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.015em; }
   .b2b-meta { font-family: var(--mono); font-size: 11.5px; color: var(--cobalt); font-weight: 700; }
-  .b2b-item p { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-2); }
-  strong { color: var(--ink); }
-  .highlight-stat { display: inline-block; margin-top: 2px; padding: 5px 12px; border-radius: 6px; background: var(--cobalt-soft); color: var(--cobalt); font-weight: 700; font-size: 13.5px; }
+  .b2b-item > p { margin: 0 0 14px; font-size: 14.4px; color: var(--ink-2); }
 
-  .slot { margin-top: 16px; padding: 18px 20px; border: 1.5px dashed var(--line-strong); border-radius: 10px; background: #FAFBFD; font-size: 13.5px; color: var(--ink-3); }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .stat-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 7px; background: var(--cobalt-soft); color: var(--cobalt); font-weight: 700; font-size: 12.6px; border: 1px solid rgba(27,77,255,0.18); }
+  .stat-pill.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(13,122,111,0.2); }
+  .stat-pill.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(217,119,6,0.22); }
 
-  .pager { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .pager a { display: inline-flex; flex-direction: column; padding: 14px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); text-decoration: none; color: var(--ink); min-width: 220px; transition: border-color 0.16s ease; }
-  .pager a:hover { border-color: var(--cobalt); }
-  .pager small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-bottom: 3px; }
-  .pager strong { font-size: 14.5px; color: var(--cobalt); }
+  /* 01: 6 -> 2 Workflow Diagram */
+  .diagram-panel { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: #FAFBFD; padding: 18px 20px; }
+  @media (max-width: 680px) { .diagram-panel { padding: 14px 12px; } }
+  .dp-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.06em; }
+  .dp-head strong { font-family: var(--sans); font-size: 13.5px; color: var(--ink); }
+  .flow-cmp { display: flex; flex-direction: column; gap: 10px; }
+  .flow-lane { display: grid; grid-template-columns: 122px 1fr; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); }
+  .flow-lane.before { border-color: rgba(200,35,51,0.22); background: #FFFBFB; }
+  .flow-lane.after { border-color: rgba(27,77,255,0.28); background: var(--cobalt-soft); }
+  @media (max-width: 680px) { .flow-lane { grid-template-columns: 1fr; gap: 8px; } }
+  .lane-lbl { font-family: var(--mono); font-size: 11px; font-weight: 800; line-height: 1.35; }
+  .flow-lane.before .lane-lbl { color: var(--red); }
+  .flow-lane.after .lane-lbl { color: var(--cobalt); }
+  .step-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .step-chip { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
+  .flow-lane.before .step-chip.dup { background: var(--red-soft); border-color: rgba(200,35,51,0.24); color: var(--red); text-decoration: line-through; }
+  .flow-lane.after .step-chip { background: var(--paper); border-color: rgba(27,77,255,0.34); color: var(--ink); font-weight: 700; padding: 6px 11px; }
+  .step-arr { font-family: var(--mono); font-size: 12px; color: var(--ink-3); font-weight: 700; }
+
+  /* Interactive Dark Tech UI Gallery Stage */
+  .ydl-stage {
+    margin-top: 20px;
+    background:
+      radial-gradient(560px 220px at 85% 0%, rgba(27,77,255,0.22), transparent 70%),
+      var(--dark);
+    border-radius: 14px;
+    padding: 18px 20px 20px;
+    border: 1px solid rgba(116,164,255,0.24);
+    color: #fff;
+  }
+  @media (max-width: 680px) { .ydl-stage { padding: 14px 12px 16px; } }
+  .ydl-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .ydl-tab {
+    appearance: none;
+    border: 1px solid rgba(148,163,184,0.24);
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.78);
+    font-family: inherit;
+    font-size: 12.4px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ydl-tab i { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: #93B8FF; }
+  .ydl-tab:hover { border-color: rgba(147,184,255,0.6); color: #fff; background: rgba(27,77,255,0.18); }
+  .ydl-tab.active { background: var(--cobalt); border-color: #74A4FF; color: #fff; }
+  .ydl-tab.active i { color: #DBEAFE; }
+
+  .ydl-panel { display: none; }
+  .ydl-panel.active { display: block; animation: fadeUp 0.22s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .stage-frame { background: #101933; border: 1px solid rgba(148,163,184,0.24); border-radius: 11px; overflow: hidden; }
+  .sf-bar { height: 30px; padding: 0 12px; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sf-url { font-family: var(--mono); font-size: 10.8px; color: rgba(255,255,255,0.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sf-zoom-ico { width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; color: rgba(255,255,255,0.52); background: rgba(255,255,255,0.06); flex: none; }
+  .stage-frame:hover .sf-zoom-ico { color: #93C5FD; background: rgba(27,77,255,0.28); }
+  .sf-single { background: #F4F6FA; cursor: zoom-in; }
+  .sf-single img { width: 100%; height: auto; display: block; }
+  .sf-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; background: #EFF3FA; align-items: stretch; }
+  @media (max-width: 720px) { .sf-dual { grid-template-columns: 1fr; padding: 10px; } }
+  .sf-card { background: #fff; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; cursor: zoom-in; display: flex; flex-direction: column; justify-content: space-between; }
+  .sf-card img { width: 100%; height: auto; display: block; }
+  .sf-card-cap { padding: 8px 11px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink-2); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sf-card-cap span.bad { color: var(--red); font-family: var(--mono); font-size: 10.5px; }
+  .sf-card-cap span.good { color: var(--cobalt); font-family: var(--mono); font-size: 10.5px; }
+
+  /* HITL Split inside Tab 2 */
+  .hitl-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; padding: 16px; background: #EFF3FA; align-items: center; }
+  @media (max-width: 760px) { .hitl-split { grid-template-columns: 1fr; padding: 12px; } }
+  .hitl-note { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; color: var(--ink); }
+  .hitl-note small { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--cobalt); margin-bottom: 5px; letter-spacing: 0.08em; }
+  .hitl-note h4 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; }
+  .hitl-note p { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); line-height: 1.62; }
+  .hitl-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .hitl-list li { font-size: 12.6px; color: var(--ink-2); padding: 7px 10px; border-radius: 7px; background: #FAFBFD; border: 1px solid var(--line); }
+  .hitl-list li b { color: var(--ink); }
+
+  /* Nav + Journey Split inside Tab 5 */
+  .nav-journey-grid { display: grid; grid-template-columns: 0.85fr 1.35fr; gap: 12px; padding: 14px; background: #EFF3FA; align-items: stretch; }
+  @media (max-width: 780px) { .nav-journey-grid { grid-template-columns: 1fr; } }
+  .nav-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 9px; align-items: center; }
+  .nav-pair figure { margin: 0; cursor: zoom-in; text-align: center; }
+  .nav-pair img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  .nav-pair figcaption { margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+
+  .ydl-cap { margin-top: 12px; padding: 11px 14px; border-radius: 9px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); font-size: 13px; color: rgba(255,255,255,0.84); }
+  .ydl-cap strong { color: #fff; }
+
+  /* 02: 30+ Provinces Modular Engine + 3-Phone AI Report Strip */
+  .mod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 760px) { .mod-grid { grid-template-columns: 1fr; } }
+  .mod-col { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 15px; }
+  .mod-col.mid { border-color: rgba(27,77,255,0.28); background: #F5F8FF; }
+  .mod-col small { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--cobalt); margin-bottom: 4px; }
+  .mod-col h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .mod-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mod-tags span { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 5px; background: var(--stone); color: var(--ink-2); }
+  .mod-col.mid .mod-tags span { background: #fff; border: 1px solid rgba(27,77,255,0.22); color: var(--ink); }
+
+  .phone-trio {
+    margin-top: 18px;
+    padding: 18px 18px 16px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #F3F6FD 0%, #FAFBFD 100%);
+    border: 1px solid var(--line);
+  }
+  .pt-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pt-head strong { font-size: 14px; color: var(--ink); }
+  .pt-head span { font-family: var(--mono); font-size: 11px; color: var(--cobalt); font-weight: 700; }
+  .pt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 720px) { .pt-grid { grid-template-columns: 1fr; max-width: 280px; margin: 0 auto; } }
+  .pt-card { text-align: center; cursor: zoom-in; }
+  .pt-shell { background: #0E1730; padding: 7px; border-radius: 22px; border: 2px solid #1E293B; box-shadow: 0 12px 26px rgba(7,12,27,0.12); transition: transform 0.18s ease; }
+  .pt-card:hover .pt-shell { transform: translateY(-3px); border-color: var(--cobalt); }
+  .pt-shell img { width: 100%; height: auto; border-radius: 16px; display: block; }
+  .pt-cap { margin-top: 9px; font-size: 12.2px; color: var(--ink-2); }
+  .pt-cap b { display: block; color: var(--ink); font-size: 12.8px; }
+
+  /* 00: 3 Interactive B2B Capability Tabs + Focused Stage */
+  .cap-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 820px) { .cap-pillars { grid-template-columns: 1fr; } }
+  .cap-p {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(10,15,31,0.03);
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease, background 0.18s ease;
+  }
+  .cap-p:hover { border-color: rgba(27,77,255,0.45); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(27,77,255,0.08); }
+  .cap-p.active {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(27,77,255,0.22);
+  }
+  .cap-p small { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--cobalt); letter-spacing: 0.06em; margin-bottom: 5px; }
+  .cap-p.active small { color: rgba(255,255,255,0.82); }
+  .cap-p h3 { margin: 0 0 5px; font-size: 15.2px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .cap-p.active h3 { color: #fff; }
+  .cap-p p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .cap-p.active p { color: rgba(255,255,255,0.84); }
+  .cap-p.active strong { color: #fff; }
+
+  .b2b-stage .b2b-item { display: none; margin-bottom: 0; }
+  .b2b-stage .b2b-item.active { display: block; }
+
+  /* Business Context & Scenario Framing Strip inside each Tab */
+  .b2b-ctx-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 16px;
+  }
+  @media (max-width: 780px) { .b2b-ctx-bar { grid-template-columns: 1fr; } }
+  .b2b-ctx-col {
+    background: #F7F9FC;
+    border: 1px solid #E2E8F2;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.6px;
+    color: var(--ink-2);
+    line-height: 1.62;
+  }
+  .b2b-ctx-col.goal { background: #F1F6FF; border-color: rgba(27,77,255,0.22); }
+  .b2b-ctx-col small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--cobalt); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .b2b-ctx-col strong { color: var(--ink); }
+
+  .cap-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  /* 03: Compact Financial AIOps Credibility Strip */
+  .aiops-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 820px) { .aiops-rail { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .aiops-rail { grid-template-columns: 1fr; } }
+  .aiops-node { background: var(--paper); border: 1px solid var(--line); border-top: 2.5px solid #334155; border-radius: 9px; padding: 11px 13px; }
+  .aiops-node small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--cobalt); margin-bottom: 3px; }
+  .aiops-node b { display: block; font-size: 13px; margin-bottom: 3px; color: var(--ink); }
+  .aiops-node span { font-size: 12px; color: var(--ink-2); line-height: 1.5; display: block; }
+  .aiops-transfer { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--teal-soft); border: 1px solid rgba(13,122,111,0.24); font-size: 12.6px; color: var(--teal); font-weight: 600; }
+
+  /* Crisp Thesis Strip: Why Case 04 Exists in This Portfolio */
+  .thesis-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 13px 18px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #F2F6FF 0%, #FAFBFD 100%);
+    border: 1px solid #D3E0FF;
+    border-left: 4px solid var(--cobalt);
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .thesis-strip strong { color: var(--ink); }
+  .thesis-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #C7D7FE;
+    color: var(--cobalt-deep);
+    white-space: nowrap;
+  }
+
+  /* Lightbox with 1:1 Zoom Toggle */
+  .img-lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,10,22,0.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+  .img-lightbox.open { opacity: 1; pointer-events: auto; }
+  .img-lightbox.zoomed { display: block; overflow: auto; padding: 56px 28px 36px; text-align: center; }
+  .lb-img { max-width: min(1240px, 94vw); max-height: 80vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); background: #fff; padding: 6px; cursor: zoom-in; }
+  .img-lightbox.zoomed .lb-img { max-width: none; max-height: none; width: auto; height: auto; cursor: zoom-out; }
+  .lb-cap { margin-top: 14px; font-size: 13.2px; color: rgba(255,255,255,0.88); text-align: center; max-width: 820px; margin-left: auto; margin-right: auto; }
+  .lb-close { position: fixed; top: 20px; right: 24px; z-index: 210; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); background: rgba(10,16,34,0.82); color: #fff; font-size: 22px; cursor: pointer; display: grid; place-items: center; }
+  .lb-close:hover { background: #fff; color: var(--dark); }
+
+  /* Rich Full-Width Bottom Work Switcher */
+  .work-pager { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .wp-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .wp-kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-3); }
+  .wp-dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wp-dot { text-decoration: none; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-2); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); transition: all 0.16s ease; }
+  .wp-dot:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .wp-dot.now { background: var(--cobalt); border-color: var(--cobalt); color: #fff; pointer-events: none; }
+  .wp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 720px) { .wp-grid { grid-template-columns: 1fr; } }
+  .wp-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--paper); text-decoration: none; color: var(--ink); overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+  .wp-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--cobalt); opacity: 0; transition: opacity 0.2s ease; }
+  .wp-card:hover { border-color: rgba(27,77,255,0.48); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15,23,42,0.07); }
+  .wp-card:hover::before { opacity: 1; }
+  .wp-card.is-contact {
+    background:
+      radial-gradient(360px 180px at 90% 10%, rgba(27,77,255,0.32), transparent 65%),
+      radial-gradient(280px 160px at 10% 90%, rgba(13,122,111,0.22), transparent 65%),
+      #0A1124;
+    border-color: rgba(116,164,255,0.34);
+    color: #fff;
+  }
+  .wp-card.is-contact::before { background: linear-gradient(90deg, #38BDF8, #5EEAD4); opacity: 1; }
+  .wp-card.is-contact:hover { border-color: #74A4FF; box-shadow: 0 14px 30px rgba(10,17,36,0.24); }
+  .wp-card.is-contact .wp-card-top { color: rgba(255,255,255,0.62); }
+  .wp-card.is-contact .wp-dir { color: #5EEAD4; }
+  .wp-card.is-contact h4 { color: #fff; }
+  .wp-card.is-contact .wp-hook { color: rgba(255,255,255,0.78); }
+  .wp-card.is-contact .wp-tags span { background: rgba(255,255,255,0.08); color: #E2E8F0; border-color: rgba(255,255,255,0.16); }
+  .wp-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.8px; font-weight: 700; color: var(--ink-3); }
+  .wp-dir { display: inline-flex; align-items: center; gap: 5px; color: var(--cobalt); }
+  .wp-arr { display: inline-block; transition: transform 0.2s ease; }
+  .wp-card:hover .wp-arr.left { transform: translateX(-3px); }
+  .wp-card:hover .wp-arr.right { transform: translateX(3px); }
+  .wp-card h4 { margin: 5px 0 4px; font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.32; }
+  .wp-hook { margin: 0; font-size: 12.8px; color: var(--ink-2); line-height: 1.55; }
+  .wp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wp-tags span { font-size: 11px; font-weight: 600; padding: 2.5px 8px; border-radius: 6px; background: var(--stone); color: var(--ink-2); border: 1px solid var(--line); }
+  .wp-card.is-flagship .wp-tags span { background: #E9F0FF; color: var(--cobalt-deep); border-color: rgba(27,77,255,0.2); }
+  .wp-card.align-r { text-align: right; }
+  .wp-card.align-r .wp-card-top { flex-direction: row-reverse; }
+  .wp-card.align-r .wp-tags { justify-content: flex-end; }
 </style>
 </head>
 <body>
 
 <header class="case-topbar">
-  <a class="tb-back" href="index.html#works">← 返回作品集首页</a>
+  <a class="tb-back" href="index.html#works">← 返回<span class="m-hide">作品集</span>首页</a>
   <div class="tb-title">复杂 B 端交互底盘精选</div>
   <button type="button" class="tb-more" id="openDrawerBtn" aria-haspopup="dialog" aria-controls="worksDrawer">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/></svg>
@@ -94,31 +416,32 @@
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="works-drawer" id="worksDrawer" role="dialog" aria-modal="true" aria-label="全部作品目录">
   <div class="wd-head">
-    <div><h3>全部作品目录</h3><small>SELECTED WORKS · 2020 — 2026</small></div>
+    <div><h3>全部作品目录</h3><small>SELECTED WORKS · 2019 — 2026</small></div>
     <button type="button" class="wd-close" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
   </div>
   <div class="wd-body">
     <div class="wd-group-label"><span>核心代表作 · 主项目</span><span>01</span></div>
-    <a class="wd-card" href="oppo-ai-workflow.html">
-      <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span></div>
+    <a class="wd-card flagship" href="oppo-ai-workflow.html">
+      <div class="wd-card-top"><span class="wd-meta">★ 核心代表作 · OPPO 2025.08 – 至今</span></div>
       <h4>01 · OPPO 企业级 AI-Native 设计研发工作流</h4>
-      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范固化与 CCA 团队共脑，首月助力 8 部门、30+ 战队平均提效 72%。</p>
+      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范沉淀与 CCA 团队共脑。</p>
+      <div class="wd-flag-kpis"><span>提效 72%</span><span>8 部门 · 30+ 战队</span><span>74 项门禁</span></div>
     </a>
     <div class="wd-group-label sec"><span>其他精选作品 · 次要项目</span><span>02 — 04</span></div>
     <a class="wd-card" href="case-chatu.html">
       <div class="wd-card-top"><span class="wd-meta">上海亿阁 · 2024</span></div>
-      <h4>02 · ChatU 高校招生智能体平台</h4>
-      <p>面向非技术高校老师的轻量工作流与知识库搭建平台，支持自主配置 AI 招生机器人并接入官网、App 与小程序，获年度创新项目奖。</p>
+      <h4>02 · ChatU &amp; 高校招生 AI 平台</h4>
+      <p>从同济/复旦定制项目产品化：3 周极限交付零门槛 AI 机器人搭建平台，并联动 80% 标准化可视化小程序 SaaS，支撑 25 所高校上线、交付周期从 2 个月缩至 3 周。</p>
     </a>
     <a class="wd-card" href="case-ouyeyun.html">
       <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span></div>
-      <h4>03 · 欧叶云 全球零售协同平台</h4>
-      <p>统一承接总部、代理商、销售与导购等 7 类角色的出单、查库存与权限审批，团队深入 20+ 家门店一线跟岗推动体验重构。</p>
+      <h4>03 · 欧叶云 全球零售体验策略</h4>
+      <p>团队累计走访 20+ 门店 / 30+ 一线用户（专项深潜 12 店 18 人），沉淀双业态体验地图、5 条设计策略与 72 项《体验台账》落地治理，反哺 OPPO UX Skill。</p>
     </a>
     <a class="wd-card active" href="case-b2b.html" aria-current="page">
-      <div class="wd-card-top"><span class="wd-meta">上海亿阁 / 上海擎创 · 2020 – 2025</span><span class="wd-badge">当前阅读</span></div>
+      <div class="wd-card-top"><span class="wd-meta">上海亿阁 / 上海擎创 · 2019 – 2025</span><span class="wd-badge">当前阅读</span></div>
       <h4>04 · 复杂 B 端交互底盘精选</h4>
-      <p>涵盖优代理 2.0 多角色重构（核心路径 6→2 步）、全国 30+ 省份高考服务 SaaS（0→1）及银行级金融智能运维（AIOps）。</p>
+      <p>优代理 2.0 重构（6→2 步提效 80%↑、95% 手机号直达查卡、减少 30%–40% 前端冗余）、全国 30+ 省高考 AI 服务 SaaS 及工商银行等金融级 AIOps。</p>
     </a>
   </div>
   <div class="wd-foot"><a href="index.html#works">← 返回作品集首页</a></div>
@@ -126,60 +449,377 @@
 
 <section class="hero">
   <div class="hero-in">
-    <div class="kicker">CASE 04 · COMPLEX B2B FOUNDATIONS · 2020 — 2025</div>
+    <div class="kicker">CASE 04 · COMPLEX B2B ARCHITECTURE &amp; HIGH-RELIABILITY IA · 2019 — 2025</div>
     <h1>复杂 B 端交互底盘精选</h1>
-    <p>六年企业级复杂业务打磨：多角色关系建模、跨省规则模块化与金融级高密度监控诊断，构成了我今天重塑企业 AI 工作流的扎实底盘。</p>
+    <p class="hero-lead">
+      在主导 OPPO AI-Native 工作流之前，<strong>7 年高复杂度 B 端实战</strong>锤炼出我的三项硬核底层能力：<strong>业务对象建模与资金防错</strong>、<strong>30+ 省多规则抽象与 B/C 打通</strong>、<strong>金融级高密度降噪与根因钻取</strong>——不堆砌界面数量，只保留最能佐证底层架构功力的三段实战。
+    </p>
+    <div class="hero-kpis">
+      <div class="hk-card hi">
+        <div class="hk-val">80%↑</div>
+        <div class="hk-lbl">优代理 2.0 发卡提效</div>
+        <div class="hk-sub">核心路径 6 步 → 2 步 + 资金终审零错发</div>
+      </div>
+      <div class="hk-card">
+        <div class="hk-val">-30%~40%</div>
+        <div class="hk-lbl">前端冗余代码缩减</div>
+        <div class="hk-sub">收束 7–8 套割裂控件与 8→5 导航对象</div>
+      </div>
+      <div class="hk-card">
+        <div class="hk-val">30+ 省份</div>
+        <div class="hk-lbl">跨省政策模块化抽象</div>
+        <div class="hk-sub">一套组件跑通全国并打通 C 端 AI 评估</div>
+      </div>
+      <div class="hk-card">
+        <div class="hk-val">工商银行等</div>
+        <div class="hk-lbl">金融级 AIOps 落地客户</div>
+        <div class="hk-sub">奠定高可靠容错与 74 项门禁工程思维</div>
+      </div>
+    </div>
   </div>
 </section>
 
 <main class="wrap">
-  <article class="b2b-item">
+  <div class="thesis-strip">
+    <div><strong>本页佐证什么能力？</strong>证明我不只会设计 AI 工作流与概念方案，更具备深入重业务 B 端啃下<strong>「对象抽象、高危防错、多规则解耦与金融级高可靠架构」</strong>的扎实底盘。</div>
+    <span class="thesis-badge">3 项核心底盘能力 · 精炼实证</span>
+  </div>
+
+  <!-- 3 INTERACTIVE CAPABILITY TABS (NO PAGE JUMPING) -->
+  <div class="cap-pillars" id="b2bCapTabs" role="tablist" aria-label="切换查看三项 B 端硬核底盘案例">
+    <button type="button" class="cap-p active" data-b2b="p1" role="tab" aria-selected="true">
+      <small>能力 01 · 对象建模、流程压缩与资金防错</small>
+      <h3>优代理 2.0 · 高危发卡系统重构</h3>
+      <p>8 碎片菜单收敛 5 对象 · 发卡 6→2 步 + 刻意保留人工终审弹窗 · 降前端冗余 35%</p>
+    </button>
+    <button type="button" class="cap-p" data-b2b="p2" role="tab" aria-selected="false">
+      <small>能力 02 · 多规则模块化抽象与 B/C 打通</small>
+      <h3>高考 SaaS × AI 院校评估（0→1）</h3>
+      <p>把 30+ 省差异政策抽象为插件层 · B 端配置一套跑全国并无缝衔接 C 端 AI 报告</p>
+    </button>
+    <button type="button" class="cap-p" data-b2b="p3" role="tab" aria-selected="false">
+      <small>能力 03 · 金融级高密度架构与门禁源头</small>
+      <h3>工商银行等金融级智能运维 AIOps</h3>
+      <p>高并发告警降噪与 4 层根因钻取 · 直接沉淀为今天 OPPO 确定性布局门禁思维底盘</p>
+    </button>
+  </div>
+
+  <div class="b2b-stage">
+  <!-- PROJECT 01: YOUDALI 2.0 -->
+  <article class="b2b-item active" id="b2b-p1">
+    <span class="cap-tag">佐证能力 01 · 复杂流程重构与组件治理</span>
     <div class="b2b-top">
-      <h2>优代理 2.0 · 多角色业务系统重构</h2>
-      <span class="b2b-meta">上海亿阁科技 · 2022–2025</span>
+      <h2>优代理 2.0 · 多角色发卡履约重构与组件治理</h2>
+      <span class="b2b-meta">上海亿阁科技 · 2024–2025</span>
     </div>
-    <p>原系统围绕代理商、顾问与管理员三类角色堆叠了大量历史页面，业务对象关系割裂、跨页重复操作频繁。我主导三方业务对象关系与核心交互链路重构，消除冗余跳转与重复录入。</p>
-    <span class="highlight-stat">核心高频任务操作路径：6 步 → 2 步</span>
-    <div class="slot">[宽幅素材位 SLOT-08｜优代理 2.0 重构前后核心任务 6 步→2 步链路对比与界面图]</div>
+    <div class="b2b-ctx-bar">
+      <div class="b2b-ctx-col"><small>业务背景</small>公司向全国渠道代理商批发志愿/升学电子卡与实体卡，单笔履约金额常达<strong>数万元</strong>，旧系统经过多年堆砌已高度割裂。</div>
+      <div class="b2b-ctx-col"><small>核心使用场景</small>高招旺季商务每天在 6 个页面间反复制卡/激活/绑代理（单均 10 分钟），客服每天凭家长手机号排查售后卡务。</div>
+      <div class="b2b-ctx-col goal"><small>全局重构目标</small>先跟岗梳理对象模型，再从<strong>导航架构瘦身 + 履约自动化 + 终审防错 + 组件收口</strong>四个维度系统重建。</div>
+    </div>
+
+    <div class="stat-row">
+      <span class="stat-pill">发卡链路：6 步 → 2 步（效率提升 80%↑）</span>
+      <span class="stat-pill teal">95% 排障起点：手机号一屏查卡与内联处置</span>
+      <span class="stat-pill amber">设计系统 ROI：减少 30%–40% 前端冗余代码</span>
+    </div>
+
+    <div class="diagram-panel">
+      <div class="dp-head"><strong>重构前后核心发卡路径对比（自动化消冗 + 终审防错）</strong><span>WORKFLOW COMPRESSION · 6 → 2 STEPS</span></div>
+      <div class="flow-cmp">
+        <div class="flow-lane before">
+          <div class="lane-lbl">重构前 · 6 步<br>单均 ~10 min</div>
+          <div class="step-strip">
+            <span class="step-chip">① 核对购卡单</span><span class="step-arr">→</span>
+            <span class="step-chip dup">② 跳页手动制卡</span><span class="step-arr">→</span>
+            <span class="step-chip dup">③ 手动激活卡段</span><span class="step-arr">→</span>
+            <span class="step-chip dup">④ 手动绑定代理商</span><span class="step-arr">→</span>
+            <span class="step-chip dup">⑤ 导出回填发行单号</span><span class="step-arr">→</span>
+            <span class="step-chip">⑥ 手动通知收货</span>
+          </div>
+        </div>
+        <div class="flow-lane after">
+          <div class="lane-lbl">重构后 · 2 步<br>效率提升 80%↑</div>
+          <div class="step-strip">
+            <span class="step-chip">① 待发货列表一键触发（后台自动制卡 / 激活 / 绑定 / 生成卡密表）</span><span class="step-arr">→</span>
+            <span class="step-chip">② Human-in-the-Loop 终审弹窗二次核对确认，零误差发卡</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Streamlined 3-Tab Architectural Evidence (Zero Legacy Filler Screenshots) -->
+    <div class="ydl-stage">
+      <div class="ydl-tabs" role="tablist" aria-label="优代理 2.0 核心架构实证切换">
+        <button type="button" class="ydl-tab active" data-ytab="y1" role="tab" aria-selected="true"><i>01</i>对象建模与导航瘦身</button>
+        <button type="button" class="ydl-tab" data-ytab="y2" role="tab" aria-selected="false"><i>02</i>高危资金终审防错（HITL）</button>
+        <button type="button" class="ydl-tab" data-ytab="y3" role="tab" aria-selected="false"><i>03</i>95% 手机号一屏查卡</button>
+      </div>
+
+      <!-- Tab Y1: Nav Simplification & User Journey (Lead with Senior IA!) -->
+      <div class="ydl-panel active" id="ypanel-y1">
+        <div class="stage-frame">
+          <div class="sf-bar">
+            <div class="sf-url">youdaili / ia-audit / 侧栏 8→5 对象收敛 &amp; 1.0 商务跟岗体验地图</div>
+            <span class="sf-zoom-ico" aria-hidden="true">⤢</span>
+          </div>
+          <div class="nav-journey-grid">
+            <div class="nav-pair">
+              <figure data-zoom-src="assets/youdaili-nav-before.png" data-zoom-cap="重构前侧边导航：会员卡管理下堆叠 8 个碎片菜单，且同时并存「代理商管理」与「新代理商管理」两套旧入口">
+                <img src="assets/youdaili-nav-before.png" alt="旧版深色臃肿侧边导航">
+                <figcaption style="color:var(--red);">Before · 8 项割裂子菜单</figcaption>
+              </figure>
+              <figure data-zoom-src="assets/youdaili-nav-after.png" data-zoom-cap="重构后侧边导航：按对象收敛为「订单 / 商品 / 库存 / 代理 / 系统」5 大极简入口，并统一 7–8 套割裂表格与检索组件减少 30%–40% 前端冗余">
+                <img src="assets/youdaili-nav-after.png" alt="新版浅色极简侧边导航">
+                <figcaption style="color:var(--cobalt);">After · 5 大对象聚合</figcaption>
+              </figure>
+            </div>
+            <div class="sf-card" data-zoom-src="assets/youdaili-journey.png" data-zoom-cap="优代理 1.0 商务发卡体验地图（高清原稿）：还原合同→制卡→发卡全链条真实痛点原声与情绪低谷，精准锚定重构优先级">
+              <img src="assets/youdaili-journey.png" alt="优代理 1.0 商务发卡体验地图原稿">
+              <div class="sf-card-cap"><span>1.0 商务发卡体验地图（先定对象模型，再动界面）</span><span class="good">高清原稿</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ydl-cap"><strong>先诊断对象模型与组件边界，再做全局收束：</strong>通过跟岗绘制商务体验地图，彻底砍掉历史双轨入口与 8 项碎片菜单，收敛为 5 大业务对象，同时把 7–8 套割裂检索与表格收束为统一模板，直接减少 <strong>30%–40%</strong> 前端冗余代码。</div>
+      </div>
+
+      <!-- Tab Y2: Human-in-the-Loop Modal -->
+      <div class="ydl-panel" id="ypanel-y2">
+        <div class="stage-frame">
+          <div class="sf-bar">
+            <div class="sf-url">youdaili / fulfillment / 电子卡发卡 · Human-in-the-Loop 终审防错</div>
+            <span class="sf-zoom-ico" aria-hidden="true">⤢</span>
+          </div>
+          <div class="hitl-split">
+            <div class="sf-card" data-zoom-src="assets/youdaili-hitl-modal.png" data-zoom-cap="优代理 2.0 发货终审弹窗：系统自动生成卡号卡密.xlsx，红/蓝高对比双区强制核对代理归属、收货邮箱与发货张数，防不可逆错发事故">
+              <img src="assets/youdaili-hitl-modal.png" alt="优代理 2.0 发货终审确认弹窗">
+              <div class="sf-card-cap"><span>发货人工终审确认弹窗（已脱敏）</span><span class="good">HITL 防错</span></div>
+            </div>
+            <div class="hitl-note">
+              <small>DESIGN TRADE-OFF · HUMAN-IN-THE-LOOP</small>
+              <h4>为什么故意不做成「零确认 1 步全自动」？</h4>
+              <p>面对高金额批量会员卡（单笔常达数万元），一旦发错代理商或邮箱将引发不可逆的资产损失。因此我们只自动化掉 4 个机械搬运步骤，而在最后关口刻意保留一道轻量终审确认。</p>
+              <ul class="hitl-list">
+                <li><b>红区高亮风险锚点：</b>聚焦所属代理与收货人/邮箱，支持当场微调修改。</li>
+                <li><b>蓝区核对资产交付：</b>清晰列明卡种张数并直挂系统自动生成的 <code>卡号卡密.xlsx</code>。</li>
+                <li><b>效率与安全兼得：</b>2 秒扫视确认即完成履约，既提效 80%↑ 又实现错发率归零。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Y3: 95% Phone Lookup -->
+      <div class="ydl-panel" id="ypanel-y3">
+        <div class="stage-frame">
+          <div class="sf-bar">
+            <div class="sf-url">youdaili / card-lookup / 95% 手机号直达排障与全生命周期日志</div>
+            <span class="sf-zoom-ico" aria-hidden="true">⤢</span>
+          </div>
+          <div class="sf-single" data-zoom-src="assets/youdaili-card-lookup.png" data-zoom-cap="优代理 2.0 查询会员卡详情：针对 95% 客服/商务按手机号排障习惯，一屏聚合名下多张卡切换、关联订单、激活信息、6 节点操作日志与内联变更">
+            <img src="assets/youdaili-card-lookup.png" alt="优代理 2.0 手机号一键查卡与全生命周期详情页">
+          </div>
+        </div>
+        <div class="ydl-cap"><strong>按一线高频排障起点重组信息：</strong>调研发现 <strong>95%</strong> 售后排障都从用户手机号发起。新版输入手机号即可横排切换名下所有卡种，一屏穿透“卡信息 → 关联订单 → 激活状态 → 6 节点操作时间轴”，支持原地变更禁用，不再跨多页反查。</div>
+      </div>
+    </div>
   </article>
 
-  <article class="b2b-item">
+  <!-- PROJECT 02: GAOKAO SAAS + AI ADMISSIONS REPORT -->
+  <article class="b2b-item" id="b2b-p2">
+    <span class="cap-tag">佐证能力 02 · 多规则抽象与 B/C 双端打通</span>
     <div class="b2b-top">
-      <h2>高考服务 SaaS · 从 0 到 1 跨省平台设计</h2>
+      <h2>高考服务 SaaS &amp; AI 院校评估 · 跨省模块化引擎（0→1）</h2>
       <span class="b2b-meta">上海亿阁科技 · 独立全流程负责</span>
     </div>
-    <p>全国各省新旧高考政策与志愿填报规则差异巨大。我独立承担需求分析、交互原型、视觉规范至研发验收，围绕志愿填报核心旅程设计出高度模块化的可配置体验流程。</p>
-    <span class="highlight-stat">模块化架构支撑全国 30+ 省份院校数据接入</span>
-    <div class="slot">[宽幅素材位 SLOT-09｜高考服务 SaaS 志愿填报旅程与模块化配置界面图]</div>
+    <div class="b2b-ctx-bar">
+      <div class="b2b-ctx-col"><small>业务背景</small>公司覆盖全国 <strong>30+ 省</strong>高考志愿咨询业务，但各省新旧高考模式（3+1+2 / 3+3 / 专业组 / 传统文理）完全不统一。</div>
+      <div class="b2b-ctx-col"><small>核心使用场景</small>B 端机构志愿顾问需高频跨省配置方案，C 端考生与家长在出分窗口期焦虑判断“目标院校能不能冲/稳/保”。</div>
+      <div class="b2b-ctx-col goal"><small>全局抽象目标</small>独立 0→1 将“省情政策配置”与“通用填报组件”解耦，实现<strong>一套组件跑通全国</strong>，并延伸出 C 端 AI 四维评估报告闭环。</div>
+    </div>
+    <div class="stat-row">
+      <span class="stat-pill">模块化架构支撑全国 30+ 省份院校数据接入</span>
+      <span class="stat-pill teal">C 端 AI 院校分析：四维解读 × 实时扫描反馈 × 风险警示</span>
+    </div>
+
+    <div class="diagram-panel">
+      <div class="dp-head"><strong>跨省差异政策模块化抽象架构（规则与交互解耦）</strong><span>MODULAR ENGINE · 30+ PROVINCES</span></div>
+      <div class="mod-grid">
+        <div class="mod-col">
+          <small>LAYER 01 · 省份规则配置层</small>
+          <h4>政策差异参数化</h4>
+          <div class="mod-tags">
+            <span>新高考 3+1+2</span><span>综合改革 3+3</span><span>院校专业组</span><span>专业+院校</span><span>传统文理批次</span>
+          </div>
+        </div>
+        <div class="mod-col mid">
+          <small>LAYER 02 · 通用志愿策略引擎</small>
+          <h4>标准化校验与推荐</h4>
+          <div class="mod-tags">
+            <span>选科要求自动过滤</span><span>冲 / 稳 / 保梯度校验</span><span>历年位次换算</span><span>志愿表冲突提示</span>
+          </div>
+        </div>
+        <div class="mod-col">
+          <small>LAYER 03 · 统一填报旅程组件</small>
+          <h4>一套组件适配全国</h4>
+          <div class="mod-tags">
+            <span>意向筛选工作台</span><span>志愿草稿箱对比</span><span>智能模拟表导出</span><span>顾问复核批注</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Phone AI College Assessment Flow -->
+    <div class="phone-trio">
+      <div class="pt-head">
+        <strong>C 端高保真实景 · AI 院校录取概率评估微交互闭环（人工智能小优）</strong>
+      </div>
+      <div class="pt-grid">
+        <div class="pt-card" data-zoom-src="assets/gaokao-ai-1.png" data-zoom-cap="① AI 评估引导页：人工智能小优清晰告知将从录取概率、升学保研就业、实时报考热度、同层次推荐 4 个维度输出深度分析">
+          <div class="pt-shell"><img src="assets/gaokao-ai-1.png" alt="人工智能小优院校四维分析引导屏"></div>
+          <div class="pt-cap"><b>① 四维分析预期建立</b>支持语音播报与倍速切换</div>
+        </div>
+        <div class="pt-card" data-zoom-src="assets/gaokao-ai-2.png" data-zoom-cap="② AI 计算过程可观测态（50%）：通过动态呼吸光球与热门专业/填报指数实时扫描卡片，化解高算力等待期的不确定感">
+          <div class="pt-shell"><img src="assets/gaokao-ai-2.png" alt="小优 50% 实时扫描分析计算状态屏"></div>
+          <div class="pt-cap"><b>② 50% 过程可观测态</b>动态扫描热门专业与指数</div>
+        </div>
+        <div class="pt-card" data-zoom-src="assets/gaokao-ai-3.png" data-zoom-cap="③ 专业组录取概率报告页：顶部醒目红标 1% 较高风险，结构化呈现 2022–2024 历年最低分/最低位/等效位差与明确填报建议，支持一键下载报告">
+          <div class="pt-shell"><img src="assets/gaokao-ai-3.png" alt="专业组录取概率 1% 风险预警与历年位次报告屏"></div>
+          <div class="pt-cap"><b>③ 结构化决策与风险警示</b>1% 红标预警 + 3 年位次对账</div>
+        </div>
+      </div>
+    </div>
   </article>
 
-  <article class="b2b-item">
+  <!-- PROJECT 03: COMPACT FINANCIAL AIOPS CREDIBILITY -->
+  <article class="b2b-item" id="b2b-p3">
+    <span class="cap-tag">佐证能力 03 · 金融级高密度数据架构背书</span>
     <div class="b2b-top">
       <h2>金融级智能运维与数据监控（AIOps）</h2>
-      <span class="b2b-meta">上海擎创信息 · 2020.01–2022.04</span>
+      <span class="b2b-meta">上海擎创信息 · 2019.03–2022.04</span>
     </div>
-    <p>服务银行等高可靠性企业客户，参与智能运维与监控平台的信息架构设计、全局状态面板、告警分级、状态追踪、异常根因诊断以及多轮原型可用性测试。这段高密度风险排序与状态校验的训练，直接延续到了后来 OPPO TL 桌面评审判断与 AI-Native 自动化布局门禁设计中。</p>
-    <span class="highlight-stat">银行及企业级监控 · 告警分级与异常诊断</span>
-    <div class="slot">[宽幅素材位 SLOT-10｜金融智能运维全局监控面板与告警诊断脱敏界面图]</div>
-  </article>
+    <div class="b2b-ctx-bar">
+      <div class="b2b-ctx-col"><small>业务背景</small>服务<strong>中国工商银行</strong>等大型金融机构核心交易系统，每秒产生海量指标与告警，漏报或误判将直接引发生产级故障。</div>
+      <div class="b2b-ctx-col"><small>核心使用场景</small>金融运维专家在高压监控大屏前，需在数秒内从告警风暴里识别真正 P0 阻断并顺着调用拓扑定位根因。</div>
+      <div class="b2b-ctx-col goal"><small>全局能力沉淀</small>3 年金融级“信息降噪 → 逐层钻取 → 确定性校验”训练，直接沉淀为后来做 OPPO 研发协同与 74 项门禁的思维底盘。</div>
+    </div>
 
-  <nav class="pager" aria-label="案例翻页">
-    <a href="case-ouyeyun.html">
-      <small>← PREVIOUS CASE</small>
-      <strong>03 · 欧叶云全球零售协同平台</strong>
-    </a>
-    <a href="index.html#works" style="text-align:right;">
-      <small>BACK TO OVERVIEW →</small>
-      <strong>返回首页作品精选</strong>
-    </a>
+    <div class="diagram-panel" style="margin-top:4px;">
+      <div class="dp-head"><strong>金融级高密度风险监控 4 层钻取信息架构</strong><span>HIGH-RELIABILITY DIAGNOSTIC IA</span></div>
+      <div class="aiops-rail">
+        <div class="aiops-node">
+          <small>L1 · OVERVIEW</small>
+          <b>全局健康态势</b>
+          <span>核心交易成功率、响应耗时与业务域健康度一屏聚合</span>
+        </div>
+        <div class="aiops-node">
+          <small>L2 · TRIAGE</small>
+          <b>风险告警分级排序</b>
+          <span>按严重度（P0 阻断优先）折叠噪音告警，防告警风暴</span>
+        </div>
+        <div class="aiops-node">
+          <small>L3 · TRACE</small>
+          <b>异常状态链路追踪</b>
+          <span>串联调用拓扑、指标突变曲线与时间轴状态回溯</span>
+        </div>
+        <div class="aiops-node">
+          <small>L4 · ROOT CAUSE</small>
+          <b>根因定位与处置闭环</b>
+          <span>收敛疑似根因节点，联动工单指派与恢复校验</span>
+        </div>
+      </div>
+      <div class="aiops-transfer">
+        能力迁移脉络：金融级“先扫高风险 → 再逐层钻取 → 确定性校验”的交互训练，直接延续到了 OPPO TL 桌面评审重构与 Playwright 74 项布局门禁设计中。
+      </div>
+    </div>
+  </article>
+  </div>
+
+  <nav class="work-pager" aria-label="作品集切换导航">
+    <div class="wp-bar">
+      <span class="wp-kicker">SELECTED WORKS · 04 / 04</span>
+      <div class="wp-dots">
+        <a class="wp-dot" href="index.html#works">首页</a>
+        <a class="wp-dot" href="oppo-ai-workflow.html">01</a>
+        <a class="wp-dot" href="case-chatu.html">02</a>
+        <a class="wp-dot" href="case-ouyeyun.html">03</a>
+        <span class="wp-dot now" aria-current="page">04</span>
+      </div>
+    </div>
+    <div class="wp-grid">
+      <a class="wp-card" href="case-ouyeyun.html">
+        <div>
+          <div class="wp-card-top"><span class="wp-dir"><span class="wp-arr left">←</span> 上一篇 · 03</span><span>OPPO · 2025–2026</span></div>
+          <h4>欧叶云 · 全球零售一线体验深潜与治理闭环</h4>
+          <p class="wp-hook">AI 辅助后台初筛 · 12 店 18 人实潜 · 72 项《体验台账》落地推进</p>
+        </div>
+        <div class="wp-tags"><span>AI 赋能用研</span><span>根因拆解</span><span>体验台账治理</span></div>
+      </a>
+      <a class="wp-card is-contact align-r" href="index.html#contact">
+        <div>
+          <div class="wp-card-top"><span class="wp-dir">联系我 · 开启交流 <span class="wp-arr right">→</span></span><span>WEN BOWEN · CONTACT</span></div>
+          <h4>欢迎聊聊 AI 产品体验与设计工程机会</h4>
+          <p class="wp-hook">直达首页联系方式（微信扫码 / wenbowen_ux@foxmail.com / 手机直联）</p>
+        </div>
+        <div class="wp-tags"><span>AI 产品体验</span><span>北上广深</span><span>随时可约面</span></div>
+      </a>
+    </div>
   </nav>
 </main>
 
+<!-- Unified Zoomable Lightbox -->
+<div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="高清界面放大预览">
+  <button type="button" class="lb-close" id="lbClose" aria-label="关闭放大预览">×</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
 <script>
+  /* Drawer */
   const openBtn = document.getElementById('openDrawerBtn'), closeBtn = document.getElementById('closeDrawerBtn'), drawer = document.getElementById('worksDrawer'), backdrop = document.getElementById('drawerBackdrop');
   const setDrawer = (o) => { drawer.classList.toggle('open', o); backdrop.classList.toggle('open', o); document.body.classList.toggle('drawer-open', o); };
   openBtn.addEventListener('click', () => setDrawer(true)); closeBtn.addEventListener('click', () => setDrawer(false)); backdrop.addEventListener('click', () => setDrawer(false));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+
+  /* Top 3 Capability Tabs */
+  const b2bTabs = document.querySelectorAll('#b2bCapTabs .cap-p');
+  const b2bItems = document.querySelectorAll('.b2b-stage .b2b-item');
+  b2bTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.b2b;
+      b2bTabs.forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      b2bItems.forEach(item => item.classList.toggle('active', item.id === 'b2b-' + id));
+    });
+  });
+
+  /* Youdaili 2.0 Interactive UI Tabs */
+  const yTabs = document.querySelectorAll('.ydl-tab'), yPanels = document.querySelectorAll('.ydl-panel');
+  yTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.ytab;
+      yTabs.forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      yPanels.forEach(p => p.classList.toggle('active', p.id === 'ypanel-' + id));
+    });
+  });
+
+  /* Lightbox with 1:1 Zoom Toggle */
+  const lightbox = document.getElementById('imgLightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbClose = document.getElementById('lbClose');
+  function openLightbox(src, cap) {
+    lightbox.classList.remove('zoomed');
+    lbImg.src = src; lbImg.alt = cap || '放大预览'; lbCap.textContent = cap || '';
+    lightbox.classList.add('open'); document.body.classList.add('drawer-open');
+    lightbox.scrollTop = 0; lightbox.scrollLeft = 0;
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open', 'zoomed');
+    if (!drawer.classList.contains('open')) document.body.classList.remove('drawer-open');
+  }
+  document.querySelectorAll('[data-zoom-src]').forEach(el => {
+    el.addEventListener('click', () => openLightbox(el.dataset.zoomSrc, el.dataset.zoomCap));
+  });
+  lbImg.addEventListener('click', (e) => { e.stopPropagation(); lightbox.classList.toggle('zoomed'); });
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); setDrawer(false); } });
 </script>
 </body>
 </html>

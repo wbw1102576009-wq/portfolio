@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460">
+  <defs>
+    <style>
+      .t-mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+      .t-sans { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+    </style>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E8EDF6" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1120" height="460" rx="16" fill="#FAFBFD"/>
+  <rect width="1120" height="460" rx="16" fill="url(#grid)" opacity="0.65"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="t-mono" font-size="12" font-weight="700" fill="#1B4DFF" letter-spacing="1.4">SKILL EVOLUTION ROADMAP · DESENSITIZED ARCHITECTURE</text>
+  <text x="36" y="72" class="t-sans" font-size="22" font-weight="800" fill="#0B1020">企业级设计 Skill 三阶段演进路径（单点研发 → 多战队验证 → 跨部门赋能）</text>
+
+  <!-- Stage 01 -->
+  <rect x="36" y="102" width="320" height="290" rx="12" fill="#FFFFFF" stroke="#D5DFEE" stroke-width="1.5"/>
+  <rect x="36" y="102" width="320" height="42" rx="12" fill="#EEF3FF"/>
+  <rect x="36" y="132" width="320" height="12" fill="#EEF3FF"/>
+  <text x="54" y="128" class="t-mono" font-size="12" font-weight="700" fill="#1B4DFF">STAGE 01 · 核心能力筑底</text>
+  <text x="54" y="172" class="t-sans" font-size="16" font-weight="800" fill="#0B1020">UI / UX Skill 独立研发</text>
+
+  <rect x="54" y="190" width="284" height="52" rx="8" fill="#F6F8FC" stroke="#E2E7F0"/>
+  <text x="68" y="212" class="t-sans" font-size="13" font-weight="700" fill="#0B1020">1. 规范结构化与补全</text>
+  <text x="68" y="231" class="t-sans" font-size="11.5" fill="#475569">按需读库 + 仓内三级组件复用顺位</text>
+
+  <rect x="54" y="252" width="284" height="52" rx="8" fill="#F6F8FC" stroke="#E2E7F0"/>
+  <text x="68" y="274" class="t-sans" font-size="13" font-weight="700" fill="#0B1020">2. Design Token 首次冻结</text>
+  <text x="68" y="293" class="t-sans" font-size="11.5" fill="#475569">读仓生成固定视觉基线，阻断多轮样式漂移</text>
+
+  <rect x="54" y="314" width="284" height="58" rx="8" fill="#F0FAF8" stroke="#BDE5DD"/>
+  <text x="68" y="336" class="t-sans" font-size="13" font-weight="700" fill="#0D7A6F">3. 体验规则前置接入</text>
+  <text x="68" y="355" class="t-sans" font-size="11.5" fill="#0D7A6F">沉淀望闻问切知识树与 13 条人因原则</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 364 247 L 394 247" stroke="#1B4DFF" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="392,241 402,247 392,253" fill="#1B4DFF"/>
+
+  <!-- Stage 02 -->
+  <rect x="404" y="102" width="320" height="290" rx="12" fill="#FFFFFF" stroke="#1B4DFF" stroke-width="1.8"/>
+  <rect x="404" y="102" width="320" height="42" rx="12" fill="#1B4DFF"/>
+  <rect x="404" y="132" width="320" height="12" fill="#1B4DFF"/>
+  <text x="422" y="128" class="t-mono" font-size="12" font-weight="700" fill="#FFFFFF">STAGE 02 · 业务战队实战</text>
+  <text x="422" y="172" class="t-sans" font-size="16" font-weight="800" fill="#0B1020">多战队高并发场景打磨</text>
+
+  <rect x="422" y="190" width="284" height="52" rx="8" fill="#EEF3FF" stroke="#C5D6FF"/>
+  <text x="436" y="212" class="t-sans" font-size="13" font-weight="700" fill="#1339C4">1. 真需求压力测试与救火反哺</text>
+  <text x="436" y="231" class="t-sans" font-size="11.5" fill="#364155">从真实评审翻车提炼范围锁与《设计依据》</text>
+
+  <rect x="422" y="252" width="284" height="52" rx="8" fill="#EEF3FF" stroke="#C5D6FF"/>
+  <text x="436" y="274" class="t-sans" font-size="13" font-weight="700" fill="#1339C4">2. 自动化布局门禁兜底</text>
+  <text x="436" y="293" class="t-sans" font-size="11.5" fill="#364155">双视口 74 项几何断言拦截溢出与间距塌陷</text>
+
+  <rect x="422" y="314" width="284" height="58" rx="8" fill="#F6F8FC" stroke="#D5DFEE"/>
+  <text x="436" y="336" class="t-sans" font-size="13" font-weight="700" fill="#0B1020">3. 通用 vs 创新需求动态路由</text>
+  <text x="436" y="355" class="t-sans" font-size="11.5" fill="#475569">简单改版直通 UI Skill · 复杂业务走全链路</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 732 247 L 762 247" stroke="#0D7A6F" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="760,241 770,247 760,253" fill="#0D7A6F"/>
+
+  <!-- Stage 03 -->
+  <rect x="772" y="102" width="312" height="290" rx="12" fill="#0B1228" stroke="#243564" stroke-width="1.5"/>
+  <rect x="772" y="102" width="312" height="42" rx="12" fill="#13224D"/>
+  <rect x="772" y="132" width="312" height="12" fill="#13224D"/>
+  <text x="790" y="128" class="t-mono" font-size="12" font-weight="700" fill="#5EEAD4">STAGE 03 · 组织级能力外溢</text>
+  <text x="790" y="172" class="t-sans" font-size="16" font-weight="800" fill="#FFFFFF">平台共治与跨角色协作</text>
+
+  <rect x="790" y="190" width="276" height="52" rx="8" fill="#131E3E" stroke="#293E73"/>
+  <text x="804" y="212" class="t-sans" font-size="13" font-weight="700" fill="#E0ECFF">1. 团队分工共治知识库</text>
+  <text x="804" y="231" class="t-sans" font-size="11.5" fill="#94A3B8">消除单点依赖，沉淀可持续演进的分类规范</text>
+
+  <rect x="790" y="252" width="276" height="52" rx="8" fill="#131E3E" stroke="#293E73"/>
+  <text x="804" y="274" class="t-sans" font-size="13" font-weight="700" fill="#E0ECFF">2. 内部培训催化衍生 Skill</text>
+  <text x="804" y="293" class="t-sans" font-size="11.5" fill="#94A3B8">方法论赋能同事，自发孵化用户研究 UR Skill</text>
+
+  <rect x="790" y="314" width="276" height="58" rx="8" fill="#0C2C33" stroke="#1E5F63"/>
+  <text x="804" y="336" class="t-sans" font-size="13" font-weight="700" fill="#5EEAD4">3. CCA 上下文协作中枢</text>
+  <text x="804" y="355" class="t-sans" font-size="11.5" fill="#A7F3D0">破解跨角色交接断层，向终端 OS 团队试点</text>
+
+  <!-- Footer -->
+  <text x="36" y="428" class="t-mono" font-size="11" fill="#6B778D">DESENSITIZED VECTOR RECONSTRUCTION · REPLACES INTERNAL WORKSHOP WHITEBOARD</text>
+  <text x="1084" y="428" text-anchor="end" class="t-mono" font-size="11" font-weight="700" fill="#1B4DFF">0 → 1 → 10 → N</text>
+</svg>

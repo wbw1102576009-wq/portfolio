@@ -65,6 +65,8 @@
     font-weight: 700;
     font-size: 13.5px;
     letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .nav-avatar {
     width: 28px;
@@ -73,11 +75,13 @@
     object-fit: cover;
     border: 1.5px solid rgba(255, 255, 255, 0.35);
     background: var(--night-2);
+    flex-shrink: 0;
   }
   .nav-links {
     display: flex;
     align-items: center;
     gap: 28px;
+    flex-shrink: 0;
   }
   .nav-links a {
     color: rgba(255, 255, 255, 0.78);
@@ -86,11 +90,20 @@
     font-weight: 500;
     letter-spacing: 0.02em;
     transition: color 0.18s ease;
+    white-space: nowrap;
   }
   .nav-links a:hover { color: #fff; }
   @media (max-width: 680px) {
-    .site-nav { padding: 14px 20px; }
-    .nav-links { gap: 16px; }
+    .site-nav { padding: 12px 16px; }
+    .site-nav.scrolled { padding: 10px 16px; }
+    .nav-brand { gap: 7px; font-size: 11.5px; letter-spacing: 0.02em; }
+    .nav-avatar { width: 24px; height: 24px; }
+    .nav-links { gap: 11px; }
+    .nav-links a { font-size: 12px; }
+  }
+  @media (max-width: 400px) {
+    .nav-brand span { display: none; }
+    .nav-links { gap: 13px; }
   }
 
   .container { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; }
@@ -797,6 +810,15 @@
   @media (hover: none) {
     .fh-hover-arrow { opacity: 0.96; transform: scale(1) translateY(0); }
   }
+  @media (max-width: 760px) {
+    .fh-hover-arrow {
+      right: 12px;
+      bottom: 12px;
+      width: 44px;
+      height: 44px;
+    }
+    .fh-hover-arrow svg { width: 22px; height: 22px; }
+  }
 
   .fh-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
   .f-badge {
@@ -876,6 +898,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     padding: 8px 11px;
     border-radius: 7px;
     background: rgba(255, 255, 255, 0.08);
@@ -883,7 +906,16 @@
     font-size: 12.3px;
     font-weight: 600;
   }
-  .fh-pipe-step small { font-family: var(--mono); font-size: 10.5px; color: #8AC4FF; font-weight: 600; }
+  .fh-pipe-step small { font-family: var(--mono); font-size: 10.5px; color: #8AC4FF; font-weight: 600; text-align: right; }
+  @media (max-width: 560px) {
+    .fh-pipe-step {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 12px;
+    }
+    .fh-pipe-step small { text-align: left; }
+  }
 
   /* Subtle, Restrained Bottom Metrics Strip (Softened visual weight + fits 1 screen!) */
   .fh-metrics {
@@ -961,14 +993,20 @@
   .vc-default {
     position: absolute;
     inset: 0;
+    z-index: 2;
     padding: 20px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: linear-gradient(180deg, rgba(7, 12, 27, 0.35) 0%, rgba(7, 12, 27, 0.08) 42%, rgba(7, 12, 27, 0.88) 100%);
-    transition: opacity 0.28s ease;
+    background: linear-gradient(180deg, rgba(7, 12, 27, 0.42) 0%, rgba(7, 12, 27, 0.14) 42%, rgba(7, 12, 27, 0.90) 100%);
+    transition: opacity 0.24s ease, visibility 0.24s ease;
   }
-  .visual-card:hover .vc-default { opacity: 0.18; }
+  .visual-card:hover .vc-default,
+  .visual-card:focus-visible .vc-default {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
   .vc-top {
     display: flex;
     justify-content: space-between;
@@ -976,7 +1014,7 @@
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.84);
     letter-spacing: 0.08em;
   }
   .vc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -985,8 +1023,8 @@
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     backdrop-filter: blur(6px);
   }
   .vc-default h4 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.3; color: #fff; }
@@ -994,40 +1032,52 @@
   .vc-hover {
     position: absolute;
     inset: 0;
-    padding: 24px 24px;
+    z-index: 3;
+    padding: 20px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: rgba(8, 14, 34, 0.74);
+    gap: 10px;
+    background: linear-gradient(155deg, rgba(7, 13, 32, 0.92) 0%, rgba(12, 23, 56, 0.96) 100%);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
   }
   .visual-card:hover .vc-hover,
-  .visual-card:focus-visible .vc-hover { opacity: 1; transform: translateY(0); }
+  .visual-card:focus-visible .vc-hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
   .vc-hover-kicker {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    color: var(--cobalt-glow);
+    color: #93B8FF;
     letter-spacing: 0.1em;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
-  .vc-hover h4 { margin: 0 0 10px; font-size: 19px; font-weight: 800; color: #fff; }
-  .vc-hover p { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.86); }
+  .vc-hover h4 { margin: 0 0 8px; font-size: 17.5px; font-weight: 800; line-height: 1.32; color: #fff; }
+  .vc-hover p { margin: 0; font-size: 13px; line-height: 1.62; color: rgba(255, 255, 255, 0.90); }
   .vc-hover-btn {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 16px;
+    padding: 7px 14px;
     border-radius: 7px;
     background: #fff;
     color: var(--night);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
+    flex-shrink: 0;
+  }
+  @media (hover: none) {
+    .visual-card:hover .vc-default { opacity: 1; visibility: visible; }
+    .visual-card:hover .vc-hover { opacity: 0; visibility: hidden; }
   }
 
   /* ==================== SCREEN 5: CLEAN DARK CLOSING CONTACT WITH COPY BUTTONS & WECHAT QR ==================== */
@@ -1125,19 +1175,24 @@
     color: #fff;
   }
   .copy-chip {
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 5px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.78);
+    border-radius: 7px;
     cursor: pointer;
-    font-family: inherit;
-    transition: all 0.15s ease;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
   }
-  .copy-chip:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
-  .copy-chip.done { background: #0D7A6F; border-color: #0D7A6F; color: #fff; }
+  .copy-chip svg { width: 14px; height: 14px; display: block; }
+  .copy-chip .ic-ok { display: none; }
+  .copy-chip:hover { background: rgba(27, 77, 255, 0.28); border-color: rgba(116, 164, 255, 0.65); color: #fff; transform: translateY(-1px); }
+  .copy-chip.done { background: rgba(13, 122, 111, 0.9); border-color: #2DD4BF; color: #fff; }
+  .copy-chip.done .ic-copy { display: none; }
+  .copy-chip.done .ic-ok { display: block; }
 
   /* WeChat QR Placeholder Area */
   .qr-block {
@@ -1234,7 +1289,7 @@
   </div>
 
   <div class="cover-bottom">
-    <span>SELECTED WORKS · 2020 — 2026</span>
+    <span>SELECTED WORKS · 2019 — 2026</span>
     <a class="scroll-cue" href="#about">SCROLL TO EXPLORE <span class="scroll-arrow">↓</span></a>
   </div>
 </section>
@@ -1268,7 +1323,7 @@
           <div>
             <div class="person-name-row">
               <h2 class="person-name">文博文</h2>
-              <a class="subtle-resume" href="resume-draft.html">完整简历 ↗</a>
+              <a class="subtle-resume" href="resume.html">完整简历 ↗</a>
             </div>
             <div class="person-sub">
               <span>高级交互设计师 · AI 产品体验</span>
@@ -1279,14 +1334,13 @@
 
         <div class="vitals-stack">
           <div class="vital"><small>AGE</small><strong>27 岁</strong></div>
-          <div class="vital"><small>EXPERIENCE</small><strong>6+ 年经验</strong></div>
+          <div class="vital"><small>EXPERIENCE</small><strong>7 年经验</strong></div>
           <div class="vital"><small>EDUCATION</small><strong>湖南工学院 · 信息与计算科学（本科）</strong></div>
         </div>
 
         <div class="honors-strip">
           <span class="honor-pill">OPPO“闪光之星”（AI 特战队）</span>
-          <span class="honor-pill subtle">2026 半年绩效 A</span>
-          <span class="honor-pill subtle">2025 绩效 B+</span>
+          <span class="honor-pill subtle">2026 半年度绩效 A</span>
           <span class="honor-pill subtle">2024 年度创新项目奖</span>
         </div>
       </div>
@@ -1321,22 +1375,22 @@
     <div class="kicker">02 / CAREER TIMELINE</div>
     <div class="exp-head">
       <h2>工作履历与演进轨迹</h2>
-      <span>2020.01 — PRESENT · 6+ YEARS</span>
+      <span>2019.03 — PRESENT · 7 YEARS</span>
     </div>
 
     <div class="h-timeline">
       <article class="ht-item">
-        <span class="ht-period">2020.01 — 2022.04</span>
+        <span class="ht-period">2019.03 — 2022.04</span>
         <h3 class="ht-company">上海擎创信息技术有限公司</h3>
         <div class="ht-role">交互设计师</div>
-        <p class="ht-desc">服务银行等企业客户，参与金融级智能运维与监控平台（AIOps）全局状态面板、告警分级、状态追踪与异常诊断信息架构设计，锤炼复杂企业系统交互底盘。</p>
+        <p class="ht-desc">服务中国工商银行等金融与企业客户，参与智能运维与监控平台（AIOps）全局态势、告警分级、状态追踪与异常根因诊断信息架构设计，锤炼复杂企业系统交互底盘。</p>
       </article>
 
       <article class="ht-item">
-        <span class="ht-period">2022.04 — 2025.07</span>
+        <span class="ht-period">2022.04 — 2025.08</span>
         <h3 class="ht-company">上海亿阁科技有限公司</h3>
         <div class="ht-role">用户体验设计师</div>
-        <p class="ht-desc">0→1 负责高校招生智能体平台 ChatU（获年度创新项目奖）、优代理 2.0 多角色重构（核心路径 6 步→2 步）及高考服务 SaaS（支撑全国 30+ 省份数据接入）。</p>
+        <p class="ht-desc">0→1 负责 ChatU 与高校招生 AI 小程序 SaaS（支撑 25 所高校上线、交付 2 月→3 周，获年度创新项目奖）、优代理 2.0 重构（6→2 步提效 80%↑、减冗 30%–40%）及全国 30+ 省高考 SaaS。</p>
       </article>
 
       <article class="ht-item now">
@@ -1434,57 +1488,57 @@
       <a class="visual-card" href="case-chatu.html">
         <img src="assets/cover-chatu.jpg" alt="ChatU 抽象 3D 视觉封面">
         <div class="vc-default">
-          <div class="vc-top"><span>02 / EARLY AI</span><span>2024</span></div>
+          <div class="vc-top"><span>02 / B2B2C AI PLATFORM</span><span>2024</span></div>
           <div>
-            <div class="vc-tags"><span>0→1 平台</span><span>年度创新项目奖</span></div>
-            <h4>ChatU · 高校招生智能体平台</h4>
+            <div class="vc-tags"><span>25 校落地</span><span>2月→3周</span><span>年度创新奖</span></div>
+            <h4>ChatU &amp; 高校招生 AI 平台</h4>
           </div>
         </div>
         <div class="vc-hover">
           <div>
-            <div class="vc-hover-kicker">02 · 2024 · 上海亿阁</div>
-            <h4>ChatU · 高校招生智能体平台</h4>
-            <p>面向高校招生老师的轻量工作流与知识库搭建平台，支持自主配置 AI 招生机器人并接入官网、App 与小程序，进入真实院校试用并获年度创新项目奖。</p>
+            <div class="vc-hover-kicker">02 · 2024 · 上海亿阁 · 3 周极限交付</div>
+            <h4>ChatU &amp; 高校招生 AI 平台</h4>
+            <p>源自同济/复旦定制产品化：打造零门槛 AI 机器人搭建平台与 80/20 可视化小程序 SaaS，将单校交付从 2 个月压缩至 3 周，支撑 25 所高校上线并获年度创新项目奖。</p>
           </div>
-          <span class="vc-hover-btn">进入项目内页 →</span>
+          <span class="vc-hover-btn">查看高清实景 →</span>
         </div>
       </a>
 
       <a class="visual-card" href="case-ouyeyun.html">
         <img src="assets/cover-ouyeyun.svg" alt="欧叶云抽象 3D 视觉封面">
         <div class="vc-default">
-          <div class="vc-top"><span>03 / GLOBAL RETAIL</span><span>OPPO</span></div>
+          <div class="vc-top"><span>03 / GLOBAL RETAIL NPS</span><span>OPPO</span></div>
           <div>
-            <div class="vc-tags"><span>多角色协同</span><span>零售与供应链</span></div>
-            <h4>欧叶云 · 全球零售协同平台</h4>
+            <div class="vc-tags"><span>20+ 门店深潜</span><span>72 项台账治理</span><span>反哺 UX Skill</span></div>
+            <h4>欧叶云 · 全球零售 NPS 深潜与治理</h4>
           </div>
         </div>
         <div class="vc-hover">
           <div>
-            <div class="vc-hover-kicker">03 · OPPO 全球零售</div>
-            <h4>欧叶云 · 全球零售协同平台</h4>
-            <p>统一承接总部、代理商、区域经理、销售与导购等 7 类角色的出单、查库存、业绩追踪与审批协同；深入 20+ 家门店一线跟岗，以真实场景反哺体验重构。</p>
+            <div class="vc-hover-kicker">03 · OPPO 零售 NPS 体验深潜与台账闭环</div>
+            <h4>欧叶云 · 全球零售 NPS 深潜与治理</h4>
+            <p>团队累计走访 20+ 门店 / 30+ 一线用户（专项深潜 12 店 18 人），沉淀双业态体验地图、5 条核心策略与 72 项《体验台账》跨产研治理（41 项确认落地），并反哺 OPPO UX Skill。</p>
           </div>
-          <span class="vc-hover-btn">进入项目内页 →</span>
+          <span class="vc-hover-btn">进入策略复盘 →</span>
         </div>
       </a>
 
       <a class="visual-card" href="case-b2b.html">
         <img src="assets/cover-b2b.jpg" alt="复杂 B 端底盘抽象 3D 视觉封面">
         <div class="vc-default">
-          <div class="vc-top"><span>04 / B2B MASTERY</span><span>2020–2025</span></div>
+          <div class="vc-top"><span>04 / B2B MASTERY</span><span>2019–2025</span></div>
           <div>
-            <div class="vc-tags"><span>优代理 6→2 步</span><span>高考 30+ 省</span><span>金融 AIOps</span></div>
+            <div class="vc-tags"><span>发卡提效 80%↑</span><span>高考 30+ 省</span><span>工商银行 AIOps</span></div>
             <h4>复杂 B 端交互底盘精选</h4>
           </div>
         </div>
         <div class="vc-hover">
           <div>
             <div class="vc-hover-kicker">04 · 复杂企业系统合集</div>
-            <h4>优代理 2.0 · 高考 SaaS · 金融 AIOps</h4>
-            <p>多角色系统核心任务从 6 步缩至 2 步；独立 0→1 打造支撑全国 30+ 省份的志愿填报平台；参与银行级智能运维监控与告警诊断设计。</p>
+            <h4>优代理 2.0 · 高考 AI SaaS · 金融 AIOps</h4>
+            <p>优代理 2.0 链路 6→2 步提效 80%↑、95% 手机号直达查卡、减少 30%–40% 前端冗余；0→1 高考 SaaS 覆盖 30+ 省；服务中国工商银行等金融级 AIOps 监控诊断。</p>
           </div>
-          <span class="vc-hover-btn">进入项目内页 →</span>
+          <span class="vc-hover-btn">查看高清实景 →</span>
         </div>
       </a>
     </div>
@@ -1517,14 +1571,20 @@
           <span class="lbl">手机号</span>
           <div class="cg-val-group">
             <span class="cg-val">152 4388 5800</span>
-            <button type="button" class="copy-chip" data-copy="15243885800">复制</button>
+            <button type="button" class="copy-chip" data-copy="15243885800" aria-label="复制手机号" title="复制手机号">
+              <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
           </div>
         </div>
         <div class="cg-row">
           <span class="lbl">邮箱</span>
           <div class="cg-val-group">
-            <span class="cg-val">1102576009@qq.com</span>
-            <button type="button" class="copy-chip" data-copy="1102576009@qq.com">复制</button>
+            <span class="cg-val">wenbowen_ux@foxmail.com</span>
+            <button type="button" class="copy-chip" data-copy="wenbowen_ux@foxmail.com" aria-label="复制邮箱" title="复制邮箱">
+              <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
           </div>
         </div>
 
@@ -1543,7 +1603,7 @@
 
     <div class="closing-foot">
       <span>WEN BOWEN · PORTFOLIO 2026</span>
-      <span>AI-NATIVE WORKFLOW &amp; EXPERIENCE DESIGN</span>
+      <span>AI-NATIVE WORKFLOW &amp; DESIGN ENGINEERING · LAYOUT VERIFIED (1440PX / 390PX)</span>
     </div>
   </div>
 </section>
@@ -1568,13 +1628,9 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val);
       }
-      const orig = btn.textContent;
-      btn.textContent = '已复制 ✓';
       btn.classList.add('done');
-      setTimeout(() => {
-        btn.textContent = orig;
-        btn.classList.remove('done');
-      }, 1800);
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => btn.classList.remove('done'), 1800);
     });
   });
 

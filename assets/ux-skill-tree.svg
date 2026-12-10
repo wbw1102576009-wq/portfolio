@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 820" width="1040" height="820">
+  <defs>
+    <style>
+      .sans { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+      .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1040" height="820" rx="14" fill="#FFFFFF"/>
+
+  <!-- Root Node -->
+  <rect x="26" y="382" width="118" height="44" rx="9" fill="#EEF3FF" stroke="#1B4DFF" stroke-width="2"/>
+  <text x="85" y="409" text-anchor="middle" class="sans" font-size="15.5" font-weight="800" fill="#0B1020">UX Skill</text>
+
+  <!-- Main Vertical Spine -->
+  <path d="M 144 404 L 170 404 M 170 50 L 170 778" stroke="#CBD5E1" stroke-width="1.6" fill="none"/>
+
+  <!-- Branch 1: Skill.md -->
+  <path d="M 170 50 L 198 50" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="198" y="32" width="96" height="36" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="246" y="55" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#6D28D9">Skill.md</text>
+
+  <!-- Branch 2: 用户场景 (Context) -->
+  <path d="M 170 154 L 198 154" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="198" y="132" width="174" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="285" y="159" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#0B1020">用户场景 (Context)</text>
+
+  <path d="M 372 154 L 396 154 M 396 106 L 396 202 M 396 106 L 420 106 M 396 154 L 420 154 M 396 202 L 420 202" stroke="#CBD5E1" stroke-width="1.4" fill="none"/>
+  <rect x="420" y="90" width="212" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="434" y="110" class="sans" font-size="12" fill="#6D28D9">用户场景标准 (context.md)</text>
+
+  <rect x="420" y="138" width="212" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="434" y="158" class="sans" font-size="12" fill="#6D28D9">场景提问方法 (question.md)</text>
+
+  <rect x="420" y="186" width="240" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="434" y="206" class="sans" font-size="12" fill="#475569">角色画像库 (role-profiles) <tspan font-weight="700" fill="#0B1020">【8】</tspan></text>
+
+  <path d="M 660 202 L 682 202 M 682 184 L 682 218 M 682 184 L 702 184 M 682 218 L 702 218" stroke="#CBD5E1" stroke-width="1.3" fill="none"/>
+  <text x="708" y="188" class="mono" font-size="11.5" fill="#7C3AED">promoter.md</text>
+  <text x="708" y="222" class="mono" font-size="11.5" fill="#64748B">... (8 部门角色库)</text>
+
+  <!-- Branch 3: 问题诊断 (Diagnosis) -->
+  <path d="M 170 264 L 198 264" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="198" y="242" width="184" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="290" y="269" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#0B1020">问题诊断 (Diagnosis)</text>
+  <path d="M 382 264 L 420 264" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="420" y="248" width="194" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="434" y="268" class="sans" font-size="12" fill="#6D28D9">问题诊断 (diagnosis.md)</text>
+
+  <!-- Branch 4: 知识库 (Solution Knowledge) -->
+  <path d="M 170 486 L 198 486" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="198" y="464" width="212" height="44" rx="8" fill="#EEF3FF" stroke="#93B8FF" stroke-width="1.5"/>
+  <text x="304" y="491" text-anchor="middle" class="sans" font-size="13.5" font-weight="800" fill="#1339C4">知识库 (Solution Knowledge)</text>
+
+  <path d="M 410 486 L 434 486 M 434 326 L 434 560 M 434 326 L 456 326 M 434 370 L 456 370 M 434 414 L 456 414 M 434 560 L 456 560" stroke="#CBD5E1" stroke-width="1.4" fill="none"/>
+
+  <rect x="456" y="310" width="218" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="470" y="330" class="sans" font-size="12" fill="#334155">内部案例库 (patterns) <tspan font-weight="700">【业务沉淀】</tspan></text>
+
+  <rect x="456" y="354" width="218" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="470" y="374" class="sans" font-size="12" fill="#334155">行业案例库 (case-library) <tspan font-weight="700">【竞品】</tspan></text>
+
+  <rect x="456" y="398" width="218" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="470" y="418" class="sans" font-size="12" fill="#6D28D9">外部研究方法 (research.md)</text>
+
+  <rect x="456" y="544" width="130" height="32" rx="6" fill="#EEF3FF" stroke="#93B8FF"/>
+  <text x="521" y="564" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1339C4">原则 (principle)</text>
+
+  <!-- Sub-branches of Principle: 110 (7) & 112 (6) -->
+  <path d="M 586 560 L 608 560 M 608 468 L 608 652 M 608 468 L 626 468 M 608 652 L 626 652" stroke="#CBD5E1" stroke-width="1.4" fill="none"/>
+
+  <text x="630" y="472" class="sans" font-size="12" font-weight="700" fill="#0B1020">交互原则 (ISO 9241-110) 【7/7】</text>
+  <path d="M 812 468 L 826 468 M 826 392 L 826 542" stroke="#CBD5E1" stroke-width="1.2" fill="none"/>
+  <g class="mono" font-size="11.2" fill="#7C3AED">
+    <path d="M 826 392 L 842 392 M 826 417 L 842 417 M 826 442 L 842 442 M 826 467 L 842 467 M 826 492 L 842 492 M 826 517 L 842 517 M 826 542 L 842 542" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="848" y="396">task-fit.md</text>
+    <text x="848" y="421">self-descriptiveness.md</text>
+    <text x="848" y="446">conformity-expectations.md</text>
+    <text x="848" y="471">learnability.md</text>
+    <text x="848" y="496">controllability.md</text>
+    <text x="848" y="521">use-error-robustness.md</text>
+    <text x="848" y="546">user-engagement.md</text>
+  </g>
+
+  <text x="630" y="656" class="sans" font-size="12" font-weight="700" fill="#0B1020">信息原则 (ISO 9241-112) 【6/6】</text>
+  <path d="M 812 652 L 826 652 M 826 592 L 826 717" stroke="#CBD5E1" stroke-width="1.2" fill="none"/>
+  <g class="mono" font-size="11.2" fill="#0D7A6F">
+    <path d="M 826 592 L 842 592 M 826 617 L 842 617 M 826 642 L 842 642 M 826 667 L 842 667 M 826 692 L 842 692 M 826 717 L 842 717" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="848" y="596">conciseness.md</text>
+    <text x="848" y="621">consistency.md</text>
+    <text x="848" y="646">detectability.md</text>
+    <text x="848" y="671">discriminability.md</text>
+    <text x="848" y="696">freedom-from-distraction.md</text>
+    <text x="848" y="721">unambiguous-interpretability.md</text>
+  </g>
+
+  <!-- Branch 5: 方案设计 (Design Goals) - TYPO FIXED! -->
+  <path d="M 170 722 L 198 722" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="198" y="700" width="206" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="301" y="727" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#0B1020">方案设计 (Design Goals)</text>
+  <path d="M 404 722 L 434 722" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="434" y="706" width="154" height="32" rx="6" fill="#F0FAF8" stroke="#99D5C9"/>
+  <text x="511" y="726" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0D7A6F">design-goals.md</text>
+
+  <!-- Branch 6: Demo.md -->
+  <path d="M 170 778 L 198 778" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="198" y="760" width="108" height="36" rx="7" fill="#EEF3FF" stroke="#1B4DFF" stroke-width="1.5"/>
+  <text x="252" y="783" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#1B4DFF">Demo.md</text>
+</svg>

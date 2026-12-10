@@ -681,31 +681,150 @@
   }
   .ext-link:hover { text-decoration: underline; }
 
-  /* 1-Line Plain-Chinese Highlight Strip (Crisp Single Line) */
-  .value-strip {
+  /* Stage Progress Header Bar (Replaces Static Value Strip & Sub-Tabs) */
+  .stage-prog-wrap {
     flex-shrink: 0;
-    padding: 7px 16px;
-    background: #FAFBFD;
-    border-bottom: 1px solid var(--line);
+    padding: 9px 16px 10px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCE4F0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sp-top {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 11.8px;
-    color: var(--ink-2);
-    min-width: 0;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11.4px;
   }
-  .value-strip > div {
+  .sp-summary {
+    color: var(--ink-2);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .value-strip strong { color: var(--ink); font-weight: 800; margin-right: 4px; }
-  .vs-badge {
+  .sp-summary strong { color: var(--ink); font-weight: 800; margin-right: 4px; }
+  .sp-counter {
     font-family: var(--mono);
-    font-size: 10px; font-weight: 700;
-    padding: 2px 7px; border-radius: 4px;
-    background: var(--subtle); color: var(--ink-3);
-    white-space: nowrap; flex-shrink: 0;
+    font-size: 10.6px;
+    font-weight: 800;
+    color: var(--cobalt-deep);
+    background: var(--cobalt-soft);
+    border: 1px solid #CFDCFF;
+    padding: 1.5px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sp-track {
+    height: 4px;
+    border-radius: 99px;
+    background: #E5ECF6;
+    overflow: hidden;
+  }
+  .sp-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--cobalt) 0%, #5B82FF 100%);
+    transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sp-fill.done {
+    background: linear-gradient(90deg, var(--cobalt) 0%, var(--ok) 100%);
+  }
+  .sp-steps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+  }
+  .sp-node {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4.5px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: #F8FAFC;
+    color: var(--ink-4);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    min-width: 0;
+    cursor: default;
+    transition: all 0.16s ease;
+  }
+  .sp-node span.sp-lbl {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sp-node .sp-dot {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    background: #E2E8F0;
+    color: #64748B;
+  }
+  .sp-node.done {
+    background: #FFFFFF;
+    border-color: #D2DCEB;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .sp-node.done:hover { border-color: var(--cobalt); color: var(--cobalt-deep); }
+  .sp-node.done .sp-dot { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+  .sp-node.active {
+    background: var(--cobalt-soft);
+    border-color: var(--cobalt);
+    color: var(--cobalt-deep);
+    cursor: pointer;
+  }
+  .sp-node.active .sp-dot { background: var(--cobalt); color: #FFFFFF; }
+  .sp-node.loading {
+    background: #F3F6FF;
+    border-color: var(--cobalt);
+    color: var(--cobalt-deep);
+  }
+  .sp-node.loading .sp-dot {
+    background: transparent;
+    border: 2px solid #C5D7FF;
+    border-top-color: var(--cobalt);
+    animation: spin 0.7s linear infinite;
+  }
+
+  /* Live Status Pill in Right Subbar */
+  .canvas-stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid #D9E2F1;
+    white-space: nowrap;
+  }
+  .canvas-stage-pill i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cobalt);
+  }
+  .canvas-stage-pill.loading i {
+    animation: pulseDot 0.9s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.45; }
   }
 
   /* UPPER VISUAL RESULT ZONE (Gets 95% full height when drawer collapsed!) */
@@ -713,10 +832,375 @@
     flex: 1;
     min-height: 120px;
     overflow-y: auto;
-    padding: 14px 16px 18px;
+    padding: 14px 16px 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    scroll-behavior: smooth;
+  }
+
+  /* ==================== CROSS-STAGE INHERITANCE BANNER ==================== */
+  .handoff-banner {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F8FF 100%);
+    border: 1px solid #C9D8FF;
+    border-left: 3.5px solid var(--cobalt);
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto 1.12fr;
+    align-items: stretch;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(27, 77, 255, 0.05);
+  }
+  .hb-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .hb-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hb-col.delta .hb-kicker { color: var(--cobalt-deep); }
+  .hb-title {
+    font-size: 12.2px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .hb-desc {
+    font-size: 11.4px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .hb-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .hb-tag {
+    font-size: 10.6px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #FFFFFF;
+    border: 1px solid #D3DFF6;
+    color: var(--ink-2);
+  }
+  .hb-tag.lock {
+    background: var(--cobalt-soft);
+    border-color: var(--cobalt-border);
+    color: var(--cobalt-deep);
+  }
+  .hb-tag.gap {
+    background: var(--warn-soft);
+    border-color: var(--warn-border);
+    color: var(--warn);
+  }
+  .hb-arrow {
+    align-self: center;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(27, 77, 255, 0.25);
+  }
+
+  /* ==================== PROGRESSIVE STACKED LAYERS ==================== */
+  .layers-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 22px;
+  }
+  .layers-stack::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    bottom: 18px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cobalt) 0%, #CBD7EC 100%);
+    border-radius: 99px;
+  }
+  .prog-layer {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #DCE3EE;
+    border-radius: 11px;
+    padding: 13px 15px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.24s ease, box-shadow 0.24s ease;
+  }
+  .prog-layer::before {
+    content: attr(data-step);
+    position: absolute;
+    left: -22px;
+    top: 14px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid var(--ok);
+    color: var(--ok);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .prog-layer.is-latest {
+    border-color: #AEC4FF;
+    box-shadow: 0 4px 18px rgba(27, 77, 255, 0.08);
+  }
+  .prog-layer.is-latest::before {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(27, 77, 255, 0.16);
+  }
+  .prog-layer.is-fresh {
+    animation: layerReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes layerReveal {
+    0% { opacity: 0; transform: translateY(12px); box-shadow: 0 0 0 3px rgba(27, 77, 255, 0.22); }
+    100% { opacity: 1; transform: translateY(0); box-shadow: 0 4px 18px rgba(27, 77, 255, 0.08); }
+  }
+  .pl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pl-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pl-round {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--subtle);
+    color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .prog-layer.is-latest .pl-round {
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+  }
+  .pl-head h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .pl-inherit-note {
+    font-size: 11.4px;
+    color: var(--ink-3);
+    background: #F7F9FD;
+    border: 1px dashed #D1DDF2;
+    border-radius: 7px;
+    padding: 6px 10px;
+    line-height: 1.48;
+  }
+  .pl-inherit-note b { color: var(--cobalt-deep); }
+
+  /* Progressive Thinking / Analyzing Shimmer Layer */
+  .layer-loading {
+    position: relative;
+    background: #FFFFFF;
+    border: 1.5px dashed #93B1FF;
+    border-radius: 11px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeUp 0.22s ease;
+    box-shadow: 0 4px 16px rgba(27, 77, 255, 0.07);
+  }
+  .layer-loading::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 14px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2.5px solid #C5D7FF;
+    border-top-color: var(--cobalt);
+    animation: spin 0.72s linear infinite;
+    z-index: 2;
+  }
+  .layer-loading.alert {
+    border-color: #FCA5A5;
+    background: #FFFDFD;
+    box-shadow: 0 4px 16px rgba(200, 40, 41, 0.08);
+  }
+  .layer-loading.alert::before {
+    border-color: #FECACA;
+    border-top-color: var(--err);
+  }
+  .ll-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ll-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.6px;
+    font-weight: 800;
+    color: var(--cobalt-deep);
+  }
+  .layer-loading.alert .ll-title { color: var(--err); }
+  .ll-cmd {
+    font-family: var(--mono);
+    font-size: 11.2px;
+    color: var(--ink-2);
+    background: #F6F8FC;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ll-cmd small { color: var(--ink-3); font-family: var(--sans); font-size: 11px; }
+  .ll-skel-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 8px;
+  }
+  .ll-skel {
+    height: 36px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #EEF2F9 25%, #F8FAFE 50%, #EEF2F9 75%);
+    background-size: 220% 100%;
+    animation: shimmer 1.25s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  /* Bottom Handoff Out Card (Connects Current Stage -> Next Stage) */
+  .stage-handoff-out {
+    background: #F4F8FF;
+    border: 1px solid #C5D7FF;
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    animation: fadeUp 0.28s ease;
+  }
+  .sho-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .sho-left b { font-size: 12.4px; color: var(--cobalt-deep); }
+  .sho-left span { font-size: 11.4px; color: var(--ink-2); }
+  .sho-btn {
+    border: none;
+    border-radius: 8px;
+    background: var(--cobalt);
+    color: #FFFFFF;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease;
+  }
+  .sho-btn:hover { background: var(--cobalt-deep); }
+  .sho-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .stage-handoff-out.final-done {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+  }
+  .stage-handoff-out.final-done .sho-left b { color: var(--ok); }
+
+  /* Compact Anchor Chips inside DeepDesign R01 */
+  .anchor-pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .anchor-pill {
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 11.4px;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .anchor-pill b {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--cobalt-deep);
+    background: var(--cobalt-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .lock-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .lock-card {
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: #F6F9FF;
+    border: 1px solid #C9DAFF;
+    font-size: 11.6px;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+  .lock-card b {
+    display: block;
+    font-size: 11.8px;
+    color: var(--cobalt-deep);
+    margin-bottom: 3px;
+  }
+  @media (max-width: 1120px) {
+    .handoff-banner { grid-template-columns: 1fr; gap: 8px; }
+    .hb-arrow { transform: rotate(90deg); justify-self: start; }
+    .lock-grid-3 { grid-template-columns: 1fr; }
   }
 
   /* LOWER LIGHT-IDE RESIZABLE COLLAPSIBLE DRAWER (Figma Dev Mode / GitHub Light) */
@@ -1182,14 +1666,24 @@
   .f-box.warn { background: var(--warn-soft); border-color: var(--warn-border); }
   .f-box.warn b { color: var(--warn); }
 
+  .vs-badge {
+    font-family: var(--mono);
+    font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px;
+    background: var(--subtle); color: var(--ink-3);
+    white-space: nowrap; flex-shrink: 0;
+  }
+
   .zone-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .z-btn {
     border: 1px solid var(--line); background: #fff;
     padding: 5px 10px; border-radius: 7px;
     font-family: var(--mono); font-size: 11px; font-weight: 700;
     color: var(--ink-2); cursor: pointer;
+    transition: all 0.14s ease;
   }
-  .z-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .z-btn:hover { border-color: var(--cobalt-border); color: var(--cobalt-deep); }
+  .z-btn.on { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 
   /* Enhanced Intuitive CCA Components (Pipeline, Q&A Card, IM-to-Approver Split) */
   .cca-pipe {
@@ -1339,7 +1833,7 @@
         <div class="ms-stage" data-stage="ui">
           <button type="button" class="ms-lbl" data-jump-stage="ui"><span class="ms-idx">3</span>ui-skill &amp; 门禁</button>
           <div class="ms-dots">
-            <button type="button" class="ms-dot" data-jump-round="7" title="第 8 轮：Token 固化与 AntD v5 出码"></button>
+            <button type="button" class="ms-dot" data-jump-round="7" title="第 8 轮：首次沉淀专属 Token 与 AntD v5 出码"></button>
             <button type="button" class="ms-dot" data-jump-round="8" title="第 9 轮：Playwright 门禁拦截与自愈"></button>
           </div>
         </div>
@@ -1366,14 +1860,14 @@
       <button type="button" class="ic-close" id="closeAboutBtn" aria-label="关闭说明">✕</button>
     </div>
     <h4>本沙盒演示：OPPO 企业级 AI 完整需求流转工作流</h4>
-    <p>基于桌面端 Codex 实景还原，用 <strong>1 条脱敏真实需求（TL 桌面 · 本周计划）</strong> 完整串联 4 套核心 Skill，展示设计如何在 AI-Native 时代主导上下游一致交付：</p>
+    <p>基于桌面端 Codex 实景还原，用 <strong>1 条脱敏真实需求（TL 桌面 · 本周计划）</strong> 完整串联 4 套核心 Skill，展示设计如何在 AI-Native 时代层层递进主导上下游一致交付：</p>
     <div class="ap-steps">
       <div class="ap-step"><b>① @DeepDesign（显式）</b><span>字数闸门 + 角色代入，拒绝 AI 代写，锁死硬约束</span></div>
-      <div class="ap-step"><b>② ux-skill（后台默认）</b><span>望闻问切 + ISO 9241 清单，出双方案真原型</span></div>
-      <div class="ap-step"><b>③ ui-skill &amp; 门禁（后台）</b><span>Token 固化防漂移 + Playwright 74/74 门禁自愈</span></div>
-      <div class="ap-step"><b>④ @CCA 中枢（显式）</b><span>审核入库、4 角色查进度派单、17:30 群聊推审批</span></div>
+      <div class="ap-step"><b>② ux-skill（后台默认）</b><span>承接上游 3 条锁 + ISO 9241 门禁，出双方案真原型</span></div>
+      <div class="ap-step"><b>③ ui-skill &amp; 门禁（后台）</b><span>承接方案 A 首次沉淀专属 Token 出码 + 74/74 门禁自愈</span></div>
+      <div class="ap-step"><b>④ @CCA 中枢（显式）</b><span>承接过检源码入审核队列、4 角色派单与 17:30 群聊推审批</span></div>
     </div>
-    <div class="ic-how"><b>怎么操作：</b>点击左下角「▶ 开始演示 / 发送下一步」逐步推演 12 轮；也可点右上角 4 阶段圆点直接跳到目标环节。右侧原型、双仓换肤、审核卡与底部源码抽屉均可真实操作与上下拖拽。</div>
+    <div class="ic-how"><b>怎么操作：</b>点击左下角「▶ 开始演示 / 发送下一步」逐步推演 12 轮，右侧将随轮次逐层加载新分析模块；也可点右上角 4 阶段圆点直接跳到目标环节。</div>
   </div>
 
   <!-- ==================== 2-COLUMN SPLIT STUDIO ==================== -->
@@ -1399,21 +1893,21 @@
       </div>
     </section>
 
-    <!-- RIGHT: VISUAL HERO + COLLAPSIBLE RESIZABLE LIGHT-IDE ENGINEERING CONSOLE -->
+    <!-- RIGHT: PROGRESSIVE LAYERED CANVAS + COLLAPSIBLE RESIZABLE LIGHT-IDE CONSOLE -->
     <section class="canvas-pane" aria-label="02 · 实时可视化画布">
       <div class="canvas-subbar">
         <div class="canvas-sub-left">
           <span class="pane-num right">02</span>
           <span class="pane-role-lbl">实时可视化画布</span>
           <span class="pane-div" id="canvasSubDiv" aria-hidden="true"></span>
-          <div class="seg-tabs" id="canvasSubTabs"></div>
+          <span class="canvas-stage-pill" id="canvasStagePill"><i></i><span id="canvasStageTxt">4 阶段总览</span></span>
         </div>
         <div id="canvasSubRight"></div>
       </div>
 
-      <div class="value-strip" id="valueStrip"></div>
+      <div class="stage-prog-wrap" id="stageProgBar"></div>
 
-      <!-- Upper 70%: Spacious Visual / Interactive Canvas -->
+      <!-- Upper 70%: Spacious Progressive Layered Visual / Interactive Canvas -->
       <div class="visual-zone" id="visualZone"></div>
 
       <!-- Lower Collapsible & Vertically Resizable Light-IDE Engineering Drawer -->
@@ -1454,37 +1948,78 @@
 
 const STAGE_META = {
   deepdesign: {
-    highlight: '<strong>反套路深度共创：</strong>拒绝 AI 代写答案，用字数闸门 + 角色代入挖出真痛点，并用私有账本锁死下游硬约束。',
+    name: '@DeepDesign 深度共创',
+    highlight: '<strong>反套路深度共创：</strong>4 轮层层深挖，从建账 → 事实分离挑刺 → 角色代入三方向 → 锁死下游硬约束。',
     badge: 'STAGE 1 · 显式 @DeepDesign',
-    subTabs: [
-      { id: 'evo', label: '思维推翻与约束锁' },
-      { id: 'evidence', label: '事实 / 推断分离' },
-      { id: 'dirs', label: '3 方向共创对比' }
+    steps: [
+      { short: 'R1 建账立规', loadTitle: '正在初始化私有会话账本 events.jsonl...' },
+      { short: 'R2 字数闸门与挑刺', loadTitle: '正在校验口述字数并拆解事实 / 推断...' },
+      { short: 'R3 角色代入三方向', loadTitle: '正在推翻旧假设并展开 3 个异构方向...' },
+      { short: 'R4 锁死硬约束交接', loadTitle: '正在复核验收标准并锁死 3 条下游硬约束...' }
     ],
+    handoff: {
+      fromKicker: '需求起点 · 评审痛点输入',
+      fromTitle: '旧版「TL 桌面 · 本周计划」UI 规范但 30 秒被否决',
+      fromDesc: '评审反馈“看着好看但不好用”——缺的不是视觉美化，而是晨会巡查的真实体验定义。',
+      fromTags: [{ txt: 'tl-before-screenshot.png', cls: '' }, { txt: '评审会吐槽摘录.md', cls: '' }],
+      toKicker: 'STAGE 1 增量加工 · @DeepDesign 做什么',
+      toTitle: '拒绝 AI 直接画稿，4 轮共创逼出真痛点并锁死硬约束',
+      toDesc: '依次完成建账立规 → 字数闸门与事实推断分离 → 早 9:15 角色代入推翻旧想法 → 打包 3 条不可漂移硬约束移交 ux-skill。'
+    },
     engTabs: [
       { id: 'events', label: 'events.jsonl (0o600)' },
       { id: 'scripts', label: 'count_transcript.py & /v1/review' }
     ]
   },
   ux: {
-    highlight: '<strong>后台默认托管 + 80 分基线：</strong>自然语言自动拉起 ux-skill，只问 2 个业务确认，用 ISO 9241 锁死控件并出双方案原型。',
+    name: 'ux-skill 交互原型',
+    highlight: '<strong>承接 DeepDesign 约束 → 出双方案真原型：</strong>读仓零重述，2 项业务确认 → ISO 9241 门禁 → 落盘双方案交互。',
     badge: 'STAGE 2 · 后台默认 ux-skill',
-    subTabs: [
-      { id: 'checklist', label: 'ISO 9241 约束核查' },
-      { id: 'proto', label: 'TL 双方案真交互原型' }
+    steps: [
+      { short: 'R1 承接约束与确认', loadTitle: '正在读取 DeepDesign 账本与研发代码仓路由...' },
+      { short: 'R2 ISO 9241 门禁', loadTitle: '正在基于上游 3 条硬约束核查 ISO 9241 原则...' },
+      { short: 'R3 双方案真原型', loadTitle: '正在编译 A/B 双方案真交互原型与 ux-contract.json...' }
     ],
+    handoff: {
+      fromKicker: '← 承接 Stage 1 · @DeepDesign 产物',
+      fromTitle: '直接读取 events.jsonl (seq=8) 已锁死的 3 条硬约束',
+      fromDesc: '无需重复向 AI 讲背景，上游深度共创的结论与留白缺口自动转为本阶段设计边界：',
+      fromTags: [
+        { txt: '🔒 保留 3 级原导航', cls: 'lock' },
+        { txt: '🔒 6 分类水平平铺 Tab', cls: 'lock' },
+        { txt: '🔒 先私聊核实再转派', cls: 'lock' },
+        { txt: '⚠ 留白：跨组权限待定', cls: 'gap' }
+      ],
+      toKicker: '+ STAGE 2 增量加工 · ux-skill 在此基础上做了什么',
+      toTitle: '把抽象约束翻译成「可点、可评审、可防漂移」的双方案原型',
+      toDesc: '结合代码仓既有字段补齐 2 项业务口径 → 跑 ISO 9241 定性门禁 → 生成 A/B 双方案真原型与 ux-contract.json 移交 ui-skill。'
+    },
     engTabs: [
       { id: 'contract', label: 'ux-contract.json' },
       { id: 'iso', label: 'iso9241-checklist.md' }
     ]
   },
   ui: {
-    highlight: '<strong>风格自治 × 双视口门禁：</strong>首次读仓固化 AntD v5 Token 且 100% 继承平铺 Tab，Playwright 拦截 0px 塌陷并打补丁自愈。',
+    name: 'ui-skill & 布局门禁',
+    highlight: '<strong>承接 UX 方案 A → 沉淀专属 Token 出码 & 74/74 门禁：</strong>100% 锁死交互结构，双视口拦截 0px 塌陷自愈。',
     badge: 'STAGE 3 · 后台默认 ui-skill + 门禁',
-    subTabs: [
-      { id: 'render', label: '工程实渲工作台（双仓换肤）' },
-      { id: 'gate', label: '双视口盒模型门禁巡检' }
+    steps: [
+      { short: 'R1 沉淀 Token 与出码', loadTitle: '正在读仓复用 L1 组件并首次沉淀专属 Design Token...' },
+      { short: 'R2 双视口门禁自愈', loadTitle: '正在运行 Playwright 双视口几何盒模型探针...' }
     ],
+    handoff: {
+      fromKicker: '← 承接 Stage 2 · ux-skill 产物',
+      fromTitle: '业务全票拍板「方案 A」+ ux-contract.json 控件锁',
+      fromDesc: '交互骨架、3 视图与 6 分类水平 Tab 形态已定型，本阶段只做视觉工程化，严禁私改交互：',
+      fromTags: [
+        { txt: '🔒 方案 A 逐层下钻', cls: 'lock' },
+        { txt: '🔒 categoryControl: horizontal-tabs', cls: 'lock' },
+        { txt: '🔒 保留 3 级侧栏', cls: 'lock' }
+      ],
+      toKicker: '+ STAGE 3 增量加工 · ui-skill 在此基础上做了什么',
+      toTitle: '复用仓内组件 + 首次沉淀专属 AntD v5 Token + 机器布局门禁',
+      toDesc: '按 L1>L2>L3 复用业务组件生成 WeeklyPlan.tsx（支持双战队一键换肤），再用 Playwright 双视口拦下 0px 塌陷并打补丁 74/74 过检。'
+    },
     engTabs: [
       { id: 'tokens', label: 'design-tokens.json' },
       { id: 'tsx', label: 'WeeklyPlan.tsx (AntD v5)' },
@@ -1492,14 +2027,27 @@ const STAGE_META = {
     ]
   },
   cca: {
-    highlight: '<strong>终结团队上下文断层：</strong>先审后入库防草稿污染 → 4 角色问 CCA 精准答并自动派单 → 17:30 群聊汇总直推审批人。',
+    name: '@CCA 组织协作中枢',
+    highlight: '<strong>承接过检产物 → 组织级入库、派单与群聊降噪：</strong>先审后入库防污染 → 4 角色精准问答 → 17:30 推审批入 5 区池。',
     badge: 'STAGE 4 · 显式 @CCA 中枢',
-    subTabs: [
-      { id: 'queue', label: '① 审核入库' },
-      { id: 'dispatch', label: '② 按角色问答 & 派单' },
-      { id: 'digest', label: '③ 17:30 群聊推审批' },
-      { id: 'zones', label: '④ 5 区防覆盖池' }
+    steps: [
+      { short: 'R1 Pending 审核防污染', loadTitle: '正在比对线上 Main v1.2 并生成 L3 审核卡 #CCA-096...' },
+      { short: 'R2 4 角色问答与派单', loadTitle: '正在核验远端版本、5 节点回执并拆解子任务...' },
+      { short: 'R3 17:30 群聊入 5 区', loadTitle: '正在清洗 251 条群聊噪音并分流进 5 区知识池...' }
     ],
+    handoff: {
+      fromKicker: '← 承接 Stage 3 · ui-skill 全链路产物',
+      fromTitle: '74/74 过检源码 + 专属沉淀 Token + 上游约束与设计依据',
+      fromDesc: '设计到前端源码已经自洽闭环，接下来解决“多人多端同步断层与草稿覆盖线上”问题：',
+      fromTags: [
+        { txt: '✓ WeeklyPlan.tsx (74/74)', cls: 'lock' },
+        { txt: '✓ 专属 Design Token', cls: 'lock' },
+        { txt: '⚠ 遗留缺口：跨组权限', cls: 'gap' }
+      ],
+      toKicker: '+ STAGE 4 增量加工 · @CCA 在此基础上做了什么',
+      toTitle: '把单人高质量产出升级为「全团队同源、防覆盖、可追溯」的协作资产',
+      toDesc: '先进 Pending 审核卡加「适用范围锁」→ 研发/产品/交互/负责人按权限查进度并自动派单 → 每日 17:30 汇总群聊分流 5 区池。'
+    },
     engTabs: [
       { id: 'runtime', label: 'cca-runtime.log (Git+SQLite+MCP)' },
       { id: 'daily', label: 'review-drafts/daily.md' }
@@ -1679,21 +2227,21 @@ const ROUNDS = [
     files: ['ux-contract.json (拍板方案A)'],
     preset: '业务评审会全票通过了方案 A！现在直接按研发协同台代码仓的视觉与组件规范，出可合入的前端工程代码，千万别改动交互控件形态。',
     userHtml: '业务评审会全票通过了方案 A！现在直接按研发协同台代码仓的视觉与组件规范，出可合入的前端工程代码，千万别改动交互控件形态。',
-    thinkTitle: '已思考 1.56s · 后台自动命中 ui-skill，固化 AntD v5 Token 并生成 TSX 源码',
+    thinkTitle: '已思考 1.56s · 后台自动命中 ui-skill，首次沉淀专属 AntD v5 Token 并生成 TSX 源码',
     thinkSteps: [
       { cmd: 'skill_router: intent("前端工程代码") → auto_attach("ui-skill")', sub: '读取 ux-contract.json 控件锁，严禁替换水平 Tab 为 Select', ms: '74ms' },
       { cmd: 'index_components(src/components) --priority L1>L2>L3', sub: '优先命中仓内 L1 业务组件 BizGroupTable / BizIssueDrawer，AntD v5 兜底', ms: '480ms' },
-      { cmd: 'freeze_tokens(".ui-skill/design-tokens.json") && emit src/pages/WeeklyPlan.tsx', sub: '首次读仓提取 AntD v5 ThemeConfig 固化变量，生成可编译 React TSX', ms: '890ms' }
+      { cmd: 'extract_design_tokens(".ui-skill/design-tokens.json") && emit src/pages/WeeklyPlan.tsx', sub: '首次读仓提取 AntD v5 ThemeConfig 沉淀专属变量，生成可编译 React TSX', ms: '890ms' }
     ],
     aiHtml: `
-      <p>已按研发协同台代码仓规范完成首次 <strong>Design Token 固化</strong> 与 <code>src/pages/WeeklyPlan.tsx</code> 源码生成（预计 4–5 分钟级交付节奏）：</p>
+      <p>已按研发协同台代码仓规范完成首次<strong>沉淀专属 Design Token</strong> 与 <code>src/pages/WeeklyPlan.tsx</code> 源码生成（预计 4–5 分钟级交付节奏）：</p>
       <ul>
         <li><strong>三级组件复用：</strong>最高优先级复用仓内 L1 业务组件 <code>BizGroupTable</code> 与 <code>BizIssueDrawer</code>，避免重复造轮子；</li>
-        <li><strong>Ant Design v5 Token 冻结：</strong>通过 <code>ConfigProvider</code> + <code>theme.useToken()</code> 绑定各战队固化变量，切换不同业务仓仅变更主色、圆角与间距；</li>
+        <li><strong>首次沉淀专属 AntD v5 Token：</strong>通过 <code>ConfigProvider</code> + <code>theme.useToken()</code> 绑定各战队沉淀的专属变量，切换不同业务仓仅变更主色、圆角与间距；</li>
         <li><strong>零结构漂移：</strong>左侧 3 级导航、4 张 KPI 顺位、3 视图与 <strong>6 个水平平铺分类 Tab</strong> 与上游方案 A 严格同构。</li>
       </ul>
     `,
-    subTab: 'render', engTab: 'tokens'
+    engTab: 'tokens'
   },
   {
     id: 8, roundNo: 9, stage: 'ui',
@@ -1704,7 +2252,7 @@ const ROUNDS = [
     thinkTitle: '已思考 1.82s · Playwright 双视口门禁拦截 0px 塌陷，打 Git Diff 补丁并 74/74 通过',
     thinkSteps: [
       { cmd: 'npx playwright test tests/layout-gate.spec.ts --project=1440x900,1280x800', sub: 'FAIL · KPI_ROW → PANEL_HEAD 实测间距 0px < 契约 16px（传统单测/控制台均漏检）', ms: '760ms' },
-      { cmd: 'git apply fix-kpi-gap.patch (WeeklyPlan.tsx: marginBottom 0 → token.paddingMD)', sub: 'Codex 读取失败断言，将硬编码 0 替换为冻结 Token paddingMD (16px)', ms: '240ms' },
+      { cmd: 'git apply fix-kpi-gap.patch (WeeklyPlan.tsx: marginBottom 0 → token.paddingMD)', sub: 'Codex 读取失败断言，将硬编码 0 替换为专属沉淀 Token paddingMD (16px)', ms: '240ms' },
       { cmd: 'npx playwright test tests/layout-gate.spec.ts', sub: '74 passed (74/74) · 双视口 0 塌陷 · 0 截断 · 控件契约一致', ms: '820ms' }
     ],
     aiHtml: `
@@ -1714,7 +2262,7 @@ const ROUNDS = [
         <li><strong>补丁修复与复验：</strong>已将 <code>WeeklyPlan.tsx</code> 中写死的 <code>marginBottom: 0</code> 修正为 <code>token.paddingMD</code>（16px），二次回归 <strong>74 / 74 项几何断言全部通过</strong>，达到可提审合仓标准。</li>
       </ul>
     `,
-    subTab: 'gate', engTab: 'playwright'
+    engTab: 'playwright'
   },
 
   // ==================== STAGE 4: @CCA Organization Hub (R10-R12) ====================
@@ -1723,8 +2271,8 @@ const ROUNDS = [
     divider: 'STAGE 4 · @CCA 组织级上下文协作中枢（显式调用 · 3 轮）',
     runtimeText: '显式触发 · @CCA', runtimeAuto: false,
     files: ['ux-contract.json', 'WeeklyPlan.tsx (74/74)', 'design-tokens.json'],
-    preset: '@CCA 把刚才过检的 TL 桌面方案 A、设计依据和冻结 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
-    userHtml: '<span class="at-mention">@CCA</span> 把刚才过检的 TL 桌面方案 A、设计依据和冻结 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
+    preset: '@CCA 把刚才过检的 TL 桌面方案 A、设计依据和专属沉淀 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
+    userHtml: '<span class="at-mention">@CCA</span> 把刚才过检的 TL 桌面方案 A、设计依据和专属沉淀 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
     thinkTitle: '已思考 1.09s · 比对 Git Main v1.2，写入 Pending 分支与 SQLite 审核卡 #CCA-096',
     thinkSteps: [
       { cmd: 'cca_mcp.diff_main(project="tl-weekly", base="v1.2")', sub: '检出 4 项结构变更 + 1 项待确认边界（跨组转派权限）', ms: '290ms' },
@@ -1790,12 +2338,13 @@ let streaming = false;
 let fastMode = false;
 let timer = null;
 
-// Right canvas sub-state (ALWAYS locked to activeStage!)
+// Right canvas progressive state (NO hidden sub-tabs!)
 let activeStage = 'deepdesign';
-let stageSubTab = { deepdesign: 'evo', ux: 'checklist', ui: 'render', cca: 'queue' };
 let stageEngTab = { deepdesign: 'events', ux: 'contract', ui: 'tokens', cca: 'runtime' };
 let engOpen = false;
 let engHeightPx = 276;
+let canvasLoading = null; // { roundId, stage, stepIdx, totalSteps, cmd, sub, alert }
+let justRevealedRound = -1;
 
 // Interactive TL Prototype & UI State (shared across UX & UI to prove 100% parity!)
 let uxScheme = 'A';
@@ -1815,13 +2364,13 @@ let digestConverted = false;
 let speakerVerified = false;
 let ccaCards = [
   {
-    id: 'CCA-096', level: 'L3 正式约束', title: 'TL 桌面 · 本周计划方案 A 与冻结 Token v1.3',
+    id: 'CCA-096', level: 'L3 正式约束', title: 'TL 桌面 · 本周计划方案 A 与专属沉淀 Token v1.3',
     state: 'pending', scope: '仅限「研发协同台 · 本周计划」生效（严禁误泛化全公司）',
     why: '线上旧版 v1.2 已过时；本版刚过 74/74 门禁，必须经负责人签收入库，否则研发和产品 AI 下次还会按旧版继续开发。',
     payloads: [
       { tag: '交互契约', txt: '保留原左侧 3 级导航 · KPI 首位切「待处理」· 6 分类锁死水平平铺 Tab' },
       { tag: '防误伤机制', txt: '核查抽屉前置「企业 IM 私聊核实」，确认卡点后再重新分配' },
-      { tag: '工程代码', txt: '已过检 WeeklyPlan.tsx + 冻结 Token (colorPrimary: #1B4DFF, paddingMD: 16px)' }
+      { tag: '工程代码', txt: '已过检 WeeklyPlan.tsx + 专属沉淀 Token (colorPrimary: #1B4DFF, paddingMD: 16px)' }
     ],
     from: '设计师个人 Codex 回传 · 关联评审录音与 74/74 门禁报告',
     note: ''
@@ -1880,6 +2429,8 @@ function tsNow() {
 function enterStandby() {
   clearTimeout(timer);
   streaming = false;
+  canvasLoading = null;
+  justRevealedRound = -1;
   curRound = -1;
   maxRound = -1;
   chatFeed.innerHTML = '';
@@ -1894,7 +2445,7 @@ function enterStandby() {
   syncAll();
 }
 
-function syncAll() {
+function syncAll(opts = {}) {
   const isIdle = curRound < 0;
   const rp = document.getElementById('runtimePill');
   const dockTag = document.getElementById('dockTag');
@@ -1963,7 +2514,7 @@ function syncAll() {
     dockTag.innerHTML = `<i></i><span>下一轮 R${nxt.roundNo}/12 · ${nxt.runtimeText}</span>`;
     dockBox.innerHTML = `
       <textarea id="dockTextarea" rows="2" readonly aria-label="预设下一轮输入"></textarea>
-      <button type="button" class="dock-send" id="dockSendBtn">${streaming ? '运行中...' : `▶ 发送第 ${nxt.roundNo} 轮`}</button>
+      <button type="button" class="dock-send" id="dockSendBtn">${streaming ? '分析推演中...' : `▶ 发送第 ${nxt.roundNo} 轮`}</button>
     `;
     document.getElementById('dockTextarea').value = nxt.preset;
     const btn = document.getElementById('dockSendBtn');
@@ -1981,20 +2532,25 @@ function syncAll() {
     document.getElementById('dockReplayBtn').onclick = () => resetDemo(true);
   }
 
-  renderRightCanvas();
+  renderRightCanvas(opts);
 }
 
 function renderStandbyCanvas() {
   const subDiv = document.getElementById('canvasSubDiv');
-  const subWrap = document.getElementById('canvasSubTabs');
+  const stagePill = document.getElementById('canvasStagePill');
+  const stageTxt = document.getElementById('canvasStageTxt');
   const subRight = document.getElementById('canvasSubRight');
-  if (subDiv) subDiv.style.display = 'none';
-  subWrap.style.display = 'none';
-  subWrap.innerHTML = '';
-  subRight.innerHTML = `<span class="vs-badge">待机总览 · 4 阶段 12 轮</span>`;
+  if (subDiv) subDiv.style.display = '';
+  if (stagePill) stagePill.classList.remove('loading');
+  if (stageTxt) stageTxt.textContent = '待机总览 · 4 阶段 12 轮';
+  subRight.innerHTML = `<span class="vs-badge">READY · 0 / 12</span>`;
 
-  document.getElementById('valueStrip').innerHTML = `
-    <div><strong>全链路实景预览：</strong>左侧运行真实 Codex 交互会话，右侧同步渲染可视化成果、双方案原型与底层可展开工程日志。</div>
+  document.getElementById('stageProgBar').innerHTML = `
+    <div class="sp-top">
+      <div class="sp-summary"><strong>层层递进实景预览：</strong>左侧运行真实 Codex 会话，右侧按轮次逐层加载分析结果，完整呈现上下游承接关系。</div>
+      <span class="sp-counter">待机 0 / 12</span>
+    </div>
+    <div class="sp-track"><div class="sp-fill" style="width:0%"></div></div>
   `;
 
   visualZone.innerHTML = `
@@ -2002,41 +2558,41 @@ function renderStandbyCanvas() {
       <div class="sh-head">
         <div>
           <div class="sh-kicker">OPPO AI-NATIVE DESIGN-TO-CODE WORKFLOW · 实景工作台</div>
-          <h3>用 1 条真实需求，跑通 4 套核心 Skill 全链路</h3>
-          <p>本沙盒还原 OPPO 集团 IT 设计中枢基于桌面端 Codex 的完整需求流转（脱敏案例：<strong>研发协同台 · TL 桌面本周计划</strong>）。你可以从第 1 轮逐步体验，也可以点击下方任意阶段卡片直接切入：</p>
+          <h3>用 1 条真实需求，跑通 4 套核心 Skill 递进闭环</h3>
+          <p>本沙盒还原 OPPO 集团 IT 设计中枢基于桌面端 Codex 的完整需求流转（脱敏案例：<strong>研发协同台 · TL 桌面本周计划</strong>）。每推进一轮，右侧会在上游资产基础上逐层加载新模块，也可点击下方阶段直接切入：</p>
         </div>
       </div>
 
       <div class="sh-grid">
         <button type="button" class="sh-card" data-sb-stage="deepdesign">
-          <div class="sh-c-top"><span class="sh-step">STAGE 01 · 显式触发</span><span class="sh-rounds">R01 – R04</span></div>
+          <div class="sh-c-top"><span class="sh-step">STAGE 01 · 显式触发</span><span class="sh-rounds">4 轮递进</span></div>
           <strong>@DeepDesign 深度共创</strong>
-          <span>字数闸门防 AI 代写，通过角色代入与尖锐挑刺，在私有账本中锁死下游不可漂移的硬约束。</span>
+          <span>字数闸门 + 角色代入 + 3 方向共创，为下游锁死 3 条不可漂移的体验硬约束。</span>
         </button>
         <button type="button" class="sh-card" data-sb-stage="ux">
-          <div class="sh-c-top"><span class="sh-step">STAGE 02 · 后台托管</span><span class="sh-rounds">R05 – R07</span></div>
+          <div class="sh-c-top"><span class="sh-step">STAGE 02 · 承接 Stage 1</span><span class="sh-rounds">3 轮递进</span></div>
           <strong>ux-skill 交互与双方案真原型</strong>
-          <span>自然语言自动拉起，只做 2 项轻量业务确认，经 ISO 9241 约束核查输出可交互双方案原型。</span>
+          <span>承接上游 3 条硬约束，做 2 项轻量确认 + ISO 9241 门禁，输出可交互双方案原型。</span>
         </button>
         <button type="button" class="sh-card" data-sb-stage="ui">
-          <div class="sh-c-top"><span class="sh-step">STAGE 03 · 后台托管</span><span class="sh-rounds">R08 – R09</span></div>
-          <strong>ui-skill 固化出码 &amp; 布局门禁</strong>
-          <span>三级组件复用 + AntD v5 Token 固化防漂移；Playwright 双视口拦截 0px 塌陷并自动打补丁自愈。</span>
+          <div class="sh-c-top"><span class="sh-step">STAGE 03 · 承接 Stage 2</span><span class="sh-rounds">2 轮递进</span></div>
+          <strong>ui-skill 专属 Token 出码 &amp; 门禁</strong>
+          <span>承接方案 A 与交互契约，首次沉淀专属 AntD v5 Token 出码，Playwright 拦截自愈。</span>
         </button>
         <button type="button" class="sh-card" data-sb-stage="cca">
-          <div class="sh-c-top"><span class="sh-step">STAGE 04 · 显式触发</span><span class="sh-rounds">R10 – R12</span></div>
+          <div class="sh-c-top"><span class="sh-step">STAGE 04 · 承接 Stage 3</span><span class="sh-rounds">3 轮递进</span></div>
           <strong>@CCA 团队上下文协作中枢</strong>
-          <span>分级审核入库防污染、4 角色按权限查进度自动派单、每日 17:30 群聊降噪推送待审批。</span>
+          <span>承接 74/74 过检源码入 Pending 审核卡、4 角色按权限派单与 17:30 群聊入 5 区池。</span>
         </button>
       </div>
 
       <div class="sh-split-guide">
         <div class="sh-guide-box"><b>01 · 左侧纯白区：Codex 对话窗口</b>按真实工作顺序触发显式 Skill 与后台默认托管，完整展示思考工具链与对话交互。</div>
-        <div class="sh-guide-box"><b>02 · 右侧淡蓝区：实时可视化画布 + 源码抽屉</b>上方实时呈现交互原型、双仓换肤与审批台；底栏可点击展开或上下拖拽查看真实工程源码。</div>
+        <div class="sh-guide-box"><b>02 · 右侧淡蓝区：层层递进画布 + 源码抽屉</b>每轮逐步思考并向下追加新分析层，清晰展示上下游承接关系与底栏真实工程代码。</div>
       </div>
 
       <div class="sh-cta-row">
-        <span>准备好了吗？建议从第 1 轮开始体验完整上下游链路</span>
+        <span>准备好了吗？建议从第 1 轮开始体验完整上下游递进链路</span>
         <button type="button" class="dock-send ready-cta" id="standbyStartBtn">▶ 开始第 1 轮演示</button>
       </div>
     </div>
@@ -2083,9 +2639,8 @@ function prependIntroCard() {
       <span class="ic-kicker">OPPO AI-NATIVE WORKFLOW · 端到端实景演示（脱敏仿真）</span>
       <button type="button" class="ic-close" id="dismissIntroBtn" title="收起此说明">收起 ×</button>
     </div>
-    <h4>一条真实需求，在 OPPO 如何走完 4 套 Skill 完整流转？</h4>
-    <p>本工作台还原 OPPO 集团 IT 设计中枢基于桌面端 Codex 的完整 AI 需求流转：以「TL 桌面 · 本周计划」为例，串演 <strong>① @DeepDesign</strong>（深度共创锁约束）→ <strong>② ux-skill</strong>（后台自动出双方案）→ <strong>③ ui-skill &amp; 门禁</strong>（后台固化 Token 出码 + 74/74 自愈）→ <strong>④ @CCA</strong>（审核入库、多角色派单与 17:30 群聊日报）。</p>
-    <div class="ic-how"><b>操作提示：</b>已预置全部 12 轮真实问答，无需打字——点下方按钮逐步推演，或点右上角 4 阶段圆点直达任意环节；右侧画布与底栏源码抽屉均可真实操作。</div>
+    <h4>一条真实需求，在 OPPO 如何层层递进走完 4 套 Skill？</h4>
+    <p>本工作台以「TL 桌面 · 本周计划」为例，串演 <strong>① @DeepDesign</strong>（深度共创锁约束）→ <strong>② ux-skill</strong>（承接约束出双方案）→ <strong>③ ui-skill &amp; 门禁</strong>（承接方案 A 沉淀专属 Token 出码 + 74/74 自愈）→ <strong>④ @CCA</strong>（承接源码入审核、多角色派单与 17:30 群聊日报）。</p>
   `;
   chatFeed.prepend(card);
   document.getElementById('dismissIntroBtn').onclick = () => card.remove();
@@ -2138,10 +2693,22 @@ function appendTurn(rd, instant) {
 
   return new Promise(resolve => {
     streaming = true;
-    stageSubTab[rd.stage] = rd.subTab;
     stageEngTab[rd.stage] = rd.engTab;
+    justRevealedRound = -1;
     if (rd.id === 8) gateFixed = false;
-    syncAll();
+
+    const firstStep = rd.thinkSteps[0] || { cmd: 'analyzing...', sub: '' };
+    canvasLoading = {
+      roundId: rd.id,
+      stage: rd.stage,
+      stepIdx: 0,
+      totalSteps: rd.thinkSteps.length,
+      cmd: firstStep.cmd,
+      sub: firstStep.sub,
+      alert: rd.id === 8
+    };
+    const [stageStart] = STAGE_BOUNDS[rd.stage];
+    syncAll({ scrollToLoading: rd.id > stageStart, scrollToTop: rd.id === stageStart });
 
     let si = 0;
     const nextStep = () => {
@@ -2151,16 +2718,26 @@ function appendTurn(rd, instant) {
         return;
       }
       if (si < rd.thinkSteps.length) {
+        const curStep = rd.thinkSteps[si];
         const tmp = document.createElement('div');
-        tmp.innerHTML = lineHtml(rd.thinkSteps[si]);
+        tmp.innerHTML = lineHtml(curStep);
         logEl.appendChild(tmp.firstElementChild);
         chatFeed.scrollTop = chatFeed.scrollHeight;
-        if (rd.id === 8 && si === 1) {
-          gateFixed = true;
-          renderRightCanvas();
-        }
+
+        if (rd.id === 8 && si >= 1) gateFixed = true;
+        canvasLoading = {
+          roundId: rd.id,
+          stage: rd.stage,
+          stepIdx: si,
+          totalSteps: rd.thinkSteps.length,
+          cmd: curStep.cmd,
+          sub: curStep.sub,
+          alert: rd.id === 8 && si === 0
+        };
+        updateLoadingCardInPlace();
+
         si++;
-        timer = setTimeout(nextStep, 300);
+        timer = setTimeout(nextStep, 260);
       } else {
         finishSteps();
       }
@@ -2168,21 +2745,38 @@ function appendTurn(rd, instant) {
 
     const finishSteps = () => {
       if (rd.id === 8) gateFixed = true;
+      canvasLoading = null;
+      justRevealedRound = rd.id;
       a.querySelector('.t-ic').innerHTML = '<span class="t-chev">›</span>';
       a.querySelector('.t-lbl').textContent = rd.thinkTitle;
       disc.classList.remove('open');
-      renderRightCanvas();
+      renderRightCanvas({ scrollToFresh: rd.id > stageStart, scrollToTop: rd.id === stageStart });
+      flashEngBar();
       streamMd(mdEl, rd.aiHtml, () => {
         streaming = false;
-        syncAll();
+        justRevealedRound = -1;
+        syncAll({ preserveScroll: true });
         chatFeed.scrollTop = chatFeed.scrollHeight;
         resolve();
       });
     };
 
     chatFeed.scrollTop = chatFeed.scrollHeight;
-    timer = setTimeout(nextStep, 180);
+    timer = setTimeout(nextStep, 170);
   });
+}
+
+function updateLoadingCardInPlace() {
+  if (!canvasLoading) return;
+  const card = document.getElementById('layerLoadingCard');
+  if (!card) return;
+  card.classList.toggle('alert', !!canvasLoading.alert);
+  const titleEl = card.querySelector('.ll-step-badge');
+  const cmdEl = card.querySelector('.ll-cmd-main');
+  const subEl = card.querySelector('.ll-cmd-sub');
+  if (titleEl) titleEl.textContent = `STEP ${canvasLoading.stepIdx + 1} / ${canvasLoading.totalSteps}`;
+  if (cmdEl) cmdEl.textContent = `$ ${canvasLoading.cmd}`;
+  if (subEl) subEl.textContent = canvasLoading.sub;
 }
 
 function streamMd(el, html, done) {
@@ -2219,6 +2813,8 @@ function playRound(idx) {
 function jumpToRound(targetIdx, animateLast = false) {
   clearTimeout(timer);
   streaming = false;
+  canvasLoading = null;
+  justRevealedRound = -1;
   gateFixed = true;
   chatFeed.innerHTML = '';
   curRound = -1;
@@ -2232,15 +2828,17 @@ function jumpToRound(targetIdx, animateLast = false) {
     playRound(targetIdx);
   } else {
     const rd = ROUNDS[targetIdx];
-    stageSubTab[rd.stage] = rd.subTab;
     stageEngTab[rd.stage] = rd.engTab;
-    syncAll();
+    const [stageStart] = STAGE_BOUNDS[rd.stage];
+    syncAll({ scrollToTop: targetIdx === stageStart, scrollToLatest: targetIdx > stageStart });
   }
 }
 
 function resetDemo(autoStartFirst = false) {
   clearTimeout(timer);
   streaming = false;
+  canvasLoading = null;
+  justRevealedRound = -1;
   curRound = -1;
   maxRound = -1;
   uxScheme = 'A'; tlView = '处理人视图'; tlCat = '全部'; tlExpanded = '一组';
@@ -2256,53 +2854,105 @@ function resetDemo(autoStartFirst = false) {
   else enterStandby();
 }
 
-/* ==================== RIGHT CANVAS RENDERER (VISUAL + COLLAPSIBLE CODE) ==================== */
-function renderRightCanvas() {
+/* ==================== RIGHT CANVAS RENDERER (PROGRESSIVE LAYERED STACK) ==================== */
+function renderRightCanvas(opts = {}) {
   if (curRound < 0) { renderStandbyCanvas(); return; }
+  const prevScroll = visualZone.scrollTop;
   const meta = STAGE_META[activeStage];
-  const curSub = stageSubTab[activeStage];
   const curEng = stageEngTab[activeStage];
+  const [stageStart, stageEnd] = STAGE_BOUNDS[activeStage];
+  const totalSteps = stageEnd - stageStart + 1;
+  const isLoadingThisStage = !!(canvasLoading && canvasLoading.stage === activeStage);
+  // Highest completed round index inside this stage (excludes round currently loading!)
+  const completedRound = isLoadingThisStage ? curRound - 1 : curRound;
+  const completedCount = Math.max(0, Math.min(totalSteps, completedRound - stageStart + 1));
 
-  // 1. Contextual Sub-Tabs (ONLY for current stage — ZERO duplicate stage bar!)
+  // 1. Subbar Live Stage Status (ZERO Sub-Tabs!)
   const subDiv = document.getElementById('canvasSubDiv');
-  const subWrap = document.getElementById('canvasSubTabs');
+  const stagePill = document.getElementById('canvasStagePill');
+  const stageTxt = document.getElementById('canvasStageTxt');
   if (subDiv) subDiv.style.display = '';
-  subWrap.style.display = '';
-  subWrap.innerHTML = meta.subTabs.map(t =>
-    `<button type="button" class="seg-tab co ${curSub === t.id ? 'on' : ''}" data-csub="${t.id}">${t.label}</button>`
-  ).join('');
-  subWrap.querySelectorAll('[data-csub]').forEach(b => {
-    b.onclick = () => { stageSubTab[activeStage] = b.dataset.csub; renderRightCanvas(); };
-  });
+  if (stagePill) stagePill.classList.toggle('loading', isLoadingThisStage);
+  if (stageTxt) {
+    stageTxt.textContent = isLoadingThisStage
+      ? `${meta.name} · 正在推演第 ${completedCount + 1}/${totalSteps} 轮`
+      : `${meta.name} · 已展开 ${completedCount}/${totalSteps} 层`;
+  }
 
-  // Right corner contextual action (Full-screen TL proto on UX, Token skin switch on UI)
+  // Right corner contextual action
   const subRight = document.getElementById('canvasSubRight');
-  if (activeStage === 'ux') {
+  if (activeStage === 'ux' && completedRound >= 6) {
     subRight.innerHTML = `<a class="ext-link" href="tl-ux-demo.html" target="_blank" rel="noopener">全屏打开完整真原型 ↗</a>`;
-  } else if (activeStage === 'ui' && curSub === 'render') {
-    const isEm = uiSquad === 'emerald';
-    subRight.innerHTML = `
-      <div class="seg-tabs">
-        <button type="button" class="seg-tab co ${!isEm?'on':''}" id="skinCobalt">研发仓深钴蓝</button>
-        <button type="button" class="seg-tab em ${isEm?'on':''}" id="skinEmerald">零售仓翡翠青</button>
-      </div>
-    `;
-    document.getElementById('skinCobalt').onclick = () => { uiSquad = 'cobalt'; flashEngBar(); renderRightCanvas(); };
-    document.getElementById('skinEmerald').onclick = () => { uiSquad = 'emerald'; flashEngBar(); renderRightCanvas(); };
   } else {
     subRight.innerHTML = `<span class="vs-badge">${meta.badge}</span>`;
   }
 
-  // 2. 1-Line Value Strip
-  document.getElementById('valueStrip').innerHTML = `
-    <div title="${meta.highlight.replace(/<[^>]+>/g,'')}">${meta.highlight}</div>
+  // 2. Top Sticky Stage Progress Bar (clickable steps -> smooth scroll or advance)
+  const pct = Math.min(100, Math.round(((completedCount + (isLoadingThisStage ? 0.45 : 0)) / totalSteps) * 100));
+  const progBar = document.getElementById('stageProgBar');
+  progBar.innerHTML = `
+    <div class="sp-top">
+      <div class="sp-summary" title="${meta.highlight.replace(/<[^>]+>/g,'')}">${meta.highlight}</div>
+      <span class="sp-counter">${isLoadingThisStage ? `分析中 ${completedCount + 1}/${totalSteps}` : `阶段进度 ${completedCount}/${totalSteps} 轮`}</span>
+    </div>
+    <div class="sp-track"><div class="sp-fill ${completedCount===totalSteps && !isLoadingThisStage ? 'done' : ''}" style="width:${pct}%"></div></div>
+    <div class="sp-steps">
+      ${meta.steps.map((st, idx) => {
+        const roundIdx = stageStart + idx;
+        const isLoad = isLoadingThisStage && roundIdx === canvasLoading.roundId;
+        const isDone = idx < completedCount - (isLoadingThisStage ? 0 : 1);
+        const isAct = !isLoadingThisStage && idx === completedCount - 1;
+        const cls = isLoad ? 'loading' : isAct ? 'active' : isDone ? 'done' : 'upcoming';
+        const dotTxt = isLoad ? '' : (isDone || isAct) ? (isDone ? '✓' : String(idx + 1)) : String(idx + 1);
+        return `<button type="button" class="sp-node ${cls}" data-step-idx="${idx}" data-step-round="${roundIdx}" title="${st.short}">
+          <span class="sp-dot">${dotTxt}</span><span class="sp-lbl">${st.short}</span>
+        </button>`;
+      }).join('')}
+    </div>
   `;
+  progBar.querySelectorAll('[data-step-idx]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.stepIdx);
+      const targetR = Number(btn.dataset.stepRound);
+      const targetEl = document.getElementById(`layer-${activeStage}-${idx}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (!streaming) {
+        jumpToRound(targetR, true);
+      }
+    };
+  });
 
-  // 3. Upper Visual Zone
-  if (activeStage === 'deepdesign') renderVisualDD(curSub);
-  else if (activeStage === 'ux') renderVisualUX(curSub);
-  else if (activeStage === 'ui') renderVisualUI(curSub);
-  else renderVisualCCA(curSub);
+  // 3. Upper Progressive Visual Zone (Inheritance Banner + Stacked Layers + Optional Loading Card + Handoff Out)
+  if (activeStage === 'deepdesign') renderVisualDD(completedRound, isLoadingThisStage);
+  else if (activeStage === 'ux') renderVisualUX(completedRound, isLoadingThisStage);
+  else if (activeStage === 'ui') renderVisualUI(completedRound, isLoadingThisStage);
+  else renderVisualCCA(completedRound, isLoadingThisStage);
+
+  // Bind any Stage Handoff Out button
+  const nextStageBtn = visualZone.querySelector('[data-next-stage-round]');
+  if (nextStageBtn) {
+    nextStageBtn.disabled = streaming;
+    nextStageBtn.onclick = () => playRound(Number(nextStageBtn.dataset.nextStageRound));
+  }
+
+  // Smooth & Jitter-Free Scroll Choreography
+  if (opts.preserveScroll) {
+    visualZone.style.scrollBehavior = 'auto';
+    visualZone.scrollTop = prevScroll;
+    visualZone.style.scrollBehavior = '';
+  } else if (opts.scrollToTop) {
+    visualZone.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (opts.scrollToLoading) {
+    const ld = document.getElementById('layerLoadingCard');
+    if (ld) ld.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  } else if (opts.scrollToFresh) {
+    const fresh = visualZone.querySelector('.prog-layer.is-fresh');
+    if (fresh) fresh.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if (opts.scrollToLatest) {
+    const latest = visualZone.querySelector('.prog-layer.is-latest');
+    if (latest) latest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   // 4. Lower Collapsible & Resizable Light-IDE Engineering Drawer
   const engTabsEl = document.getElementById('engTabs');
@@ -2310,19 +2960,116 @@ function renderRightCanvas() {
     `<button type="button" class="eng-tab ${curEng === t.id ? 'on' : ''}" data-etab="${t.id}">${t.label}</button>`
   ).join('');
   engTabsEl.querySelectorAll('[data-etab]').forEach(b => {
-    b.onclick = (e) => { e.stopPropagation(); stageEngTab[activeStage] = b.dataset.etab; renderRightCanvas(); };
+    b.onclick = (e) => { e.stopPropagation(); stageEngTab[activeStage] = b.dataset.etab; renderRightCanvas({ preserveScroll: true }); };
   });
-  renderEngConsole(activeStage, curEng);
-  updateEngTicker(activeStage);
+  renderEngConsole(activeStage, curEng, completedRound);
+  updateEngTicker(activeStage, completedRound);
 }
 
-function updateEngTicker(stage) {
+function buildHandoffBanner(stage) {
+  const h = STAGE_META[stage].handoff;
+  return `
+    <div class="handoff-banner">
+      <div class="hb-col">
+        <span class="hb-kicker">${h.fromKicker}</span>
+        <div class="hb-title">${h.fromTitle}</div>
+        <div class="hb-desc">${h.fromDesc}</div>
+        <div class="hb-tags">${h.fromTags.map(t => `<span class="hb-tag ${t.cls}">${t.txt}</span>`).join('')}</div>
+      </div>
+      <div class="hb-arrow" aria-hidden="true">→</div>
+      <div class="hb-col delta">
+        <span class="hb-kicker">${h.toKicker}</span>
+        <div class="hb-title">${h.toTitle}</div>
+        <div class="hb-desc">${h.toDesc}</div>
+      </div>
+    </div>
+  `;
+}
+
+function buildLoadingLayer(stage) {
+  if (!canvasLoading || canvasLoading.stage !== stage) return '';
+  const [stageStart] = STAGE_BOUNDS[stage];
+  const stepIdx = canvasLoading.roundId - stageStart;
+  const st = STAGE_META[stage].steps[stepIdx] || { short: '', loadTitle: '正在分析推演...' };
+  return `
+    <div class="layer-loading ${canvasLoading.alert ? 'alert' : ''}" id="layerLoadingCard">
+      <div class="ll-top">
+        <span class="ll-title">${st.loadTitle}</span>
+        <span class="chip ${canvasLoading.alert ? 'err' : 'co'} ll-step-badge">STEP ${canvasLoading.stepIdx + 1} / ${canvasLoading.totalSteps}</span>
+      </div>
+      <div class="ll-cmd">
+        <span class="ll-cmd-main">$ ${canvasLoading.cmd}</span>
+        <small class="ll-cmd-sub">${canvasLoading.sub}</small>
+      </div>
+      <div class="ll-skel-grid">
+        <div class="ll-skel"></div>
+        <div class="ll-skel"></div>
+      </div>
+    </div>
+  `;
+}
+
+function buildStageHandoffOut(stage, completedRound, isLoading) {
+  if (isLoading) return '';
+  if (stage === 'deepdesign' && completedRound >= 3) {
+    return `
+      <div class="stage-handoff-out">
+        <div class="sho-left">
+          <b>✓ STAGE 1 收口完毕 · 已打包 3 条硬约束 + 1 处留白 → 移交 ux-skill</b>
+          <span>下一步进入 Stage 2，看 ux-skill 如何零重述直接承接这些硬约束并生成双方案真原型。</span>
+        </div>
+        <button type="button" class="sho-btn" data-next-stage-round="4">进入 Stage 2 · ux-skill →</button>
+      </div>
+    `;
+  }
+  if (stage === 'ux' && completedRound >= 6) {
+    return `
+      <div class="stage-handoff-out">
+        <div class="sho-left">
+          <b>✓ STAGE 2 收口完毕 · 方案 A + ux-contract.json 已锁死 → 移交 ui-skill</b>
+          <span>下一步进入 Stage 3，看 ui-skill 如何在严禁改交互的前提下沉淀专属 Token 出码并过 74/74 门禁。</span>
+        </div>
+        <button type="button" class="sho-btn" data-next-stage-round="7">进入 Stage 3 · ui-skill →</button>
+      </div>
+    `;
+  }
+  if (stage === 'ui' && completedRound >= 8) {
+    return `
+      <div class="stage-handoff-out">
+        <div class="sho-left">
+          <b>✓ STAGE 3 收口完毕 · 74/74 过检源码 + 专属 Token → 移交 @CCA 中枢</b>
+          <span>下一步进入 Stage 4，看 @CCA 如何把单人过检产出纳入组织审核流、按角色派单并防覆盖入库。</span>
+        </div>
+        <button type="button" class="sho-btn" data-next-stage-round="9">进入 Stage 4 · @CCA →</button>
+      </div>
+    `;
+  }
+  if (stage === 'cca' && completedRound >= 11) {
+    return `
+      <div class="stage-handoff-out final-done">
+        <div class="sho-left">
+          <b>✓ 全链路 4 阶段 12 轮递进闭环完成</b>
+          <span>从 @DeepDesign 共创锁约束 → ux-skill 双方案原型 → ui-skill 专属 Token 出码与门禁 → @CCA 组织协同；上方所有审批、角色与 5 区池均可继续交互验证。</span>
+        </div>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function layerCls(roundIdx, completedRound) {
+  const isLatest = roundIdx === completedRound;
+  const isFresh = roundIdx === justRevealedRound;
+  return `prog-layer${isLatest ? ' is-latest' : ''}${isFresh ? ' is-fresh' : ''}`;
+}
+
+function updateEngTicker(stage, completedRound) {
   const el = document.getElementById('engTickerTxt');
   if (!el) return;
-  const r = Math.max(0, maxRound);
+  const r = Math.max(0, typeof completedRound === 'number' ? completedRound : curRound);
   if (stage === 'deepdesign') {
-    const seq = r === 0 ? 1 : r === 1 ? 4 : r === 2 ? 6 : 8;
-    const words = r === 0 ? 0 : r === 1 ? '1,386' : '2,546';
+    const seq = r <= 0 ? 1 : r === 1 ? 4 : r === 2 ? 6 : 8;
+    const words = r <= 0 ? 0 : r === 1 ? '1,386' : '2,546';
     el.innerHTML = `<b>events.jsonl (0o600)</b> · seq=${seq} · 有效字数 ${words}/2,000 · POST /v1/review`;
   } else if (stage === 'ux') {
     el.innerHTML = `<b>ux-contract.json</b> · 方案 ${uxScheme} / ${tlCat} · 锁死 categoryControl: "horizontal-tabs"`;
@@ -2345,55 +3092,53 @@ function flashEngBar() {
   flashTimer = setTimeout(() => box.classList.remove('flash'), 700);
 }
 
-/* ---------- VISUAL ZONE: STAGE 1 @DeepDesign ---------- */
-function renderVisualDD(sub) {
-  const r = Math.max(0, maxRound);
-  const words = r === 0 ? 0 : r === 1 ? 1386 : 2546;
+/* ---------- VISUAL ZONE: STAGE 1 @DeepDesign (4 PROGRESSIVE STACKED LAYERS) ---------- */
+function renderVisualDD(completedRound, isLoading) {
+  const r = completedRound;
+  const words = r < 0 ? 0 : r === 0 ? 0 : r === 1 ? 1386 : 2546;
   const wordPct = Math.min(100, Math.round((words / 2000) * 100));
   const critDone = r >= 3 ? 3 : r >= 2 ? 2 : r >= 1 ? 1 : 0;
+  const seq = r <= 0 ? 1 : r === 1 ? 4 : r === 2 ? 6 : 8;
 
-  if (sub === 'evo') {
-    visualZone.innerHTML = `
-      <div class="kpi-strip-2">
-        <div class="meter-card">
-          <div class="meter-hd"><span>有效口述字数闸门 (count_transcript.py)</span><b>${words.toLocaleString()} / 2,000 字</b></div>
-          <div class="m-bar"><div class="m-fill ${words>=1000?'ok':''}" style="width:${wordPct}%"></div></div>
-        </div>
-        <div class="meter-card">
-          <div class="meter-hd"><span>三项固定验收标准核对</span><b>${critDone} / 3 项</b></div>
-          <div class="m-bar"><div class="m-fill ${critDone===3?'ok':''}" style="width:${Math.round((critDone/3)*100)}%"></div></div>
-        </div>
-      </div>
+  let layers = '';
 
-      <div class="evo-compare">
-        <div class="evo-col">
-          <h4><span>首轮原始想法（已被深度挑战拦截）</span><span class="chip ${r>=2?'err':''}">${r>=2?'已推翻':'待挑战'}</span></h4>
-          <ul class="evo-list">
-            <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>顶部加炫酷总览图表，觉得“看着像大盘”</span></li>
-            <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>把 6 个工作项分类收进下拉框“让页面更清爽”</span></li>
-            <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>看见积压直接点「一键转派」，忽略一线误伤风险</span></li>
-          </ul>
+  // Layer 1 (R01): Intake & Ledger Init
+  if (r >= 0) {
+    layers += `
+      <div class="${layerCls(0, r)}" id="layer-deepdesign-0" data-step="1">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R1 / 4</span><h3>私有账本建档 &amp; 设定有效口述字数闸门</h3></div>
+          <span class="chip ${r>=1?'ok':'co'}">events.jsonl · seq=${seq}</span>
         </div>
-        <div class="evo-col locked">
-          <h4><span>代入后锁死的下游硬约束</span><span class="chip ${r>=3?'ok':'co'}">${r>=3?'已锁死交接':'共创收口中'}</span></h4>
-          <ul class="evo-list">
-            <li><span>${r>=3?'✓':'○'}</span><span><strong>边界锁：</strong>保留原左侧 3 级导航（本周计划/工作统计/项目进展）</span></li>
-            <li><span>${r>=3?'✓':'○'}</span><span><strong>结构锁：</strong>「待处理」置顶 + <strong>6 分类必须水平平铺 Tab</strong>，下游严禁变下拉</span></li>
-            <li><span>${r>=3?'✓':'○'}</span><span><strong>交互锁：</strong>抽屉前置「企业 IM 私聊核实」，确认卡点后再重新分配</span></li>
-          </ul>
+        <div class="kpi-strip-2">
+          <div class="meter-card">
+            <div class="meter-hd"><span>有效口述字数闸门 (count_transcript.py)</span><b>${words.toLocaleString()} / 2,000 字</b></div>
+            <div class="m-bar"><div class="m-fill ${words>=1000?'ok':''}" style="width:${wordPct}%"></div></div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-hd"><span>三项固定验收标准覆盖</span><b>${critDone} / 3 项</b></div>
+            <div class="m-bar"><div class="m-fill ${critDone===3?'ok':''}" style="width:${Math.round((critDone/3)*100)}%"></div></div>
+          </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-hd"><h3>验收与待验证缺口（不掩盖未知项）</h3><span class="chip ${r>=3?'ok':'warn'}">${r>=3?'READY FOR UX-SKILL':'IN PROGRESS'}</span></div>
-        <div class="kv"><b>核心场景</b><span>${r>=2?'早 9:15 晨会前 15 分钟止损巡查（3 个组 22 条本周问题）':'等待第一人称角色代入具象场景'}</span></div>
-        <div class="kv"><b>显式留白</b><span style="color:var(--warn);font-weight:700;">跨组转派后的权限与工时归属口径 → 保留为待业务评审确认项（不编造规则）</span></div>
+        <div class="anchor-pills">
+          <div class="anchor-pill"><b>01</b><span>业务为什么做？真正想改变什么</span></div>
+          <div class="anchor-pill"><b>02</b><span>谁在具体什么场景完成什么任务</span></div>
+          <div class="anchor-pill"><b>03</b><span>用户最难受的一刻与犯错代价</span></div>
+          <div class="anchor-pill"><b>04</b><span>初始设计想法与最不确定的点</span></div>
+        </div>
       </div>
     `;
-  } else if (sub === 'evidence') {
-    visualZone.innerHTML = `
-      <div class="card">
-        <div class="card-hd"><h3>事实 / 设计师推断 / 评审服务公开判断 强制分离</h3><span class="chip">ANTI-HALLUCINATION</span></div>
+  }
+
+  // Layer 2 (R02): Word Count Gate + Fact/Inference Split + Sharp Challenge
+  if (r >= 1) {
+    layers += `
+      <div class="${layerCls(1, r)}" id="layer-deepdesign-1" data-step="2">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R2 / 4</span><h3>事实 / 推断强制分离 + 拦截“给旧流程装修”</h3></div>
+          <span class="chip ${r>=2?'err':'warn'}">${r>=2?'旧假设已被 R3 推翻':'已拦截 · 缺角色代价'}</span>
+        </div>
+        <div class="pl-inherit-note">↳ 承接 <b>R1 账本</b>：首轮口述校验 <b>1,386 有效字</b>（过 1,000 底线，距 2,000 目标仍有深度缺口），强制拆开客观事实与设计师臆断，由 <code>POST /v1/review</code> 精准挑刺：</div>
         <div class="tri-grid">
           <div class="tri-card">
             <h4>已证实事实</h4>
@@ -2404,107 +3149,203 @@ function renderVisualDD(sub) {
             </ul>
           </div>
           <div class="tri-card">
-            <h4>设计师代入推测</h4>
-            <ul>
-              <li><s>总览炫图与下拉框能提效</s>（已推翻）</li>
-              <li>晨会最怕漏超期 P1 + 误派伤士气</li>
-              <li>先私聊核实能减少返工（待验证）</li>
+            <h4>首轮原始想法 ${r>=2?'<span style="color:var(--err);font-weight:800;">(已推翻)</span>':'(待挑战)'}</h4>
+            <ul class="evo-list" style="padding-left:0;">
+              <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>顶部加炫酷总览图表“像大盘”</span></li>
+              <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>把 6 个分类收进下拉框“更清爽”</span></li>
+              <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>看见积压直接点「一键转派」</span></li>
             </ul>
           </div>
-          <div class="tri-card">
-            <h4>/v1/review 公开判断</h4>
+          <div class="tri-card" style="border-color:var(--warn-border);background:var(--warn-soft);">
+            <h4 style="color:var(--warn);">/v1/review 尖锐诊断</h4>
             <ul>
-              <li>首轮停留在“给旧流程装修”</li>
-              <li>角色代入不等于真实用户研究</li>
-              <li>严禁在输出中泄露私有源页与卡号</li>
+              <li>全部停留在“控件整理与装修”</li>
+              <li>没说出早 9:15 究竟卡在哪一步</li>
+              <li>追问：第一人称现在时做角色代入</li>
             </ul>
           </div>
         </div>
       </div>
     `;
-  } else {
-    visualZone.innerHTML = `
-      <div class="card">
-        <div class="card-hd"><h3>3 个机制异构方向对比（拒绝无脑单选）</h3><span class="chip ${r>=3?'ok':'co'}">${r>=3?'已组合升级：A+B+防误伤':'共创阶段'}</span></div>
+  }
+
+  // Layer 3 (R03): First-Person Immersion + 3 Heterogeneous Directions
+  if (r >= 2) {
+    layers += `
+      <div class="${layerCls(2, r)}" id="layer-deepdesign-2" data-step="3">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R3 / 4</span><h3>早 9:15 第一人称代入 → 推翻旧假设 &amp; 3 异构方向</h3></div>
+          <span class="chip ${r>=3?'ok':'co'}">${r>=3?'已组合升级：A主干+B对照':'待设计师组合拍板'}</span>
+        </div>
+        <div class="pl-inherit-note">↳ 承接 <b>R2 角色追问</b>：推翻“炫图 + 下拉折叠”旧设想，锁定真痛点 = <b>怕 9:30 晨会漏超期 P1 + 怕不核实盲派伤研发士气</b>（已标为待验证推测，不冒充用研），展开 3 个机制不同方向：</div>
         <div class="tri-grid">
-          <div class="tri-card" style="${r>=3?'border-color:var(--cobalt);background:#F7FAFF;':''}">
-            <h4>方向 A · 逐层下钻（主干）</h4>
+          <div class="tri-card" style="${r>=3?'border-color:var(--cobalt);background:#F5F8FF;':''}">
+            <h4>方向 A · 逐层下钻 ${r>=3?'<span style="color:var(--cobalt-deep);">[主干 ✓]</span>':''}</h4>
             <p style="margin:0;color:var(--ink-2);line-height:1.5;">待处理置顶 → 6 分类平铺 Tab → 小组折叠展开到个人，完整保留团队上下文。</p>
           </div>
-          <div class="tri-card" style="${r>=3?'border-color:var(--cobalt);background:#F7FAFF;':''}">
-            <h4>方向 B · 需关注优先（对照）</h4>
-            <p style="margin:0;color:var(--ink-2);line-height:1.5;">按超期与高积压置顶重点人员，作为评审会 B 方案给业务比选。</p>
+          <div class="tri-card" style="${r>=3?'border-color:var(--cobalt);background:#F5F8FF;':''}">
+            <h4>方向 B · 需关注优先 ${r>=3?'<span style="color:var(--cobalt-deep);">[对照 ✓]</span>':''}</h4>
+            <p style="margin:0;color:var(--ink-2);line-height:1.5;">按超期与高积压置顶重点人员，作为评审会 B 方案供业务方比选。</p>
           </div>
           <div class="tri-card">
-            <h4>方向 C · 异常雷达直推</h4>
-            <p style="margin:0;color:var(--ink-3);line-height:1.5;">早 9:10 自动推送 3 张微卡。依赖企业 IM 主动推送权限，暂留二期。</p>
+            <h4>方向 C · 异常雷达直推 <span style="color:var(--ink-4);">[二期]</span></h4>
+            <p style="margin:0;color:var(--ink-3);line-height:1.5;">早 9:10 自动推送 3 张微卡。依赖企业 IM 主动推送权限，可行性标为待核查。</p>
           </div>
         </div>
       </div>
     `;
   }
-}
 
-/* ---------- VISUAL ZONE: STAGE 2 ux-skill ---------- */
-function renderVisualUX(sub) {
-  const cats = ['全部 22', '整机适配缺陷 5', '需求的缺陷 6', '需求 4', '风险项 2', '任务 5'];
-  if (sub === 'checklist') {
-    visualZone.innerHTML = `
-      <div class="card">
-        <div class="card-hd"><h3>ISO 9241 7+6 定性原则门禁（不做虚构打分）</h3><span class="chip ok">80 分基线全过</span></div>
-        <div class="chk-grid">
-          <div class="chk-item"><div><b>任务适配性 · 晨间止损</b><span>KPI 首位固定「待处理 16」，贴合早 9:15 巡查心智</span></div><span class="chip ok">PASS</span></div>
-          <div class="chk-item"><div><b>低记忆负荷 · 6 分类平铺</b><span>6 个水平 Tab 带实时计数，严禁下游偷改下拉框</span></div><span class="chip co">LOCK</span></div>
-          <div class="chk-item"><div><b>容错防误伤 · 先联系再派</b><span>核查抽屉前置企业 IM 私聊核实，避免盲派返工</span></div><span class="chip ok">PASS</span></div>
-          <div class="chk-item"><div><b>改动范围锁 · 拒绝越界</b><span>保留原左侧 3 级导航，严禁顺手重构全局框架</span></div><span class="chip co">LOCK</span></div>
-          <div class="chk-item"><div><b>可控性 · 三视图无损切换</b><span>处理人 / 项目 / 列表同源数据切换，状态不丢失</span></div><span class="chip ok">PASS</span></div>
-          <div class="chk-item"><div><b>口径诚实性 · 未知项留白</b><span>未接入“超期40天”与跨组权限规则显式标为待补</span></div><span class="chip warn">OPEN_GAP</span></div>
+  // Layer 4 (R04): Hard Constraint Locks & Honest Open Gap -> Ready for ux-skill
+  if (r >= 3) {
+    layers += `
+      <div class="${layerCls(3, r)}" id="layer-deepdesign-3" data-step="4">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R4 / 4</span><h3>拍板收口 · 锁死 3 条下游硬约束 &amp; 诚实留白</h3></div>
+          <span class="chip ok">3/3 验收通过 · READY FOR UX</span>
         </div>
-      </div>
-      <div class="card">
-        <div class="card-hd"><h3>「望 · 闻 · 问 · 切」自动托管链路</h3><span class="chip">AUTO UX-SKILL</span></div>
-        <div class="kv"><b>望 · 读仓</b><span>自动读取研发协同台路由结构与上游 <code>events.jsonl</code>，零重复问背景</span></div>
-        <div class="kv"><b>闻 · 拆卡点</b><span>锁定 TL 晨会巡查 3 大阻力点，并拦截“顺手改全局导航”风险</span></div>
-        <div class="kv"><b>问 · 轻确认</b><span>只问 2 个零交互术语的业务口径（默认周范围 / 联动与留白规则）</span></div>
-        <div class="kv"><b>切 · 双方案</b><span>产出 方案 A / 方案 B 可交互原型 + 业务可直读《设计依据》</span></div>
+        <div class="pl-inherit-note">↳ 承接 <b>R3 方向共创</b>：确立 <b>A 主干 + B 对照</b>，并把设计师本人的 3 条硬边界写进私有账本，向下游 <code>ux-skill</code> 强制透传：</div>
+        <div class="lock-grid-3">
+          <div class="lock-card"><b>🔒 边界锁 · 留 3 级导航</b>严禁改动原左侧 3 级导航（本周计划 / 工作统计 / 项目进展），拒绝越界重构。</div>
+          <div class="lock-card"><b>🔒 结构锁 · 6 分类平铺 Tab</b>「待处理」KPI 置顶，6 个工作项分类必须水平平铺 Tab，下游严禁偷改下拉。</div>
+          <div class="lock-card"><b>🔒 交互锁 · 先联系再转派</b>核查抽屉前置「企业 IM 私聊核实」，确认真实卡点后再执行重新分配。</div>
+        </div>
+        <div class="kv" style="padding-top:4px;"><b>显式留白</b><span style="color:var(--warn);font-weight:700;">跨组转派后的权限与工时归属口径 → 诚实保留为待业务评审确认项（不编造规则）</span></div>
       </div>
     `;
-  } else {
-    visualZone.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div class="seg-tabs">
-          <button type="button" class="seg-tab co ${uxScheme==='A'?'on':''}" id="uxSchA">方案 A · 总览到人员下钻</button>
-          <button type="button" class="seg-tab co ${uxScheme==='B'?'on':''}" id="uxSchB">方案 B · 需关注对象优先</button>
-        </div>
-        <span class="chip ok">可真实点击 · 数据联动下方契约</span>
-      </div>
-      ${buildTlWorkbenchHtml({ mode: 'ux', scheme: uxScheme, isEmerald: false })}
-    `;
-    document.getElementById('uxSchA').onclick = () => { uxScheme = 'A'; renderRightCanvas(); };
-    document.getElementById('uxSchB').onclick = () => { uxScheme = 'B'; renderRightCanvas(); };
-    bindTlWorkbenchEvents();
   }
+
+  visualZone.innerHTML = `
+    ${buildHandoffBanner('deepdesign')}
+    <div class="layers-stack">
+      ${layers}
+      ${buildLoadingLayer('deepdesign')}
+    </div>
+    ${buildStageHandoffOut('deepdesign', r, isLoading)}
+  `;
 }
 
-/* ---------- VISUAL ZONE: STAGE 3 ui-skill & layout-gate ---------- */
-function renderVisualUI(sub) {
-  const isEm = uiSquad === 'emerald';
-  if (sub === 'render') {
-    visualZone.innerHTML = `
-      ${buildTlWorkbenchHtml({ mode: 'ui', scheme: 'A', isEmerald: isEm })}
-      <div class="card">
-        <div class="card-hd"><h3>上下游 100% 同构检验（切右上角双仓皮肤，同步看下方 Token 热更新）</h3><span class="chip ok">ZERO DRIFT</span></div>
-        <p style="margin:0;font-size:12px;color:var(--ink-2);line-height:1.58;">切换「研发仓深钴蓝 / 零售仓翡翠青」仅热更新 AntD v5 Token（主色、圆角与背景层次）；<strong>左侧 3 级原导航、4 张 KPI 顺位、3 视图切换与 6 个水平平铺分类 Tab 与上游 UX 方案 A 完全一致</strong>。</p>
+/* ---------- VISUAL ZONE: STAGE 2 ux-skill (3 PROGRESSIVE STACKED LAYERS) ---------- */
+function renderVisualUX(completedRound, isLoading) {
+  const r = completedRound;
+  let layers = '';
+
+  // Layer 1 (R05): Inherit DeepDesign + Repo Scan + 2 Lightweight Business Clarifications
+  if (r >= 4) {
+    layers += `
+      <div class="${layerCls(4, r)}" id="layer-ux-0" data-step="1">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R1 / 3</span><h3>望闻读仓 · 吸收上游 3 条硬约束 &amp; 2 项轻量确认</h3></div>
+          <span class="chip ${r>=5?'ok':'co'}">${r>=5?'✓ 2 项口径已锁定':'待业务确认 2 项'}</span>
+        </div>
+        <div class="pl-inherit-note">↳ 自动读取 <b>@DeepDesign events.jsonl</b> + 扫描代码仓 <code>src/pages/weekly-plan/</code> 现有字段，零重复追问背景，仅做 2 项业务确认：</div>
+        <div class="evo-compare">
+          <div class="evo-col locked">
+            <h4><span>已自动吸收上游边界</span><span class="chip ok">ZERO REPEAT</span></h4>
+            <ul class="evo-list">
+              <li><span>✓</span><span>保留原左侧 3 级导航（锁定仅改「本周计划」区）</span></li>
+              <li><span>✓</span><span>6 个高频分类字段命中代码仓接口，锁死水平 Tab</span></li>
+              <li><span>✓</span><span>承接「先联系再转派」与跨组权限留白缺口</span></li>
+            </ul>
+          </div>
+          <div class="evo-col">
+            <h4><span>零术语 · 2 项轻量确认</span><span class="chip ${r>=5?'ok':'warn'}">${r>=5?'已确认':'待回复'}</span></h4>
+            <ul class="evo-list">
+              <li><span>${r>=5?'✓':'1.'}</span><span><strong>默认范围与视图：</strong>默认「本周 + 全部小组」，保留处理人 / 项目 / 列表三视图切换</span></li>
+              <li><span>${r>=5?'✓':'2.'}</span><span><strong>联动与诚实留白：</strong>重派后顶部 4 KPI 与成员数即时联动；未接入字段留白不编造</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     `;
-    bindTlWorkbenchEvents();
-  } else {
-    visualZone.innerHTML = `
-      <div class="card">
-        <div class="card-hd">
-          <h3>Playwright 双视口几何盒模型探针（1440×900 &amp; 1280×800）</h3>
+  }
+
+  // Layer 2 (R06): ISO 9241 Qualitative Gate + ux-contract.json
+  if (r >= 5) {
+    layers += `
+      <div class="${layerCls(5, r)}" id="layer-ux-1" data-step="2">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R2 / 3</span><h3>ISO 9241 7+6 定性原则门禁 → 写入 ux-contract.json</h3></div>
+          <span class="chip ok">80 分基线全过</span>
+        </div>
+        <div class="pl-inherit-note">↳ 承接 <b>R1 确认口径</b>，逐条核验 ISO 9241 原则（不做虚构打分），并把 3 条上游锁编码为机器可读契约透传下游：</div>
+        <div class="chk-grid">
+          <div class="chk-item"><div><b>任务适配性 · 晨间止损</b><span>KPI 首位固定「待处理 16」，对齐早 9:15 巡查心智</span></div><span class="chip ok">PASS</span></div>
+          <div class="chk-item"><div><b>低记忆负荷 · ← 承接结构锁</b><span>6 分类水平 Tab 带实时计数，严禁下游偷改下拉</span></div><span class="chip co">LOCK</span></div>
+          <div class="chk-item"><div><b>容错防误伤 · ← 承接交互锁</b><span>核查抽屉前置企业 IM 私聊核实，核实后再转派</span></div><span class="chip ok">PASS</span></div>
+          <div class="chk-item"><div><b>改动范围锁 · ← 承接边界锁</b><span>保留原左侧 3 级导航，拦截顺手重构全局框架</span></div><span class="chip co">LOCK</span></div>
+          <div class="chk-item"><div><b>可控性 · 三视图无损切换</b><span>处理人 / 项目 / 列表同源数据切换，状态不丢失</span></div><span class="chip ok">PASS</span></div>
+          <div class="chk-item"><div><b>口径诚实性 · ← 承接留白</b><span>未接入“超期40天”与跨组权限显式标为待补</span></div><span class="chip warn">OPEN_GAP</span></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Layer 3 (R07): Interactive Dual-Scheme TL Prototype
+  if (r >= 6) {
+    layers += `
+      <div class="${layerCls(6, r)}" id="layer-ux-2" data-step="3">
+        <div class="pl-head" style="flex-wrap:wrap;">
+          <div class="pl-title-wrap"><span class="pl-round">R3 / 3</span><h3>落盘可交互 TL 双方案真原型 &amp; 《设计依据》</h3></div>
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab co ${uxScheme==='A'?'on':''}" id="uxSchA">方案 A · 逐层下钻</button>
+            <button type="button" class="seg-tab co ${uxScheme==='B'?'on':''}" id="uxSchB">方案 B · 需关注优先</button>
+          </div>
+        </div>
+        <div class="pl-inherit-note">↳ 承接 <b>R2 门禁与 ux-contract.json</b>，注入 22 条脱敏真实数据产出 A/B 双方案原型（底部源码抽屉实时同步当前选态）：</div>
+        ${buildTlWorkbenchHtml({ mode: 'ux', scheme: uxScheme, isEmerald: false })}
+      </div>
+    `;
+  }
+
+  visualZone.innerHTML = `
+    ${buildHandoffBanner('ux')}
+    <div class="layers-stack">
+      ${layers}
+      ${buildLoadingLayer('ux')}
+    </div>
+    ${buildStageHandoffOut('ux', r, isLoading)}
+  `;
+
+  const schA = document.getElementById('uxSchA');
+  const schB = document.getElementById('uxSchB');
+  if (schA) schA.onclick = () => { uxScheme = 'A'; renderRightCanvas({ preserveScroll: true }); };
+  if (schB) schB.onclick = () => { uxScheme = 'B'; renderRightCanvas({ preserveScroll: true }); };
+  bindTlWorkbenchEvents();
+}
+
+/* ---------- VISUAL ZONE: STAGE 3 ui-skill & layout-gate (2 PROGRESSIVE STACKED LAYERS) ---------- */
+function renderVisualUI(completedRound, isLoading) {
+  const r = completedRound;
+  const isEm = uiSquad === 'emerald';
+  let layers = '';
+
+  // Layer 1 (R08): Component Reuse + First-Time Custom Design Token + Isomorphic TSX Render
+  if (r >= 7) {
+    layers += `
+      <div class="${layerCls(7, r)}" id="layer-ui-0" data-step="1">
+        <div class="pl-head" style="flex-wrap:wrap;">
+          <div class="pl-title-wrap"><span class="pl-round">R1 / 2</span><h3>三级组件复用 · 首次沉淀专属 Token &amp; 同构源码实渲</h3></div>
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab co ${!isEm?'on':''}" id="skinCobalt">研发仓深钴蓝</button>
+            <button type="button" class="seg-tab em ${isEm?'on':''}" id="skinEmerald">零售仓翡翠青</button>
+          </div>
+        </div>
+        <div class="pl-inherit-note">↳ 承接 <b>ux-skill 拍板的方案 A 与 ux-contract.json</b>：优先复用仓内 L1 组件 <code>BizGroupTable / BizIssueDrawer</code>，首次沉淀专属 AntD v5 Token；切换不同业务仓仅热更新主色、圆角与间距，<b>左侧 3 级导航与 6 分类平铺 Tab 零漂移</b>：</div>
+        ${buildTlWorkbenchHtml({ mode: 'ui', scheme: 'A', isEmerald: isEm })}
+      </div>
+    `;
+  }
+
+  // Layer 2 (R09): Playwright Dual-Viewport Box-Model Gate
+  if (r >= 8) {
+    layers += `
+      <div class="${layerCls(8, r)}" id="layer-ui-1" data-step="2">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R2 / 2</span><h3>Playwright 双视口盒模型门禁（1440×900 &amp; 1280×800）</h3></div>
           <span class="chip ${gateFixed?'ok':'err'}">${gateFixed?'✓ Git Diff 自愈 · 74/74 PASS':'✕ 捕获 0px 塌陷熔断'}</span>
         </div>
+        <div class="pl-inherit-note">↳ 承接 <b>R1 生成源码 WeeklyPlan.tsx</b>：常规单测漏检 0px 外边距塌陷，Playwright 几何探针硬拦截并自动替换为专属沉淀 Token <code>token.paddingMD (16px)</code> 后 74/74 全绿通过：</div>
         <div class="gate-stage">
           <div class="gate-scan"></div>
           <div class="gs-block"><span>&lt;Row className="kpi-strip"&gt; 待处理 16 / 今日新增 5 / 已完成 6 / 已超期 2</span><span>bottom: 148px</span></div>
@@ -2514,13 +3355,29 @@ function renderVisualUI(sub) {
           </div>
           <div class="gs-block"><span>&lt;BizGroupTable categoryControl="Tabs[6]" /&gt;</span><span>top: ${gateFixed?'164px':'148px'}</span></div>
         </div>
-        <div class="btn-row" style="margin-top:10px;">
+        <div class="btn-row">
           <button type="button" class="act-btn" id="toggleGateBtn">${gateFixed ? '↺ 复现首次 0px 塌陷拦截现场' : '⚡ 应用 Git Diff 补丁自愈 16px'}</button>
         </div>
       </div>
     `;
-    document.getElementById('toggleGateBtn').onclick = () => { gateFixed = !gateFixed; flashEngBar(); renderRightCanvas(); };
   }
+
+  visualZone.innerHTML = `
+    ${buildHandoffBanner('ui')}
+    <div class="layers-stack">
+      ${layers}
+      ${buildLoadingLayer('ui')}
+    </div>
+    ${buildStageHandoffOut('ui', r, isLoading)}
+  `;
+
+  const sc = document.getElementById('skinCobalt');
+  const se = document.getElementById('skinEmerald');
+  if (sc) sc.onclick = () => { uiSquad = 'cobalt'; flashEngBar(); renderRightCanvas({ preserveScroll: true }); };
+  if (se) se.onclick = () => { uiSquad = 'emerald'; flashEngBar(); renderRightCanvas({ preserveScroll: true }); };
+  const tg = document.getElementById('toggleGateBtn');
+  if (tg) tg.onclick = () => { gateFixed = !gateFixed; flashEngBar(); renderRightCanvas({ preserveScroll: true }); };
+  bindTlWorkbenchEvents();
 }
 
 /* ---------- SHARED TL WORKBENCH BUILDER (PROVES 100% UX <-> UI PARITY) ---------- */
@@ -2530,7 +3387,7 @@ function buildTlWorkbenchHtml({ mode, scheme, isEmerald }) {
     : '--tl-primary:#1B4DFF;--tl-soft:#EEF3FF;--tl-bg:#F5F7FA;--tl-line:#DFE5F0;--tl-radius:4px;--tl-radius-lg:8px;';
   const cats = ['全部 22', '整机适配缺陷 5', '需求的缺陷 6', '需求 4', '风险项 2', '任务 5'];
   const titleRight = mode === 'ui'
-    ? `AntD v5 · ${isEmerald ? '零售仓 Token (8px)' : '研发仓 Token (4px)'}`
+    ? `AntD v5 · ${isEmerald ? '零售仓专属 Token (8px)' : '研发仓专属 Token (4px)'}`
     : `UX 原型 · 方案 ${scheme} · 本周 10.19–10.25`;
 
   return `
@@ -2597,18 +3454,19 @@ function buildTlWorkbenchHtml({ mode, scheme, isEmerald }) {
 }
 
 function bindTlWorkbenchEvents() {
-  visualZone.querySelectorAll('[data-tlcat]').forEach(b => b.onclick = () => { tlCat = b.dataset.tlcat; renderRightCanvas(); });
-  visualZone.querySelectorAll('[data-tlview]').forEach(b => b.onclick = () => { tlView = b.dataset.tlview; renderRightCanvas(); });
+  visualZone.querySelectorAll('[data-tlcat]').forEach(b => b.onclick = () => { tlCat = b.dataset.tlcat; renderRightCanvas({ preserveScroll: true }); });
+  visualZone.querySelectorAll('[data-tlview]').forEach(b => b.onclick = () => { tlView = b.dataset.tlview; renderRightCanvas({ preserveScroll: true }); });
   const tg = document.getElementById('tlTogG1');
-  if (tg) tg.onclick = () => { tlExpanded = tlExpanded === '一组' ? '' : '一组'; renderRightCanvas(); };
+  if (tg) tg.onclick = () => { tlExpanded = tlExpanded === '一组' ? '' : '一组'; renderRightCanvas({ preserveScroll: true }); };
   const cb = document.getElementById('tlContactBtn');
-  if (cb) cb.onclick = () => { tlContactOpen = true; renderRightCanvas(); };
+  if (cb) cb.onclick = () => { tlContactOpen = true; renderRightCanvas({ preserveScroll: true }); };
   const dr = document.getElementById('tlDoReassign');
-  if (dr) dr.onclick = () => { tlReassigned = true; tlLinchen = 5; renderRightCanvas(); };
+  if (dr) dr.onclick = () => { tlReassigned = true; tlLinchen = 5; renderRightCanvas({ preserveScroll: true }); };
 }
 
-/* ---------- VISUAL ZONE: STAGE 4 @CCA (4 INTUITIVE ENTERPRISE WORKFLOWS) ---------- */
-function renderVisualCCA(sub) {
+/* ---------- VISUAL ZONE: STAGE 4 @CCA (3 PROGRESSIVE STACKED LAYERS) ---------- */
+function renderVisualCCA(completedRound, isLoading) {
+  const r = completedRound;
   const c0 = ccaCards[0].state;
   const pendingCnt = ccaCards.filter(c => c.state === 'pending').length;
 
@@ -2624,7 +3482,7 @@ function renderVisualCCA(sub) {
           : '新方案 #CCA-096 仍在 Pending 待负责人拍板。个人 AI 已自动为你锁定现行版 v1.2，等签收后自动切换。',
       points: c0 === 'main'
         ? ['直接拉取过检源码 WeeklyPlan.tsx（Playwright 双视口 74/74 全绿通过）', '必须保留左侧 3 级原导航与 6 分类水平平铺 Tab，严禁改下拉框']
-        : ['已自动屏蔽设计草稿与群聊讨论噪音，当前线上以 v1.2 为准', '可先去 ①「审核入库」点批准 #CCA-096，回来立刻看到研发 AI 切到 v1.3'],
+        : ['已自动屏蔽设计草稿与群聊讨论噪音，当前线上以 v1.2 为准', '在上方 R1 批准 #CCA-096 后，此处研发 AI 会立刻切换为 Main v1.3'],
       taskIdx: 0,
       nodes: [1, 1, 1, c0 === 'main' ? 2 : 0, 0]
     },
@@ -2683,85 +3541,66 @@ function renderVisualCCA(sub) {
     poolItems.unshift({ zone: 'Pending', id: 'CCA-099', title: '【17:30 日报立项】移动端与 Web 端缺陷状态色统一', why: '负责人从 17:30 汇总卡同意立项，待确认生效' });
   }
 
-  // ==================== TAB 1: ① 审核入库（为什么放 + 放了什么 + 审批联动） ====================
-  if (sub === 'queue') {
-    visualZone.innerHTML = `
-      <div class="cca-pipe">
-        <div class="cp-step"><b>① 散落产出</b><span>个人 Codex / 群聊 / 会议</span></div>
-        <span class="cp-arr">→</span>
-        <div class="cp-step hi"><b>② 先落审核卡（当前）</b><span>看清改了啥 + 为什么入库 + 范围锁</span></div>
-        <span class="cp-arr">→</span>
-        <div class="cp-step"><b>③ 签收升入 Main</b><span>全员个人 AI 自动同步新版</span></div>
-      </div>
-      ${ccaCards.map((c, idx) => `
-        <div class="cca-card ${idx===0?'primary':''}">
-          <div class="cca-st ${c.state}">
-            <span>#${c.id} · ${c.level}</span>
-            <span>${c.state==='pending'?'⏳ Pending 待负责人拍板':c.state==='main'?'✓ 已入 Main 生效（旧版已归档）':'↩ 已退回 / 暂缓（不污染线上）'}</span>
-          </div>
-          <div style="font-size:13px;font-weight:800;color:var(--ink);">${c.title}</div>
-          <div class="kv"><b>为何入库</b><span>${c.why}</span></div>
-          <div class="kv"><b>入库内容</b>
-            <div class="payload-list">
-              ${c.payloads.map(p => `<div><span class="payload-tag">${p.tag}</span><span>${p.txt}</span></div>`).join('')}
+  let layers = '';
+
+  // Layer 1 (R10): Pending Review Queue & Scope Lock
+  if (r >= 9) {
+    layers += `
+      <div class="${layerCls(9, r)}" id="layer-cca-0" data-step="1">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R1 / 3</span><h3>先审后入库 · Pending 审核队列 &amp; 防误泛化范围锁</h3></div>
+          <span class="chip ${c0==='main'?'ok':'warn'}">${c0==='main'?'Main v1.3 已生效':`待拍板 ${pendingCnt} 项`}</span>
+        </div>
+        <div class="cca-pipe">
+          <div class="cp-step"><b>① 上游过检产物</b><span>WeeklyPlan.tsx + Token</span></div>
+          <span class="cp-arr">→</span>
+          <div class="cp-step hi"><b>② 先落审核卡（当前）</b><span>差异比对 + 适用范围锁</span></div>
+          <span class="cp-arr">→</span>
+          <div class="cp-step"><b>③ 签收升入 Main</b><span>全员个人 AI 自动同步</span></div>
+        </div>
+        ${ccaCards.map((c, idx) => `
+          <div class="cca-card ${idx===0?'primary':''}">
+            <div class="cca-st ${c.state}">
+              <span>#${c.id} · ${c.level}</span>
+              <span>${c.state==='pending'?'⏳ Pending 待负责人拍板':c.state==='main'?'✓ 已入 Main 生效（旧版已归档）':'↩ 已退回 / 暂缓（不污染线上）'}</span>
+            </div>
+            <div style="font-size:12.8px;font-weight:800;color:var(--ink);">${c.title}</div>
+            <div class="kv"><b>为何入库</b><span>${c.why}</span></div>
+            <div class="kv"><b>入库内容</b>
+              <div class="payload-list">
+                ${c.payloads.map(p => `<div><span class="payload-tag">${p.tag}</span><span>${p.txt}</span></div>`).join('')}
+              </div>
+            </div>
+            <div class="kv"><b>适用范围</b><span style="color:var(--warn);font-weight:700;">🔒 ${c.scope}</span></div>
+            ${c.note ? `<div style="padding:7px 10px;border-radius:6px;background:var(--ok-soft);border:1px solid var(--ok-border);font-size:11.6px;color:#065F46;"><strong>处理回执：</strong>${c.note}</div>` : ''}
+            <div class="btn-row">
+              <button type="button" class="act-btn ok" data-cact="main" data-cid="${idx}">✓ 批准升入 Main</button>
+              <button type="button" class="act-btn err" data-cact="returned" data-cid="${idx}">↩ 退回补证</button>
+              <button type="button" class="act-btn" data-cact="deferred" data-cid="${idx}">⏸ 暂缓并留意见</button>
             </div>
           </div>
-          <div class="kv"><b>适用范围</b><span style="color:var(--warn);font-weight:700;">🔒 ${c.scope}</span></div>
-          <div class="kv"><b>来源证据</b><span style="color:var(--ink-3);">${c.from}</span></div>
-          ${c.note ? `<div style="padding:7px 10px;border-radius:6px;background:var(--ok-soft);border:1px solid var(--ok-border);font-size:11.6px;color:#065F46;"><strong>处理回执：</strong>${c.note}</div>` : ''}
-          <div class="btn-row">
-            <button type="button" class="act-btn ok" data-cact="main" data-cid="${idx}">✓ 批准升入 Main</button>
-            <button type="button" class="act-btn err" data-cact="returned" data-cid="${idx}">↩ 退回补证</button>
-            <button type="button" class="act-btn" data-cact="deferred" data-cid="${idx}">⏸ 暂缓并留意见</button>
-          </div>
-        </div>
-      `).join('')}
+        `).join('')}
+      </div>
     `;
-
-    visualZone.querySelectorAll('[data-cact]').forEach(b => {
-      b.onclick = () => {
-        const idx = Number(b.dataset.cid);
-        const act = b.dataset.cact;
-        const card = ccaCards[idx];
-        card.state = act;
-        card.note = act === 'main'
-          ? '已升入 Main 生效，旧版自动转入 Archive；现在切到「② 按角色问答」可立刻看到研发/产品 AI 已拿到新版！'
-          : act === 'returned'
-            ? '已退回补证（附理由），线上安全锁定旧生效版 v1.2，研发不会误用草稿。'
-            : '已暂缓推进，保留推理记录于 Exploration，本迭代不扩大范围。';
-        ccaRuntimeLogs.push({
-          ts: tsNow(),
-          msg: act === 'main'
-            ? `sqlite3 cca.db -> UPDATE review_cards SET status='main' WHERE id='${card.id}' | git tag main-v1.3 | broadcast(dev,pm,ux) ✓`
-            : `sqlite3 cca.db -> UPDATE review_cards SET status='${act}' WHERE id='${card.id}' | online Main locked v1.2 ✓`,
-          hi: true
-        });
-        stageEngTab.cca = 'runtime';
-        flashEngBar();
-        renderRightCanvas();
-      };
-    });
-    return;
   }
 
-  // ==================== TAB 2: ② 按角色问答 & 自动派单（清晰的 问 → 答 → 派单） ====================
-  if (sub === 'dispatch') {
+  // Layer 2 (R11): 4-Role Context Q&A + 5-Node Receipts + Auto Subtasks
+  if (r >= 10) {
     const rv = roleViews[ccaRole];
     const myTask = rv.taskIdx >= 0 ? ccaSubtasks[rv.taskIdx] : null;
-    visualZone.innerHTML = `
-      <div class="card">
-        <div class="card-hd">
-          <h3>切换角色，看不同成员问 CCA 进度时的「精准问答与派单」</h3>
+    layers += `
+      <div class="${layerCls(10, r)}" id="layer-cca-1" data-step="2">
+        <div class="pl-head" style="flex-wrap:wrap;">
+          <div class="pl-title-wrap"><span class="pl-round">R2 / 3</span><h3>4 角色按权限查进度 · 5 节点回执 &amp; 自动派单</h3></div>
           <span class="chip ${c0==='main'?'ok':'warn'}">${rv.verBadge}</span>
         </div>
-        <div class="seg-tabs" style="margin-bottom:11px;">
+        <div class="pl-inherit-note">↳ 承接 <b>R1 审核状态（#${ccaCards[0].id} = ${c0}）</b>：四方共享同一版本底座并按角色过滤噪音，审批状态变动此处实时联动：</div>
+        <div class="seg-tabs">
           ${[['dev','研发同学'],['pm','产品同学'],['ux','交互设计师'],['lead','团队负责人']].map(([k,lbl]) =>
             `<button type="button" class="seg-tab co ${ccaRole===k?'on':''}" data-crole="${k}">${lbl}</button>`
           ).join('')}
         </div>
-
-        <!-- Crystal-clear Visual Q -> A Conversation Pair -->
-        <div class="qa-wrap">
+        <div class="qa-wrap" style="margin-bottom:4px;">
           <div class="qa-q">
             <small>👤 ${rv.name} · 在个人 Codex 提问</small>
             <div>${rv.ask}</div>
@@ -2783,24 +3622,19 @@ function renderVisualCCA(sub) {
             ` : `
               <div class="qa-a-task">
                 <div><strong>📌 负责人快捷入口：</strong>当前 ${pendingCnt} 张审核卡待你 30 秒拍板</div>
-                <button type="button" class="act-btn" id="jumpToQueueBtn">去 ① 审核入库拍板 →</button>
+                <button type="button" class="act-btn" id="jumpToQueueBtn">定位到 R1 审核入库 ↑</button>
               </div>
             `}
           </div>
         </div>
-
-        <div style="font-size:11px;color:var(--ink-3);margin-bottom:5px;"><strong>五节点交接证据链</strong>（证明对方“真的看到了且 AI 读对了版本”，不再发完文档就失联）：</div>
+        <div style="font-size:11px;color:var(--ink-3);"><strong>五节点交接证据链</strong>（逐节点核验对方“看到且 AI 读对了版本”）：</div>
         <div class="ev-chain">
           ${['① IM 通知','② 本人已读','③ AI 拉取','④ 执行中','⑤ 复验归档'].map((nm,i) => {
             const v = rv.nodes[i];
             return `<div class="ev-n ${v===1?'ok':v===2?'now':''}"><b>${nm}</b><span>${v===1?'已核验':v===2?'进行中':'待触发'}</span></div>`;
           }).join('')}
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-hd"><h3>本次需求自动拆解的全团队 3 条派发子任务</h3><span class="chip co">AUTO DISPATCH</span></div>
-        <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;flex-direction:column;gap:6px;">
           ${ccaSubtasks.map((t,i) => `
             <div class="list-item">
               <div><b>${t.id} · ${t.owner}：${t.title}</b><small>${t.status}</small></div>
@@ -2810,161 +3644,202 @@ function renderVisualCCA(sub) {
         </div>
       </div>
     `;
-
-    visualZone.querySelectorAll('[data-crole]').forEach(b => b.onclick = () => {
-      ccaRole = b.dataset.crole;
-      ccaRuntimeLogs.push({ ts: tsNow(), msg: `cca_mcp.read_context(role="${ccaRole}", head="${c0==='main'?'v1.3':'v1.2'}") -> 200 OK`, hi: true });
-      flashEngBar();
-      renderRightCanvas();
-    });
-    visualZone.querySelectorAll('[data-ping]').forEach(b => b.onclick = () => {
-      const t = ccaSubtasks[Number(b.dataset.ping)];
-      t.pinged = true;
-      ccaRuntimeLogs.push({ ts: tsNow(), msg: `im_cli.send_dm(task="${t.id}", to="${t.owner}") -> receipt_ack=true (0 dup)`, hi: true });
-      stageEngTab.cca = 'runtime';
-      flashEngBar();
-      renderRightCanvas();
-    });
-    const jq = document.getElementById('jumpToQueueBtn');
-    if (jq) jq.onclick = () => { stageSubTab.cca = 'queue'; renderRightCanvas(); };
-    return;
   }
 
-  // ==================== TAB 3: ③ 17:30 群聊汇总 → 推给审批人待审批（左右对照直给！） ====================
-  if (sub === 'digest') {
-    visualZone.innerHTML = `
-      <div class="funnel-4">
-        <div class="f-box"><b>251</b><span>原始去重群消息</span></div>
-        <div class="f-box"><b>94%</b><span>闲聊噪音自动洗除</span></div>
-        <div class="f-box hi"><b>3</b><span>打包推审批人事项</span></div>
-        <div class="f-box warn"><b>${speakerVerified?0:1}</b><span>说话人待核对缺口</span></div>
-      </div>
-
-      <div class="digest-split">
-        <!-- LEFT: Raw Noisy IM Group Messages -->
-        <div class="card">
-          <div class="card-hd"><h3>原始群聊与会议流（17:30 自动抓取）</h3><span class="chip">降噪过滤</span></div>
-          <div class="im-stream">
-            <div class="im-msg noise"><small>11:42 · 项目群</small>收到 +1，我这边没问题 👌</div>
-            <div class="im-msg noise"><small>12:06 · 项目群</small>中午一起去 B 栋吃面吗？</div>
-            <div class="im-msg signal"><small>14:22 · #核心研发群 · 捞取信号 ①</small>业务评审全票过 TL 方案 A！锁定 3 级导航和 6 分类平铺 Tab，准备切上线。</div>
-            <div class="im-msg noise"><small>15:10 · 试点群</small>下午例会改到 3 号会议室哈~</div>
-            <div class="im-msg signal"><small>16:08 · #AI 试点群 · 捞取信号 ②</small>一线反馈移动端与 Web 端缺陷状态颜色口径不统一，需要立项对齐。</div>
-            <div class="im-msg gap-sig"><small>09:41 · 上午会议转写 · 缺口 ③</small>⚠ [未知发言人 5] 提到低保真插件接入排期，声纹置信度不足（仅识别 4/5 人）。</div>
+  // Layer 3 (R12): 17:30 Group Chat Digest + 5-Zone Knowledge Pool
+  if (r >= 11) {
+    const zoneMeta = {
+      all: '全部条目',
+      Candidate: 'Candidate 原始线索（群聊刚抓）',
+      Exploration: 'Exploration 探索备选（未立项）',
+      Pending: 'Pending 待人审批（不污染线上）',
+      Main: 'Main 现行生效（全员 AI 读取）',
+      Archive: 'Archive 历史归档（可溯源）'
+    };
+    const filtered = ccaZone === 'all' ? poolItems : poolItems.filter(x => x.zone === ccaZone);
+    layers += `
+      <div class="${layerCls(11, r)}" id="layer-cca-2" data-step="3">
+        <div class="pl-head">
+          <div class="pl-title-wrap"><span class="pl-round">R3 / 3</span><h3>17:30 群聊 94% 降噪推审批 + 5 区防覆盖知识池</h3></div>
+          <span class="chip co">CRON 17:30 · GIT + SQLITE</span>
+        </div>
+        <div class="funnel-4">
+          <div class="f-box"><b>251</b><span>原始去重群消息</span></div>
+          <div class="f-box"><b>94%</b><span>闲聊噪音自动洗除</span></div>
+          <div class="f-box hi"><b>3</b><span>打包推审批人事项</span></div>
+          <div class="f-box warn"><b>${speakerVerified?0:1}</b><span>说话人待核对缺口</span></div>
+        </div>
+        <div class="digest-split">
+          <div class="card">
+            <div class="card-hd"><h3>原始群聊与会议流（17:30 自动抓取）</h3><span class="chip">降噪过滤</span></div>
+            <div class="im-stream">
+              <div class="im-msg noise"><small>11:42 · 项目群</small>收到 +1，我这边没问题 👌</div>
+              <div class="im-msg noise"><small>12:06 · 项目群</small>中午一起去 B 栋吃面吗？</div>
+              <div class="im-msg signal"><small>14:22 · #核心研发群 · 信号 ①</small>业务评审全票过 TL 方案 A！锁定 3 级导航和 6 分类平铺 Tab，准备切上线。</div>
+              <div class="im-msg noise"><small>15:10 · 试点群</small>下午例会改到 3 号会议室哈~</div>
+              <div class="im-msg signal"><small>16:08 · #AI 试点群 · 信号 ②</small>一线反馈移动端与 Web 端缺陷状态颜色口径不统一，需要立项对齐。</div>
+              <div class="im-msg gap-sig"><small>09:41 · 上午会议转写 · 缺口 ③</small>⚠ [未知发言人 5] 提到低保真插件接入排期，声纹置信度不足（4/5 人）。</div>
+            </div>
+          </div>
+          <div class="approver-card">
+            <div class="ac-top">
+              <b>🕒 17:30 汇总审批单 → 推送给：团队负责人</b>
+              <span>企业 IM 卡片</span>
+            </div>
+            <div class="ac-list">
+              <div class="ac-item">
+                <div class="ac-item-hd"><b>① [决议入库] TL 桌面方案 A 评审通过</b><span class="chip ${c0==='main'?'ok':'warn'}">${c0==='main'?'已批准生效':'待你审批'}</span></div>
+                <p>来源：#核心研发群 14:22 · 自动关联 #CCA-096。</p>
+                <div class="btn-row">
+                  <button type="button" class="act-btn ok" id="digApprove096">${c0==='main'?'✓ 已批准升入 Main v1.3':'✓ 批准入库 Main v1.3'}</button>
+                </div>
+              </div>
+              <div class="ac-item">
+                <div class="ac-item-hd"><b>② [新增待办] 移动端与 Web 端缺陷状态色统一</b><span class="chip ${digestConverted?'ok':'co'}">${digestConverted?'已立项派单':'待确认立项'}</span></div>
+                <p>来源：#AI 试点群 16:08 · 通过后生成 #CCA-099 并派给 UI / 前端。</p>
+                <div class="btn-row">
+                  <button type="button" class="act-btn ${digestConverted?'ok':''}" id="convDigestBtn">${digestConverted?'✓ 已同意立项并生成 #CCA-099':'✓ 同意立项并派单'}</button>
+                </div>
+              </div>
+              <div class="ac-item ${speakerVerified?'':'gap'}">
+                <div class="ac-item-hd"><b>③ [${speakerVerified?'已校正归属':'⚠ 说话人待核对'}] 低保真插件试点排期</b><span class="chip ${speakerVerified?'ok':'warn'}">${speakerVerified?'已实名入待审':'禁止自动派单'}</span></div>
+                <p>${speakerVerified ? '已校正发言人为「终端 OS 设计接口人」，转入 Pending 待审队列。' : '来源：上午会议 09:41 · 未稳定识别发言人，CCA 拒绝乱猜派单。'}</p>
+                <div class="btn-row">
+                  <button type="button" class="act-btn ${speakerVerified?'ok':''}" id="verifySpeakerBtn">${speakerVerified?'✓ 已补全：终端 OS 接口人':'✎ 补全发言人并入待审'}</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <!-- RIGHT: Real Approver IM Push Card (Direct Approver Actions!) -->
-        <div class="approver-card">
-          <div class="ac-top">
-            <b>🕒 17:30 群聊汇总审批单 → 推送给：团队负责人</b>
-            <span>企业 IM 卡片</span>
+        <div class="card" style="background:var(--surface);">
+          <div class="card-hd"><h3>5 区防覆盖知识池（防新聊天记录随便覆盖旧正式决议）</h3><span class="chip">LIVE SYNC</span></div>
+          <div class="zone-bar">
+            ${['all','Candidate','Exploration','Pending','Main','Archive'].map(z => {
+              const cnt = z==='all' ? poolItems.length : poolItems.filter(x => x.zone === z).length;
+              return `<button type="button" class="z-btn ${ccaZone===z?'on':''}" data-cz="${z}">${z==='all'?'全部':z} (${cnt})</button>`;
+            }).join('')}
           </div>
-          <div class="ac-list">
-            <div class="ac-item">
-              <div class="ac-item-hd"><b>① [决议入库] TL 桌面方案 A 评审通过</b><span class="chip ${c0==='main'?'ok':'warn'}">${c0==='main'?'已批准生效':'待你审批'}</span></div>
-              <p>来源：#核心研发群 14:22 · 已自动比对旧版 v1.2 并关联 #CCA-096。</p>
-              <div class="btn-row">
-                <button type="button" class="act-btn ok" id="digApprove096">${c0==='main'?'✓ 已批准升入 Main v1.3':'✓ 批准入库 Main v1.3'}</button>
+          <div style="font-size:11px;color:var(--ink-3);margin-bottom:7px;">当前分区：<strong>${zoneMeta[ccaZone]}</strong></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${filtered.map(it => `
+              <div class="list-item" style="background:#FFFFFF;">
+                <div><b>[${it.id}] ${it.title}</b><small>${it.why}</small></div>
+                <span class="chip ${it.zone==='Main'?'ok':it.zone==='Pending'?'warn':''}">${it.zone}</span>
               </div>
-            </div>
-
-            <div class="ac-item">
-              <div class="ac-item-hd"><b>② [新增待办] 移动端与 Web 端缺陷状态色统一</b><span class="chip ${digestConverted?'ok':'co'}">${digestConverted?'已立项派单':'待确认立项'}</span></div>
-              <p>来源：#AI 试点群 16:08 · 审批通过后将生成 #CCA-099 并自动派给 UI / 前端。</p>
-              <div class="btn-row">
-                <button type="button" class="act-btn ${digestConverted?'ok':''}" id="convDigestBtn">${digestConverted?'✓ 已同意立项并生成 #CCA-099':'✓ 同意立项并派单'}</button>
-              </div>
-            </div>
-
-            <div class="ac-item ${speakerVerified?'':'gap'}">
-              <div class="ac-item-hd"><b>③ [${speakerVerified?'已校正归属':'⚠ 说话人待核对'}] 低保真插件试点排期</b><span class="chip ${speakerVerified?'ok':'warn'}">${speakerVerified?'已实名入待审':'禁止自动派单'}</span></div>
-              <p>${speakerVerified ? '已人工校正发言人为「终端 OS 设计接口人」，已安全转入 Pending 待审队列。' : '来源：上午会议转写 09:41 · 未稳定识别发言人，CCA 拒绝乱猜派单，请审批人先补全归属。'}</p>
-              <div class="btn-row">
-                <button type="button" class="act-btn ${speakerVerified?'ok':''}" id="verifySpeakerBtn">${speakerVerified?'✓ 已补全：终端 OS 接口人':'✎ 补全发言人并入待审'}</button>
-              </div>
-            </div>
+            `).join('')}
           </div>
         </div>
       </div>
     `;
-
-    document.getElementById('digApprove096').onclick = () => {
-      if (ccaCards[0].state !== 'main') {
-        ccaCards[0].state = 'main';
-        ccaCards[0].note = '团队负责人从 17:30 日报审批卡一键签署生效：升入 Main v1.3，旧版入 Archive。';
-        ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> APPROVE #CCA-096 -> Main v1.3 | archive(v1.2) | sync(dev,pm,ux) ✓`, hi: true });
-        stageEngTab.cca = 'runtime';
-        flashEngBar();
-        renderRightCanvas();
-      }
-    };
-    document.getElementById('convDigestBtn').onclick = () => {
-      if (!digestConverted) {
-        digestConverted = true;
-        ccaCards.push({
-          id: 'CCA-099', level: 'L2 日报立项', title: '移动端与 Web 端缺陷状态色统一至冻结 Token',
-          state: 'pending', scope: '研发协同台 · Web 与移动端双端',
-          why: '负责人从 17:30 群聊汇总审批卡同意立项，统一两端缺陷超期/待处理颜色语义。',
-          payloads: [{ tag: '视觉规范', txt: '将两端状态色统一绑定至冻结 Token，消除一线误读' }],
-          from: '17:30 日报审批卡一键立项（#AI 试点群 · 16:08）', note: ''
-        });
-        ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> CREATE #CCA-099 (Pending) & dispatch(ui_owner) ✓`, hi: true });
-        stageEngTab.cca = 'runtime';
-        flashEngBar();
-        renderRightCanvas();
-      }
-    };
-    document.getElementById('verifySpeakerBtn').onclick = () => {
-      if (!speakerVerified) {
-        speakerVerified = true;
-        ccaRuntimeLogs.push({ ts: tsNow(), msg: `speaker_guard -> VERIFIED speaker_5="终端OS接口人" -> #CCA-098 unlocked for review ✓`, hi: true });
-        stageEngTab.cca = 'daily';
-        flashEngBar();
-        renderRightCanvas();
-      }
-    };
-    return;
   }
 
-  // ==================== TAB 4: ④ 知识库 5 区防覆盖池 ====================
-  const zoneMeta = {
-    all: '全部条目',
-    Candidate: 'Candidate 原始线索（群聊刚抓）',
-    Exploration: 'Exploration 探索备选（未立项）',
-    Pending: 'Pending 待人审批（不污染线上）',
-    Main: 'Main 现行生效（全员 AI 读取）',
-    Archive: 'Archive 历史归档（可溯源）'
-  };
-  const filtered = ccaZone === 'all' ? poolItems : poolItems.filter(x => x.zone === ccaZone);
   visualZone.innerHTML = `
-    <div class="card">
-      <div class="card-hd"><h3>为什么分 5 个区？防“新聊天记录随便覆盖旧正式决议”</h3><span class="chip">GIT + SQLITE</span></div>
-      <p style="margin:0 0 10px;font-size:11.8px;color:var(--ink-2);line-height:1.55;">新群聊线索只进 <strong>Candidate</strong>，未定方案隔在 <strong>Exploration</strong>，必须经负责人签收 <strong>Pending</strong> 审核卡才能升入 <strong>Main</strong> 生效；被替代的旧版自动保留在 <strong>Archive</strong> 随时可查（在 ① 或 ③ 点批准 #CCA-096，这里会实时流转）。</p>
-      <div class="zone-bar">
-        ${['all','Candidate','Exploration','Pending','Main','Archive'].map(z => {
-          const cnt = z==='all' ? poolItems.length : poolItems.filter(x => x.zone === z).length;
-          return `<button type="button" class="z-btn ${ccaZone===z?'on':''}" data-cz="${z}">${z==='all'?'全部':z} (${cnt})</button>`;
-        }).join('')}
-      </div>
-      <div style="font-size:11px;color:var(--ink-3);margin-bottom:8px;">当前筛选：<strong>${zoneMeta[ccaZone]}</strong></div>
-      <div style="display:flex;flex-direction:column;gap:7px;">
-        ${filtered.map(it => `
-          <div class="list-item">
-            <div><b>[${it.id}] ${it.title}</b><small>${it.why}</small></div>
-            <span class="chip ${it.zone==='Main'?'ok':it.zone==='Pending'?'warn':''}">${it.zone}</span>
-          </div>
-        `).join('')}
-      </div>
+    ${buildHandoffBanner('cca')}
+    <div class="layers-stack">
+      ${layers}
+      ${buildLoadingLayer('cca')}
     </div>
+    ${buildStageHandoffOut('cca', r, isLoading)}
   `;
-  visualZone.querySelectorAll('[data-cz]').forEach(b => b.onclick = () => { ccaZone = b.dataset.cz; renderRightCanvas(); });
+
+  // Bind all live CCA interactions (preserveScroll: true so canvas never jumps!)
+  visualZone.querySelectorAll('[data-cact]').forEach(b => {
+    b.onclick = () => {
+      const idx = Number(b.dataset.cid);
+      const act = b.dataset.cact;
+      const card = ccaCards[idx];
+      card.state = act;
+      card.note = act === 'main'
+        ? '已升入 Main 生效，旧版自动转入 Archive；下方 R2 角色问答与 R3 5 区池已实时切换至 Main v1.3！'
+        : act === 'returned'
+          ? '已退回补证（附理由），线上安全锁定旧生效版 v1.2，研发不会误用草稿。'
+          : '已暂缓推进，保留推理记录于 Exploration，本迭代不扩大范围。';
+      ccaRuntimeLogs.push({
+        ts: tsNow(),
+        msg: act === 'main'
+          ? `sqlite3 cca.db -> UPDATE review_cards SET status='main' WHERE id='${card.id}' | git tag main-v1.3 | broadcast(dev,pm,ux) ✓`
+          : `sqlite3 cca.db -> UPDATE review_cards SET status='${act}' WHERE id='${card.id}' | online Main locked v1.2 ✓`,
+        hi: true
+      });
+      stageEngTab.cca = 'runtime';
+      flashEngBar();
+      renderRightCanvas({ preserveScroll: true });
+    };
+  });
+
+  visualZone.querySelectorAll('[data-crole]').forEach(b => b.onclick = () => {
+    ccaRole = b.dataset.crole;
+    ccaRuntimeLogs.push({ ts: tsNow(), msg: `cca_mcp.read_context(role="${ccaRole}", head="${c0==='main'?'v1.3':'v1.2'}") -> 200 OK`, hi: true });
+    flashEngBar();
+    renderRightCanvas({ preserveScroll: true });
+  });
+
+  visualZone.querySelectorAll('[data-ping]').forEach(b => b.onclick = () => {
+    const t = ccaSubtasks[Number(b.dataset.ping)];
+    t.pinged = true;
+    ccaRuntimeLogs.push({ ts: tsNow(), msg: `im_cli.send_dm(task="${t.id}", to="${t.owner}") -> receipt_ack=true (0 dup)`, hi: true });
+    stageEngTab.cca = 'runtime';
+    flashEngBar();
+    renderRightCanvas({ preserveScroll: true });
+  });
+
+  const jq = document.getElementById('jumpToQueueBtn');
+  if (jq) jq.onclick = () => {
+    const l0 = document.getElementById('layer-cca-0');
+    if (l0) l0.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const digBtn = document.getElementById('digApprove096');
+  if (digBtn) digBtn.onclick = () => {
+    if (ccaCards[0].state !== 'main') {
+      ccaCards[0].state = 'main';
+      ccaCards[0].note = '团队负责人从 17:30 日报审批卡一键签署生效：升入 Main v1.3，旧版入 Archive。';
+      ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> APPROVE #CCA-096 -> Main v1.3 | archive(v1.2) | sync(dev,pm,ux) ✓`, hi: true });
+      stageEngTab.cca = 'runtime';
+      flashEngBar();
+      renderRightCanvas({ preserveScroll: true });
+    }
+  };
+
+  const convBtn = document.getElementById('convDigestBtn');
+  if (convBtn) convBtn.onclick = () => {
+    if (!digestConverted) {
+      digestConverted = true;
+      ccaCards.push({
+        id: 'CCA-099', level: 'L2 日报立项', title: '移动端与 Web 端缺陷状态色统一至专属沉淀 Token',
+        state: 'pending', scope: '研发协同台 · Web 与移动端双端',
+        why: '负责人从 17:30 群聊汇总审批卡同意立项，统一两端缺陷超期/待处理颜色语义。',
+        payloads: [{ tag: '视觉规范', txt: '将两端状态色统一绑定至专属沉淀 Token，消除一线误读' }],
+        from: '17:30 日报审批卡一键立项（#AI 试点群 · 16:08）', note: ''
+      });
+      ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> CREATE #CCA-099 (Pending) & dispatch(ui_owner) ✓`, hi: true });
+      stageEngTab.cca = 'runtime';
+      flashEngBar();
+      renderRightCanvas({ preserveScroll: true });
+    }
+  };
+
+  const spBtn = document.getElementById('verifySpeakerBtn');
+  if (spBtn) spBtn.onclick = () => {
+    if (!speakerVerified) {
+      speakerVerified = true;
+      ccaRuntimeLogs.push({ ts: tsNow(), msg: `speaker_guard -> VERIFIED speaker_5="终端OS接口人" -> #CCA-098 unlocked for review ✓`, hi: true });
+      stageEngTab.cca = 'daily';
+      flashEngBar();
+      renderRightCanvas({ preserveScroll: true });
+    }
+  };
+
+  visualZone.querySelectorAll('[data-cz]').forEach(b => b.onclick = () => {
+    ccaZone = b.dataset.cz;
+    renderRightCanvas({ preserveScroll: true });
+  });
 }
 
 /* ==================== LOWER 30% AUTHENTIC ENGINEERING CONSOLE ==================== */
-function renderEngConsole(stage, tab) {
+function renderEngConsole(stage, tab, completedRound) {
   const cap = document.getElementById('engCap');
-  const r = Math.max(0, maxRound);
+  const r = Math.max(0, typeof completedRound === 'number' ? completedRound : curRound);
 
   if (stage === 'deepdesign') {
     if (tab === 'events') {
@@ -3041,8 +3916,8 @@ POST /v1/review  →  200 OK
   if (stage === 'ui') {
     const isEm = uiSquad === 'emerald';
     if (tab === 'tokens') {
-      cap.innerHTML = `<span><b>Ant Design v5 冻结 Token · .ui-skill/design-tokens.json</b> — 切换上方战队皮肤此处实时热更新</span><span>${isEm?'retail-emerald':'rd-cobalt'}</span>`;
-      engBody.innerHTML = `<pre class="eng-pre"><span class="c-dim">// 首次读仓扫描固化 · 直接喂给 Ant Design v5 &lt;ConfigProvider theme={...}&gt;</span>
+      cap.innerHTML = `<span><b>Ant Design v5 专属沉淀 Token · .ui-skill/design-tokens.json</b> — 切换上方战队皮肤此处实时热更新</span><span>${isEm?'retail-emerald':'rd-cobalt'}</span>`;
+      engBody.innerHTML = `<pre class="eng-pre"><span class="c-dim">// 首次读仓扫描沉淀专属 Design Token · 直接喂给 Ant Design v5 &lt;ConfigProvider theme={...}&gt;</span>
 {
   <span class="c-key">"squadRepo"</span>: <span class="c-str">"${isEm ? 'retail-ops-web' : 'rd-collab-web'}"</span>,
   <span class="c-key">"token"</span>: {
@@ -3059,12 +3934,12 @@ POST /v1/review  →  200 OK
       engBody.innerHTML = `<pre class="eng-pre"><span class="c-dim">// L1 优先复用仓内业务高阶组件；L3 仅用 AntD v5 兜底</span>
 import { ConfigProvider, Layout, Menu, Tabs, Segmented, theme } from <span class="c-str">'antd'</span>;
 import { BizGroupTable, BizIssueDrawer } from <span class="c-str">'@/components/biz'</span>;
-import frozenTheme from <span class="c-str">'@/.ui-skill/design-tokens.json'</span>;
+import squadTokens from <span class="c-str">'@/.ui-skill/design-tokens.json'</span>;
 
 export function WeeklyPlanPage() {
   const { token } = theme.useToken();
   return (
-    &lt;ConfigProvider theme={{ token: frozenTheme.token }}&gt;
+    &lt;ConfigProvider theme={{ token: squadTokens.token }}&gt;
       &lt;Layout&gt;
         &lt;Layout.Sider width={180}&gt;&lt;Menu selectedKeys={[<span class="c-str">'weekly'</span>]} items={PRESERVED_3_NAV} /&gt;&lt;/Layout.Sider&gt;
         &lt;Layout.Content style={{ padding: token.paddingMD }}&gt;

@@ -31,7 +31,7 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     margin: 0;
     background: var(--bg);
@@ -40,6 +40,7 @@
     font-size: 15.5px;
     line-height: 1.8;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   body.drawer-open { overflow: hidden; }
 
@@ -60,8 +61,14 @@
     gap: 16px;
   }
   @media (max-width: 760px) {
-    .case-topbar { padding: 0 16px; grid-template-columns: auto 1fr auto; }
-    .tb-title { font-size: 13px; }
+    .case-topbar { padding: 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .tb-title { display: none; }
+    .tb-back { font-size: 12.5px; padding: 5px 7px 5px 4px; }
+    .tb-sandbox-btn { font-size: 11.5px; padding: 5px 10px; gap: 4px; }
+    .tb-more { font-size: 12px; padding: 5px 10px; gap: 5px; }
+  }
+  @media (max-width: 520px) {
+    .m-hide { display: none; }
   }
   .tb-back {
     justify-self: start;
@@ -185,11 +192,13 @@
     background: var(--paper);
     box-shadow: -18px 0 48px rgba(7, 12, 27, 0.22);
     transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
     display: flex;
     flex-direction: column;
   }
-  .works-drawer.open { transform: translateX(0); }
+  .works-drawer.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
 
   .wd-head {
     padding: 20px 24px;
@@ -250,10 +259,23 @@
     transform: translateX(-2px);
     box-shadow: 0 8px 22px rgba(27, 77, 255, 0.08);
   }
+  .wd-card.flagship {
+    background: linear-gradient(135deg, #EEF4FF 0%, #FFFFFF 68%, #F2FBF9 100%);
+    border: 1.5px solid rgba(27, 77, 255, 0.34);
+    border-left: 4px solid var(--cobalt);
+    box-shadow: 0 6px 18px rgba(27, 77, 255, 0.08);
+  }
+  .wd-card.flagship h4 { color: var(--cobalt-deep); }
+  .wd-flag-kpis { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .wd-flag-kpis span { font-family: var(--mono); font-size: 10.2px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: rgba(27, 77, 255, 0.09); color: var(--cobalt-deep); }
   .wd-card.active {
     background: var(--cobalt-soft);
     border: 1.5px solid var(--cobalt);
     cursor: default;
+  }
+  .wd-card.flagship.active {
+    background: linear-gradient(135deg, #E8F0FF 0%, #F7FAFF 75%, #EEFBF8 100%);
+    border-left: 4px solid var(--cobalt);
   }
   .wd-card.active:hover { transform: none; box-shadow: none; }
   .wd-card-top {
@@ -417,8 +439,17 @@
     margin: 0 auto;
     padding: 48px 28px 96px;
   }
+  @media (max-width: 1540px) and (min-width: 1025px) {
+    .page-shell {
+      max-width: 1260px;
+      padding: 48px 32px 96px 152px;
+    }
+  }
+  @media (max-width: 1024px) {
+    .page-shell { padding: 36px 20px 84px; }
+  }
   @media (max-width: 760px) {
-    .page-shell { padding: 30px 16px 72px; }
+    .page-shell { padding: 30px 16px 76px; }
   }
 
   /* ==================== LEFT-EDGE DUAL-STATE EVOLUTIONARY TIMELINE RAIL ==================== */
@@ -787,24 +818,14 @@
     gap: 6px;
   }
 
-  @media (max-width: 1360px) {
-    .evo-rail { left: 0; }
-    .rail-dock {
-      border-left: 0;
-      border-radius: 0 12px 12px 0;
-    }
-    .rail-panel {
-      border-left: 0;
-      border-radius: 0 13px 13px 0;
-    }
-  }
-  @media (max-width: 1200px) {
-    .rail-track { padding: 14px 10px 14px 10px; gap: 14px; }
-    .rail-track::before, .rail-progress { left: 14.5px; top: 22px; }
+  @media (max-width: 1540px) and (min-width: 1025px) {
+    .evo-rail { left: 10px; }
+    .rail-track { padding: 14px 11px 14px 11px; gap: 14px; }
+    .rail-track::before, .rail-progress { left: 15.5px; top: 22px; }
     .rail-track::before { bottom: 22px; }
     .rail-node span { font-size: 11.5px; }
   }
-  @media (max-width: 760px) {
+  @media (max-width: 1024px) {
     .evo-rail { top: auto; bottom: 18px; left: 14px; transform: translateY(14px); }
     .evo-rail.visible { transform: translateY(0); }
     .rail-dock { display: none; }
@@ -1436,6 +1457,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
+    min-height: 44px;
     padding: 8px 12px;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.85);
@@ -1446,18 +1468,18 @@
   }
   .now-route-note strong { color: var(--cobalt-deep); }
 
-  /* Bottom New AI-Native Stage Card (Luminous Floating White) */
+  /* Bottom New AI-Native Stage Card (Luminous Floating White, strictly equal height across modes) */
   .map-new {
     flex: 1;
     position: relative;
     border-radius: 10px;
-    border: 1px solid #D7E2F7;
+    border: 1.5px solid #D7E2F7;
     background: #FFFFFF;
     padding: 12px 11px 11px;
     display: flex;
     flex-direction: column;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    transition: opacity 0.26s ease, transform 0.26s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    transition: opacity 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
   }
   .map-new:not(:last-child)::after {
     content: "›";
@@ -1478,29 +1500,34 @@
     box-shadow: 0 8px 22px rgba(27, 77, 255, 0.10);
   }
   .map-new.is-dim {
-    opacity: 0.34;
-    filter: grayscale(0.5);
-    transform: scale(0.985);
+    opacity: 0.38;
+    filter: grayscale(0.45);
+    border-color: #CBD5E1;
     box-shadow: none;
   }
   .map-new.is-focus {
     border-color: var(--cobalt);
     box-shadow: 0 0 0 3px rgba(27, 77, 255, 0.16), 0 12px 26px rgba(27, 77, 255, 0.14);
-    transform: translateY(-2px);
   }
   .skip-pill {
-    display: none;
-    margin-top: 6px;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
     font-size: 10px;
     font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: #F1F5F9;
-    color: var(--ink-3);
-    border: 1px dashed #CBD5E1;
+    padding: 3px 6px;
+    border-radius: 5px;
+    background: #F8FAFC;
+    color: var(--ink-2);
+    border: 1px dashed #94A3B8;
     text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
   }
-  .map-new.is-dim .skip-pill { display: block; }
+  .map-new.is-dim .st-skill { opacity: 0; }
+  .map-new.is-dim .skip-pill { opacity: 1; }
   .mn-top {
     display: flex;
     flex-direction: column;
@@ -1979,32 +2006,170 @@
   .in-card h4 { margin: 0 0 7px; font-size: 15.5px; font-weight: 800; }
   .in-card p { margin: 0; font-size: 13.6px; color: var(--ink-2); line-height: 1.68; }
 
-  /* Bottom Pager */
-  .pager {
-    margin-top: 44px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+  /* Metric Methodology & RACI Disclosure */
+  .raci-disclosure {
+    margin-top: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .raci-disclosure summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
     flex-wrap: wrap;
+    gap: 8px;
+    background: #FAFBFD;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    user-select: none;
   }
-  .pager a {
-    display: inline-flex;
-    flex-direction: column;
-    padding: 14px 20px;
-    border-radius: 11px;
+  .raci-disclosure summary::-webkit-details-marker { display: none; }
+  .raci-disclosure summary span.raci-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cobalt);
+  }
+  .raci-disclosure[open] summary { border-bottom: 1px solid var(--line); }
+  .raci-body {
+    padding: 16px 18px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 760px) { .raci-body { grid-template-columns: 1fr; } }
+  .raci-col {
+    background: var(--stone);
     border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 14px 16px;
+    font-size: 13.2px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .raci-col b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--cobalt);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .raci-col ul { margin: 0; padding-left: 16px; }
+  .raci-col li { margin-bottom: 5px; }
+  .raci-col li:last-child { margin-bottom: 0; }
+
+  /* Agent UX Paradigm & AI Failure Boundary Block */
+  .boundary-panel {
+    margin-top: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 820px) { .boundary-panel { grid-template-columns: 1fr; } }
+  .bp-box {
+    border-radius: 10px;
+    padding: 15px 17px;
+    border: 1px solid var(--line);
+    background: #FAFBFD;
+  }
+  .bp-box.guard { background: #FFFBF5; border-color: rgba(180, 83, 9, 0.24); }
+  .bp-box small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cobalt);
+    margin-bottom: 6px;
+  }
+  .bp-box.guard small { color: var(--amber); }
+  .bp-box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+  .bp-box ul { margin: 0; padding-left: 17px; font-size: 13.2px; color: var(--ink-2); line-height: 1.66; }
+  .bp-box li { margin-bottom: 5px; }
+  .bp-box li:last-child { margin-bottom: 0; }
+
+  /* Rich Full-Width Bottom Work Switcher */
+  .work-pager {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .wp-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .wp-kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-3); }
+  .wp-dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wp-dot {
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    transition: all 0.16s ease;
+  }
+  .wp-dot:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .wp-dot.now { background: var(--cobalt); border-color: var(--cobalt); color: #fff; pointer-events: none; }
+  .wp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 720px) { .wp-grid { grid-template-columns: 1fr; } }
+  .wp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
     background: var(--paper);
     text-decoration: none;
     color: var(--ink);
-    min-width: 220px;
-    transition: border-color 0.16s ease, transform 0.16s ease;
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .pager a:hover { border-color: var(--cobalt); transform: translateY(-1px); }
-  .pager small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin-bottom: 3px; }
-  .pager strong { font-size: 14.5px; color: var(--cobalt); }
+  .wp-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--cobalt);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .wp-card:hover { border-color: rgba(27,77,255,0.48); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15,23,42,0.07); }
+  .wp-card:hover::before { opacity: 1; }
+  .wp-card.is-home { background: #FAFBFD; }
+  .wp-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.8px; font-weight: 700; color: var(--ink-3); }
+  .wp-dir { display: inline-flex; align-items: center; gap: 5px; color: var(--cobalt); }
+  .wp-arr { display: inline-block; transition: transform 0.2s ease; }
+  .wp-card:hover .wp-arr.left { transform: translateX(-3px); }
+  .wp-card:hover .wp-arr.right { transform: translateX(3px); }
+  .wp-card h4 { margin: 5px 0 4px; font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.32; }
+  .wp-hook { margin: 0; font-size: 12.8px; color: var(--ink-2); line-height: 1.55; }
+  .wp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wp-tags span { font-size: 11px; font-weight: 600; padding: 2.5px 8px; border-radius: 6px; background: var(--stone); color: var(--ink-2); border: 1px solid var(--line); }
+  .wp-card.align-r { text-align: right; }
+  .wp-card.align-r .wp-card-top { flex-direction: row-reverse; }
+  .wp-card.align-r .wp-tags { justify-content: flex-end; }
 
   /* ==================== REAL EVIDENCE FIGURES & WHITEBOARD GALLERY ==================== */
   .evidence-figure {
@@ -4743,17 +4908,591 @@
     color: #065F46;
   }
   .cca-honest-bar strong { color: #064E3B; }
+
+  /* ==================== V2 PROGRESSIVE DISCLOSURE & TECH HUD LAYER ==================== */
+  .pd-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 700;
+    color: var(--cobalt);
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .pd-hint .pd-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    box-shadow: 0 0 8px rgba(27, 77, 255, 0.7);
+  }
+
+  /* Shared Click Speech-Bubble Dialog Drawer (Closed at rest, rounded beak points up at clicked card) */
+  .bubble-deck { position: relative; margin-bottom: 18px; }
+  .bubble-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease;
+  }
+  .bubble-drawer.open { grid-template-rows: 1fr; opacity: 1; }
+  .bubble-drawer-inner { overflow: hidden; padding: 0; transition: padding 0.25s ease; }
+  .bubble-drawer.open .bubble-drawer-inner { padding: 14px 0 14px; }
+  .speech-bubble {
+    position: relative;
+    background: linear-gradient(180deg, #EAF1FF 0%, #F5F9FF 100%);
+    border: 1.5px solid rgba(27,77,255,0.52);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px -4px rgba(27,77,255,0.12), 0 2px 6px rgba(15,23,42,0.05);
+  }
+  .speech-bubble.red-mode {
+    background: linear-gradient(180deg, #FDECEC 0%, #FFF7F7 100%);
+    border-color: rgba(200,35,51,0.48);
+    box-shadow: 0 10px 24px -4px rgba(200,35,51,0.12), 0 2px 6px rgba(15,23,42,0.05);
+  }
+  .speech-bubble.amber-mode {
+    background: linear-gradient(180deg, #FDF2D6 0%, #FFFBF0 100%);
+    border-color: rgba(180,83,9,0.48);
+    box-shadow: 0 10px 24px -4px rgba(180,83,9,0.12), 0 2px 6px rgba(15,23,42,0.05);
+  }
+  .sb-beak {
+    position: absolute;
+    top: -10.75px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: #EAF1FF;
+    border-top: 1.5px solid rgba(27,77,255,0.52);
+    border-left: 1.5px solid rgba(27,77,255,0.52);
+    border-top-left-radius: 5px;
+    transform: translateX(-50%) rotate(45deg);
+    transition: left 0.28s cubic-bezier(0.22,1,0.36,1), background 0.18s ease, border-color 0.18s ease;
+    pointer-events: none;
+  }
+  .speech-bubble.red-mode .sb-beak { background: #FDECEC; border-color: rgba(200,35,51,0.48); }
+  .speech-bubble.amber-mode .sb-beak { background: #FDF2D6; border-color: rgba(180,83,9,0.48); }
+  .c-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1px solid var(--line); background: #F8FAFC; color: var(--ink-3);
+    display: grid; place-items: center; transition: all 0.2s ease; flex: none;
+  }
+
+  /* 1. Overview 01: 4 Clean Pain -> Solution Cards + Speech Bubble */
+  .ps-deck-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 920px) { .ps-deck-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .ps-deck-4 { grid-template-columns: 1fr; } }
+  .psd-card {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 15px 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(10,15,31,0.03);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease, background 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .psd-card:hover { border-color: rgba(27,77,255,0.42); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(10,15,31,0.06); }
+  .psd-card.active { border-color: var(--cobalt); background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%); box-shadow: 0 0 0 3px rgba(27,77,255,0.10), 0 10px 24px rgba(27,77,255,0.08); }
+  .psd-pain-k { font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--red); letter-spacing: 0.08em; display: block; margin-bottom: 3px; }
+  .psd-pain-t { font-size: 13.8px; font-weight: 800; color: var(--ink); line-height: 1.35; display: block; }
+  .psd-div { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px; color: var(--cobalt); font-weight: 800; }
+  .psd-div i { flex: 1; height: 1px; background: var(--line); }
+  .psd-sol-t { font-size: 13.2px; font-weight: 800; color: var(--cobalt-deep); line-height: 1.35; display: block; }
+
+  .ps-readout-hud {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 720px) { .ps-readout-hud { grid-template-columns: 1fr; } }
+  .prh-col { padding: 11px 14px; border-radius: 9px; font-size: 13.2px; color: var(--ink-2); line-height: 1.6; }
+  .prh-col.pain { background: #FFFBFB; border: 1px solid rgba(200, 35, 51, 0.20); }
+  .prh-col.sol { background: var(--cobalt-soft); border: 1px solid rgba(27, 77, 255, 0.22); }
+  .prh-col b { display: block; font-family: var(--mono); font-size: 10.5px; margin-bottom: 3px; }
+  .prh-col.pain b { color: var(--red); }
+  .prh-col.sol b { color: var(--cobalt); }
+
+  /* 2. Overview 03: Click-Only Single-Open Ownership Accordion (Zero Hover Jank) */
+  .own-chips { display: flex; flex-direction: column; gap: 8px; }
+  .own-chip {
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .own-chip:hover { border-color: rgba(27,77,255,0.45); }
+  .own-chip.open { border-color: var(--cobalt); background: var(--cobalt-soft); }
+  .oc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .oc-head b { font-size: 13.8px; color: var(--ink); }
+  .oc-right { display: inline-flex; align-items: center; gap: 8px; }
+  .oc-right span { font-family: var(--mono); font-size: 10.8px; font-weight: 700; color: var(--cobalt); background: #fff; border: 1px solid rgba(27,77,255,0.22); padding: 1.5px 8px; border-radius: 5px; }
+  .oc-chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform 0.2s ease, color 0.16s ease; flex: none; }
+  .own-chip.open .oc-chev { transform: rotate(180deg); color: var(--cobalt); }
+  .oc-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-size: 12.8px;
+    color: var(--ink-2);
+    line-height: 1.58;
+    transition: max-height 0.24s ease, opacity 0.2s ease, margin-top 0.2s ease;
+  }
+  .own-chip.open .oc-body { max-height: 110px; opacity: 1; margin-top: 7px; }
+
+  /* 3. Part 02: Dark Tech Evolution Telemetry Timeline (0 -> 1 -> 10 -> N) */
+  .evo-telemetry {
+    position: relative;
+    background:
+      radial-gradient(640px 260px at 18% 0%, rgba(27, 77, 255, 0.28), transparent 68%),
+      radial-gradient(500px 220px at 88% 90%, rgba(13, 122, 111, 0.24), transparent 66%),
+      var(--dark);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    margin: 26px 0 32px;
+    border: 1px solid rgba(116, 164, 255, 0.26);
+    overflow: hidden;
+  }
+  .evo-telemetry::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+  @media (max-width: 760px) { .evo-telemetry { padding: 22px 16px 18px; } }
+  .et-head { position: relative; z-index: 2; margin-bottom: 10px; }
+  .et-kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #5EEAD4; margin-bottom: 6px; }
+  .et-head h2 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: #fff; }
+  .et-head p { margin: 0; font-size: 13.8px; color: rgba(255,255,255,0.74); max-width: 780px; }
+  .et-stage { position: relative; z-index: 2; }
+  .et-curve-wrap { position: relative; width: 100%; height: 148px; margin-bottom: 0; }
+  .et-curve-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .et-axis-lbl {
+    position: absolute;
+    top: 8px;
+    left: 2px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(148, 163, 184, 0.62);
+    pointer-events: none;
+  }
+  @media (max-width: 820px) { .et-curve-wrap { display: none; } }
+
+  /* Ascending SVG Path & Stem Linkage States */
+  .et-curve-track { transition: opacity 0.35s ease; opacity: 0.88; }
+  .et-stage.has-active .et-curve-track { opacity: 0.20; }
+  .et-area-rest { transition: opacity 0.35s ease; opacity: 0.20; }
+  .et-stage.has-active .et-area-rest { opacity: 0.04; }
+  .et-curve-active, .et-curve-glow {
+    opacity: 0;
+    transition: stroke-dashoffset 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .et-stage.has-active .et-curve-active,
+  .et-stage.has-active .et-curve-glow { opacity: 1; }
+  .et-area-active { opacity: 0; transition: opacity 0.32s ease; }
+  .et-stage.has-active .et-area-active { opacity: 0.42; }
+  #etClipRect {
+    transform-origin: 0px 0px;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .et-origin-dot { transition: opacity 0.3s ease; opacity: 0.72; }
+  .et-stage.has-active .et-origin-dot { opacity: 1; }
+
+  .et-stem-group { transition: opacity 0.32s ease; cursor: pointer; }
+  .et-stem-line { transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease; }
+  .et-stem-cap { transition: opacity 0.3s ease, r 0.25s ease; opacity: 0.55; }
+  .et-node-halo { transition: opacity 0.32s ease, r 0.32s ease; opacity: 0.26; }
+  .et-node-ring { transition: opacity 0.32s ease; opacity: 0; }
+  .et-node-core { transition: r 0.28s ease, stroke-width 0.28s ease; }
+  .et-node-lbl {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: rgba(203, 213, 225, 0.72);
+    text-anchor: middle;
+    transition: fill 0.3s ease, opacity 0.3s ease;
+  }
+  /* States when a stage is selected */
+  .et-stem-group.is-passed { opacity: 0.62; }
+  .et-stem-group.is-passed .et-node-lbl { fill: rgba(226, 232, 240, 0.82); }
+  .et-stem-group.is-future { opacity: 0.16; }
+  .et-stem-group.is-active { opacity: 1; }
+  .et-stem-group.is-active .et-stem-cap { opacity: 1; }
+  .et-stem-group.is-active .et-node-halo { opacity: 0.42; }
+  .et-stem-group.is-active .et-node-ring { opacity: 0.85; animation: etPulse 2s ease-out infinite; }
+  .et-stem-group.is-active .et-node-lbl { fill: #FFFFFF; font-weight: 800; }
+  @keyframes etPulse {
+    0% { stroke-opacity: 0.85; stroke-width: 1.8; }
+    70% { stroke-opacity: 0.15; stroke-width: 4.5; }
+    100% { stroke-opacity: 0.85; stroke-width: 1.8; }
+  }
+
+  .et-nodes { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .et-nodes { grid-template-columns: repeat(2, 1fr); margin-top: 8px; } }
+  @media (max-width: 460px) { .et-nodes { grid-template-columns: 1fr; } }
+  .et-btn {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(148,163,184,0.22);
+    border-radius: 12px;
+    padding: 13px 15px;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease, opacity 0.28s ease;
+  }
+  .et-btn:hover {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(125, 211, 252, 0.52);
+    transform: translateY(-2px);
+  }
+  .et-stage.has-active .et-btn.is-passed {
+    background: rgba(255,255,255,0.065);
+    border-color: rgba(148,163,184,0.34);
+    opacity: 0.86;
+  }
+  .et-stage.has-active .et-btn.is-future {
+    opacity: 0.44;
+  }
+  .et-stage.has-active .et-btn.is-future:hover {
+    opacity: 0.90;
+  }
+  .et-btn.active {
+    background: linear-gradient(180deg, rgba(27, 77, 255, 0.28) 0%, rgba(15, 34, 78, 0.65) 100%);
+    border-color: var(--et-accent, #5EEAD4);
+    box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.32), 0 10px 26px rgba(27, 77, 255, 0.24);
+    opacity: 1 !important;
+  }
+  .et-btn-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: #93C5FD; margin-bottom: 5px; }
+  .et-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--et-accent, #5EEAD4); box-shadow: 0 0 8px var(--et-accent, #5EEAD4); }
+  .et-btn b { display: block; font-size: 13.8px; font-weight: 800; color: #fff; }
+  .et-btn small { display: block; font-size: 11.4px; color: rgba(255,255,255,0.62); margin-top: 3px; }
+
+  /* Dark Speech-Bubble Dialog Below Evolution Cards (Closed by default, no jump or close button) */
+  .et-drawer .bubble-drawer-inner { padding: 0; }
+  .et-drawer.open .bubble-drawer-inner { padding: 14px 0 4px; }
+  .speech-bubble.et-dark-bubble {
+    background: linear-gradient(180deg, #13254D 0%, #0E1B3B 100%);
+    border: 1.5px solid rgba(94, 234, 212, 0.52);
+    border-radius: 13px;
+    padding: 15px 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    font-size: 13.6px;
+    color: rgba(255, 255, 255, 0.90);
+    line-height: 1.72;
+  }
+  .speech-bubble.et-dark-bubble b { color: #5EEAD4; }
+  .speech-bubble.et-dark-bubble .sb-beak {
+    background: #13254D;
+    border-top-color: rgba(94, 234, 212, 0.52);
+    border-left-color: rgba(94, 234, 212, 0.52);
+  }
+
+  /* 4. Act 02: 4 Clean 望·闻·问·切 Cards + Speech Bubble */
+  .wwq-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 780px) { .wwq-bar { grid-template-columns: repeat(2, 1fr); } }
+  .wwq-btn {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(10,15,31,0.03);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease, background 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .wwq-btn:hover { border-color: rgba(27,77,255,0.42); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,15,31,0.06); }
+  .wwq-btn.active { border-color: var(--cobalt); background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%); box-shadow: 0 0 0 3px rgba(27,77,255,0.10), 0 8px 20px rgba(27,77,255,0.08); }
+  .wwq-char {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--dark);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: background 0.16s ease;
+  }
+  .wwq-btn.active .wwq-char { background: var(--cobalt); }
+  .wwq-btn b { display: block; font-size: 13.5px; color: var(--ink); line-height: 1.3; }
+  .wwq-btn small { display: block; font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-top: 2px; }
+  .wwq-readout { font-size: 13.6px; color: var(--ink-2); line-height: 1.68; }
+  .wwq-readout b { color: var(--ink); }
+
+  /* 5. Act 03: 3 Clean Red Lines Cards + Speech Bubble */
+  .scale-deck-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .scale-deck-3 { grid-template-columns: 1fr; } }
+  .sd3-card {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 15px 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(10,15,31,0.03);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease, background 0.18s ease;
+  }
+  .sd3-card:hover { border-color: rgba(27,77,255,0.42); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(10,15,31,0.06); }
+  .sd3-card.active { border-color: var(--cobalt); background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%); box-shadow: 0 0 0 3px rgba(27,77,255,0.10), 0 10px 22px rgba(27,77,255,0.08); }
+  .sd3-red { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--red); display: block; margin-bottom: 3px; }
+  .sd3-card h4 { margin: 0 0 8px; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .sd3-sol { display: inline-block; font-size: 12px; font-weight: 700; color: var(--cobalt-deep); background: var(--cobalt-soft); padding: 3px 9px; border-radius: 6px; }
+  .scale-readout { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .scale-readout { grid-template-columns: 1fr; } }
+
+  /* 6. Act 04: CCA Clean Chip Cards + Speech Bubbles */
+  .cca-chip-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+  @media (max-width: 860px) { .cca-chip-row { grid-template-columns: repeat(2, 1fr); } .cca-chip-row button:last-child { grid-column: 1 / -1; } }
+  .cca-chip {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    padding: 11px 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(10,15,31,0.03);
+    transition: border-color 0.16s ease, box-shadow 0.18s ease, transform 0.16s ease, background 0.16s ease;
+  }
+  .cca-chip:hover { border-color: rgba(200,35,51,0.45); transform: translateY(-2px); }
+  .cca-chip.active { border-color: var(--red); background: #FFF9F9; box-shadow: 0 0 0 3px rgba(200,35,51,0.10); }
+  .cca-chip.entry:hover { border-color: rgba(27,77,255,0.45); transform: translateY(-2px); }
+  .cca-chip.entry.active { border-color: var(--cobalt); background: #F6F9FF; box-shadow: 0 0 0 3px rgba(27,77,255,0.10); }
+  .cca-chip small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--red); margin-bottom: 2px; }
+  .cca-chip.entry small { color: var(--cobalt); }
+  .cca-chip b { display: block; font-size: 12.8px; color: var(--ink); line-height: 1.35; }
+  .cca-readout { font-size: 13.4px; color: var(--ink-2); line-height: 1.66; }
+  .cca-readout strong { color: var(--ink); }
+
+  /* CCA 5-Capability Interactive HUD (Plain-Language + Mini Scenario UI Cards) */
+  .cca-hud {
+    display: grid;
+    grid-template-columns: 278px 1fr;
+    gap: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(10,15,31,0.04);
+  }
+  @media (max-width: 820px) { .cca-hud { grid-template-columns: 1fr; } }
+  .cca-nav { display: flex; flex-direction: column; gap: 6px; }
+  .cca-tab {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .cca-tab:hover { border-color: var(--cobalt); background: #F5F8FF; }
+  .cca-tab.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; box-shadow: 0 6px 16px rgba(27,77,255,0.20); }
+  .cca-tab small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--cobalt); margin-bottom: 2px; }
+  .cca-tab.active small { color: rgba(255,255,255,0.82); }
+  .cca-tab b { display: block; font-size: 13.2px; color: var(--ink); line-height: 1.35; }
+  .cca-tab.active b { color: #fff; }
+  .cca-tab span { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
+  .cca-tab.active span { color: rgba(255,255,255,0.78); }
+
+  .cca-stage {
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cca-pane { display: none; }
+  .cca-pane.active { display: block; }
+  .cca-pane .cp-k { font-family: var(--mono); font-size: 10.6px; font-weight: 800; color: var(--cobalt); letter-spacing: 0.06em; margin-bottom: 5px; display: block; }
+  .cca-pane h4 { margin: 0 0 8px; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .cca-pane p { margin: 0 0 14px; font-size: 13.6px; color: var(--ink-2); line-height: 1.66; }
+
+  /* Visual Mini Scenario Cards inside CCA Stage */
+  .cca-demo-card {
+    background: #FFFFFF;
+    border: 1px solid #DDE4F0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+    font-size: 12.4px;
+    color: var(--ink-2);
+  }
+  .cdc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #EDF1F7;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cdc-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+  }
+  .cdc-pill.warn { background: #FEF2F2; color: #C82333; }
+  .cdc-pill.ok { background: #ECFDF5; color: #047857; }
+  .cdc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #F8FAFC;
+    border: 1px solid #E9EEF6;
+    margin-bottom: 7px;
+  }
+  .cdc-row:last-child { margin-bottom: 0; }
+  .cdc-row.is-old { opacity: 0.65; }
+  .cdc-row.is-old b { text-decoration: line-through; color: var(--ink-3); }
+  .cdc-row.is-now { background: #F0FDF4; border-color: #BBF7D0; }
+  .cdc-row.is-now b { color: #065F46; }
+  .cdc-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .cdc-btn { font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 6px; border: 1px solid #CBD5E1; background: #fff; color: var(--ink-2); }
+  .cdc-btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .cdc-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 600px) { .cdc-track { grid-template-columns: repeat(2, 1fr); } }
+  .cdc-step {
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    text-align: center;
+  }
+  .cdc-step.done { background: #F0FDF4; border-color: #BBF7D0; }
+  .cdc-step.cur { background: #EFF6FF; border-color: #93C5FD; }
+  .cdc-step small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--ink-3); margin-bottom: 2px; }
+  .cdc-step.done small { color: #047857; }
+  .cdc-step.cur small { color: var(--cobalt); }
+  .cdc-step b { font-size: 12px; color: var(--ink); }
+  .cdc-quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 560px) { .cdc-quad { grid-template-columns: 1fr; } }
+  .cdc-qbox { padding: 8px 10px; border-radius: 7px; background: #F8FAFC; border: 1px solid #E5EAF2; }
+  .cdc-qbox b { display: block; font-size: 11.5px; color: var(--ink); margin-bottom: 2px; }
+  .cdc-qbox span { font-size: 11.5px; color: var(--ink-2); line-height: 1.45; }
+  .cdc-qbox.hi { background: #FEF3C7; border-color: #FDE68A; }
+  .cdc-qbox.hi b { color: #92400E; }
+  .cdc-chat-q {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 10px 10px 2px 10px;
+    background: #1B4DFF;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .cdc-chat-a {
+    padding: 10px 12px;
+    border-radius: 2px 10px 10px 10px;
+    background: #F4F7FC;
+    border: 1px solid #DDE5F2;
+    font-size: 12.2px;
+    line-height: 1.65;
+  }
+  .cdc-chat-a em { font-style: normal; font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: #047857; background: #DCFCE7; padding: 1px 6px; border-radius: 4px; }
+
+  /* 7. Part 03: Static Insight Cards (No Fake Hover) & Direct-Display Paradigm/Boundary Switcher */
+  .ref-switch-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 14px; }
+  .ref-tab {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13.2px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .ref-tab:hover { border-color: rgba(27,77,255,0.45); color: var(--cobalt); }
+  .ref-tab.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; box-shadow: 0 4px 12px rgba(27,77,255,0.22); }
+  .ref-pane { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ref-pane.active { display: grid; }
+  @media (max-width: 820px) { .ref-pane.active { grid-template-columns: 1fr; } }
+  .rf-card {
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--cobalt);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(10,15,31,0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rf-card.guard { background: #FFFDF8; border-color: rgba(180,83,9,0.22); border-top-color: var(--amber); }
+  .rf-card small { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--cobalt); letter-spacing: 0.06em; }
+  .rf-card.guard small { color: var(--amber); }
+  .rf-card b { display: block; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.38; }
+  .rf-card p { margin: 0; font-size: 13.3px; color: var(--ink-2); line-height: 1.66; }
+  .raci-disclosure[open] .raci-chev { transform: rotate(180deg); color: var(--cobalt); }
+  .raci-chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform 0.2s ease, color 0.16s ease; flex: none; }
+  @media (max-width: 760px) {
+    .act-sheet, .flow-board, .cca-after-wrap, .fan-wall, .story-spine { max-width: 100%; overflow-x: clip; }
+    .cca-pipe-flow { overflow-x: auto; max-width: 100%; }
+  }
 </style>
 </head>
 <body>
 
 <!-- ==================== UNIFIED TOPBAR ==================== -->
 <header class="case-topbar">
-  <a class="tb-back" href="index.html#works">← 返回作品集首页</a>
+  <a class="tb-back" href="index.html#works">← 返回<span class="m-hide">作品集</span>首页</a>
   <div class="tb-center-group">
     <div class="tb-title">OPPO 企业级 AI-Native 设计研发工作流</div>
     <a class="tb-sandbox-btn" href="demos/codex-e2e-demo.html" target="_blank" rel="noopener">
-      <span>✦ Skill 全景工作流演示</span>
+      <span>✦ <span class="m-hide">Skill </span>全景<span class="m-hide">工作流</span>演示</span>
       <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -4774,19 +5513,20 @@
   <div class="wd-head">
     <div>
       <h3>全部作品目录</h3>
-      <small>SELECTED WORKS · 2020 — 2026</small>
+      <small>SELECTED WORKS · 2019 — 2026</small>
     </div>
     <button type="button" class="wd-close" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
   </div>
   <div class="wd-body">
     <div class="wd-group-label"><span>核心代表作 · 主项目</span><span>01</span></div>
-    <a class="wd-card active" href="oppo-ai-workflow.html" aria-current="page">
+    <a class="wd-card flagship active" href="oppo-ai-workflow.html" aria-current="page">
       <div class="wd-card-top">
-        <span class="wd-meta">OPPO · 2025.08 – 至今</span>
+        <span class="wd-meta">★ 核心代表作 · OPPO 2025.08 – 至今</span>
         <span class="wd-badge">当前阅读</span>
       </div>
       <h4>01 · OPPO 企业级 AI-Native 设计研发工作流</h4>
-      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范固化与 CCA 团队共脑，首月助力 8 部门、30+ 战队平均提效 72%。</p>
+      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范沉淀与 CCA 团队共脑。</p>
+      <div class="wd-flag-kpis"><span>提效 72%</span><span>8 部门 · 30+ 战队</span><span>74 项门禁</span></div>
     </a>
 
     <div class="wd-group-label sec"><span>其他精选作品 · 次要项目</span><span>02 — 04</span></div>
@@ -4794,22 +5534,22 @@
       <div class="wd-card-top">
         <span class="wd-meta">上海亿阁 · 2024</span>
       </div>
-      <h4>02 · ChatU 高校招生智能体平台</h4>
-      <p>面向非技术高校老师的轻量工作流与知识库搭建平台，支持自主配置 AI 招生机器人并接入官网、App 与小程序，获年度创新项目奖。</p>
+      <h4>02 · ChatU &amp; 高校招生 AI 平台</h4>
+      <p>从同济/复旦定制项目产品化：3 周极限交付零门槛 AI 机器人搭建平台，并联动 80% 标准化可视化小程序 SaaS，支撑 25 所高校上线、交付周期从 2 个月缩至 3 周。</p>
     </a>
     <a class="wd-card" href="case-ouyeyun.html">
       <div class="wd-card-top">
         <span class="wd-meta">OPPO · 2025.08 – 至今</span>
       </div>
-      <h4>03 · 欧叶云 全球零售协同平台</h4>
-      <p>统一承接总部、代理商、销售与导购等 7 类角色的出单、查库存与权限审批，团队深入 20+ 家门店一线跟岗推动体验重构。</p>
+      <h4>03 · 欧叶云 全球零售体验策略</h4>
+      <p>团队累计走访 20+ 门店 / 30+ 一线用户（专项深潜 12 店 18 人），沉淀双业态体验地图、5 条设计策略与 72 项《体验台账》落地治理，反哺 OPPO UX Skill。</p>
     </a>
     <a class="wd-card" href="case-b2b.html">
       <div class="wd-card-top">
-        <span class="wd-meta">上海亿阁 / 上海擎创 · 2020 – 2025</span>
+        <span class="wd-meta">上海亿阁 / 上海擎创 · 2019 – 2025</span>
       </div>
       <h4>04 · 复杂 B 端交互底盘精选</h4>
-      <p>涵盖优代理 2.0 多角色重构（核心路径 6→2 步）、全国 30+ 省份高考服务 SaaS（0→1）及银行级金融智能运维（AIOps）。</p>
+      <p>优代理 2.0 重构（6→2 步提效 80%↑、95% 手机号直达查卡、减少 30%–40% 前端冗余）、全国 30+ 省高考 AI 服务 SaaS 及工商银行等金融级 AIOps。</p>
     </a>
   </div>
   <div class="wd-foot">
@@ -4961,64 +5701,55 @@
       <span class="chap-tag">OVERVIEW 01 · 项目背景与破局判断</span>
       <h2>单点用 AI 提效，为什么反而让产研设更混乱？</h2>
       <p class="chap-intro">
-        作为 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，我们横向支撑全公司多业务线。传统研发横跨 <strong>13 个串行环节</strong>；AI 普及后各岗位局部提效，反而暴露了 4 个结构性痛点——每个痛点都对应清晰的破局解法：
+        作为 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，传统研发横跨 <strong>13 个串行环节</strong>；AI 局部提效后暴露出 4 类结构性痛点与对应破局点：
       </p>
 
-      <!-- 4-Column Vertical PAIN (Red) -> SOLUTION (Refined Frosted Cobalt) Direct Pairing -->
-      <div class="ps-matrix-4">
-        <div class="psm-col">
-          <div class="psm-pain">
-            <span class="psm-k">PAIN 01 · 上下文断层</span>
-            <h4>上下游输入输出割裂</h4>
-            <p>产品用 AI 出原型后直接扔给开发，用户背景与决策理由全丢失，下游只能反复返工。</p>
-          </div>
-          <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
-          <div class="psm-sol">
-            <span class="psm-sol-k">SOLUTION 01 · 破局解法</span>
-            <h5>统一上下游契约</h5>
-            <p>打通意图、体验依据、代码仓契约与 CCA 共享底座，让上下游上下文不断链。</p>
-          </div>
+      <!-- 4 Clean Pain -> Solution Cards + Click Speech Bubble -->
+      <div class="bubble-deck" id="psDeckWrap">
+        <div class="ps-deck-4" id="psDeck">
+          <button type="button" class="psd-card" data-ps="0">
+            <div>
+              <span class="psd-pain-k">PAIN 01 · 上下文断层</span>
+              <span class="psd-pain-t">上下游输入输出割裂</span>
+            </div>
+            <div class="psd-div"><i></i><span>↓ SOLVE</span><i></i></div>
+            <span class="psd-sol-t">统一上下游契约</span>
+          </button>
+
+          <button type="button" class="psd-card" data-ps="1">
+            <div>
+              <span class="psd-pain-k">PAIN 02 · 规范失控</span>
+              <span class="psd-pain-t">无约束生成 + AI 漂移</span>
+            </div>
+            <div class="psd-div"><i></i><span>↓ SOLVE</span><i></i></div>
+            <span class="psd-sol-t">Token 固化防漂移</span>
+          </button>
+
+          <button type="button" class="psd-card" data-ps="2">
+            <div>
+              <span class="psd-pain-k">PAIN 03 · 体验反转</span>
+              <span class="psd-pain-t">业务高频挑战“不好用”</span>
+            </div>
+            <div class="psd-div"><i></i><span>↓ SOLVE</span><i></i></div>
+            <span class="psd-sol-t">全量拉齐 80 分体验</span>
+          </button>
+
+          <button type="button" class="psd-card" data-ps="3">
+            <div>
+              <span class="psd-pain-k">PAIN 04 · 流程沉重</span>
+              <span class="psd-pain-t">13 环节串行摩擦放大</span>
+            </div>
+            <div class="psd-div"><i></i><span>↓ SOLVE</span><i></i></div>
+            <span class="psd-sol-t">人定规则，AI 跑执行</span>
+          </button>
         </div>
 
-        <div class="psm-col">
-          <div class="psm-pain">
-            <span class="psm-k">PAIN 02 · 规范失控</span>
-            <h4>无约束生成 + AI 漂移</h4>
-            <p>无设计系统自行出图致风格失控，且 AI 迭代 8–9 轮后样式持续漂移，后期难维护。</p>
-          </div>
-          <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
-          <div class="psm-sol">
-            <span class="psm-sol-k">SOLUTION 02 · 破局解法</span>
-            <h5>Token 固化防漂移</h5>
-            <p>仓内分级复用叠加首次读仓固化 Token，实现多战队风格自治且跨迭代零跑偏。</p>
-          </div>
-        </div>
-
-        <div class="psm-col">
-          <div class="psm-pain core">
-            <span class="psm-k">PAIN 03 · 体验反转</span>
-            <h4>业务高频挑战“不好用”</h4>
-            <p>如今业务方自己也能用 AI 跑 Demo，当场质疑方案不懂业务习惯，冲击产研口碑。</p>
-          </div>
-          <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
-          <div class="psm-sol">
-            <span class="psm-sol-k">SOLUTION 03 · 破局解法</span>
-            <h5>全量拉齐 80 分体验</h5>
-            <p>用低门槛 UX Skill 封装专家交互框架，让无设计师的基础需求也稳上体验基线。</p>
-          </div>
-        </div>
-
-        <div class="psm-col">
-          <div class="psm-pain">
-            <span class="psm-k">PAIN 04 · 流程沉重</span>
-            <h4>13 环节串行摩擦放大</h4>
-            <p>单点加速放大了交接损耗，设计人力顾不上大量基础需求，亟需可复用协同基建。</p>
-          </div>
-          <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
-          <div class="psm-sol">
-            <span class="psm-sol-k">SOLUTION 04 · 破局解法</span>
-            <h5>人定规则，AI 跑执行</h5>
-            <p>设计师前移定义体验规则与核心枢纽，AI 负责规范出码与自动化门禁兜底。</p>
+        <div class="bubble-drawer" id="psDrawer">
+          <div class="bubble-drawer-inner">
+            <div class="speech-bubble">
+              <span class="sb-beak" id="psBeak" aria-hidden="true"></span>
+              <div class="ps-readout-hud" id="psReadout"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -5195,14 +5926,14 @@
               </div>
               <div class="st-rows">
                 <div class="st-row"><span>仓内分级复用</span><span class="role-chip ai">AI</span></div>
-                <div class="st-row"><span>冻结规范防漂移</span><span class="role-chip hitl">设计</span></div>
+                <div class="st-row"><span>沉淀规范防漂移</span><span class="role-chip hitl">设计</span></div>
                 <div class="st-row"><span>多视口自查修复</span><span class="role-chip ai">AI</span></div>
               </div>
               <div class="st-io">
-                <strong>入：</strong>确认原型 + 冻结规范<br>
+                <strong>入：</strong>确认原型 + 专属规范<br>
                 <strong>出：</strong>可合入前端页面源码
               </div>
-              <div class="st-skill">UI Skill（Token 定制固化）</div>
+              <div class="st-skill">UI Skill（专属 Token 沉淀）</div>
             </div>
 
             <div class="map-new hub" data-flow-col="4">
@@ -5255,6 +5986,7 @@
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- ==================== PART 1.3: MY ROLE & REAL OUTCOMES ==================== -->
@@ -5269,12 +6001,24 @@
             <span class="rc-sub-k">DIRECT OWNERSHIP</span>
           </div>
           <h3>设计侧 AI-Native 核心能力与工程接入</h3>
-          <ul class="clean-list">
-            <li><strong>UI Skill 三代演进：</strong>实现 Design Token 首次读仓固化，稳定达到 <strong>4–5 分钟出码、3 轮内确认交付研发</strong>。</li>
-            <li><strong>UX Skill 体验赋能：</strong>沉淀部门画像库、「望·闻·问·切」知识树、改动范围锁与《设计依据》，拉齐全量 80 分基线。</li>
-            <li><strong>代码仓接入与门禁：</strong>打通源码交接契约与 Playwright 双视口自动化布局门禁，让生成代码可直接合入业务仓。</li>
-            <li><strong>知识库共治与培训：</strong>带领 3 位同事分工维护业务知识库并开展部门培训（带动衍生出 UR 用户研究 Skill）。</li>
-          </ul>
+          <div class="own-chips">
+            <div class="own-chip open" tabindex="0">
+              <div class="oc-head"><b>01 · UI Skill 三代演进</b><div class="oc-right"><span>4–5min 出码 / ≤3 轮</span><svg class="oc-chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div class="oc-body">实现 Design Token 首次读仓固化与仓内三级组件优先复用，多战队视觉风格自治且跨轮零漂移。</div>
+            </div>
+            <div class="own-chip" tabindex="0">
+              <div class="oc-head"><b>02 · UX Skill 体验赋能</b><div class="oc-right"><span>80 分体验基线</span><svg class="oc-chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div class="oc-body">沉淀部门 8 类画像库、「望·闻·问·切」知识树、前置改动范围锁与双方案《设计依据》。</div>
+            </div>
+            <div class="own-chip" tabindex="0">
+              <div class="oc-head"><b>03 · 代码仓接入与布局门禁</b><div class="oc-right"><span>74 / 74 确定性断言</span><svg class="oc-chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div class="oc-body">打通源码交接契约与 Playwright 双视口自动化布局门禁，让生成代码可直接通过研发评审合仓。</div>
+            </div>
+            <div class="own-chip" tabindex="0">
+              <div class="oc-head"><b>04 · 知识库共治与培训外溢</b><div class="oc-right"><span>3 人共治 · 衍生 UR Skill</span><svg class="oc-chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div class="oc-body">带领 3 位同事分工维护业务知识库，开展部门 AI 工作流实战培训并催化团队衍生用户研究 Skill。</div>
+            </div>
+          </div>
         </div>
 
         <div class="role-card-res">
@@ -5299,20 +6043,77 @@
           </div>
         </div>
       </div>
+
+      <details class="raci-disclosure">
+        <summary>
+          <span>客观口径补充：关键指标统计基线 &amp; 个人真实操刀边界（RACI）</span>
+          <svg class="raci-chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="raci-body">
+          <div class="raci-col">
+            <b>METRIC METHODOLOGY · 指标统计口径</b>
+            <ul>
+              <li><strong>72% 平均提效：</strong>首月覆盖 8 部门 30+ 战队，后台统计 200+ 完整需求（拆解 3,000+ AI 任务）从“需求定稿 → 可运行前端首版代码交付”的平均耗时降幅，并同步以 74 项布局门禁拦截样式返工。</li>
+              <li><strong>80 分体验基线：</strong>围绕 ISO 9241（7 条交互 + 6 条信息原则）与业务方评审一次通过率建立的评测基线，重点解决无设计师产线“好看但不好用”的评审驳回痛点。</li>
+            </ul>
+          </div>
+          <div class="raci-col">
+            <b>RACI OWNERSHIP · 个人边界与研发协同切分</b>
+            <ul>
+              <li><strong>我独立主导 &amp; 亲手落地：</strong>UI/UX Skill 规则与知识树体系、Design Token 首次固化 Schema、Playwright 74 项双视口布局门禁断言规则、前端可交互双方案 Demo，以及 CCA 体验与四态治理架构。</li>
+              <li><strong>与研发 / 算法深度协同：</strong>企业内部代码仓桥接脚本、跨知识库索引检索后端与企业 IM 17:30 定时推送服务管线。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
     </section>
 
-    <!-- ==================== PART 02 MACRO CHAPTER DIVIDER ==================== -->
-    <div class="part-divider-band" aria-label="进入第二部分：四幕真实演进实录">
-      <div class="pdb-kicker">PART 02 · 演进实录（0 → 1 → 10 → N）</div>
-      <h2>“其实一开始，我也没想得这么完善。”</h2>
-      <p>
-        上面展示的是最终跑通的全景与成果；但真实推进过程绝非一步到位的宏大蓝图——<strong>下面按真实时间顺序，拆解我是如何从「最开始以为只要做个 UI Skill 就够了」起步，每撞上一堵业务真墙就长出一层能力</strong>，最终演进出这四幕完整体系的。
-      </p>
-      <div class="pdb-acts">
-        <span>ACT 01 · UI Skill 单点破局</span><span class="sep">→</span>
-        <span>ACT 02 · 救火反转与 UX Skill</span><span class="sep">→</span>
-        <span>ACT 03 · 8 部门规模化保障</span><span class="sep">→</span>
-        <span>ACT 04 · CCA 跨角色协作中枢</span>
+    <!-- ==================== PART 02 DARK TECH EVOLUTION TELEMETRY (0 -> 1 -> 10 -> N) ==================== -->
+    <div class="evo-telemetry" aria-label="第二部分：四幕真实演进时间轴">
+      <div class="et-head">
+        <div class="et-kicker">PART 02 · EVOLUTION TELEMETRY · 0 → 1 → 10 → N</div>
+        <h2>“其实一开始，我也没想得这么完善。”</h2>
+        <p>每撞上一堵业务真墙，就倒逼长出一层新能力——从单点出码一路走向全组织协作治理。</p>
+      </div>
+
+      <div class="et-stage" id="etStage">
+        <div class="et-curve-wrap" id="etCurveWrap">
+          <div class="et-axis-lbl">↑ 体系完善度 · 交付质量递进曲线</div>
+          <svg class="et-curve-svg" id="etSvg" aria-hidden="true"></svg>
+        </div>
+
+        <div class="et-nodes" id="etNodes">
+          <button type="button" class="et-btn" data-et="0" style="--et-accent:#38BDF8;">
+            <div class="et-btn-top"><span>ACT 01 · 0→1</span><i class="et-dot"></i></div>
+            <b>UI Skill 单点破局</b>
+            <small>V1→V3 · Token 首次沉淀</small>
+          </button>
+          <button type="button" class="et-btn" data-et="1" style="--et-accent:#60A5FA;">
+            <div class="et-btn-top"><span>ACT 02 · 1→10</span><i class="et-dot"></i></div>
+            <b>救火反转 · UX Skill</b>
+            <small>80% 痛点 → 80 分基线</small>
+          </button>
+          <button type="button" class="et-btn" data-et="2" style="--et-accent:#2DD4BF;">
+            <div class="et-btn-top"><span>ACT 03 · 10→N</span><i class="et-dot"></i></div>
+            <b>8 部门规模保障</b>
+            <small>74 项门禁 · 双轨抗熵</small>
+          </button>
+          <button type="button" class="et-btn" data-et="3" style="--et-accent:#5EEAD4;">
+            <div class="et-btn-top"><span>ACT 04 · N+1</span><i class="et-dot"></i></div>
+            <b>CCA 上下文共脑</b>
+            <small>破解跨角色协同断链</small>
+          </button>
+        </div>
+
+        <div class="bubble-drawer et-drawer" id="etDrawer">
+          <div class="bubble-drawer-inner">
+            <div class="speech-bubble et-dark-bubble" id="etBubble">
+              <span class="sb-beak" id="etBeak" aria-hidden="true"></span>
+              <div id="etHudCopy"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -5336,7 +6137,7 @@
             <span class="spine-num">01</span>
             <div class="spine-head">
               <h3>三代演进：每个版本都是被真实业务问题逼出来的</h3>
-              <small>CLICK TO SWITCH V1 / V2 / V3</small>
+              <small>V1 → V2 → V3 EVOLUTION</small>
             </div>
 
             <div id="uiEvoStage">
@@ -5413,7 +6214,7 @@
             <span class="spine-num">03</span>
             <div class="spine-head">
               <h3>幕后实证：白板推演与机制代码切片</h3>
-              <small>CLICK ANY CARD TO ZOOM</small>
+              <small>FIELD WHITEBOARD ARCHIVE</small>
             </div>
             <div class="fan-wall">
               <div class="fan-stage">
@@ -5433,15 +6234,16 @@
                   <div class="fc-top"><b>UI SKILL.md 规则片段</b><small>业务优先 ⤢</small></div>
                   <img class="fc-img" src="assets/code-skill-rules.svg" alt="UI Skill 业务代码复用顺位与四阶段规则代码快照" loading="lazy">
                 </div>
-                <div class="fan-card c5" data-zoom-src="assets/wb-workshop.jpg" data-zoom-cap="团队研讨实景 · Skill 演进路线（研发 → 战队应用 → 向外赋能）与多轮红蓝笔推演">
-                  <div class="fc-top"><b>跨季度演进路线研讨</b><small>研讨板书</small></div>
-                  <img class="fc-img" src="assets/wb-workshop.jpg" alt="团队跨季度 Skill 演进路线研讨白板" loading="lazy">
+                <div class="fan-card c5 code-shot" data-zoom-src="assets/diagram-skill-roadmap.svg" data-zoom-cap="脱敏重构架构 · 企业级设计 Skill 三阶段演进路径（单点研发 → 多战队实战打磨 → 跨部门共治与能力外溢）">
+                  <div class="fc-top"><b>Skill 三阶段演进路径</b><small>演进架构 ⤢</small></div>
+                  <img class="fc-img" src="assets/diagram-skill-roadmap.svg" alt="企业级设计 Skill 三阶段演进路径脱敏架构图" loading="lazy">
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- ==================== ACT 02 SHEET: CHRONOLOGICAL CRISIS -> DISCOVERY -> UX SKILL ==================== -->
@@ -5474,11 +6276,11 @@
             <div class="diag-box" id="tlDiagBox">
               <div class="diag-head">
                 <h4>真实翻车复盘：TL 桌面初版截图三大体验硬伤</h4>
-                <span>悬停或点击图中 ①②③ 红点，浮现对应体验硬伤详情</span>
+                <span>TL DESKTOP · 3 CORE UX DEFECTS</span>
               </div>
 
               <div class="annotated-shot v2" data-zoom-src="assets/tl-before-real.jpg" data-zoom-cap="TL 桌面初版真实生成页面（无标注原图）· 视觉完整度达标，但存在指标顺位倒挂、导航按单据切碎、宣传词污染工具栏三大体验问题">
-                <img src="assets/tl-before-real.jpg" alt="TL 桌面初版真实页面截图及问题标注" loading="lazy">
+                <img src="assets/tl-before-real.jpg" alt="TL 桌面初版真实页面截图及问题标注" width="2048" height="1026" style="aspect-ratio:2048/1026;" loading="eager">
 
                 <div class="anno-box" data-diag-box="1" style="left:55.0%;top:9.2%;width:33.5%;height:19.8%;"></div>
                 <div class="anno-hotspot" data-diag-hot="1" style="left:71.8%;top:19.0%;">
@@ -5551,40 +6353,35 @@
               <small>DEEP UX SKILL ARCHITECTURE</small>
             </div>
             <p class="spine-lead">
-              UX Skill 不是简单的 Prompt 提问模板，而是围绕<strong>「读代码仓现状 → 匹配已有部门调研库 / 多轮补齐未知场景 → 检索内外部案例与交互原则 → 输出多方案 Demo 与设计依据」</strong>搭建的完整推理链路：
+              围绕「读仓 → 补齐未知场景 → 三维知识检索 → 多方案对比」构建「望·闻·问·切」完整推理链路：
             </p>
 
-            <div class="wwq-deep-grid">
-              <div class="wwq-deep-card">
-                <div class="wdc-head">
-                  <span class="wdc-char">望</span>
-                  <div><small>STEP 01 · REPO &amp; CONTEXT MATCH</small><b>先读代码仓 + 自动匹配分部门调研与画像库</b></div>
-                </div>
-                <p>先扫描业务代码仓摸清既有结构，再自动匹配按部门沉淀的<strong>全量历史调研资料与 8 类角色画像库</strong>——读到不同部门需求立刻挂载对应真实用户场景，绝不“产品说什么就画什么”。</p>
+            <div class="bubble-deck" id="wwqDeckWrap">
+              <div class="wwq-bar" id="wwqBar">
+                <button type="button" class="wwq-btn" data-wwq="0">
+                  <span class="wwq-char">望</span>
+                  <div><b>读仓 + 画像匹配</b><small>REPO &amp; 8 PERSONAS</small></div>
+                </button>
+                <button type="button" class="wwq-btn" data-wwq="1">
+                  <span class="wwq-char">闻</span>
+                  <div><b>零术语场景追问</b><small>QUESTION.MD QA</small></div>
+                </button>
+                <button type="button" class="wwq-btn" data-wwq="2">
+                  <span class="wwq-char">问</span>
+                  <div><b>范围锁 + 三维检索</b><small>SCOPE &amp; ISO 9241</small></div>
+                </button>
+                <button type="button" class="wwq-btn" data-wwq="3">
+                  <span class="wwq-char">切</span>
+                  <div><b>双方案 + 设计依据</b><small>MULTI-DEMO PROOF</small></div>
+                </button>
               </div>
-
-              <div class="wwq-deep-card">
-                <div class="wdc-head">
-                  <span class="wdc-char">闻</span>
-                  <div><small>STEP 02 · GAP PROBE &amp; MULTI-TURN QA</small><b>知识库外新项目：触发多轮轻量场景对话</b></div>
+              <div class="bubble-drawer" id="wwqDrawer">
+                <div class="bubble-drawer-inner">
+                  <div class="speech-bubble">
+                    <span class="sb-beak" id="wwqBeak" aria-hidden="true"></span>
+                    <div class="wwq-readout" id="wwqReadout"></div>
+                  </div>
                 </div>
-                <p>若命中知识库尚未覆盖的新项目，不靠 AI 凭空臆造——基于 <code>question.md</code> 与产品展开<strong>多轮零术语对话</strong>，逐层问清目标用户、高频使用场景、任务主链路与业务真实卡点。</p>
-              </div>
-
-              <div class="wwq-deep-card">
-                <div class="wdc-head">
-                  <span class="wdc-char">问</span>
-                  <div><small>STEP 03 · SCOPE LOCK &amp; 3-SOURCE RETRIEVAL</small><b>前置圈定改动边界 + 三维知识联合检索</b></div>
-                </div>
-                <p>动笔前先由用户锁定改动边界（微调 / 模块 / 重构）杜绝掀翻存量导航；随后联合检索<strong>公司内部案例库 + 市场同类优秀竞品 + ISO 9241（7 条交互 + 6 条信息原则）</strong>推导最优交互解。</p>
-              </div>
-
-              <div class="wwq-deep-card">
-                <div class="wdc-head">
-                  <span class="wdc-char">切</span>
-                  <div><small>STEP 04 · MULTI-DEMO &amp; DESIGN RATIONALE</small><b>多套可交互 Demo 对比 + 附《设计依据》</b></div>
-                </div>
-                <p>不只给单一静图，而是同步输出<strong>多套可交互 Demo 对比方案</strong>，并把每处布局与控件取舍背后的<strong>《设计依据与推导原因》</strong>写进方案，帮产品在评审会上有理有据对齐业务多方。</p>
               </div>
             </div>
 
@@ -5594,16 +6391,16 @@
                   <b>UX Skill 模块结构树</b>
                   <span>CONTEXT · DIAGNOSIS · ISO 9241 原则 · DEMO</span>
                 </div>
-                <div class="ux-tree-media" data-zoom-src="assets/ux-skill-tree.jpg" data-zoom-cap="UX Skill 完整模块结构树：涵盖用户场景（Context / 8 类角色画像库）、问题诊断（Diagnosis）、解决方案知识库（内部案例库 + 行业案例库 + 外部研究方法 + 7 条交互原则 & 6 条信息原则）、Design Goals 与 Demo 输出">
-                  <img src="assets/ux-skill-tree.jpg" alt="UX Skill 知识模块与结构树总览" loading="lazy">
-                  <span class="ef-zoom-pill">点击放大结构树 ⤢</span>
+                <div class="ux-tree-media" data-zoom-src="assets/ux-skill-tree.svg" data-zoom-cap="UX Skill 完整模块结构树：涵盖用户场景（Context / 8 类角色画像库）、问题诊断（Diagnosis）、解决方案知识库（内部案例库 + 行业案例库 + 外部研究方法 + 7 条交互原则 & 6 条信息原则）、Design Goals（design-goals.md）与 Demo 输出">
+                  <img src="assets/ux-skill-tree.svg" alt="UX Skill 知识模块与结构树总览" loading="lazy">
+                  <span class="ef-zoom-pill" aria-hidden="true">⤢</span>
                 </div>
               </div>
 
               <div class="ux-cascade">
                 <div class="ux-cas-head">
                   <b>多轮架构研讨与白板推演</b>
-                  <span>3 STAGES · CLICK TO ZOOM</span>
+                  <span>3 WHITEBOARD STAGES</span>
                 </div>
                 <div class="cas-stack">
                   <div class="cas-item s1" data-zoom-src="assets/wb-ux-skill.jpg" data-zoom-cap="真实白板 01 · UX Skill「望·闻·问·切」咨询助手架构（背景理解 → 人-目标-问题拆解 → Demo 输出）">
@@ -5614,9 +6411,9 @@
                     <div class="cas-bar"><b>02 · 体验上限与 80 分下限边界推演</b><small>CAPABILITY ⤢</small></div>
                     <img src="assets/wb-ux-ceiling.jpg" alt="体验上限与下限能力边界白板推演" loading="lazy">
                   </div>
-                  <div class="cas-item s3" data-zoom-src="assets/wb-ux-flow.jpg" data-zoom-cap="真实白板 03 · 设计师介入上下游流转、代码仓反向理解与上下文沉淀路径">
-                    <div class="cas-bar"><b>03 · 上下游角色与方案流转推演</b><small>WORKFLOW ⤢</small></div>
-                    <img src="assets/wb-ux-flow.jpg" alt="上下游角色与方案流转白板推演" loading="lazy">
+                  <div class="cas-item s3" data-zoom-src="assets/diagram-ux-handoff-flow.svg" data-zoom-cap="脱敏架构图 · 设计师介入上下游流转、代码仓反向理解（Code → Context）与上下文双向回流闭环">
+                    <div class="cas-bar"><b>03 · 上下游角色与双向回流架构</b><small>CONTEXT LOOP ⤢</small></div>
+                    <img src="assets/diagram-ux-handoff-flow.svg" alt="上下游角色与代码上下文双向回流架构图" loading="lazy">
                   </div>
                 </div>
               </div>
@@ -5630,35 +6427,50 @@
               <h3>版本渐进演进：从 V1 填表弃用 → V2 降槛读仓 → V3 稳定定型</h3>
               <small>PROGRESSIVE EVOLUTION · V1 → V2 → V3</small>
             </div>
-            <div class="ux-evo-flow">
-              <div class="uef-card">
-                <div class="uef-ver"><span>V1 · 第 1 版</span><span>重度表单探索</span></div>
-                <h4>前置填长表，试图一步冲 95 分</h4>
-                <div class="uef-row do"><b>初版做法：</b>要求产品填写详尽用户画像、场景矩阵与 UX 前置问卷后再出方案。</div>
-                <div class="uef-row wall"><b>遇到问题：</b>输入门槛太高，产品根本填不动，实际推广几乎用不起来。</div>
+            <div id="uxEvoStage">
+              <div class="evo-seg-bar" role="tablist" aria-label="UX Skill 三代版本演进切换">
+                <button type="button" class="evo-seg-btn active" data-ux-ver="v1" role="tab" aria-selected="true">
+                  <span class="esb-left"><small>VERSION 01</small><b>前置填长表，试图冲 95 分</b></span>
+                  <span class="esb-tag">门槛过高</span>
+                </button>
+                <button type="button" class="evo-seg-btn" data-ux-ver="v2" role="tab" aria-selected="false">
+                  <span class="esb-left"><small>VERSION 02</small><b>内置画像 + 自动读仓直出</b></span>
+                  <span class="esb-tag">降槛提速</span>
+                </button>
+                <button type="button" class="evo-seg-btn" data-ux-ver="v3" role="tab" aria-selected="false">
+                  <span class="esb-left"><small>VERSION 03</small><b>范围锁 + 双方案与《设计依据》</b></span>
+                  <span class="esb-tag">★ 80 分定型</span>
+                </button>
               </div>
 
-              <div class="uef-arrow" aria-hidden="true">→</div>
-
-              <div class="uef-card">
-                <div class="uef-ver"><span>V2 · 第 2 版</span><span>降槛 + 自动读仓</span></div>
-                <h4>内置部门画像 + 读仓直出 Demo</h4>
-                <div class="uef-row do"><b>针对优化：</b>把历史调研沉淀为内置画像自动匹配、精简通用追问，并直接扫描代码仓出交互原型。</div>
-                <div class="uef-row wall"><b>新冒问题：</b>AI 改小功能常顺手掀翻存量导航；且只给单一 Demo 不给理由，评审容易被单一业务方带偏。</div>
+              <div class="evo-stage-canvas active" data-ux-panel="v1">
+                <div class="esc-cols">
+                  <div class="esc-col"><span class="esc-lbl blue">初版做法</span><br>要求产品前置填写详尽用户画像、场景矩阵与 UX 调研问卷后再出方案。</div>
+                  <div class="esc-col"><span class="esc-lbl red">撞上真墙</span><br><strong>输入门槛太高</strong>，产品根本填不动，实际业务推广几乎用不起来。</div>
+                  <div class="esc-col"><span class="esc-lbl blue">核心教训</span><br>AI 工具必须先极度降槛才能铺开，绝不能用理想主义表单卡死业务方。</div>
+                </div>
               </div>
 
-              <div class="uef-arrow" aria-hidden="true">→</div>
+              <div class="evo-stage-canvas" data-ux-panel="v2">
+                <div class="esc-cols">
+                  <div class="esc-col"><span class="esc-lbl blue">V2 针对优化</span><br>将历史调研沉淀为部门内置画像自动匹配，精简追问并直接扫描代码仓出交互原型。</div>
+                  <div class="esc-col"><span class="esc-lbl red">新冒问题</span><br>AI 改小功能常顺手<strong>掀翻存量导航</strong>；且只给单一 Demo 缺理由，评审易被单一业务方带偏。</div>
+                  <div class="esc-col"><span class="esc-lbl blue">演进方向</span><br>必须在出方案前显式锁死改动边界，并提供可对比、有依据的多方案裁决机制。</div>
+                </div>
+              </div>
 
-              <div class="uef-card final">
-                <div class="uef-ver"><span>V3 · 现行定型</span><span>★ 稳定可用</span></div>
-                <h4>改动范围锁 + 多方案对比与《设计依据》</h4>
-                <div class="uef-row do"><b>终态升级：</b>前置锁定改动边界（微调 / 模块 / 重构），联合内外部案例与 ISO 9241 原则输出双方案可交互 Demo 及《设计依据》。</div>
-                <div class="uef-row win"><b>最终效果：</b>零门槛覆盖无设计产品线，把全量基础体验稳拉上 <strong>80 分基线</strong>，产品有理有据高效过评审。</div>
+              <div class="evo-stage-canvas final" data-ux-panel="v3">
+                <div class="esc-cols">
+                  <div class="esc-col"><span class="esc-lbl blue">V3 终态升级</span><br>前置锁定改动边界（微调 / 模块 / 重构），联合内外部案例与 ISO 9241 原则输出双方案可交互 Demo。</div>
+                  <div class="esc-col"><span class="esc-lbl green">★ 最终落地效果</span><br>零门槛覆盖无设计产品线，全量基础体验稳拉上 <strong>80 分基线</strong>，产品携《设计依据》高效过评审。</div>
+                  <div class="esc-col"><span class="esc-lbl green">体验闭环</span><br>点击上方体验入口或文末实景台，可亲自交互体验 TL 桌面双方案对比原型。</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- ==================== ACT 03 SHEET: ENTERPRISE SCALE DELIVERY SAFEGUARDS ==================== -->
@@ -5683,46 +6495,30 @@
               <h3>总览：3 道规模化红线，一一对应新增了哪些能力？</h3>
               <small>3 RED LINES ↓ 3 ADDED CAPABILITIES</small>
             </div>
-            <div class="scale-matrix-3">
-              <div class="sm3-col">
-                <div class="sm3-red">
-                  <small>规模红线 01 · 验收失守</small>
-                  <b>肉眼走查彻底崩盘</b>
-                  <span>AI 高频改码导致间距塌陷、样式回退静默入仓，单靠设计师肉眼走查根本拦不住。</span>
-                </div>
-                <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
-                <div class="sm3-sol">
-                  <small>解法 01 · 新增工程门禁能力</small>
-                  <b>代码仓契约 + Playwright 布局门禁</b>
-                  <span>新增双视口确定性几何断言，机器自动拦下 0px 塌陷与截断，强制守住交付底线。</span>
-                </div>
+            <div class="bubble-deck" id="scaleDeckWrap" style="margin-bottom:0;">
+              <div class="scale-deck-3" id="scaleDeck">
+                <button type="button" class="sd3-card" data-sd="0">
+                  <span class="sd3-red">红线 01 · 验收失守</span>
+                  <h4>肉眼走查彻底崩盘</h4>
+                  <span class="sd3-sol">→ Playwright 74 项布局门禁</span>
+                </button>
+                <button type="button" class="sd3-card" data-sd="1">
+                  <span class="sd3-red">红线 02 · 规范熵增</span>
+                  <h4>“AI 屎山”与视觉冲突</h4>
+                  <span class="sd3-sol">→ 首次沉淀 Token + 8 部门矩阵</span>
+                </button>
+                <button type="button" class="sd3-card" data-sd="2">
+                  <span class="sd3-red">红线 03 · 单点瓶颈</span>
+                  <h4>维护体量超个人上限</h4>
+                  <span class="sd3-sol">→ 3 人共治 + 衍生 UR Skill</span>
+                </button>
               </div>
-
-              <div class="sm3-col">
-                <div class="sm3-red">
-                  <small>规模红线 02 · 规范熵增</small>
-                  <b>“AI 屎山”与跨战队视觉冲突</b>
-                  <span>30+ 战队视觉基因各异，高频 AI 迭代把老仓写脏，动态扫仓会越扫越偏。</span>
-                </div>
-                <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
-                <div class="sm3-sol">
-                  <small>解法 02 · 新增双轨抗熵增能力</small>
-                  <b>首次 Token 冻结 + 8 部门盘点矩阵</b>
-                  <span>新增「存量仓首次冻结 Token / 新项目高标模板兜底」双轨策略，配 1 对 4 战队推广。</span>
-                </div>
-              </div>
-
-              <div class="sm3-col">
-                <div class="sm3-red">
-                  <small>规模红线 03 · 单点瓶颈</small>
-                  <b>维护与推广体量突破个人上限</b>
-                  <span>跨 8 部门几十个战队的知识库维护与答疑远超单人精力上限，随时可能停摆。</span>
-                </div>
-                <div class="psm-conn" aria-hidden="true"><i></i><span>↓</span><i></i></div>
-                <div class="sm3-sol">
-                  <small>解法 03 · 新增组织共治能力</small>
-                  <b>3 人知识库分工共治 + 部门培训外溢</b>
-                  <span>建立知识分类命名制度由 3 位同事共治，通过实战培训催化团队自发衍生 UR Skill。</span>
+              <div class="bubble-drawer" id="scaleDrawer">
+                <div class="bubble-drawer-inner">
+                  <div class="speech-bubble">
+                    <span class="sb-beak" id="scaleBeak" aria-hidden="true"></span>
+                    <div class="scale-readout" id="scaleReadout"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -5770,16 +6566,16 @@
               <small>8-DEPT ANTI-ENTROPY MATRIX</small>
             </div>
             <p class="spine-lead">
-              存量仓<strong>首次运行冻结专属 Design Token</strong>，与高频 AI 滋生的脏代码彻底解耦；新项目提供高水准默认模板兜底，配合 8 部门盘点矩阵低阻力落地。
+              存量仓<strong>首次运行沉淀专属 Design Token</strong>，与高频 AI 滋生的脏代码彻底解耦；新项目提供高水准默认模板兜底，配合 8 部门盘点矩阵低阻力落地。
             </p>
             <figure class="evidence-figure" style="margin:0;">
-              <div class="ef-media" data-zoom-src="assets/wb-scaling.jpg" data-zoom-cap="真实白板推演 · 8 部门 AI-Native 战队推广路径与 DT（Design Token）/ 业务组件 / 页面模板知识库盘点矩阵">
-                <img src="assets/wb-scaling.jpg" alt="8 部门 AI-Native 推广与 Design Token 知识库矩阵真实白板" loading="lazy">
-                <span class="ef-zoom-pill">点击放大查看白板细节 ⤢</span>
+              <div class="ef-media" data-zoom-src="assets/diagram-scaling-matrix.svg" data-zoom-cap="脱敏重构蓝图 · 跨 8 部门 Design Token / 业务组件 / 页面模板三层资产盘点矩阵与 1 对 4 推广节奏">
+                <img src="assets/diagram-scaling-matrix.svg" alt="8 部门 AI-Native 双轨规范解耦与 1 对 4 推广矩阵架构图" loading="lazy">
+                <span class="ef-zoom-pill" aria-hidden="true">⤢</span>
               </div>
               <figcaption class="ef-caption">
-                <span><strong>真实白板：</strong>跨 8 部门 DT / 业务组件 / 页面模板盘点与 1 对 4 深入战队策略</span>
-                <span class="ef-tag">REAL WHITEBOARD · 8-DEPT SCALING</span>
+                <span><strong>脱敏架构蓝图：</strong>跨 8 部门 DT / 业务组件 / 页面模板双轨解耦矩阵与 1 对 4 深入战队推广机制</span>
+                <span class="ef-tag">DESENSITIZED MATRIX · 8-DEPT SCALING</span>
               </figcaption>
             </figure>
           </div>
@@ -5806,6 +6602,7 @@
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- ==================== ACT 04 SHEET: CCA CONTEXT COLLABORATION HUB ==================== -->
@@ -5823,125 +6620,187 @@
 
       <div class="act-body">
         <div class="story-spine">
-          <!-- Step 01: 5 Sharp Real Pain Points -->
+          <!-- Step 01: 5 Interactive Breakdown Chips -->
           <div class="spine-step crisis-step">
             <span class="spine-num">01</span>
             <div class="spine-head">
-              <h3>深度痛点：为什么单点 AI 越快，团队协同越容易在半路断掉？</h3>
-              <small>5 SYSTEMIC COLLABORATION BREAKDOWNS</small>
+              <h3>深度痛点：单点 AI 越快，团队越容易在哪 5 处断链？</h3>
+              <small>5 CONTEXT BREAKDOWNS</small>
             </div>
-            <div class="cca-pains-5">
-              <div class="cp5-card">
-                <small>断点 01 · 上下游割裂</small>
-                <b>输入输出口径彻底断链</b>
-                <span>产品意图、交互约束与研发代码各锁在个人 AI 对话里；下游看不到上游决策理由，代码写法与规范越改越偏。</span>
+            <div class="bubble-deck" id="ccaPainWrap" style="margin-bottom:0;">
+              <div class="cca-chip-row" id="ccaPainBar">
+                <button type="button" class="cca-chip" data-cp="0"><small>断点 01</small><b>上下游口径断链</b></button>
+                <button type="button" class="cca-chip" data-cp="1"><small>断点 02</small><b>知识库版本打架</b></button>
+                <button type="button" class="cca-chip" data-cp="2"><small>断点 03</small><b>新聊覆盖旧决议</b></button>
+                <button type="button" class="cca-chip" data-cp="3"><small>断点 04</small><b>文档发完即失联</b></button>
+                <button type="button" class="cca-chip" data-cp="4"><small>断点 05</small><b>进度全靠群里吼</b></button>
               </div>
-              <div class="cp5-card">
-                <small>断点 02 · 知识库失管</small>
-                <b>现有知识散落、版本打架</b>
-                <span>业务规则、调研与设计规范散落各平台，分不清哪版生效、适用哪条线；个人 AI 频繁拿着过期规范干活。</span>
-              </div>
-              <div class="cp5-card">
-                <small>断点 03 · 决议被污染</small>
-                <b>口头拍板缺边界、新聊盖旧版</b>
-                <span>会上一句“先这么看”未区分探索还是正式立项，极易被下游误泛化；新群聊轻易覆盖旧的正式共识。</span>
-              </div>
-              <div class="cp5-card">
-                <small>断点 04 · 交接黑洞</small>
-                <b>文档发完即失联，接续全靠吼</b>
-                <span>文件扔进群 ≠ 接收人看到 ≠ 他的 AI 读对了新版；跨人、跨天、人机交接每天重复人工复述背景。</span>
-              </div>
-              <div class="cp5-card">
-                <small>断点 05 · 进度黑盒</small>
-                <b>谁都在人工追问进度与卡点</b>
-                <span>个人不清自己卡在哪等谁、负责人摸不清全局阻塞与待拍板项，大量精力耗在群里催进度、核版本。</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 02: What CCA Is + 5 Everyday Entries -->
-          <div class="spine-step">
-            <span class="spine-num">02</span>
-            <div class="spine-head">
-              <h3>CCA 定位与全景形态：把「现有知识 + 协作脉络 + 个人进度」拧成闭环</h3>
-              <small>COLLABORATIVE CONTEXT ASSISTANT · 5 ENTRY POINTS</small>
-            </div>
-            <p class="spine-lead">
-              <strong>CCA（以可信上下文为核心的团队 AI 协同助理）</strong>统一连接团队已有知识库、会议沟通、研发项目系统与成员的个人 Codex，实现<strong>「知识找得到、决定说得清、交接接得住、进度有依据、工作接得下去」</strong>，并无缝嵌入团队 5 大日常入口：
-            </p>
-            <div class="cca-entries-bar">
-              <div class="ceb-item"><b>① 企业 IM 入口</b>私聊/群内问进度与知识、收提醒、一键确认待办与交接通知。</div>
-              <div class="ceb-item"><b>② Codex 个人 AI</b>选项目一键拉取当前生效上下文与约束，干完直接回传成果。</div>
-              <div class="ceb-item"><b>③ 会议协作入口</b>会前看变化卡、会中按需追问、会后自动核对决议与行动项。</div>
-              <div class="ceb-item"><b>④ CCA 协同工作台</b>查看跨项目议题链、交接状态、知识来源目录与版本变更。</div>
-              <div class="ceb-item"><b>⑤ 专业 Skill 接口</b>向 UX / UI / 研发 Skill 按项目与角色供给结构化上下文与回执。</div>
-            </div>
-          </div>
-
-          <!-- Step 03: CCA 5 Core Capabilities (Rich, Concrete, Authentic!) -->
-          <div class="spine-step">
-            <span class="spine-num">03</span>
-            <div class="spine-head">
-              <h3>五大核心能力设计：从统一管知识库，到人人可问工作进度</h3>
-              <small>5 CORE CAPABILITIES OF CCA</small>
-            </div>
-            <div class="cca-caps-grid">
-              <div class="ccap-card">
-                <div class="ccap-top"><span class="ccap-num">能力 01</span><small>KNOWLEDGE HUB</small></div>
-                <h4>统一接入与管理现有知识库（不强迫搬迁）</h4>
-                <p>建立跨库目录，登记业务规则、调研、UI/UX 规范与代码说明的<strong>维护者、版本与适用范围</strong>。成员跨库提问时附来源与适用理由、暴露文档冲突；自动识别过期/重复知识，同时精准喂给各专业 Skill 执行工作。</p>
-              </div>
-
-              <div class="ccap-card">
-                <div class="ccap-top"><span class="ccap-num">能力 02</span><small>TRUSTED CONSENSUS</small></div>
-                <h4>理解讨论意图，五区 + 三级审核防污染</h4>
-                <p>从授权会议与企业 IM 中精准区分「建议 / 探索 / 局部同意 / 正式决定」，保留前提与适用范围。采用<strong>默认安静 → 发现断点提醒 → 受邀积极协助</strong>三档介入，以 <code>Candidate → Exploration → Pending → Main / Archive</code> 与 L1/L2/L3 审核杜绝新聊覆盖旧决议。</p>
-              </div>
-
-              <div class="ccap-card">
-                <div class="ccap-top"><span class="ccap-num">能力 03</span><small>HANDOFF &amp; 5-NODE RECEIPT</small></div>
-                <h4>四类标准工作交接包 &amp; 全程状态回执</h4>
-                <p>覆盖<strong>人↔人、跨天自接续、人↔个人 AI、系统↔系统</strong>四类交接：自动打包目标、已确认约束、阻塞点与版本链接；分别追踪<strong>准备 → 发出 → 已读 → AI 拉取 → 执行 → 提交复验</strong>回执，并把成果自动关联回研发项目系统工作项。</p>
-              </div>
-
-              <div class="ccap-card">
-                <div class="ccap-top"><span class="ccap-num">能力 04</span><small>CONTINUOUS MEETINGS &amp; FEEDBACK</small></div>
-                <h4>让两次会议之间连续推进 &amp; 业务结果回流</h4>
-                <p>会前自动生成「上次决定 / 本次新增 / 仍有分歧 / 本次待拍板」变化卡，告别每次开会从头复盘背景；上线后将使用数据、用户反馈关联回最初方案取舍，直接驱动下一轮研究与迭代。</p>
-              </div>
-
-              <div class="ccap-card span2">
-                <div class="ccap-top"><span class="ccap-num">能力 05 · 高频日常主入口</span><small>PERSONAL &amp; TEAM PROGRESS QA</small></div>
-                <h4>每个人都能自然语言直接问自己的工作进度（按权限隔离、绝不编造）</h4>
-                <p>成员随时在企业 IM 或 Codex 中提问：<em>“我现在负责哪些事做到哪一步了？卡在哪里等谁？上周之后有什么新变化？帮我准备周报或交接包”</em>——CCA 结合研发系统记录、交接回执与会议决定，输出带<strong>「系统已验证 / 待确认 / 信息缺口」</strong>可信来源标的结构化回答：</p>
-                <div class="cca-progress-sample">
-                  <b>事项：</b>组件继承机制验证 &nbsp;|&nbsp; <b>当前状态：</b>方案已提交，等待负责人确认取舍 <em>[系统已验证]</em><br>
-                  <b>最近进展：</b>新增两套方案与对照测试结果 &nbsp;|&nbsp; <b>当前阻塞：</b>开发方向尚未拍板<br>
-                  <b>我的下一步：</b>补充两套方案维护成本说明 &nbsp;|&nbsp; <b>需谁处理：</b>负责人确认是否准入开发<br>
-                  <b>可追溯依据：</b>任务记录 #TASK-301 · 成果版本 v1.3 · 最近一次评审会议决议
+              <div class="bubble-drawer" id="ccaPainDrawer">
+                <div class="bubble-drawer-inner">
+                  <div class="speech-bubble red-mode">
+                    <span class="sb-beak" id="ccaPainBeak" aria-hidden="true"></span>
+                    <div class="cca-readout" id="ccaPainReadout"></div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Step 04: Before -> After Flow + Honest Pilot Status -->
+          <!-- Step 02: 5 Interactive Everyday Entries -->
+          <div class="spine-step">
+            <span class="spine-num">02</span>
+            <div class="spine-head">
+              <h3>CCA 定位与 5 大日常入口（无缝嵌入现有工具，不造孤岛）</h3>
+              <small>5 NATIVE WORKFLOW ENTRIES</small>
+            </div>
+            <div class="bubble-deck" id="ccaEntryWrap" style="margin-bottom:0;">
+              <div class="cca-chip-row" id="ccaEntryBar">
+                <button type="button" class="cca-chip entry" data-ce="0"><small>ENTRY 01</small><b>企业 IM 入口</b></button>
+                <button type="button" class="cca-chip entry" data-ce="1"><small>ENTRY 02</small><b>Codex 个人 AI</b></button>
+                <button type="button" class="cca-chip entry" data-ce="2"><small>ENTRY 03</small><b>会议协作入口</b></button>
+                <button type="button" class="cca-chip entry" data-ce="3"><small>ENTRY 04</small><b>CCA 协同工作台</b></button>
+                <button type="button" class="cca-chip entry" data-ce="4"><small>ENTRY 05</small><b>专业 Skill 接口</b></button>
+              </div>
+              <div class="bubble-drawer" id="ccaEntryDrawer">
+                <div class="bubble-drawer-inner">
+                  <div class="speech-bubble">
+                    <span class="sb-beak" id="ccaEntryBeak" aria-hidden="true"></span>
+                    <div class="cca-readout" id="ccaEntryReadout"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 03: CCA 5-Capability Interactive HUD (Plain-Language + Mini Scenario Cards) -->
+          <div class="spine-step">
+            <span class="spine-num">03</span>
+            <div class="spine-head">
+              <h3>五大核心能力：一眼看懂 CCA 怎么帮团队省心</h3>
+              <small>5 PRACTICAL CAPABILITIES</small>
+            </div>
+
+            <div class="cca-hud" id="ccaHud">
+              <div class="cca-nav" role="tablist" aria-label="CCA 五大核心能力切换">
+                <button type="button" class="cca-tab active" data-ct="0" role="tab" aria-selected="true">
+                  <small>01 · 找资料</small>
+                  <b>不搬文档，统一查最新版</b>
+                  <span>文档版本打架直接标红</span>
+                </button>
+                <button type="button" class="cca-tab" data-ct="1" role="tab" aria-selected="false">
+                  <small>02 · 防覆盖</small>
+                  <b>群聊口嗨不覆盖正式决议</b>
+                  <span>负责人 30 秒点头才生效</span>
+                </button>
+                <button type="button" class="cca-tab" data-ct="2" role="tab" aria-selected="false">
+                  <small>03 · 盯交接</small>
+                  <b>像查快递一样看工作交接</b>
+                  <span>确认对方 AI 也读对了新版</span>
+                </button>
+                <button type="button" class="cca-tab" data-ct="3" role="tab" aria-selected="false">
+                  <small>04 · 少开废会</small>
+                  <b>开会不用再从头复述背景</b>
+                  <span>会前自动出四象限变化卡</span>
+                </button>
+                <button type="button" class="cca-tab" data-ct="4" role="tab" aria-selected="false">
+                  <small>05 · 查进度 ★ 高频</small>
+                  <b>随时问 AI：我卡在哪等谁？</b>
+                  <span>每句答复强制带溯源标记</span>
+                </button>
+              </div>
+
+              <div class="cca-stage">
+                <div class="cca-pane active" data-cpane="0">
+                  <span class="cp-k">01 · 跨库统一检索（不逼团队迁移旧文档）</span>
+                  <h4>文档留在原处，CCA 建一层“最新生效目录”</h4>
+                  <p>不用把语雀、飞书、代码仓文档全搬家——CCA 自动登记每份规范的<strong>生效版本、负责人与适用范围</strong>。成员或个人 AI 提问时自动带出处，两份文档打架直接标红预警。</p>
+                  <div class="cca-demo-card">
+                    <div class="cdc-head"><span>🔍 规范检索结果 · 「列表操作区交互规范」</span><span class="cdc-pill warn">发现 1 处版本冲突</span></div>
+                    <div class="cdc-row is-now"><div><b>✅ 当前生效 · v2.3（适用：IT 研发协同线）</b><div style="font-size:11px;color:#047857;margin-top:2px;">维护人：设计中枢 · 更新于 3 天前 · 已自动供给 UX/UI Skill</div></div><span class="cdc-pill ok">生效中</span></div>
+                    <div class="cdc-row is-old"><div><b>旧版草稿 · v1.1（原群文件，已过期拦截）</b><div style="font-size:11px;color:#64748B;margin-top:2px;">已自动隔离，防止下游个人 AI 误读旧规范写脏代码</div></div><span class="cdc-pill">已归档</span></div>
+                  </div>
+                </div>
+
+                <div class="cca-pane" data-cpane="1">
+                  <span class="cp-k">02 · 决议防污染机制（区分“随便聊聊”和“正式拍板”）</span>
+                  <h4>新群聊不会悄悄覆盖旧决议，改正式版前必须人工拍板</h4>
+                  <p>平时默认安静不打扰，只在捕捉到可能推翻旧决议的讨论时弹出 <strong>30 秒轻量确认卡</strong>：负责人点「确认生效」才升级为正式版，旧版自动保留可随时回溯。</p>
+                  <div class="cca-demo-card">
+                    <div class="cdc-head"><span>🛡️ 30 秒决议确认卡 · 检测到变更提议</span><span class="cdc-pill">待负责人确认</span></div>
+                    <div style="line-height:1.6;"><b>群聊提议：</b>将 TL 桌面「跨组重新分配」改为默认允许跨组流转。<br><span style="color:#64748B;">对比现状：与原正式决议 v1.2「仅限组内调整」冲突，需确认是否为正式变更。</span></div>
+                    <div class="cdc-actions">
+                      <span class="cdc-btn primary">✓ 确认升为正式版（旧版归档）</span>
+                      <span class="cdc-btn">暂留讨论区（不改正式规范）</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cca-pane" data-cpane="2">
+                  <span class="cp-k">03 · 标准工作交接包（打通人↔人、人↔个人 AI 断链）</span>
+                  <h4>文档扔进群不等于交接完成，像查快递一样追踪全链路回执</h4>
+                  <p>上游完工后一键生成含目标、硬约束与最新链接的交接包，实时追踪<strong>是否已读、下游的个人 AI 有没有拉取到同一份最新版</strong>，彻底告别“做完才发现拿错旧稿”。</p>
+                  <div class="cca-demo-card">
+                    <div class="cdc-head"><span>📦 交接单 #HD-208 · 研发协同台本周计划改造</span><span class="cdc-pill ok">AI 版本核验一致</span></div>
+                    <div class="cdc-track">
+                      <div class="cdc-step done"><small>STEP 01 ✓</small><b>上游打包发出</b></div>
+                      <div class="cdc-step done"><small>STEP 02 ✓</small><b>前端已签收</b></div>
+                      <div class="cdc-step done"><small>STEP 03 ✓</small><b>AI 拉取 v2.3</b></div>
+                      <div class="cdc-step cur"><small>STEP 04 ●</small><b>开发待复验</b></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cca-pane" data-cpane="3">
+                  <span class="cp-k">04 · 会议连续推进（告别每次开会前 20 分钟重讲背景）</span>
+                  <h4>会前自动生成“四象限变化卡”，只聚焦今天要拍板的事</h4>
+                  <p>每次续会前自动对比上次纪要与最新进展，清清楚楚列出哪些已定、哪些有分歧、今天需要谁做决定；会后自动核对行动项，并把线上真实结果回流驱动下一轮优化。</p>
+                  <div class="cca-demo-card">
+                    <div class="cdc-head"><span>📋 会前 1 分钟速览卡 · 第 3 轮方案对齐会</span><span class="cdc-pill">自动汇总</span></div>
+                    <div class="cdc-quad">
+                      <div class="cdc-qbox"><b>✅ 上次已拍板</b><span>保留原 3 项侧栏导航，不动老用户心智</span></div>
+                      <div class="cdc-qbox"><b>🆕 本次新增进展</b><span>方案 A/B 双原型已跑通 74 项布局门禁</span></div>
+                      <div class="cdc-qbox hi"><b>⚠️ 仍有分歧</b><span>「项目视角」字段映射口径尚待研发确认</span></div>
+                      <div class="cdc-qbox hi"><b>🎯 今天需拍板</b><span>选定方案 B 试点范围及首批 3 个战队名单</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cca-pane" data-cpane="4">
+                  <span class="cp-k">05 · 自然语言进度问答（权限隔离 · 绝不编造）</span>
+                  <h4>成员与负责人随时问进度，每条结论强制附带“是否已验证”</h4>
+                  <p>不用在十几个群里爬楼问人——在企业 IM 或个人 AI 里直接提问，结合研发记录与交接回执给出带可信标签的结构化回答，缺信息直接明说缺口、绝不胡编。</p>
+                  <div class="cca-demo-card">
+                    <div style="text-align:right;"><span class="cdc-chat-q">我现在负责的组件验证卡在哪了？在等谁？</span></div>
+                    <div class="cdc-chat-a">
+                      <b>事项：</b>组件继承机制验证 &nbsp;|&nbsp; <b>状态：</b>待负责人确认取舍 <em>已验证</em><br>
+                      <b>当前阻塞：</b>研发方向未拍板（等待：前端负责人）<br>
+                      <b>建议下一步：</b>补充两套方案的维护成本对比说明<br>
+                      <span style="font-size:11px;color:#64748B;">溯源：任务 #TASK-301 · 成果 v1.3 · 最近评审决议</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 04: Plain-Language 5-Step Flow + Honest Pilot Status -->
           <div class="spine-step">
             <span class="spine-num">04</span>
             <div class="spine-head">
-              <h3>流程重塑闭环与当前真实试点进展</h3>
-              <small>BEFORE → AFTER &amp; CURRENT PILOT</small>
+              <h3>一条需求如何通过 CCA 顺畅流转（及当前试点进展）</h3>
+              <small>PLAIN WORKFLOW &amp; CURRENT PILOT</small>
             </div>
             <div class="cca-after-wrap">
               <div class="cca-pipe-flow" aria-label="CCA 重塑后的五步协作流转">
-                <div class="cpf-node"><div class="cpf-num">01</div><b>多源感知接入</b><span>连接现有知识库、授权 IM、会议与研发系统。</span></div>
+                <div class="cpf-node"><div class="cpf-num">01</div><b>接入群聊与文档</b><span>连上团队现有的知识库、企业 IM、会议与研发系统。</span></div>
                 <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">02</div><b>意图校验比对</b><span>区分探索/决议，查冲突、显式留缺口不脑补。</span></div>
+                <div class="cpf-node"><div class="cpf-num">02</div><b>分辨讨论与决议</b><span>自动区分闲聊探索还是正式决定，发现冲突直接提示不脑补。</span></div>
                 <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">03</div><b>审核卡签收</b><span>推责任人 30 秒拍板、退回写理由或派发交接。</span></div>
+                <div class="cpf-node"><div class="cpf-num">03</div><b>30 秒人工拍板</b><span>向负责人推确认卡：点头通过、退回写理由或直接派发交接。</span></div>
                 <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">04</div><b>版本与范围入仓</b><span>带适用范围锁升入 Main，旧版留 Archive 溯源。</span></div>
+                <div class="cpf-node"><div class="cpf-num">04</div><b>写入正式版留档</b><span>更新当前生效版本并标注适用范围，旧版自动归档随时可查。</span></div>
                 <div class="cpf-arrow" aria-hidden="true">→</div>
-                <div class="cpf-node"><div class="cpf-num">05</div><b>问答/派单/回流</b><span>个人查进度、AI 核验拉取、结果回流下一轮。</span></div>
+                <div class="cpf-node"><div class="cpf-num">05</div><b>全员与 AI 同步</b><span>成员随时查进度、下游 AI 自动拉取最新版，结果回流下轮。</span></div>
               </div>
               <div class="cca-honest-bar">
                 <strong>当前落地进展边界（客观口径）：</strong>上方完整体系为当前产品方案与演进蓝图；实际落地已在 <strong>7 人先锋小组</strong>跑通共享仓远端核验、17:30 群聊提炼分支、企业 IM 回执与审核卡状态闭环，并正与 <strong>OPPO ColorOS 设计团队</strong>深化真实产设研交接试点。
@@ -5950,6 +6809,7 @@
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- Unified Finale Panoramic Workflow CTA Card (Single Grand Entry After Reading All 4 Acts) -->
@@ -5999,15 +6859,78 @@
         </div>
       </div>
 
-      <nav class="pager" aria-label="案例翻页">
-        <a href="index.html#works">
-          <small>← BACK TO PORTFOLIO</small>
-          <strong>返回作品集首页</strong>
-        </a>
-        <a href="case-chatu.html" style="text-align:right;">
-          <small>NEXT CASE →</small>
-          <strong>02 · ChatU 高校招生智能体平台</strong>
-        </a>
+      <div class="ref-switch-bar" id="refSwitch" role="tablist" aria-label="切换 Agent UX 范式与 AI 失效边界">
+        <button type="button" class="ref-tab active" data-rt="paradigm" role="tab" aria-selected="true">Agent UX 三大通用体验范式</button>
+        <button type="button" class="ref-tab" data-rt="boundary" role="tab" aria-selected="false">AI 失效边界与人工接管原则</button>
+      </div>
+
+      <div id="refDeckWrap">
+        <div class="ref-pane active" id="rt-paradigm">
+          <div class="rf-card">
+            <small>PARADIGM 01</small>
+            <b>意图澄清与低门槛 Prompt</b>
+            <p>通过 UX Skill「望·闻·问·切」零术语追问，把高认知负荷的 Prompt 工程转化为业务方可直接回答的场景对话。</p>
+          </div>
+          <div class="rf-card">
+            <small>PARADIGM 02</small>
+            <b>方案可解释性与人类控制权</b>
+            <p>用前置改动范围锁 + 双方案交互 Demo + 《设计依据》，让决策权与可回溯证据牢牢握在人类手中。</p>
+          </div>
+          <div class="rf-card">
+            <small>PARADIGM 03</small>
+            <b>幻觉防控与信任梯度机制</b>
+            <p>在 CCA 中强制标记 [已验证 / 待确认 / 信息缺口] 与 30 秒确认卡，守住高风险企业级协作底线。</p>
+          </div>
+        </div>
+
+        <div class="ref-pane" id="rt-boundary">
+          <div class="rf-card guard">
+            <small>BOUNDARY 01</small>
+            <b>0→1 强探索期创新产品</b>
+            <p>缺乏历史代码仓与心智锚点时，AI 易陷入平庸均值解，需设计师先主导定义新范式再沉淀为团队模板。</p>
+          </div>
+          <div class="rf-card guard">
+            <small>BOUNDARY 02</small>
+            <b>强情感视觉与复杂微交互动效</b>
+            <p>品牌质感、物理手感与精细动效曲线仍需设计师与前端深度打磨，Skill 专注兜底占量 80% 的标准业务页面。</p>
+          </div>
+          <div class="rf-card guard">
+            <small>BOUNDARY 03</small>
+            <b>高风险跨部门权责博弈</b>
+            <p>涉及组织权责重构的复杂取舍，AI 仅提供依据与方案推演，最终必须经由人类评审拍板签收后方可入仓。</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="work-pager" aria-label="作品集切换导航">
+        <div class="wp-bar">
+          <span class="wp-kicker">SELECTED WORKS · 01 / 04</span>
+          <div class="wp-dots">
+            <a class="wp-dot" href="index.html#works">首页</a>
+            <span class="wp-dot now" aria-current="page">01</span>
+            <a class="wp-dot" href="case-chatu.html">02</a>
+            <a class="wp-dot" href="case-ouyeyun.html">03</a>
+            <a class="wp-dot" href="case-b2b.html">04</a>
+          </div>
+        </div>
+        <div class="wp-grid">
+          <a class="wp-card is-home" href="index.html#works">
+            <div>
+              <div class="wp-card-top"><span class="wp-dir"><span class="wp-arr left">←</span> 返回作品集总览</span><span>PORTFOLIO 2026</span></div>
+              <h4>查看个人履历与全部 4 组实战案例</h4>
+              <p class="wp-hook">回到首页浏览完整职业轨迹、核心能力矩阵与联系方式。</p>
+            </div>
+            <div class="wp-tags"><span>个人履历</span><span>能力全景</span><span>联系方式</span></div>
+          </a>
+          <a class="wp-card align-r" href="case-chatu.html">
+            <div>
+              <div class="wp-card-top"><span class="wp-dir">下一篇 · 02 <span class="wp-arr right">→</span></span><span>上海亿阁 · 2024</span></div>
+              <h4>ChatU &amp; 高校招生 AI 智能体平台</h4>
+              <p class="wp-hook">3 周产品化上线 · 支撑 25 所高校 · 交付周期 2 个月 → 3 周</p>
+            </div>
+            <div class="wp-tags"><span>AI 应用产品化</span><span>B2B2C</span><span>零门槛交互</span></div>
+          </a>
+        </div>
       </nav>
     </section>
 
@@ -6307,6 +7230,386 @@
     }
 
     btn.addEventListener('click', runSim);
+  })();
+
+  /* ==================== V2 PROGRESSIVE DISCLOSURE & TECH HUD CONTROLLERS ==================== */
+  (function initV2ProgressiveUI() {
+    /* Shared helper for Click-Triggered Speech-Bubble Decks (no close button; re-click card to collapse) */
+    const activeBubbles = [];
+    function bindBubbleDeck({ wrapId, btnsSel, drawerId, beakId, onRender }) {
+      const wrap = document.getElementById(wrapId);
+      const btns = Array.from(document.querySelectorAll(btnsSel));
+      const drawer = document.getElementById(drawerId);
+      const beak = document.getElementById(beakId);
+      if (!wrap || !btns.length || !drawer || !beak) return { close: () => {} };
+      let activeIdx = -1;
+      const syncBeak = () => {
+        if (activeIdx < 0) return;
+        const wr = wrap.getBoundingClientRect(), cr = btns[activeIdx].getBoundingClientRect();
+        beak.style.left = Math.max(28, Math.min(wr.width - 28, cr.left - wr.left + cr.width / 2)) + 'px';
+      };
+      const close = () => {
+        activeIdx = -1;
+        btns.forEach(b => b.classList.remove('active'));
+        drawer.classList.remove('open');
+      };
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => {
+          if (activeIdx === i) { close(); return; }
+          activeIdx = i;
+          btns.forEach((x, idx) => x.classList.toggle('active', idx === i));
+          onRender(i, b);
+          syncBeak();
+          drawer.classList.add('open');
+        });
+      });
+      activeBubbles.push(syncBeak);
+      return { close };
+    }
+    window.addEventListener('resize', () => activeBubbles.forEach(fn => fn()));
+
+    /* 1. Overview 01: Pain -> Solution Speech-Bubble Deck */
+    const psData = [
+      ['PAIN 01 · 根因现场', '产品用 AI 出原型后直接扔给开发，用户背景与决策理由全丢失，下游只能反复返工。', 'SOLUTION 01 · 破局解法', '打通意图、体验依据、代码仓契约与 CCA 共享底座，让上下游上下文不断链。'],
+      ['PAIN 02 · 根因现场', '无设计系统自行出图致风格失控，且 AI 迭代 8–9 轮后样式持续漂移，后期难维护。', 'SOLUTION 02 · 破局解法', '仓内分级复用叠加首次读仓固化 Token，实现多战队风格自治且跨迭代零跑偏。'],
+      ['PAIN 03 · 根因现场', '业务方自己也能用 AI 跑 Demo，当场质疑方案不懂业务习惯，直接冲击产研口碑。', 'SOLUTION 03 · 破局解法', '用低门槛 UX Skill 封装专家交互框架，让无设计师的基础需求也稳上 80 分体验基线。'],
+      ['PAIN 04 · 根因现场', '单点加速放大了 13 环节串行交接损耗，设计人力顾不上大量基础需求，亟需复用基建。', 'SOLUTION 04 · 破局解法', '设计师前移定义体验规则与核心枢纽，AI 负责规范出码与自动化布局门禁兜底。']
+    ];
+    const psOut = document.getElementById('psReadout');
+    bindBubbleDeck({
+      wrapId: 'psDeckWrap', btnsSel: '#psDeck .psd-card', drawerId: 'psDrawer', beakId: 'psBeak',
+      onRender: (i) => { const d = psData[i]; psOut.innerHTML = `<div class="prh-col pain"><b>${d[0]}</b>${d[1]}</div><div class="prh-col sol"><b>${d[2]}</b>${d[3]}</div>`; }
+    });
+
+    /* 2. Overview 03: Click-Only Single-Open Ownership Accordion */
+    const ownChips = document.querySelectorAll('.own-chip');
+    ownChips.forEach(el => {
+      el.addEventListener('click', () => {
+        const willOpen = !el.classList.contains('open');
+        ownChips.forEach(x => x.classList.remove('open'));
+        if (willOpen) el.classList.add('open');
+      });
+    });
+
+    /* 3. Part 02: Ascending Quality Curve Linked to 4 ACT Cards (Default Unselected + Progressive Highlight) */
+    const etData = [
+      '<b>ACT 01 起点（0→1）：</b>以为先管住规范出码就够了 → 连续被“不认仓内组件 / 越改越飘”倒逼出 V1→V3 Design Token 首次固化。',
+      '<b>ACT 02 关键反转（1→10）：</b>TL 桌面视觉 90 分却因“不好用”被打回，回访 80% 战队皆同痛 → 倒逼沉淀低门槛 UX Skill 拉齐 80 分基线。',
+      '<b>ACT 03 规模冲击（10→N）：</b>推向 8 部门后肉眼走查崩盘、老仓熵增、单人触顶 → 建立 Playwright 74 项门禁、双轨解耦与 3 人共治。',
+      '<b>ACT 04 前沿压轴（N+1）：</b>个人 AI 提效数十倍后跨岗位上下文断链 → 启动 CCA 团队上下文协同助理并携手 ColorOS 深化试点。'
+    ];
+    const etStage = document.getElementById('etStage');
+    const etNodes = document.getElementById('etNodes');
+    const etSvg = document.getElementById('etSvg');
+    const etBtns = Array.from(document.querySelectorAll('#etNodes .et-btn'));
+    const etDrawer = document.getElementById('etDrawer');
+    const etBeak = document.getElementById('etBeak');
+    const etCopy = document.getElementById('etHudCopy');
+    const etAccents = ['#38BDF8', '#60A5FA', '#2DD4BF', '#5EEAD4'];
+    const etTags = ['0 → 1', '1 → 10', '10 → N', 'N + 1'];
+    let activeEt = -1;
+    let etGeom = { W: 0, H: 148, pts: [], cumLen: [], totalLen: 0 };
+
+    function syncEtVisuals(animate) {
+      if (!etStage) return;
+      const hasSel = activeEt >= 0;
+      etStage.classList.toggle('has-active', hasSel);
+      etBtns.forEach((b, idx) => {
+        b.classList.toggle('active', idx === activeEt);
+        b.classList.toggle('is-passed', hasSel && idx < activeEt);
+        b.classList.toggle('is-future', hasSel && idx > activeEt);
+        b.setAttribute('aria-pressed', idx === activeEt ? 'true' : 'false');
+      });
+
+      const activePath = document.getElementById('etCurveActive');
+      const glowPath = document.getElementById('etCurveGlow');
+      const clipRect = document.getElementById('etClipRect');
+      if (activePath && glowPath && etGeom.totalLen > 0) {
+        if (!animate) {
+          activePath.style.transition = 'none';
+          glowPath.style.transition = 'none';
+          if (clipRect) clipRect.style.transition = 'none';
+        }
+        const offset = hasSel ? Math.max(0, etGeom.totalLen - etGeom.cumLen[activeEt]) : etGeom.totalLen;
+        activePath.style.strokeDashoffset = offset.toFixed(2);
+        glowPath.style.strokeDashoffset = offset.toFixed(2);
+        if (clipRect && etGeom.W > 0) {
+          const ratio = hasSel ? (etGeom.pts[activeEt + 1].x / etGeom.W) : 0;
+          clipRect.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+        if (!animate) {
+          void activePath.getBoundingClientRect();
+          activePath.style.transition = '';
+          glowPath.style.transition = '';
+          if (clipRect) clipRect.style.transition = '';
+        }
+      }
+
+      if (etSvg) {
+        etSvg.querySelectorAll('.et-stem-group').forEach((g) => {
+          const i = Number(g.dataset.et);
+          const isAct = i === activeEt;
+          const isPas = hasSel && i < activeEt;
+          const isFut = hasSel && i > activeEt;
+          g.classList.toggle('is-active', isAct);
+          g.classList.toggle('is-passed', isPas);
+          g.classList.toggle('is-future', isFut);
+          const line = g.querySelector('.et-stem-line');
+          const core = g.querySelector('.et-node-core');
+          const cap = g.querySelector('.et-stem-cap');
+          if (line) {
+            if (isAct) {
+              line.setAttribute('stroke', `url(#etStemGrad${i})`);
+              line.setAttribute('stroke-width', '2.3');
+              line.removeAttribute('stroke-dasharray');
+            } else if (isPas) {
+              line.setAttribute('stroke', etAccents[i]);
+              line.setAttribute('stroke-width', '1.5');
+              line.removeAttribute('stroke-dasharray');
+            } else {
+              line.setAttribute('stroke', 'rgba(148,163,184,0.40)');
+              line.setAttribute('stroke-width', '1.3');
+              line.setAttribute('stroke-dasharray', '3 4');
+            }
+          }
+          if (core) core.setAttribute('r', isAct ? '6.2' : '4.8');
+          if (cap) cap.setAttribute('r', isAct ? '3.5' : '2.4');
+        });
+      }
+
+      if (hasSel && etBeak && etNodes && etCopy && etDrawer) {
+        const nr = etNodes.getBoundingClientRect();
+        const cr = etBtns[activeEt].getBoundingClientRect();
+        etBeak.style.left = Math.max(28, Math.min(nr.width - 28, cr.left - nr.left + cr.width / 2)) + 'px';
+        etCopy.innerHTML = etData[activeEt];
+        etDrawer.classList.add('open');
+      } else if (etDrawer) {
+        etDrawer.classList.remove('open');
+      }
+    }
+
+    function toggleEt(i) {
+      activeEt = (activeEt === i) ? -1 : i;
+      syncEtVisuals(true);
+    }
+
+    function buildEtChart() {
+      if (!etSvg || !etNodes || etBtns.length !== 4) return;
+      const nr = etNodes.getBoundingClientRect();
+      const W = Math.round(nr.width);
+      const H = 148;
+      if (W < 360 || window.innerWidth <= 820) {
+        if (activeEt >= 0) syncEtVisuals(false);
+        return;
+      }
+      const xs = etBtns.map(b => {
+        const cr = b.getBoundingClientRect();
+        return cr.left - nr.left + cr.width / 2;
+      });
+      const step = xs[1] - xs[0];
+      const xStart = Math.max(10, xs[0] - step * 0.44);
+      const pts = [
+        { x: xStart, y: 130 },
+        { x: xs[0], y: 114 },
+        { x: xs[1], y: 92 },
+        { x: xs[2], y: 62 },
+        { x: xs[3], y: 30 }
+      ];
+
+      /* Monotonic smooth cubic Hermite segments passing strictly upward through all 5 points */
+      const slopes = [];
+      for (let k = 0; k < pts.length - 1; k++) {
+        slopes.push((pts[k + 1].y - pts[k].y) / (pts[k + 1].x - pts[k].x));
+      }
+      const tangents = [slopes[0]];
+      for (let k = 1; k < pts.length - 1; k++) {
+        tangents.push((slopes[k - 1] + slopes[k]) * 0.5);
+      }
+      tangents.push(slopes[slopes.length - 1]);
+
+      const segDs = [];
+      let fullD = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+      for (let k = 0; k < pts.length - 1; k++) {
+        const p0 = pts[k], p1 = pts[k + 1];
+        const dx = (p1.x - p0.x) / 3;
+        const c1x = p0.x + dx, c1y = p0.y + tangents[k] * dx;
+        const c2x = p1.x - dx, c2y = p1.y - tangents[k + 1] * dx;
+        const cmd = `C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+        segDs.push(`M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} ${cmd}`);
+        fullD += ' ' + cmd;
+      }
+      const areaD = `${fullD} L ${pts[4].x.toFixed(2)} ${H} L ${pts[0].x.toFixed(2)} ${H} Z`;
+
+      const stemGrads = etAccents.map((col, i) => `
+        <linearGradient id="etStemGrad${i}" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${col}" stop-opacity="1"/>
+          <stop offset="100%" stop-color="${col}" stop-opacity="0.58"/>
+        </linearGradient>`).join('');
+
+      const stemsHtml = [0, 1, 2, 3].map(i => {
+        const p = pts[i + 1];
+        const col = etAccents[i];
+        return `
+          <g class="et-stem-group" data-et="${i}">
+            <rect x="${(p.x - 26).toFixed(1)}" y="${(p.y - 24).toFixed(1)}" width="52" height="${(H - p.y + 24).toFixed(1)}" fill="transparent"/>
+            <line class="et-stem-line" x1="${p.x.toFixed(2)}" y1="${p.y.toFixed(2)}" x2="${p.x.toFixed(2)}" y2="${H}" stroke="rgba(148,163,184,0.40)" stroke-width="1.3" stroke-dasharray="3 4"/>
+            <circle class="et-stem-cap" cx="${p.x.toFixed(2)}" cy="${(H - 1.5).toFixed(1)}" r="2.4" fill="${col}"/>
+            <circle class="et-node-halo" cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="12" fill="${col}"/>
+            <circle class="et-node-ring" cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="11" fill="none" stroke="${col}" stroke-width="1.8"/>
+            <circle class="et-node-core" cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="4.8" fill="#0A0F1F" stroke="${col}" stroke-width="2.5"/>
+            <text class="et-node-lbl" x="${p.x.toFixed(2)}" y="${(p.y - 14).toFixed(1)}">${etTags[i]}</text>
+          </g>`;
+      }).join('');
+
+      etSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      etSvg.innerHTML = `
+        <defs>
+          <linearGradient id="etCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38BDF8"/>
+            <stop offset="36%" stop-color="#60A5FA"/>
+            <stop offset="72%" stop-color="#2DD4BF"/>
+            <stop offset="100%" stop-color="#5EEAD4"/>
+          </linearGradient>
+          <linearGradient id="etAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+            <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#0A0F1F" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="etGlow" x="-10%" y="-40%" width="120%" height="180%">
+            <feGaussianBlur stdDeviation="4.5"/>
+          </filter>
+          <clipPath id="etAreaClip">
+            <rect id="etClipRect" x="0" y="0" width="${W}" height="${H}"/>
+          </clipPath>
+          ${stemGrads}
+          <path id="etMeasurer" d=""/>
+        </defs>
+        <line x1="0" y1="30" x2="${W}" y2="30" stroke="rgba(148,163,184,0.07)" stroke-dasharray="3 6"/>
+        <line x1="0" y1="62" x2="${W}" y2="62" stroke="rgba(148,163,184,0.07)" stroke-dasharray="3 6"/>
+        <line x1="0" y1="92" x2="${W}" y2="92" stroke="rgba(148,163,184,0.07)" stroke-dasharray="3 6"/>
+        <line x1="0" y1="114" x2="${W}" y2="114" stroke="rgba(148,163,184,0.07)" stroke-dasharray="3 6"/>
+        <line x1="0" y1="${H - 0.5}" x2="${W}" y2="${H - 0.5}" stroke="rgba(148,163,184,0.16)"/>
+        <path class="et-area-rest" d="${areaD}" fill="url(#etAreaGrad)"/>
+        <path class="et-area-active" d="${areaD}" fill="url(#etAreaGrad)" clip-path="url(#etAreaClip)"/>
+        <path class="et-curve-track" id="etCurveTrack" d="${fullD}" fill="none" stroke="url(#etCurveGrad)" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="et-curve-glow" id="etCurveGlow" d="${fullD}" fill="none" stroke="url(#etCurveGrad)" stroke-width="7" stroke-linecap="round" filter="url(#etGlow)"/>
+        <path class="et-curve-active" id="etCurveActive" d="${fullD}" fill="none" stroke="url(#etCurveGrad)" stroke-width="3.2" stroke-linecap="round"/>
+        <circle class="et-origin-dot" cx="${pts[0].x.toFixed(2)}" cy="${pts[0].y.toFixed(2)}" r="3.2" fill="#38BDF8"/>
+        ${stemsHtml}
+      `;
+
+      const measurer = document.getElementById('etMeasurer');
+      const cumLen = [];
+      let acc = 0;
+      for (let k = 0; k < segDs.length; k++) {
+        measurer.setAttribute('d', segDs[k]);
+        acc += measurer.getTotalLength();
+        cumLen.push(acc);
+      }
+      const activePath = document.getElementById('etCurveActive');
+      const glowPath = document.getElementById('etCurveGlow');
+      const totalLen = activePath ? activePath.getTotalLength() : acc;
+      if (activePath && glowPath) {
+        activePath.style.strokeDasharray = totalLen.toFixed(2);
+        glowPath.style.strokeDasharray = totalLen.toFixed(2);
+      }
+      etGeom = { W, H, pts, cumLen, totalLen };
+
+      etSvg.querySelectorAll('.et-stem-group').forEach(g => {
+        g.addEventListener('click', () => toggleEt(Number(g.dataset.et)));
+      });
+
+      syncEtVisuals(false);
+    }
+
+    if (etBtns.length) {
+      etBtns.forEach((b, i) => { b.addEventListener('click', () => toggleEt(i)); });
+      requestAnimationFrame(buildEtChart);
+      activeBubbles.push(buildEtChart);
+    }
+
+    /* 4. Act 02: 望·闻·问·切 Speech-Bubble Deck & UX V1/V2/V3 */
+    const wwqData = [
+      '<b>望 · 先读代码仓 + 自动匹配分部门调研与画像库：</b>先扫描业务代码仓摸清既有结构，再自动匹配按部门沉淀的全量历史调研资料与 8 类角色画像库——读到不同部门需求立刻挂载真实用户场景，绝不“产品说什么就画什么”。',
+      '<b>闻 · 知识库外新项目触发多轮零术语对话：</b>若命中尚未覆盖的新业务，不靠 AI 凭空臆造——基于 <code>question.md</code> 展开多轮零术语对话，逐层问清目标用户、高频使用场景、任务主链路与业务卡点。',
+      '<b>问 · 前置圈定改动边界 + 三维知识联合检索：</b>动笔前先由用户锁定微调 / 模块 / 重构边界杜绝掀翻存量导航；随后联合检索内部案例库 + 行业优秀竞品 + ISO 9241（7 条交互 + 6 条信息原则）推导最优解。',
+      '<b>切 · 多套可交互 Demo 对比 + 附《设计依据》：</b>不只给单一静图，而是同步输出多套可交互对比原型，并把每处布局与控件取舍背后的《设计依据与推导原因》写进方案，帮产品高效过评审。'
+    ];
+    const wwqOut = document.getElementById('wwqReadout');
+    bindBubbleDeck({
+      wrapId: 'wwqDeckWrap', btnsSel: '#wwqBar .wwq-btn', drawerId: 'wwqDrawer', beakId: 'wwqBeak',
+      onRender: (i) => { wwqOut.innerHTML = wwqData[i]; }
+    });
+
+    const uxStage = document.getElementById('uxEvoStage');
+    if (uxStage) {
+      const tabs = Array.from(uxStage.querySelectorAll('[data-ux-ver]'));
+      const panels = Array.from(uxStage.querySelectorAll('[data-ux-panel]'));
+      const setUx = (v) => {
+        tabs.forEach(t => { const on = t.dataset.uxVer === v; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+        panels.forEach(p => p.classList.toggle('active', p.dataset.uxPanel === v));
+      };
+      tabs.forEach(t => t.addEventListener('click', () => setUx(t.dataset.uxVer)));
+    }
+
+    /* 5. Act 03: Scale 3 Red-Lines Speech-Bubble Deck */
+    const scaleData = [
+      ['红线 01 · 爆发原因', 'AI 高频改码导致间距塌陷、样式回退静默入仓，单靠设计师肉眼走查根本拦不住。', '新增能力 · 工程门禁兜底', '打通代码仓交接契约与 Playwright 双视口确定性几何断言，机器自动拦下 0px 塌陷与截断。'],
+      ['红线 02 · 爆发原因', '30+ 战队视觉基因各异，高频 AI 迭代把老仓写脏，每次动态扫仓反而越扫越偏。', '新增能力 · 双轨抗熵增解耦', '确立「存量仓首次沉淀专属 Design Token / 新项目高标模板兜底」双轨策略，配合 1 对 4 深入推广。'],
+      ['红线 03 · 爆发原因', '跨 8 部门几十个战队的知识库维护与日常答疑远超单人精力上限，随时可能停摆。', '新增能力 · 组织共治与外溢', '建立分类命名规范由 3 位同事分工共治，通过实战培训催化受训同事自发衍生 UR Skill。']
+    ];
+    const sdOut = document.getElementById('scaleReadout');
+    bindBubbleDeck({
+      wrapId: 'scaleDeckWrap', btnsSel: '#scaleDeck .sd3-card', drawerId: 'scaleDrawer', beakId: 'scaleBeak',
+      onRender: (i) => { const d = scaleData[i]; sdOut.innerHTML = `<div class="prh-col pain"><b>${d[0]}</b>${d[1]}</div><div class="prh-col sol"><b>${d[2]}</b>${d[3]}</div>`; }
+    });
+
+    /* 6. Act 04: CCA Pain & Entry Speech-Bubble Decks + 5-Capability HUD */
+    const cpData = [
+      '<strong>断点 01 · 上下游口径断链：</strong>产品意图、交互约束与研发代码各锁在个人 AI 对话里；下游看不到上游决策理由，代码写法与规范越改越偏。',
+      '<strong>断点 02 · 知识库版本打架：</strong>业务规则、调研与设计规范散落各平台，分不清哪版生效、适用哪条线；个人 AI 频繁拿着过期规范干活。',
+      '<strong>断点 03 · 新聊覆盖旧决议：</strong>会上一句“先这么看”未区分探索还是正式立项，极易被下游误泛化；新群聊轻易覆盖旧的正式共识。',
+      '<strong>断点 04 · 文档发完即失联：</strong>文件扔进群 ≠ 接收人看到 ≠ 他的 AI 读对了新版；跨人、跨天、人机交接每天重复人工复述背景。',
+      '<strong>断点 05 · 进度全靠群里吼：</strong>个人不清自己卡在哪等谁、负责人摸不清全局阻塞与待拍板项，大量精力耗在群里催进度、核版本。'
+    ];
+    const cpOut = document.getElementById('ccaPainReadout');
+    bindBubbleDeck({
+      wrapId: 'ccaPainWrap', btnsSel: '#ccaPainBar .cca-chip', drawerId: 'ccaPainDrawer', beakId: 'ccaPainBeak',
+      onRender: (i) => { cpOut.innerHTML = cpData[i]; }
+    });
+
+    const ceData = [
+      '<strong>① 企业 IM 入口：</strong>私聊/群内直接问进度与知识、接收断点提醒、一键签收 30 秒审核卡与交接通知，实现“知识找得到、进度有依据”。',
+      '<strong>② Codex 个人 AI：</strong>选定项目一键拉取当前生效上下文与硬约束，避免拿错旧版规范，干完直接回传成果与交接包。',
+      '<strong>③ 会议协作入口：</strong>会前自动推送四象限变化卡、会中按需追问溯源、会后自动核对正式决议与行动项。',
+      '<strong>④ CCA 协同工作台：</strong>全景查看跨项目议题链、交接回执状态、跨知识库来源目录与 Main/Archive 版本变更记录。',
+      '<strong>⑤ 专业 Skill 接口：</strong>向 UX / UI / 研发 Skill 按项目与角色精准供给结构化上下文，并自动回收执行回执。'
+    ];
+    const ceOut = document.getElementById('ccaEntryReadout');
+    bindBubbleDeck({
+      wrapId: 'ccaEntryWrap', btnsSel: '#ccaEntryBar .cca-chip', drawerId: 'ccaEntryDrawer', beakId: 'ccaEntryBeak',
+      onRender: (i) => { ceOut.innerHTML = ceData[i]; }
+    });
+
+    const ctBtns = document.querySelectorAll('#ccaHud .cca-tab'), cPanes = document.querySelectorAll('#ccaHud .cca-pane');
+    if (ctBtns.length && cPanes.length) {
+      const setCt = (i) => {
+        ctBtns.forEach((b, idx) => { b.classList.toggle('active', idx === i); b.setAttribute('aria-selected', idx === i ? 'true' : 'false'); });
+        cPanes.forEach((p, idx) => p.classList.toggle('active', idx === i));
+      };
+      ctBtns.forEach((b, i) => { b.addEventListener('click', () => setCt(i)); });
+    }
+
+    /* 7. Part 03: Direct-Display Paradigm vs Failure Boundary Switcher */
+    const refTabs = document.querySelectorAll('#refSwitch .ref-tab');
+    refTabs.forEach(t => {
+      t.addEventListener('click', () => {
+        const k = t.dataset.rt;
+        refTabs.forEach(x => { x.classList.toggle('active', x === t); x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        document.getElementById('rt-paradigm').classList.toggle('active', k === 'paradigm');
+        document.getElementById('rt-boundary').classList.toggle('active', k === 'boundary');
+      });
+    });
   })();
 </script>
 </body>

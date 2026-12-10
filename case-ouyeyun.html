@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>03 · 欧叶云全球零售协同平台｜文博文</title>
+<title>03 · 欧叶云全球零售一线 NPS 深潜与治理闭环｜文博文</title>
 <style>
   :root {
     --dark: #070C1B;
+    --dark-2: #0D162E;
+    --dark-3: #122042;
     --bg: #F6F7FA;
     --paper: #FFFFFF;
     --stone: #F0F2F7;
@@ -18,13 +20,21 @@
     --cobalt: #1B4DFF;
     --cobalt-soft: #EEF3FF;
     --teal: #0D7A6F;
-    --teal-soft: #F0FAF8;
+    --teal-bright: #14B8A6;
+    --teal-glow: #5EEAD4;
+    --teal-soft: #EDF9F6;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --amber: #D97706;
+    --amber-soft: #FFF8EB;
     --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
     --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.78; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
   body.drawer-open { overflow: hidden; }
+
+  /* Topbar & Drawer */
   .case-topbar { position: sticky; top: 0; z-index: 60; height: 60px; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 28px; gap: 16px; }
   @media (max-width: 760px) { .case-topbar { padding: 0 16px; grid-template-columns: auto 1fr auto; } .tb-title { font-size: 13px; } }
   .tb-back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 600; padding: 6px 10px 6px 6px; border-radius: 8px; transition: color 0.16s ease, background 0.16s ease; white-space: nowrap; }
@@ -46,6 +56,10 @@
   .wd-group-label.sec { margin-top: 22px; }
   .wd-card { display: block; text-decoration: none; color: inherit; padding: 15px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 10px; transition: all 0.16s ease; }
   .wd-card:hover { border-color: var(--cobalt); transform: translateX(-2px); box-shadow: 0 8px 22px rgba(27,77,255,0.08); }
+  .wd-card.flagship { background: linear-gradient(135deg, #EEF4FF 0%, #FFFFFF 68%, #F2FBF9 100%); border: 1.5px solid rgba(27,77,255,0.34); border-left: 4px solid var(--cobalt); box-shadow: 0 6px 18px rgba(27,77,255,0.08); }
+  .wd-card.flagship h4 { color: var(--cobalt-deep); }
+  .wd-flag-kpis { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .wd-flag-kpis span { font-family: var(--mono); font-size: 10.2px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: rgba(27,77,255,0.09); color: var(--cobalt-deep); }
   .wd-card.active { background: var(--cobalt-soft); border: 1.5px solid var(--cobalt); cursor: default; }
   .wd-card.active:hover { transform: none; box-shadow: none; }
   .wd-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
@@ -58,41 +72,1064 @@
   .wd-foot a { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line-strong); }
   .wd-foot a:hover { border-color: var(--cobalt); color: var(--cobalt); }
 
-  .hero { background: var(--dark); color: #fff; padding: 52px 24px 56px; border-bottom: 3px solid var(--teal); }
-  .hero-in { max-width: 1000px; margin: 0 auto; }
-  .kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: #5EEAD4; margin-bottom: 10px; }
-  .hero h1 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
-  .hero p { margin: 0 0 20px; font-size: 16px; color: rgba(255,255,255,0.78); max-width: 780px; }
-  .meta-bar { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 13px; color: rgba(255,255,255,0.72); }
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 82% 18%, rgba(20, 184, 166, 0.28) 0%, transparent 52%),
+      radial-gradient(circle at 14% 85%, rgba(27, 77, 255, 0.20) 0%, transparent 50%),
+      var(--dark);
+    color: #fff;
+    padding: 50px 24px 46px;
+    border-bottom: 2px solid rgba(94, 234, 212, 0.4);
+  }
+  .hero-in { max-width: 1060px; margin: 0 auto; }
+  .kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--teal-glow); margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 3.8vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.22; }
+  .hero-lead { margin: 0 0 24px; font-size: 15.5px; color: rgba(255,255,255,0.78); max-width: 780px; }
+  .hero-lead strong { color: #fff; }
+  .hero-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 760px) { .hero-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .hk-card { padding: 14px 16px; border-radius: 11px; background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.11); }
+  .hk-card.hi { background: rgba(13, 122, 111, 0.28); border-color: rgba(94, 234, 212, 0.45); }
+  .hk-val { font-family: var(--mono); font-size: 24px; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 2px; }
+  .hk-card.hi .hk-val { color: var(--teal-glow); }
+  .hk-lbl { font-size: 12.6px; font-weight: 700; color: rgba(255,255,255,0.92); }
+  .hk-sub { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12.6px; color: rgba(255,255,255,0.72); }
   .meta-bar strong { color: #fff; }
 
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 44px 24px 88px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0; }
-  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
-  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
-  .card.teal { background: var(--teal-soft); border-color: rgba(13,122,111,0.22); }
-  .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
-  .card p { margin: 0; font-size: 14.2px; color: var(--ink-2); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 40px 24px 88px; }
+  @media (max-width: 760px) { .wrap { padding: 28px 16px 68px; } }
   strong { color: var(--ink); }
 
-  .role-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
-  .role-chips span { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 6px; background: var(--stone); border: 1px solid var(--line); color: var(--ink-2); }
+  .sec-block { margin-bottom: 44px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.015em; }
+  .sec-hint { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 6px; }
+  .sec-hint .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-bright); box-shadow: 0 0 8px var(--teal-bright); }
 
-  .slot { margin: 24px 0; padding: 26px 28px; border: 1.5px dashed var(--line-strong); border-radius: 12px; background: var(--paper); }
-  .slot-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px dashed var(--line); }
+  /* Shared Click Speech-Bubble Dialog Drawer */
+  .bubble-deck { position: relative; }
+  .bubble-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease;
+  }
+  .bubble-drawer.open { grid-template-rows: 1fr; opacity: 1; }
+  .bubble-drawer-inner { overflow: hidden; padding: 0; transition: padding 0.25s ease; }
+  .bubble-drawer.open .bubble-drawer-inner { padding: 14px 0 14px; }
+  .speech-bubble {
+    position: relative;
+    background: linear-gradient(180deg, #E6F8F5 0%, #F4FCFA 100%);
+    border: 1.5px solid rgba(13,122,111,0.48);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px -4px rgba(13,122,111,0.12), 0 2px 6px rgba(15,23,42,0.05);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 13.8px;
+    color: var(--ink-2);
+    line-height: 1.68;
+  }
+  @media (max-width: 680px) { .speech-bubble { grid-template-columns: 1fr; gap: 8px; padding: 15px 16px; } }
+  .speech-bubble.ai-mode {
+    background: linear-gradient(180deg, #EAF1FF 0%, #F5F9FF 100%);
+    border-color: rgba(27,77,255,0.52);
+    box-shadow: 0 10px 24px -4px rgba(27,77,255,0.12), 0 2px 6px rgba(15,23,42,0.05);
+  }
+  .speech-bubble.dark {
+    background: linear-gradient(180deg, #162B57 0%, #101F42 100%);
+    border-color: rgba(94,234,212,0.58);
+    color: rgba(255,255,255,0.92);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+    grid-template-columns: 1fr;
+  }
+  .sb-beak {
+    position: absolute;
+    top: -10.75px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: #E6F8F5;
+    border-top: 1.5px solid rgba(13,122,111,0.48);
+    border-left: 1.5px solid rgba(13,122,111,0.48);
+    border-top-left-radius: 5px;
+    transform: translateX(-50%) rotate(45deg);
+    transition: left 0.28s cubic-bezier(0.22,1,0.36,1), background 0.18s ease, border-color 0.18s ease;
+    pointer-events: none;
+  }
+  .speech-bubble.ai-mode .sb-beak { background: #EAF1FF; border-color: rgba(27,77,255,0.52); }
+  .speech-bubble.dark .sb-beak { background: #162B57; border-color: rgba(94,234,212,0.58); }
+  .card-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid var(--line); background: #F8FAFC; color: var(--ink-3);
+    display: grid; place-items: center; transition: all 0.2s ease; flex: none;
+  }
+  .card-dot-dark {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7);
+    display: grid; place-items: center; transition: all 0.2s ease; flex: none;
+  }
 
-  .pager { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .pager a { display: inline-flex; flex-direction: column; padding: 14px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); text-decoration: none; color: var(--ink); min-width: 220px; transition: border-color 0.16s ease; }
-  .pager a:hover { border-color: var(--cobalt); }
-  .pager small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-bottom: 3px; }
-  .pager strong { font-size: 14.5px; color: var(--cobalt); }
+  /* 01: 4 Clean Method Cards + Click Speech Bubble */
+  .method-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 780px) { .method-bar { grid-template-columns: repeat(2, 1fr); } }
+  .m-node {
+    position: relative;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 15px 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(10,15,31,0.03);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease, background 0.18s ease;
+    text-align: left;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .m-node:hover { border-color: rgba(13,122,111,0.45); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(10,15,31,0.06); }
+  .m-node.active { border-color: var(--teal); background: linear-gradient(180deg, #F5FDFB 0%, #FFFFFF 100%); box-shadow: 0 0 0 3px rgba(13,122,111,0.10), 0 10px 24px rgba(13,122,111,0.08); }
+  .m-idx { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--teal); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .m-node b { display: block; font-size: 14.5px; color: var(--ink); line-height: 1.35; }
+  .m-node small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+  .m-node:hover .card-dot { border-color: rgba(13,122,111,0.4); color: var(--teal); background: var(--teal-soft); }
+  .m-node.active .card-dot { background: var(--teal); border-color: var(--teal); color: #fff; transform: rotate(180deg); }
+  .md-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 7px; background: var(--teal-soft); font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--teal); white-space: nowrap; margin-top: 2px; }
+  .md-copy { font-size: 13.6px; color: var(--ink-2); }
+  .md-copy b { color: var(--ink); margin-right: 4px; }
+  .md-proof-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .proof-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px 5px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: #FAFBFD;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    font-family: inherit;
+  }
+  .proof-chip:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-soft); }
+  .proof-chip img { width: 34px; height: 22px; object-fit: cover; border-radius: 4px; display: block; border: 1px solid rgba(0,0,0,0.08); }
+
+  /* ==================== TECH TELEMETRY TIMELINE (9:30 - 22:00) ==================== */
+  .telemetry-panel {
+    position: relative;
+    background:
+      radial-gradient(600px 260px at 52% 0%, rgba(27, 77, 255, 0.18), transparent 70%),
+      radial-gradient(480px 220px at 85% 95%, rgba(20, 184, 166, 0.16), transparent 70%),
+      var(--dark);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 26px 24px;
+    border: 1px solid rgba(116, 164, 255, 0.24);
+    box-shadow: 0 18px 46px rgba(7, 12, 27, 0.18);
+    overflow: hidden;
+  }
+  .telemetry-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+  .tp-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .tp-title small { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--teal-glow); margin-bottom: 3px; }
+  .tp-title h3 { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+  .tp-legend { display: flex; gap: 14px; font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.68); }
+  .tp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .tp-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .tp-legend i.norm { background: #38BDF8; box-shadow: 0 0 8px #38BDF8; }
+  .tp-legend i.peak { background: #F43F5E; box-shadow: 0 0 10px #F43F5E; }
+
+  /* Interactive SVG Wave + Time Nodes */
+  .tl-stage { position: relative; z-index: 2; margin-bottom: 18px; }
+  .tl-wave-svg { width: 100%; height: 92px; display: block; overflow: visible; }
+  .tl-nodes {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: -6px;
+  }
+  @media (max-width: 780px) { .tl-nodes { grid-template-columns: repeat(3, 1fr); margin-top: 8px; } }
+  @media (max-width: 460px) { .tl-nodes { grid-template-columns: repeat(2, 1fr); } }
+  .tl-btn {
+    position: relative;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 10px;
+    padding: 10px 10px 11px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+  .tl-btn:hover, .tl-btn.active {
+    background: rgba(27, 77, 255, 0.22);
+    border-color: #74A4FF;
+    box-shadow: 0 0 0 1px rgba(116, 164, 255, 0.45), 0 8px 22px rgba(27, 77, 255, 0.24);
+    transform: translateY(-2px);
+  }
+  .tl-btn.peak-node:hover, .tl-btn.peak-node.active {
+    background: rgba(244, 63, 94, 0.20);
+    border-color: #FB7185;
+    box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.5), 0 8px 22px rgba(244, 63, 94, 0.26);
+  }
+  .tl-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #93C5FD;
+    margin-bottom: 4px;
+  }
+  .tl-btn.peak-node .tl-time { color: #FDA4AF; }
+  .tl-dot { width: 7px; height: 7px; border-radius: 50%; background: #38BDF8; }
+  .tl-btn.peak-node .tl-dot { background: #F43F5E; box-shadow: 0 0 10px #F43F5E; animation: pulseDot 1.8s ease-in-out infinite; }
+  @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.65; } }
+  .tl-btn b { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; color: #fff; }
+  .tl-btn small { display: block; font-size: 11px; color: rgba(255,255,255,0.58); margin-top: 2px; }
+
+  /* Telemetry Readout HUD */
+  .tl-hud {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 18px;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(10, 18, 40, 0.84);
+    border: 1px solid rgba(116, 164, 255, 0.24);
+    backdrop-filter: blur(12px);
+  }
+  @media (max-width: 760px) { .tl-hud { grid-template-columns: 1fr; gap: 12px; } }
+  .hud-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--teal-glow); margin-bottom: 4px; }
+  .hud-title { font-size: 15.5px; font-weight: 800; color: #fff; margin: 0 0 6px; }
+  .hud-desc { font-size: 13.2px; color: rgba(255,255,255,0.80); margin: 0; line-height: 1.6; }
+  .hud-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .hud-tags span { font-size: 11.2px; font-weight: 600; padding: 2.5px 8px; border-radius: 5px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #E2E8F0; }
+  .hud-meter { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.10); }
+  .hm-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.72); margin-bottom: 6px; }
+  .hm-row strong { color: #fff; }
+  .hm-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.10); overflow: hidden; margin-bottom: 10px; }
+  .hm-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #14B8A6, #3B82F6); transition: width 0.35s cubic-bezier(0.22,1,0.36,1), background 0.25s ease; }
+  .hm-fill.hot { background: linear-gradient(90deg, #F59E0B, #F43F5E); }
+  .hm-friction { font-size: 12px; color: #FDA4AF; line-height: 1.48; }
+
+  /* ==================== ACT 02B: 3-ROLE MASTER-DETAIL FRONTLINE QUOTE STAGE ==================== */
+  .role-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .role-tab { appearance: none; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2); font-family: inherit; font-size: 13.2px; font-weight: 700; padding: 8px 15px; border-radius: 9px; cursor: pointer; transition: all 0.16s ease; }
+  .role-tab:hover { border-color: rgba(27,77,255,0.45); color: var(--cobalt); }
+  .role-tab.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; box-shadow: 0 4px 12px rgba(27,77,255,0.22); }
+
+  .voice-stage {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  @media (max-width: 840px) { .voice-stage { grid-template-columns: 1fr; } }
+  .signal-list { display: none; flex-direction: column; gap: 9px; }
+  .signal-list.active { display: flex; }
+  .sig-row {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    position: relative;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-left: 3.5px solid #CBD5E1;
+    border-radius: 11px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+  }
+  .sig-row:hover { border-color: rgba(27,77,255,0.38); border-left-color: var(--cobalt); background: #FAFBFD; }
+  .sig-row.active {
+    border-color: rgba(27,77,255,0.45);
+    border-left-color: var(--cobalt);
+    background: linear-gradient(90deg, #EEF4FF 0%, #FFFFFF 100%);
+    box-shadow: 0 6px 18px rgba(27,77,255,0.08);
+  }
+  .sig-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .sig-row-top b { font-size: 14.2px; font-weight: 800; color: var(--ink); }
+  .sig-row-tag { font-family: var(--mono); font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; background: var(--stone); color: var(--ink-2); white-space: nowrap; }
+  .sig-row.active .sig-row-tag { background: #FFFFFF; color: var(--cobalt); border: 1px solid rgba(27,77,255,0.22); }
+  .sig-row p { margin: 0; font-size: 12.6px; color: var(--ink-2); line-height: 1.55; }
+
+  .voice-card {
+    position: relative;
+    background:
+      radial-gradient(320px 180px at 90% 10%, rgba(27,77,255,0.22), transparent 65%),
+      radial-gradient(280px 180px at 12% 95%, rgba(13,122,111,0.22), transparent 65%),
+      #0B142B;
+    border: 1px solid rgba(116,164,255,0.26);
+    border-radius: 13px;
+    padding: 20px 22px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 12px 28px rgba(10,15,31,0.12);
+  }
+  .vc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .vc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #5EEAD4;
+    background: rgba(94,234,212,0.12);
+    border: 1px solid rgba(94,234,212,0.28);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .vc-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+  .vc-bars i { width: 2px; background: #5EEAD4; border-radius: 2px; display: block; }
+  .vc-kicker { font-family: var(--mono); font-size: 10.5px; color: rgba(255,255,255,0.58); font-weight: 700; }
+  .vc-quote-mark { font-family: Georgia, serif; font-size: 40px; line-height: 0.6; color: rgba(147,197,253,0.35); margin-bottom: 6px; display: block; }
+  .vc-quote { margin: 0; font-size: 15px; font-weight: 600; color: #F8FAFC; line-height: 1.72; }
+  .vc-foot {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.72);
+  }
+  .vc-foot strong { color: #93C5FD; }
+
+  /* ==================== RETINA DUAL-CHANNEL EMOTION CURVE ==================== */
+  .curve-card {
+    margin-top: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 20px rgba(10,15,31,0.03);
+  }
+  .cc-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .cc-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .cc-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cc-pill { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2); cursor: pointer; transition: all 0.16s ease; }
+  .cc-pill:hover { border-color: rgba(27,77,255,0.45); color: var(--cobalt); }
+  .cc-pill.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .cc-svg-wrap { width: 100%; overflow-x: auto; }
+  .cc-svg { width: 100%; min-width: 620px; height: 196px; display: block; }
+  .cc-node { cursor: pointer; transition: r 0.16s ease; }
+  .cc-readout {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13.2px;
+    color: var(--ink-2);
+  }
+  .cc-readout b { color: var(--ink); }
+
+  /* Subtle Raw Journey Map Source Proof Strip inside Emotion Curve Card */
+  .cc-artifacts {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #F6F9FF 0%, #FAFBFD 100%);
+    border: 1px solid #DCE5F4;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+  @media (max-width: 820px) { .cc-artifacts { grid-template-columns: 1fr; gap: 12px; } }
+  .cca-copy small {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--cobalt);
+    margin-bottom: 4px;
+  }
+  .cca-copy p {
+    margin: 0;
+    font-size: 12.6px;
+    color: var(--ink-2);
+    line-height: 1.58;
+  }
+  .cca-copy strong { color: var(--ink); }
+  .cca-thumbs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .raw-thumb-btn {
+    appearance: none;
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    border: 1px solid #D4DFEF;
+    cursor: pointer;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  .raw-thumb-btn:hover {
+    border-color: var(--cobalt);
+    box-shadow: 0 6px 16px rgba(27,77,255,0.10);
+    transform: translateY(-1px);
+  }
+  .rt-img-wrap {
+    width: 72px;
+    height: 46px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    background: #F1F5F9;
+    flex: none;
+    position: relative;
+  }
+  .rt-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rt-meta b {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.4px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .rt-meta b i {
+    font-style: normal;
+    font-size: 11px;
+    color: var(--cobalt);
+  }
+  .rt-meta span {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  /* ==================== ACT 03: ACCORDION STRATEGIES + COMPACT INVENTORY ==================== */
+  .strat-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .st-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .st-item:hover, .st-item.open { border-color: var(--teal); box-shadow: 0 6px 18px rgba(13,122,111,0.07); }
+  .st-item.ai-hl { background: var(--cobalt-soft); border-color: rgba(27,77,255,0.28); }
+  .st-item.ai-hl:hover, .st-item.ai-hl.open { border-color: var(--cobalt); }
+  .st-top { display: grid; grid-template-columns: 230px 24px 1fr auto; gap: 10px; align-items: center; }
+  @media (max-width: 780px) {
+    .st-top { grid-template-columns: 1fr auto; gap: 5px 10px; }
+    .st-arrow { display: none; }
+    .st-left { grid-column: 1 / 2; }
+    .st-toggle { grid-column: 2 / 3; grid-row: 1; }
+    .st-right { grid-column: 1 / -1; font-size: 14px; line-height: 1.45; }
+  }
+  .st-left { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+  .st-left i { font-style: normal; font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--teal); }
+  .st-item.ai-hl .st-left i { color: var(--cobalt); }
+  .st-arrow { font-family: var(--mono); font-weight: 800; color: var(--teal); text-align: center; }
+  .st-right { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .st-item.ai-hl .st-right { color: var(--cobalt); }
+  .st-toggle { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; color: var(--ink-3); transition: transform 0.2s ease, color 0.16s ease, background 0.16s ease; }
+  .st-item:hover .st-toggle { color: var(--teal); background: var(--teal-soft); }
+  .st-item.ai-hl:hover .st-toggle { color: var(--cobalt); background: rgba(27,77,255,0.12); }
+  .st-item.open .st-toggle { transform: rotate(180deg); color: var(--teal); }
+  .st-item.ai-hl.open .st-toggle { color: var(--cobalt); }
+  .st-detail {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-size: 13.2px;
+    color: var(--ink-2);
+    transition: max-height 0.24s ease, opacity 0.2s ease, margin-top 0.2s ease, padding-top 0.2s ease;
+  }
+  .st-item.open .st-detail { max-height: 140px; opacity: 1; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+
+  /* Compact Crisp Inventory Interactive Strip (No blurry upscaled image!) */
+  .inv-strip {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 136px 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 680px) { .inv-strip { grid-template-columns: 1fr; } }
+  .inv-thumb {
+    width: 136px;
+    height: 176px;
+    border-radius: 9px;
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  @media (max-width: 680px) { .inv-thumb { width: 131px; height: 168px; } }
+  .inv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .inv-thumb span { position: absolute; left: 6px; bottom: 6px; right: 6px; text-align: center; background: rgba(7,12,27,0.80); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 4px; border-radius: 4px; }
+  .inv-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+  @media (max-width: 680px) { .inv-pills { grid-template-columns: repeat(2, 1fr); } }
+  .inv-p {
+    appearance: none;
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .inv-p:hover, .inv-p.active { border-color: var(--red); background: #FFFBFB; }
+  .inv-p b { display: block; font-size: 12.8px; color: var(--ink); }
+  .inv-p small { font-size: 11px; color: var(--ink-3); }
+  .inv-readout { font-size: 13px; color: var(--ink-2); padding: 10px 13px; border-radius: 8px; background: #FAFBFD; border: 1px solid var(--line); line-height: 1.58; }
+
+  /* ==================== ACT 04: INTERACTIVE LEDGER GOVERNANCE HUD ==================== */
+  .ledger-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 6px 20px rgba(10,15,31,0.03); }
+  .lp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .lp-top h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .lp-top span { font-family: var(--mono); font-size: 11px; color: var(--teal); font-weight: 700; }
+
+  .seg-bar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; background: var(--stone); gap: 3px; margin-bottom: 14px; }
+  .seg-btn { border: 0; padding: 0; cursor: pointer; transition: filter 0.16s ease, transform 0.16s ease; }
+  .seg-btn:hover, .seg-btn.active { filter: brightness(1.12); }
+  .seg-btn.ok { background: var(--teal); flex: 41; }
+  .seg-btn.re { background: var(--cobalt); flex: 11; }
+  .seg-btn.tech { background: #64748B; flex: 9; }
+  .seg-btn.pol { background: #D97706; flex: 8; }
+  .seg-btn.cross { background: #94A3B8; flex: 5; }
+
+  .seg-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 820px) { .seg-pills { grid-template-columns: repeat(2, 1fr); } .seg-pills .sp-btn:last-child { grid-column: 1 / -1; } }
+  .sp-btn {
+    appearance: none;
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 11px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .sp-btn:hover, .sp-btn.active { border-color: var(--teal); background: var(--teal-soft); }
+  .sp-btn b { display: block; font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+  .sp-btn.active b { color: var(--teal); }
+  .sp-btn span { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+
+  .ledger-readout { padding: 13px 16px; border-radius: 10px; background: #FAFBFD; border: 1px solid var(--line); border-left: 3.5px solid var(--teal); font-size: 13.2px; color: var(--ink-2); line-height: 1.6; margin-bottom: 18px; }
+  .ledger-readout b { color: var(--ink); }
+
+  /* Compact Interactive SLA + 3-Pillar Pills */
+  .gov-mini-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) { .gov-mini-grid { grid-template-columns: 1fr; } }
+  .mini-head { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.08em; margin-bottom: 8px; }
+  .sla-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+  @media (max-width: 520px) { .sla-pills { grid-template-columns: repeat(2, 1fr); } }
+  .sla-chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #FAFBFD;
+    border-radius: 8px;
+    padding: 8px 9px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .sla-chip:hover, .sla-chip.active { border-color: var(--cobalt); background: var(--cobalt-soft); }
+  .sla-chip b { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .sla-chip small { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .sla-chip.p0 b { color: var(--red); }
+  .sla-chip.p1 b { color: var(--amber); }
+  .sla-chip.p2 b { color: var(--cobalt); }
+  .sla-box { font-size: 12.6px; color: var(--ink-2); background: var(--stone); padding: 9px 12px; border-radius: 8px; line-height: 1.55; }
+
+  .mech-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+  .mech-chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #FAFBFD;
+    border-radius: 8px;
+    padding: 8px 9px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    transition: all 0.16s ease;
+  }
+  .mech-chip:hover, .mech-chip.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+
+  /* ACT 05: Compact Bridge to OPPO AI UX Skill */
+  .bridge-card { background: linear-gradient(135deg, #09122B 0%, #0E1F4D 62%, #0B3A3B 100%); color: #fff; border-radius: 14px; padding: 22px 24px; border: 1px solid rgba(94, 234, 212, 0.24); }
+  .bridge-head { margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .bridge-head h3 { margin: 0; font-size: 17.5px; font-weight: 800; }
+  .bridge-head small { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--teal-glow); letter-spacing: 0.1em; }
+  .br-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 780px) { .br-grid { grid-template-columns: 1fr; } }
+  .br-card {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    position: relative;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .br-card:hover { background: rgba(255,255,255,0.10); border-color: rgba(94,234,212,0.40); transform: translateY(-2px); }
+  .br-card.active { background: rgba(20,184,166,0.18); border-color: var(--teal-glow); box-shadow: 0 0 0 3px rgba(94,234,212,0.14); }
+  .br-card small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--teal-glow); font-weight: 700; margin-bottom: 4px; }
+  .br-card b { display: block; font-size: 14px; color: #fff; line-height: 1.4; }
+  .br-card:hover .card-dot-dark { border-color: var(--teal-glow); color: var(--teal-glow); }
+  .br-card.active .card-dot-dark { background: var(--teal-glow); border-color: var(--teal-glow); color: var(--dark); transform: rotate(180deg); }
+  .br-detail-bar strong { color: var(--teal-glow); }
+
+  /* Lightbox with 1:1 Zoom Toggle for Ultra-Wide Maps */
+  .img-lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(6,10,22,0.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+  .img-lightbox.open { opacity: 1; pointer-events: auto; }
+  .img-lightbox.zoomed { display: block; overflow: auto; padding: 56px 28px 36px; text-align: center; }
+  .lb-img { max-width: min(1240px, 94vw); max-height: 80vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); background: #fff; padding: 6px; cursor: zoom-in; transition: max-width 0.18s ease; }
+  .img-lightbox.zoomed .lb-img { max-width: none; max-height: none; width: auto; height: auto; cursor: zoom-out; }
+  .lb-cap { margin-top: 14px; font-size: 13.2px; color: rgba(255,255,255,0.86); text-align: center; max-width: 820px; margin-left: auto; margin-right: auto; }
+  .lb-tip { font-family: var(--mono); font-size: 11px; color: var(--teal-glow); margin-top: 4px; text-align: center; }
+  .lb-close { position: fixed; top: 20px; right: 24px; z-index: 210; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); background: rgba(10,16,34,0.82); color: #fff; font-size: 22px; cursor: pointer; display: grid; place-items: center; }
+  .lb-close:hover { background: #fff; color: var(--dark); }
+
+  /* New: Act 01 AI-Assisted Pre-Research Pipeline */
+  .ai-prep-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(10,15,31,0.035);
+  }
+  .ap-why {
+    font-size: 13.8px;
+    color: var(--ink-2);
+    line-height: 1.72;
+    margin: 0 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ap-why strong { color: var(--ink); }
+  .ap-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) {
+    .ap-flow { grid-template-columns: 1fr; }
+    .ap-arr { display: none; }
+  }
+  .ap-step {
+    position: relative;
+    background: #F7FAFD;
+    border: 1px solid #DFEAEC;
+    border-top: 2.5px solid var(--teal);
+    border-radius: 11px;
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ap-step.ai { background: #F4F7FF; border-color: rgba(27,77,255,0.22); border-top-color: var(--cobalt); }
+  .ap-step-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .ap-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(13,122,111,0.10);
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .ap-step.ai .ap-ico { background: rgba(27,77,255,0.10); color: var(--cobalt); }
+  .ap-step small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--teal); margin-bottom: 3px; letter-spacing: 0.05em; }
+  .ap-step.ai small { color: var(--cobalt); }
+  .ap-step b { display: block; font-size: 13.8px; color: var(--ink); margin-bottom: 4px; }
+  .ap-step p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.56; }
+  .ap-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ap-chips span { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #FFFFFF; border: 1px solid #DFE6F0; color: var(--ink-2); }
+  .ap-arr { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--cobalt); }
+
+  /* Act 04: Before vs After Mobile Concept UI Comparison */
+  .concept-wrap {
+    margin-top: 2px;
+    background: #F4F7FC;
+    border: 1px solid #DCE5F4;
+    border-radius: 13px;
+    padding: 18px 20px;
+  }
+  .cw-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .cw-head strong { font-size: 14px; color: var(--ink); }
+  .cw-head span { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--cobalt); }
+  .concept-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; }
+  @media (max-width: 820px) { .concept-grid { grid-template-columns: 1fr; } .cg-mid { display: none; } }
+  .mock-phone {
+    background: #FFFFFF;
+    border: 1.5px solid #D8E0EC;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 18px rgba(15,23,42,0.05);
+  }
+  .mock-phone.after { border-color: rgba(27,77,255,0.45); box-shadow: 0 10px 24px rgba(27,77,255,0.10); }
+  .mp-bar {
+    padding: 8px 13px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #EDF1F7;
+  }
+  .mock-phone.before .mp-bar { background: #FFF5F5; color: #B91C1C; }
+  .mock-phone.after .mp-bar { background: #EEF4FF; color: var(--cobalt-deep); }
+  .mp-bar span { font-family: var(--mono); font-size: 10px; opacity: 0.85; }
+  .mp-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12px; flex: 1; }
+  .mp-user { align-self: flex-end; background: var(--cobalt); color: #fff; padding: 6px 11px; border-radius: 11px 11px 3px 11px; font-weight: 600; }
+  .mp-bot { align-self: flex-start; max-width: 94%; padding: 9px 11px; border-radius: 3px 11px 11px 11px; line-height: 1.55; }
+  .mp-bot.bad { background: #FFF7F7; border: 1px solid #FECACA; color: #7F1D1D; }
+  .mp-bot.good { background: #F5F9FF; border: 1px solid #BFDBFE; color: var(--ink); width: 100%; max-width: 100%; }
+  .mp-card-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid #DBEAFE; }
+  .mp-card-h b { font-size: 12.5px; color: var(--ink); }
+  .mp-card-h em { font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 800; color: #047857; background: #DCFCE7; padding: 1px 6px; border-radius: 4px; }
+  .mp-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
+  .mp-kv div { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 5px 8px; }
+  .mp-kv small { display: block; font-size: 10px; color: var(--ink-3); }
+  .mp-kv strong { font-size: 12px; color: var(--ink); }
+  .mp-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mp-acts span { font-size: 10.8px; font-weight: 700; padding: 3px 8px; border-radius: 5px; background: var(--cobalt); color: #fff; }
+  .mp-acts span.sec { background: #fff; color: var(--cobalt); border: 1px solid rgba(27,77,255,0.28); }
+  .mp-pain-foot { margin-top: auto; padding: 7px 11px; background: #FEF2F2; border-top: 1px solid #FECACA; font-size: 11.4px; color: #B91C1C; font-weight: 600; }
+  .mp-good-foot { margin-top: auto; padding: 7px 11px; background: #ECFDF5; border-top: 1px solid #A7F3D0; font-size: 11.4px; color: #047857; font-weight: 600; }
+  .cg-mid { display: flex; align-items: center; justify-content: center; }
+  .cg-mid span { width: 32px; height: 32px; border-radius: 50%; background: var(--cobalt); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .cw-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 700px) { .cw-benefits { grid-template-columns: 1fr; } }
+  .cwb-item { background: #FFFFFF; border: 1px solid #DCE5F4; border-radius: 8px; padding: 9px 12px; font-size: 12px; color: var(--ink-2); }
+  .cwb-item b { display: block; font-family: var(--mono); font-size: 13px; color: var(--cobalt); margin-bottom: 2px; }
+
+  /* Act 05: Deductive Funnel Banner (72 Issues -> 7 Categories -> 5 Strategies) */
+  .funnel-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 760px) { .funnel-bar { grid-template-columns: 1fr; } .fb-arr { display: none; } }
+  .fb-node small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--cobalt); letter-spacing: 0.06em; }
+  .fb-node b { display: block; font-size: 14.5px; color: var(--ink); margin: 2px 0; }
+  .fb-node span { display: block; font-size: 12px; color: var(--ink-3); }
+  .fb-arr { font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--cobalt); }
+
+  /* New: Act 04 Typical Problem Deep-Dive Anatomy Card */
+  .anatomy-card {
+    background: var(--paper);
+    border: 1.5px solid rgba(13,122,111,0.28);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(10,15,31,0.05);
+  }
+  .an-head {
+    background:
+      radial-gradient(480px 180px at 90% 10%, rgba(27,77,255,0.22), transparent 65%),
+      radial-gradient(420px 180px at 12% 100%, rgba(13,122,111,0.26), transparent 65%),
+      #0B152E;
+    color: #fff;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .an-kicker { font-family: var(--mono); font-size: 10.6px; font-weight: 800; letter-spacing: 0.1em; color: #5EEAD4; margin-bottom: 5px; }
+  .an-head h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #fff; }
+  .an-head p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.74); }
+  .an-badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: rgba(94,234,212,0.14); border: 1px solid rgba(94,234,212,0.34); color: #5EEAD4; white-space: nowrap; }
+  .an-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 680px) { .an-body { padding: 16px; } }
+  .an-step-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13.4px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .an-step-label small {
+    font-family: var(--mono);
+    font-size: 10.4px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+    padding: 2.5px 8px;
+    border-radius: 999px;
+  }
+  /* 3 Annotated Status Problem Cards (Visual Proof First!) */
+  .status-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+  @media (max-width: 880px) { .status-trio { grid-template-columns: 1fr; } }
+  .st-case {
+    background: #FAFBFD;
+    border: 1px solid #DDE5F0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .st-case-hd {
+    padding: 10px 13px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E7ECF4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .st-case-hd b { font-size: 13px; color: var(--ink); }
+  .st-case-hd span {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: #B91C1C;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .st-wire {
+    padding: 12px;
+    background: linear-gradient(180deg, #F1F5FA 0%, #F8FAFD 100%);
+    border-bottom: 1px solid #E5EBF4;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sw-phone {
+    background: #FFFFFF;
+    border: 1.5px solid #D1DBE8;
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+  }
+  .sw-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.6px;
+    font-weight: 800;
+    color: var(--ink-2);
+    padding-bottom: 5px;
+    border-bottom: 1px solid #EDF1F7;
+  }
+  .sw-bar em { font-style: normal; font-family: var(--mono); font-size: 9.6px; color: var(--ink-3); }
+  .sw-row {
+    font-size: 11px;
+    color: var(--ink-2);
+    background: #F8FAFC;
+    border: 1px solid #E5ECF5;
+    border-radius: 6px;
+    padding: 5px 7px;
+    line-height: 1.45;
+  }
+  .sw-row.err-box {
+    background: #FFF6F6;
+    border: 1.5px dashed #F87171;
+    color: #7F1D1D;
+  }
+  .sw-pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.4px;
+    font-weight: 700;
+    color: #B91C1C;
+    line-height: 1.42;
+  }
+  .sw-pin i {
+    font-style: normal;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #DC2626;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .st-quote {
+    padding: 11px 13px 12px;
+    background: #FFFFFF;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.56;
+  }
+  .st-quote small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 3px;
+  }
+  .st-quote em { font-style: normal; color: var(--ink); font-weight: 600; }
+  /* Cross-Module Verdict Callout */
+  .an-verdict {
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 3.5px solid #D97706;
+    font-size: 12.8px;
+    color: #78350F;
+    line-height: 1.62;
+  }
+  .an-verdict strong { color: #451A03; }
+  .an-trace { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .an-trace { grid-template-columns: 1fr; } }
+  .an-node { background: #FAFBFD; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .an-node small { display: block; font-family: var(--mono); font-size: 10.2px; font-weight: 800; color: var(--cobalt); margin-bottom: 5px; }
+  .an-node b { display: block; font-size: 13.8px; color: var(--ink); margin-bottom: 5px; }
+  .an-node p { margin: 0; font-size: 12.8px; color: var(--ink-2); line-height: 1.64; }
+  .an-split { display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 12px; }
+  @media (max-width: 780px) { .an-split { grid-template-columns: 1fr; } }
+  .an-panel { border-radius: 11px; padding: 15px 17px; }
+  .an-panel.shallow { background: #FFF8F8; border: 1px solid rgba(200,35,51,0.22); }
+  .an-panel.root { background: #F0FDF9; border: 1px solid rgba(13,122,111,0.28); }
+  .an-panel h4 { margin: 0 0 8px; font-size: 13.8px; font-weight: 800; }
+  .an-panel.shallow h4 { color: #B91C1C; }
+  .an-panel.root h4 { color: #0D7A6F; }
+  .an-panel ul { margin: 0; padding-left: 16px; font-size: 12.8px; color: var(--ink-2); line-height: 1.66; display: flex; flex-direction: column; gap: 5px; }
+  .an-panel strong { color: var(--ink); }
+  .an-sol {
+    background: linear-gradient(180deg, #F3F7FF 0%, #FAFBFD 100%);
+    border: 1px solid rgba(27,77,255,0.24);
+    border-radius: 11px;
+    padding: 15px 18px;
+  }
+  .an-sol-h { font-size: 13.5px; font-weight: 800; color: var(--cobalt); margin: 0 0 8px; }
+  .an-sol-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 780px) { .an-sol-grid { grid-template-columns: 1fr; } }
+  .an-sol-item { background: #fff; border: 1px solid #DCE5F5; border-radius: 8px; padding: 10px 12px; font-size: 12.4px; color: var(--ink-2); line-height: 1.58; }
+  .an-sol-item b { display: block; font-size: 12.8px; color: var(--ink); margin-bottom: 3px; }
+
+  /* Rich Full-Width Bottom Work Switcher */
+  .work-pager { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .wp-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .wp-kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-3); }
+  .wp-dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wp-dot { text-decoration: none; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-2); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); transition: all 0.16s ease; }
+  .wp-dot:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .wp-dot.now { background: var(--cobalt); border-color: var(--cobalt); color: #fff; pointer-events: none; }
+  .wp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 720px) { .wp-grid { grid-template-columns: 1fr; } }
+  .wp-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--paper); text-decoration: none; color: var(--ink); overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+  .wp-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--cobalt); opacity: 0; transition: opacity 0.2s ease; }
+  .wp-card:hover { border-color: rgba(27,77,255,0.48); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15,23,42,0.07); }
+  .wp-card:hover::before { opacity: 1; }
+  .wp-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.8px; font-weight: 700; color: var(--ink-3); }
+  .wp-dir { display: inline-flex; align-items: center; gap: 5px; color: var(--cobalt); }
+  .wp-arr { display: inline-block; transition: transform 0.2s ease; }
+  .wp-card:hover .wp-arr.left { transform: translateX(-3px); }
+  .wp-card:hover .wp-arr.right { transform: translateX(3px); }
+  .wp-card h4 { margin: 5px 0 4px; font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.32; }
+  .wp-hook { margin: 0; font-size: 12.8px; color: var(--ink-2); line-height: 1.55; }
+  .wp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wp-tags span { font-size: 11px; font-weight: 600; padding: 2.5px 8px; border-radius: 6px; background: var(--stone); color: var(--ink-2); border: 1px solid var(--line); }
+  .wp-card.align-r { text-align: right; }
+  .wp-card.align-r .wp-card-top { flex-direction: row-reverse; }
+  .wp-card.align-r .wp-tags { justify-content: flex-end; }
 </style>
 </head>
 <body>
 
 <header class="case-topbar">
   <a class="tb-back" href="index.html#works">← 返回作品集首页</a>
-  <div class="tb-title">欧叶云 · 全球零售协同平台</div>
+  <div class="tb-title">欧叶云 · 全球零售 NPS 深潜与体验治理</div>
   <button type="button" class="tb-more" id="openDrawerBtn" aria-haspopup="dialog" aria-controls="worksDrawer">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/></svg>
     <span>更多作品</span>
@@ -102,31 +1139,32 @@
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="works-drawer" id="worksDrawer" role="dialog" aria-modal="true" aria-label="全部作品目录">
   <div class="wd-head">
-    <div><h3>全部作品目录</h3><small>SELECTED WORKS · 2020 — 2026</small></div>
+    <div><h3>全部作品目录</h3><small>SELECTED WORKS · 2019 — 2026</small></div>
     <button type="button" class="wd-close" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
   </div>
   <div class="wd-body">
     <div class="wd-group-label"><span>核心代表作 · 主项目</span><span>01</span></div>
-    <a class="wd-card" href="oppo-ai-workflow.html">
-      <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span></div>
+    <a class="wd-card flagship" href="oppo-ai-workflow.html">
+      <div class="wd-card-top"><span class="wd-meta">★ 核心代表作 · OPPO 2025.08 – 至今</span></div>
       <h4>01 · OPPO 企业级 AI-Native 设计研发工作流</h4>
-      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范固化与 CCA 团队共脑，首月助力 8 部门、30+ 战队平均提效 72%。</p>
+      <p>从 0 到 1 主导 UI/UX Skill、设计侧工程代码仓接入与布局门禁，攻关规模化规范沉淀与 CCA 团队共脑。</p>
+      <div class="wd-flag-kpis"><span>提效 72%</span><span>8 部门 · 30+ 战队</span><span>74 项门禁</span></div>
     </a>
     <div class="wd-group-label sec"><span>其他精选作品 · 次要项目</span><span>02 — 04</span></div>
     <a class="wd-card" href="case-chatu.html">
       <div class="wd-card-top"><span class="wd-meta">上海亿阁 · 2024</span></div>
-      <h4>02 · ChatU 高校招生智能体平台</h4>
-      <p>面向非技术高校老师的轻量工作流与知识库搭建平台，支持自主配置 AI 招生机器人并接入官网、App 与小程序，获年度创新项目奖。</p>
+      <h4>02 · ChatU &amp; 高校招生 AI 平台</h4>
+      <p>从同济/复旦定制项目产品化：3 周极限交付零门槛 AI 机器人搭建平台，并联动 80% 标准化可视化小程序 SaaS，支撑 25 所高校上线、交付周期从 2 个月缩至 3 周。</p>
     </a>
     <a class="wd-card active" href="case-ouyeyun.html" aria-current="page">
       <div class="wd-card-top"><span class="wd-meta">OPPO · 2025.08 – 至今</span><span class="wd-badge">当前阅读</span></div>
-      <h4>03 · 欧叶云 全球零售协同平台</h4>
-      <p>统一承接总部、代理商、销售与导购等 7 类角色的出单、查库存与权限审批，团队深入 20+ 家门店一线跟岗推动体验重构。</p>
+      <h4>03 · 欧叶云 全球零售体验策略</h4>
+      <p>团队累计走访 20+ 门店 / 30+ 一线用户（专项深潜 12 店 18 人），沉淀双业态体验地图、5 条设计策略与 72 项《体验台账》落地治理，反哺 OPPO UX Skill。</p>
     </a>
     <a class="wd-card" href="case-b2b.html">
-      <div class="wd-card-top"><span class="wd-meta">上海亿阁 / 上海擎创 · 2020 – 2025</span></div>
+      <div class="wd-card-top"><span class="wd-meta">上海亿阁 / 上海擎创 · 2019 – 2025</span></div>
       <h4>04 · 复杂 B 端交互底盘精选</h4>
-      <p>涵盖优代理 2.0 多角色重构（核心路径 6→2 步）、全国 30+ 省份高考服务 SaaS（0→1）及银行级金融智能运维（AIOps）。</p>
+      <p>优代理 2.0 重构（6→2 步提效 80%↑、95% 手机号直达查卡、减少 30%–40% 前端冗余）、全国 30+ 省高考 AI 服务 SaaS 及工商银行等金融级 AIOps。</p>
     </a>
   </div>
   <div class="wd-foot"><a href="index.html#works">← 返回作品集首页</a></div>
@@ -134,59 +1172,1046 @@
 
 <section class="hero">
   <div class="hero-in">
-    <div class="kicker">CASE 03 · GLOBAL RETAIL &amp; MULTI-ROLE UX · OPPO</div>
-    <h1>欧叶云 · 全球零售一线与组织协同平台</h1>
-    <p>面向全球零售一线业务与组织协同的多角色一体化体系，在同一入口衔接门店销售、区域管理、供应链协作与后台组织权限审批。</p>
+    <div class="kicker">CASE 03 · NPS FIELD RESEARCH → STRATEGY → GOVERNANCE LOOP · OPPO</div>
+    <h1>欧叶云 · 全球零售一线 NPS 体验深潜与治理闭环</h1>
+    <p class="hero-lead">
+      集团中枢的价值不是替业务团队画页面，而是<strong>下潜一线穿透组织盲区</strong>：定义真问题、排定 P0–P3 优先级、用 <strong>72 项《体验台账》</strong>推动多产品线落地，并将一线约束直接写进 OPPO AI UX Skill。
+    </p>
+    <div class="hero-kpis">
+      <div class="hk-card">
+        <div class="hk-val">20+ / 30+</div>
+        <div class="hk-lbl">累计走访门店 / 用户</div>
+        <div class="hk-sub">本轮 NPS 专项深潜 12 店 18 人</div>
+      </div>
+      <div class="hk-card">
+        <div class="hk-val">72 项</div>
+        <div class="hk-lbl">台账逐条沟通确认</div>
+        <div class="hk-sub">横跨 10+ 核心业务模块</div>
+      </div>
+      <div class="hk-card hi">
+        <div class="hk-val">56.9%</div>
+        <div class="hk-lbl">确认纳入后续解决</div>
+        <div class="hk-sub">41 / 72 项进入产研闭环</div>
+      </div>
+      <div class="hk-card">
+        <div class="hk-val">P0–P3</div>
+        <div class="hk-lbl">SLA 与 3 项防烂尾机制</div>
+        <div class="hk-sub">双周晾晒 · 升级 · 反哺规范</div>
+      </div>
+    </div>
     <div class="meta-bar">
-      <span><strong>所属公司：</strong>OPPO（2025.08 – 至今）</span>
-      <span><strong>覆盖角色：</strong>总部 · 代理商 · 区域经理 · 业务员 · 销售 · 导购 · 管理员</span>
-      <span><strong>核心场景：</strong>销售出单 · 库存查询 · 业绩追踪 · 经营数据 · 组织权限与审批</span>
+      <span><strong>所属组织：</strong>OPPO 集团 IT 部门平台设计中枢（2025.08 – 至今）</span>
+      <span><strong>职责边界：</strong>一线深潜用研 · 双业态建模 · 5 条体验策略 · 72 项台账治理（界面由中国区设计团队承接落地）</span>
     </div>
   </div>
 </section>
 
 <main class="wrap">
-  <div class="card" style="margin-bottom: 20px;">
-    <h3>多角色高频业务在同一产品内的协同复杂度</h3>
-    <p>不同于单一用户工具，欧叶云及组织协同平台需要让 7 类职责、数据权限和操作频率完全不同的角色在同一体系内顺畅流转：</p>
-    <div class="role-chips">
-      <span>总部管理</span><span>代理商 / 合作方</span><span>区域经理</span><span>业务员</span><span>销售</span><span>门店导购</span><span>系统管理员</span>
-    </div>
-  </div>
 
-  <div class="grid-2">
-    <div class="card teal">
-      <h3>一线门店现场跟岗，还原真实操作摩擦</h3>
-      <p>为避免脱离现场凭空设计，我参与门店一线跟岗观察与深度访谈（团队累计<strong>走访 20+ 家门店、覆盖 30+ 位一线用户</strong>），在导购边接待顾客边查库存、快速出单的高压碎片化场景中识别信息密度与路径冲突，推动多角色工作台与高频业务路径优化。</p>
+  <!-- ACT 01: WHY + AI-ASSISTED PREP + 4-STEP FIELD METHODOLOGY -->
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2>01 · 为什么做 &amp; AI 驱动的前期筹备与实地推进</h2>
+      <div class="md-proof-group">
+        <button type="button" class="proof-chip" data-zoom-src="assets/ouyeyun-store-grid.jpg" data-zoom-cap="高清原图 · 真实一线门店实地走访与深度访谈实景（已剔除竞品门头及敏感信息）· 覆盖旗舰店、体专店与综合卖场">
+          <img src="assets/ouyeyun-store-grid.jpg" alt="门店走访缩略图">
+          <span>门店走访实拍 ⤢</span>
+        </button>
+        <button type="button" class="proof-chip" data-zoom-src="assets/ouyeyun-interview-4grid.jpg" data-zoom-cap="高清原图 · 门店一对一深度访谈与一线现场演示录屏抓拍实景">
+          <img src="assets/ouyeyun-interview-4grid.jpg" alt="一线跟岗访谈缩略图">
+          <span>一线跟岗实拍 ⤢</span>
+        </button>
+        <button type="button" class="proof-chip" data-zoom-src="assets/ouyeyun-boxes-real.jpg" data-zoom-cap="门店实地高清拍摄 · 导购现场向调研团队演示逐盒扫码入库流程">
+          <img src="assets/ouyeyun-boxes-real.jpg" alt="扫码入库实拍缩略图">
+          <span>扫码入库实拍 ⤢</span>
+        </button>
+      </div>
     </div>
-    <div class="card">
-      <h3>反哺企业级 AI UX 策略判断</h3>
-      <p>正是这段扎根一线零售复杂业务的亲身经历，让我在 OPPO 构建 UX Skill 时明确提出<strong>“绝不能只给 AI 一个‘导购’泛标签，必须沉淀项目特有用户画像与保留约束”</strong>，让 AI 产出的方案真正经得起业务线拷问。</p>
+
+    <div class="ai-prep-box">
+      <p class="ap-why">
+        <strong>为什么做：</strong>欧叶云一线 NPS 承压、吐槽高度散落在工单与群聊里。下店前我们先用 <strong>AI 穿透后台数据锁出高风险方向</strong>，再带着清晰假设下店验证，拒绝盲目走过场：
+      </p>
+      <div class="ap-flow">
+        <div class="ap-step ai">
+          <div>
+            <div class="ap-step-top">
+              <div>
+                <small>PREP 01 · AI 数据初筛</small>
+                <b>工单 + NPS 自动聚类</b>
+              </div>
+              <span class="ap-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+            </div>
+            <p>清洗近两季度一线工单与 NPS 文本，自动浮现 4 大高负向重灾区。</p>
+          </div>
+          <div class="ap-chips"><span>查库/入库</span><span>开单核销</span><span>AI 助手弃用</span></div>
+        </div>
+        <div class="ap-arr" aria-hidden="true">→</div>
+        <div class="ap-step ai">
+          <div>
+            <div class="ap-step-top">
+              <div>
+                <small>PREP 02 · AI 提纲与假设</small>
+                <b>分角色定制调研清单</b>
+              </div>
+              <span class="ap-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            </div>
+            <p>按角色拆解差异化提纲与待证伪假设，访谈直指真实流程卡点。</p>
+          </div>
+          <div class="ap-chips"><span>导购 / 店长</span><span>库管 / 外勤</span><span>待验证假设</span></div>
+        </div>
+        <div class="ap-arr" aria-hidden="true">→</div>
+        <div class="ap-step">
+          <div>
+            <div class="ap-step-top">
+              <div>
+                <small>PREP 03 · 圈定城市样本</small>
+                <b>多业态门店精准下潜</b>
+              </div>
+              <span class="ap-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            </div>
+            <p>综合工单密度与业态差异选定代表城市，专项深潜 12 店 18 人。</p>
+          </div>
+          <div class="ap-chips"><span>韶关 · 天津 · 北京</span><span>超旗 / 体专 / 综合</span></div>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="slot">
-    <div class="slot-head"><span>宽幅素材位 SLOT-07｜欧叶云多角色工作台、出单/查库存核心界面与调研洞察</span><span>后续放入脱敏项目真图</span></div>
-    <p style="margin:0;font-size:14px;color:var(--ink-2);">此处宽幅展示不同角色视图切换、核心销售出单与实时库存查询界面，以及脱敏后的一线调研核心发现摘录。</p>
-  </div>
+    <div class="bubble-deck" id="methodDeck">
+      <div class="method-bar" id="methodBar">
+        <button type="button" class="m-node" data-m="0">
+          <div>
+            <div class="m-idx"><span>STEP 01 · 对标</span><span class="card-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <b>行业标杆摸底</b>
+            <small>锁定工作台与库存差距</small>
+          </div>
+        </button>
+        <button type="button" class="m-node" data-m="1">
+          <div>
+            <div class="m-idx"><span>STEP 02 · 分层</span><span class="card-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <b>分角色访谈提纲</b>
+            <small>3 类业态 × 6 类一线角色</small>
+          </div>
+        </button>
+        <button type="button" class="m-node" data-m="2">
+          <div>
+            <div class="m-idx"><span>STEP 03 · 跟岗</span><span class="card-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <b>实地录屏与抓拍</b>
+            <small>还原高峰期真实摩擦</small>
+          </div>
+        </button>
+        <button type="button" class="m-node" data-m="3">
+          <div>
+            <div class="m-idx"><span>STEP 04 · 闭环</span><span class="card-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <b>建模与台账落地</b>
+            <small>双业态地图 + 72 项对齐</small>
+          </div>
+        </button>
+      </div>
 
-  <nav class="pager" aria-label="案例翻页">
-    <a href="case-chatu.html">
-      <small>← PREVIOUS CASE</small>
-      <strong>02 · ChatU 高校招生智能体平台</strong>
-    </a>
-    <a href="case-b2b.html" style="text-align:right;">
-      <small>NEXT CASE →</small>
-      <strong>04 · 复杂 B 端交互底盘精选</strong>
-    </a>
+      <div class="bubble-drawer" id="methodDrawer">
+        <div class="bubble-drawer-inner">
+          <div class="speech-bubble">
+            <span class="sb-beak" id="methodBeak" aria-hidden="true"></span>
+            <span class="md-badge" id="methodBadge">STEP 01</span>
+            <div class="md-copy" id="methodCopy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 02: SCI-FI TELEMETRY TIMELINE (9:30 - 22:00) -->
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2>02 · 导购 9:30–22:00 高压工作节律时间轴</h2>
+    </div>
+
+    <div class="telemetry-panel">
+      <div class="tp-head">
+        <div class="tp-title">
+          <small>RETAIL FRONTLINE TELEMETRY · 12.5 HOURS SHIFT</small>
+          <h3>为什么复杂表单在门店必败？一屏看懂一线全天任务并发波形</h3>
+        </div>
+        <div class="tp-legend">
+          <span><i class="norm"></i>常规筹备 / 复盘</span>
+          <span><i class="peak"></i>高并发客流峰值（操作极度碎片化）</span>
+        </div>
+      </div>
+
+      <div class="tl-stage">
+        <!-- Crisp Vector Telemetry Load Wave -->
+        <svg class="tl-wave-svg" viewBox="0 0 1000 92" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="35%" stop-color="#F43F5E"/>
+              <stop offset="55%" stop-color="#38BDF8"/>
+              <stop offset="75%" stop-color="#F43F5E"/>
+              <stop offset="100%" stop-color="#14B8A6"/>
+            </linearGradient>
+            <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#070C1B" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Baseline grid lines -->
+          <line x1="0" y1="22" x2="1000" y2="22" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6"/>
+          <line x1="0" y1="54" x2="1000" y2="54" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6"/>
+          <line x1="0" y1="84" x2="1000" y2="84" stroke="rgba(255,255,255,0.14)"/>
+          <!-- Area fill -->
+          <path d="M 40 70 C 110 70, 140 50, 210 46 C 280 42, 310 14, 390 14 C 470 14, 500 58, 580 56 C 660 54, 700 12, 780 12 C 855 12, 895 52, 960 64 L 960 88 L 40 88 Z" fill="url(#waveFill)"/>
+          <!-- Glowing telemetry line (non-scaling stroke keeps crispness on mobile) -->
+          <path d="M 40 70 C 110 70, 140 50, 210 46 C 280 42, 310 14, 390 14 C 470 14, 500 58, 580 56 C 660 54, 700 12, 780 12 C 855 12, 895 52, 960 64" fill="none" stroke="url(#waveStroke)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+        </svg>
+
+        <div class="tl-nodes" id="tlNodes">
+          <button type="button" class="tl-btn" data-t="0">
+            <div class="tl-time"><span>09:30</span><i class="tl-dot"></i></div>
+            <b>开店打卡晨读</b>
+            <small>负荷 35%</small>
+          </button>
+          <button type="button" class="tl-btn" data-t="1">
+            <div class="tl-time"><span>10:30</span><i class="tl-dot"></i></div>
+            <b>开箱扫码入库</b>
+            <small>负荷 62%</small>
+          </button>
+          <button type="button" class="tl-btn peak-node active" data-t="2">
+            <div class="tl-time"><span>12:00–14:30</span><i class="tl-dot"></i></div>
+            <b>午间客流峰值</b>
+            <small>负荷 95% ⚡</small>
+          </button>
+          <button type="button" class="tl-btn" data-t="3">
+            <div class="tl-time"><span>15:00–17:00</span><i class="tl-dot"></i></div>
+            <b>服务与碎片空档</b>
+            <small>负荷 48%</small>
+          </button>
+          <button type="button" class="tl-btn peak-node" data-t="4">
+            <div class="tl-time"><span>17:30–19:30</span><i class="tl-dot"></i></div>
+            <b>晚间成交峰值</b>
+            <small>负荷 98% ⚡</small>
+          </button>
+          <button type="button" class="tl-btn" data-t="5">
+            <div class="tl-time"><span>21:00–22:00</span><i class="tl-dot"></i></div>
+            <b>补录报量闭店</b>
+            <small>负荷 54%</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="tl-hud" id="tlHud">
+        <div>
+          <div class="hud-kicker" id="hudKicker">PEAK WINDOW · 12:00 – 14:30 · HIGH INTERRUPTION</div>
+          <h4 class="hud-title" id="hudTitle">午间客流高峰：边接待顾客边查库、录补贴与开单结算</h4>
+          <p class="hud-desc" id="hudDesc">导购需在 15 秒内完成“机型查库存 → 核对活动礼赠 → 办理分期/国补录单 → 开单收款”多任务穿插；任何多步跳转、页面卡顿或活动漏选不可补录都会直接打断成交。</p>
+          <div class="hud-tags" id="hudTags">
+            <span>接待顾客</span><span>国补录单</span><span>开单结算</span><span>以旧换新</span><span>办理分期</span>
+          </div>
+        </div>
+        <div class="hud-meter">
+          <div class="hm-row"><span>操作并发压力</span><strong id="hudPct">95% · 极高</strong></div>
+          <div class="hm-bar"><div class="hm-fill hot" id="hudBar" style="width:95%;"></div></div>
+          <div class="hm-friction" id="hudFriction">核心摩擦：单屏查库信息过少、预订与开单不同步、系统卡顿或漏选赠品无法补录。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 03: 3-ROLE SIGNAL CARDS + RETINA DUAL-CHANNEL EMOTION CURVE -->
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2>03 · 三类一线角色核心卡点 &amp; 双业态体验曲线</h2>
+    </div>
+
+    <div class="role-tabs" role="tablist" aria-label="切换一线角色">
+      <button type="button" class="role-tab active" data-role="multi" role="tab" aria-selected="true">综合卖场导购（8 年）</button>
+      <button type="button" class="role-tab" data-role="mono" role="tab" aria-selected="false">体验专卖店导购</button>
+      <button type="button" class="role-tab" data-role="salesrep" role="tab" aria-selected="false">外勤业务员（10 年）</button>
+    </div>
+
+    <div class="voice-stage" id="voiceStage">
+      <div>
+        <!-- Multi-brand Mall Promoter -->
+        <div class="signal-list active" id="sig-multi">
+          <button type="button" class="sig-row active" data-kicker="AI UX 体验暴击" data-role-lbl="综合卖场导购 · 8 年一线工龄" data-quote="问他某新机还有多少台，他还要我输具体 SKU 编码！本来就很着急，等这么久还要找 SKU，感觉就不智能。">
+            <div class="sig-row-top"><b>问 AI 库存，反问我 SKU 编码</b><span class="sig-row-tag">AI 弃用</span></div>
+            <p>听不懂一线口语机型名、响应慢且入口易误触，导致导购彻底弃用。</p>
+          </button>
+          <button type="button" class="sig-row" data-kicker="查库低效" data-role-lbl="综合卖场导购 · 8 年一线工龄" data-quote="查库存只能在电脑看，手机上一屏只能看一个型号，完全没法直观扫一眼所有机型和现机数量。">
+            <div class="sig-row-top"><b>手机端查库屏效极低（1 屏 = 1 SKU）</b><span class="sig-row-tag">查库卡点</span></div>
+            <p>样机与销售机混排、账实常不符，被迫跑回电脑看库管大表。</p>
+          </button>
+          <button type="button" class="sig-row" data-kicker="多端重复录入" data-role-lbl="综合卖场导购 · 8 年一线工龄" data-quote="先在卖场 POS 收费，再去开单端和经销商平台分别报量；扫串码易错扫其他码，1 个错整单入不了库。">
+            <div class="sig-row-top"><b>三套系统并行报量 + 单码阻塞</b><span class="sig-row-tag">收货卡顿</span></div>
+            <p>卖场 POS 收费后再多端报量；收货单扫时 1 个码报错整单无法入库。</p>
+          </button>
+        </div>
+
+        <!-- Mono-brand Store Promoter -->
+        <div class="signal-list" id="sig-mono">
+          <button type="button" class="sig-row active" data-kicker="批量入库受阻" data-role-lbl="体验专卖店导购 · 一线跟岗实录" data-quote="最多的时候一箱箱打开扫了半小时手机壳，扫漏还要重查；演示机入库不能改属性，只能事后电脑移库。">
+            <div class="sig-row-top"><b>无法批量入库与标注演示机</b><span class="sig-row-tag">单次 30 min</span></div>
+            <p>拆箱逐个扫码极易漏扫，1 台演示机混入被迫全入好料再电脑移库。</p>
+          </button>
+          <button type="button" class="sig-row" data-kicker="跨端预订断层" data-role-lbl="体验专卖店导购 · 一线跟岗实录" data-quote="开单漏选赠品不能补录；顾客线上预订后待办里只有一个小暗红点，高峰期极易漏掉到店通知。">
+            <div class="sig-row-top"><b>小程序预订不同步 + 漏单隐患</b><span class="sig-row-tag">预订痛点</span></div>
+            <p>无法查看顾客会员等级、代订订单不可见，线上待办仅弱红点易漏。</p>
+          </button>
+          <button type="button" class="sig-row" data-kicker="串码流转繁琐" data-role-lbl="体验专卖店导购 · 一线跟岗实录" data-quote="有很多无效报量，每一个我都要复制 → 跳去串码流转查 → 再回来复制下一条；提成数据不准平时也不看。">
+            <div class="sig-row-top"><b>串码流转一次只能查 1 条</b><span class="sig-row-tag">逐条复制</span></div>
+            <p>核查无效报量需在两页间反复复制粘贴；提成滞后且密码查验繁琐。</p>
+          </button>
+        </div>
+
+        <!-- Sales Rep -->
+        <div class="signal-list" id="sig-salesrep">
+          <button type="button" class="sig-row active" data-kicker="分货系统断链" data-role-lbl="外勤业务员 · 10 年一线工龄" data-quote="现在分货靠 Excel 手动分，外出办公特别容易分错货，希望能在手机上直接选店一键提交分货。">
+            <div class="sig-row-top"><b>分货未打通，被迫人肉表分货</b><span class="sig-row-tag">每周 2 次 Excel</span></div>
+            <p>后台发 Excel 表格，外勤逐个门店电话沟通后再手写回传文员。</p>
+          </button>
+          <button type="button" class="sig-row" data-kicker="导出功能缺失" data-role-lbl="外勤业务员 · 10 年一线工龄" data-quote="不能导表，139 个已注册未核销只能一个个复制；每天还要去看板截图再切目标页拼发给导购。">
+            <div class="sig-row-top"><b>未核销数据无法批量导出</b><span class="sig-row-tag">139 条手抄</span></div>
+            <p>批量报量上限竟为 1 件；数据非实时且看板无法向下钻取串码明细。</p>
+          </button>
+          <button type="button" class="sig-row" data-kicker="外勤高频阻断" data-role-lbl="外勤业务员 · 10 年一线工龄" data-quote="我到专卖店来，定位老漂移到隔壁综合店；NPS 差评无法绑定串码且下发延迟半小时，顾客早走了。">
+            <div class="sig-row-top"><b>打卡定位漂移 + AI 缺业务数据</b><span class="sig-row-tag">定位漂移</span></div>
+            <p>专卖店紧邻综合店时打卡常定错；AI 查不到新品上市与同期销量对比。</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Always-Visible Editorial Frontline Quote Card -->
+      <aside class="voice-card" aria-live="polite">
+        <div>
+          <div class="vc-top">
+            <span class="vc-pill"><span class="vc-bars" aria-hidden="true"><i style="height:5px;"></i><i style="height:10px;"></i><i style="height:7px;"></i></span>一线原声还原</span>
+            <span class="vc-kicker" id="vcKicker">AI UX 体验暴击</span>
+          </div>
+          <div style="margin-top:16px;">
+            <span class="vc-quote-mark" aria-hidden="true">“</span>
+            <p class="vc-quote" id="vcQuote">问他某新机还有多少台，他还要我输具体 SKU 编码！本来就很着急，等这么久还要找 SKU，感觉就不智能。</p>
+          </div>
+        </div>
+        <div class="vc-foot">
+          <strong id="vcRole">综合卖场导购 · 8 年一线工龄</strong>
+          <span>实地访谈录音摘录</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Retina Crisp Interactive Dual-Channel Emotion Curve -->
+    <div class="curve-card">
+      <div class="cc-head">
+        <h3>双业态导购体验情绪曲线对比（体专店 vs 综合门店）</h3>
+        <div class="cc-controls">
+          <button type="button" class="cc-pill active" data-curve="both">双业态叠加</button>
+          <button type="button" class="cc-pill" data-curve="mono">仅体专店</button>
+          <button type="button" class="cc-pill" data-curve="multi">仅综合店</button>
+        </div>
+      </div>
+
+      <div class="cc-svg-wrap">
+        <svg class="cc-svg" viewBox="0 0 920 190" id="emotionSvg">
+          <!-- Horizontal reference bands -->
+          <line x1="60" y1="32" x2="880" y2="32" stroke="#E2E8F0" stroke-dasharray="3 5"/>
+          <line x1="60" y1="88" x2="880" y2="88" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+          <line x1="60" y1="142" x2="880" y2="142" stroke="#FECACA" stroke-dasharray="3 5"/>
+          <text x="8" y="36" font-size="11" fill="#0D7A6F" font-weight="700">顺畅</text>
+          <text x="8" y="92" font-size="11" fill="#64748B" font-weight="700">中性</text>
+          <text x="8" y="146" font-size="11" fill="#DC2626" font-weight="700">卡点</text>
+
+          <!-- Stage labels -->
+          <g font-size="12" font-weight="700" fill="#334155" text-anchor="middle">
+            <text x="110" y="176">① 到店打卡</text>
+            <text x="255" y="176">② 批量入库</text>
+            <text x="405" y="176">③ 接待查库</text>
+            <text x="555" y="176">④ 开单核销</text>
+            <text x="705" y="176">⑤ 串码/AI辅助</text>
+            <text x="845" y="176">⑥ 报量提成</text>
+          </g>
+
+          <!-- Mono-brand Store Curve (Teal) -->
+          <g id="curveMono">
+            <path d="M 110 82 C 165 82, 195 140, 255 140 C 315 140, 345 104, 405 104 C 465 104, 495 134, 555 134 C 615 134, 645 112, 705 112 C 765 112, 795 96, 845 96" fill="none" stroke="#0D7A6F" stroke-width="3" stroke-linecap="round"/>
+            <circle class="cc-node" data-idx="0" cx="110" cy="82" r="6" fill="#fff" stroke="#0D7A6F" stroke-width="3"/>
+            <circle class="cc-node" data-idx="1" cx="255" cy="140" r="7" fill="#0D7A6F" stroke="#CCFBF1" stroke-width="3"/>
+            <circle class="cc-node" data-idx="2" cx="405" cy="104" r="6" fill="#fff" stroke="#0D7A6F" stroke-width="3"/>
+            <circle class="cc-node" data-idx="3" cx="555" cy="134" r="7" fill="#0D7A6F" stroke="#CCFBF1" stroke-width="3"/>
+            <circle class="cc-node" data-idx="4" cx="705" cy="112" r="6" fill="#fff" stroke="#0D7A6F" stroke-width="3"/>
+            <circle class="cc-node" data-idx="5" cx="845" cy="96" r="6" fill="#fff" stroke="#0D7A6F" stroke-width="3"/>
+          </g>
+
+          <!-- Multi-brand Mall Curve (Amber) -->
+          <g id="curveMulti">
+            <path d="M 110 116 C 165 116, 195 126, 255 126 C 315 126, 345 144, 405 144 C 465 144, 495 98, 555 98 C 615 98, 645 146, 705 146 C 765 146, 795 130, 845 130" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+            <circle class="cc-node" data-idx="0" cx="110" cy="116" r="6" fill="#fff" stroke="#D97706" stroke-width="3"/>
+            <circle class="cc-node" data-idx="1" cx="255" cy="126" r="6" fill="#fff" stroke="#D97706" stroke-width="3"/>
+            <circle class="cc-node" data-idx="2" cx="405" cy="144" r="7" fill="#D97706" stroke="#FEF3C7" stroke-width="3"/>
+            <circle class="cc-node" data-idx="3" cx="555" cy="98" r="6" fill="#fff" stroke="#D97706" stroke-width="3"/>
+            <circle class="cc-node" data-idx="4" cx="705" cy="146" r="7" fill="#D97706" stroke="#FEF3C7" stroke-width="3"/>
+            <circle class="cc-node" data-idx="5" cx="845" cy="130" r="6" fill="#fff" stroke="#D97706" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="cc-readout" id="curveReadout">
+        <span><b>当前聚焦 · ③ 接待查库：</b>综合门店情绪跌至谷底（单屏仅看 1 SKU、样机与好料混排、账实不符）；体专店则集中卡在「② 批量入库」与「④ 预订核销开单」。</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--teal);font-weight:700;">实线=体专店 · 虚线=综合店</span>
+      </div>
+
+      <div class="cc-artifacts">
+        <div class="cca-copy">
+          <small>RAW JOURNEY ARTIFACTS · 分角色分门店完整原稿溯源</small>
+          <p>每个调研角色与不同业态门店均沉淀了<strong>完整实地体验旅程原稿</strong>，上方对比曲线为基于原稿提炼的核心示例，点击右侧缩略图可 1:1 放大查阅脱敏原稿。</p>
+        </div>
+        <div class="cca-thumbs">
+          <button type="button" class="raw-thumb-btn" data-zoom-src="assets/ouyeyun-journey-mono.jpg" data-zoom-cap="3.2K 高清原稿 · 体专店导购全天体验地图（从到店打卡、批量入库到开单核销完整触点实录）">
+            <span class="rt-img-wrap"><img src="assets/ouyeyun-journey-mono.jpg" alt="体专店完整体验旅程原稿缩略图"></span>
+            <span class="rt-meta"><b>体专店完整原稿 <i>⤢</i></b><span>9:30–22:00 全天触点实录</span></span>
+          </button>
+          <button type="button" class="raw-thumb-btn" data-zoom-src="assets/ouyeyun-journey-multi.jpg" data-zoom-cap="3.2K 高清原稿 · 综合门店导购全天体验地图（多系统切换、查库低效与卖场痛点完整实录）">
+            <span class="rt-img-wrap"><img src="assets/ouyeyun-journey-multi.jpg" alt="综合门店完整体验旅程原稿缩略图"></span>
+            <span class="rt-meta"><b>综合店完整原稿 <i>⤢</i></b><span>多端切换与卖场痛点实录</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 04: CROSS-MODULE DEEP-DIVE ANATOMY (REAL 11-STORE EVIDENCE CHAIN) -->
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2>04 · 典型痛点深度拆解：为什么导购与店长集体退回 Excel、PC 大表和微信群？</h2>
+    </div>
+
+    <div class="anatomy-card">
+      <div class="an-head">
+        <div>
+          <div class="an-kicker">CROSS-MODULE ROOT-CAUSE ANATOMY · 11 家多业态门店实证串联</div>
+          <h3>不是某个按钮不好点，而是「总部功能树」与「门店 15 秒成交心智」的全面错位</h3>
+          <p>把实地调研中「库存查询 / 欧 POS 选品 / 我的销量 / 门店 360 / 薪酬提成 / AI 助手」6 个高频模块的零散吐槽串在一起，示范如何透过表象剥离底层系统根因。</p>
+        </div>
+        <span class="an-badge">拒绝单点 UI 修补</span>
+      </div>
+
+      <div class="an-body">
+        <!-- STEP 01: STATUS WIREFRAMES WITH CALLOUT PINS + MULTI-STORE QUOTES -->
+        <div class="an-step-label">
+          <span>第一步 · 还原现状痛点与多门店一线原声（已脱敏）</span>
+          <small>EVIDENCE FIRST · 跨 6 个高频模块交叉印证</small>
+        </div>
+
+        <div class="status-trio">
+          <!-- Status 1: Inventory & POS -->
+          <div class="st-case">
+            <div class="st-case-hd">
+              <b>现状 ① · 查库 / POS 割裂</b>
+              <span>屏效低 · 账实不符</span>
+            </div>
+            <div class="st-wire">
+              <div class="sw-phone">
+                <div class="sw-bar"><span>库存查询 / 欧 POS 选品</span><em>手机端现状</em></div>
+                <div class="sw-row err-box">
+                  <div><b>Reno 系列 · 12+256G</b>（无用字段占满全屏）</div>
+                  <div style="font-size:10.4px;margin-top:2px;">实物库存：14（含样机/退换机/赠品混排）</div>
+                </div>
+                <div class="sw-row">POS 选品列表：缺货机型不置灰，需逐个点进才知无货</div>
+              </div>
+              <div class="sw-pin"><i>1</i><span>单屏只能看 1 个 SKU，无法像 PC 大表一眼扫全系</span></div>
+              <div class="sw-pin"><i>2</i><span>演示机与好料混排、选品不显库存，反复跨页折返</span></div>
+            </div>
+            <div class="st-quote">
+              <small>直营店 10 年导购 × 综合店 12 年店长原声</small>
+              “手机上一屏只能看一个型号，不像电脑大表格一目了然；库存还不准，<em>每天都是库管直接拉 Excel 表发群里</em>；卖场高峰期时间就是金钱。”
+            </div>
+          </div>
+
+          <!-- Status 2: Sales / 360 / Commission -->
+          <div class="st-case">
+            <div class="st-case-hd">
+              <b>现状 ② · 销量 / 360 失真</b>
+              <span>3 大看板沦为摆设</span>
+            </div>
+            <div class="st-wire">
+              <div class="sw-phone">
+                <div class="sw-bar"><span>我的销量 · 门店 360 · 提成</span><em>数据割裂现状</em></div>
+                <div class="sw-row err-box">
+                  <div><b>我的销量：</b>IOT 销量 35 台（把赠送礼品误算入销量）</div>
+                  <div style="font-size:10.4px;margin-top:2px;">综合店无 360 权限 · 薪酬提成与实发工资对不上</div>
+                </div>
+                <div class="sw-row">门店 360：首页已重复展示，店长最关心的日客流/转化反藏进二级页</div>
+              </div>
+              <div class="sw-pin"><i>1</i><span>赠品计入销量致虚高、提成口径脱节，摧毁信任</span></div>
+              <div class="sw-pin"><i>2</i><span>首页/销量/360 重复堆砌，无关大盘指标干扰视线</span></div>
+            </div>
+            <div class="st-quote">
+              <small>超体店店长 × 10 年直营店导购原声</small>
+              “有用的在首页都看到了，<em>360 基本一样点进去没意义</em>；改版后最关心的日客流、NPS 反被藏进二级页；<em>提成和工资表对不上，基本不看</em>。”
+            </div>
+          </div>
+
+          <!-- Status 3: Store AI Assistant -->
+          <div class="st-case">
+            <div class="st-case-hd">
+              <b>现状 ③ · AI 助手反问 SKU</b>
+              <span>4 类业态全票弃用</span>
+            </div>
+            <div class="st-wire">
+              <div class="sw-phone">
+                <div class="sw-bar"><span>门店智能助手 · 悬浮入口</span><em>对话体验现状</em></div>
+                <div class="sw-row">导购口语问：“新机蓝色 256G 还有多少台？”</div>
+                <div class="sw-row err-box">
+                  <div><b>AI 回复（耗时 &gt;5s）：</b>请提供完整 SKU 编码查询…</div>
+                  <div style="font-size:10.4px;margin-top:2px;">浮窗遮挡业务按钮 · 未接通本店实时好料库存</div>
+                </div>
+              </div>
+              <div class="sw-pin"><i>1</i><span>底层按编码索引，听不懂一线“机型+颜色”口语</span></div>
+              <div class="sw-pin"><i>2</i><span>响应慢 + 遮屏误触，15 秒柜台窗口被彻底打断</span></div>
+            </div>
+            <div class="st-quote">
+              <small>综合店 / 直营店 / 超体店共同原声</small>
+              “本来就很着急，问库存还要我去查 SKU 编码，等这么久<em>感觉就不智能</em>；回答不准还占地方、容易误触，不如直接看表或问微信群。”
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 02: CROSS-MODULE CHAIN SUMMARY -->
+        <div class="an-verdict">
+          <strong>串联结论 · 为什么一线评价“除了收货、打单、出库、打卡，其他基本都用不上”？</strong><br>
+          表面上这是 6 个不同产品模块各自的零星吐槽，但把 11 家门店的访谈串起来看，它们构成了一条完整的<strong>「信任崩塌闭环」</strong>：高频查库太慢且账实不符 → 销量/360/提成口径失真、指标深藏 → 寄予厚望的 AI 助手反问编码且查不到本店真库 → 一线彻底放弃系统工具，集体退回 <strong>PC 大表、手工 Excel 与微信群</strong>。
+        </div>
+
+        <!-- STEP 03: SHALLOW FIX VS SYSTEMIC ROOT CAUSES -->
+        <div class="an-step-label">
+          <span>第二步 · 透过表象剥离 3 层真实系统根因（反驳单点修补）</span>
+          <small>SYSTEMIC DIAGNOSIS · 追根溯源</small>
+        </div>
+
+        <div class="an-split">
+          <div class="an-panel shallow">
+            <h4>❌ 初级单点修补误区（为什么改完还是不用）</h4>
+            <ul>
+              <li>看到查库慢 → 只把手机列表字体调小多塞半行；</li>
+              <li>看到门店 360 没人点 → 给首页入口加红点、做弹窗强引导；</li>
+              <li>看到 AI 弃用 → 把悬浮入口放大、加几条静态预设问题；</li>
+              <li><strong>必败本质：</strong>只修界面皮毛却不动底层口径与角色视角，导购试一次发现“还是不准、还是绕路”，立刻退回微信群。</li>
+            </ul>
+          </div>
+          <div class="an-panel root">
+            <h4>✅ 剥离表象后的 3 层真实系统级根因</h4>
+            <ul>
+              <li><strong>架构视角错位（按“总部部门树”堆模块，而非按“门店角色任务”组织视图）：</strong>总部把库存、销量、360、提成拆成割裂入口；但一线按角色（导购只看现机+个人毛利 / 店长只看日客流+转化+补货）与业态（综合店无 360 权限）的诉求截然不同。</li>
+              <li><strong>数据底账失真（“系统账”脱离“门店实操账”，摧毁信任底线）：</strong>演示机混入可售库、赠品算进 IOT 销量、提成规则滞后实发考核——只要被误导 2 次，用户便对整个数据体系丧失信任。</li>
+              <li><strong>查、判、办链路硬割裂（15 秒站立接待被迫反复跨页折返）：</strong>POS 选品看不见是否有货、AI 查完不能一键开单、缺货机型不置灰，高频动作被拆碎在多页与多套系统中。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 04: SYSTEMIC REDESIGN + BEFORE/AFTER CONCEPT -->
+        <div class="an-sol">
+          <div class="an-sol-h">第三步 · 输出给中国区产研的体系化重构方向（一次打通跨模块断层）</div>
+          <div class="an-sol-grid">
+            <div class="an-sol-item">
+              <b>① 数据底账归一与状态前置</b>
+              底层彻底拆分「好料可售 / 样机 / 赠品」口径，销量剔除赠品虚增并对齐真实考核；<strong>POS 选品页直接透出实时库存并将无货型号置灰</strong>，消除跨页盲点。
+            </div>
+            <div class="an-sol-item">
+              <b>② 按角色与业态收敛一屏工作台</b>
+              合并首页 / 我的销量 / 门店 360 重叠信息：导购一屏聚焦「高频现机矩阵 + 个人销量毛利」，店长首屏直出「日客流 / 转化 / 滞销补货预警」，综合店自动隐藏无权限死入口。
+            </div>
+            <div class="an-sol-item">
+              <b>③ 场景化快查 + 口语直达 3 秒卡</b>
+              手机查库升级「系列聚合矩阵」一屏扫全系；AI 助手建立口语别名映射并直连本店好料库存，<strong>1 轮秒回结构化结果卡并直连一键开单</strong>，取消反问编码与遮屏浮窗。
+            </div>
+          </div>
+        </div>
+
+        <!-- Before vs After Concept UI Comparison -->
+        <div class="concept-wrap">
+          <div class="cw-head">
+            <strong>概念重构示意：从「6 模块割裂 + 退回 Excel/微信群」升级为「按角色收敛的一屏决策闭环」</strong>
+            <span>CONCEPT REDESIGN · 交付中国区深化方向</span>
+          </div>
+          <div class="concept-grid">
+            <div class="mock-phone before">
+              <div class="mp-bar"><b>Before · 现状多模块割裂折返</b><span>耗时 ~45s · 退回手工表</span></div>
+              <div class="mp-body">
+                <div class="mp-bot bad" style="max-width:100%;">
+                  <strong>① 查库（1 屏 = 1 SKU）</strong><br>
+                  样机与好料混排、账实常不符 → 被迫跑回电脑看库管大表
+                </div>
+                <div class="mp-bot bad" style="max-width:100%;">
+                  <strong>② 销量 / 360 / 提成互相打架</strong><br>
+                  赠品算进销量虚高、日客流深藏二级页、提成对不上 → 弃用
+                </div>
+                <div class="mp-bot bad" style="max-width:100%;opacity:0.86;">
+                  <strong>③ 问 AI 库存 → 反问 12 位 SKU 编码</strong><br>
+                  转圈 &gt;5s 且遮挡界面 → 导购当场切回微信群问店长
+                </div>
+              </div>
+              <div class="mp-pain-foot">✕ 柜台 15 秒窗口被打断，系统沦为“只打卡与开单”工具</div>
+            </div>
+
+            <div class="cg-mid" aria-hidden="true"><span>→</span></div>
+
+            <div class="mock-phone after">
+              <div class="mp-bar"><b>After · 角色化一屏决策 &amp; 查开一体</b><span>耗时 ≤ 3s · 账实可信</span></div>
+              <div class="mp-body">
+                <div class="mp-bot good">
+                  <div class="mp-card-h">
+                    <b>导购视图 · 本店现机矩阵（已过滤样机）</b>
+                    <em>账实同步</em>
+                  </div>
+                  <div class="mp-kv">
+                    <div><small>Reno 蓝 12+256G</small><strong style="color:#047857;">好料 6 台 · 可开单</strong></div>
+                    <div><small>Reno 黑 12+512G</small><strong style="color:#94A3B8;">无货（已置灰）</strong></div>
+                  </div>
+                  <div class="mp-kv" style="margin-bottom:7px;">
+                    <div><small>今日个人销量（剔除赠品）</small><strong>4 台 · 毛利 ¥2,480</strong></div>
+                    <div><small>口语快查（免输 SKU）</small><strong>3 秒直出卡 + 国补</strong></div>
+                  </div>
+                  <div class="mp-acts"><span>POS 带库一键开单</span><span class="sec">查周边 2km 调货</span></div>
+                </div>
+              </div>
+              <div class="mp-good-foot">✓ 按角色收拢 5 处冗余模块，查库→判断→开单 1 屏闭环</div>
+            </div>
+          </div>
+
+          <div class="cw-benefits">
+            <div class="cwb-item"><b>查库 45s → ≤ 3s</b>好料/样机彻底分账 + POS 选品无货置灰，告别跑回电脑</div>
+            <div class="cwb-item"><b>5 屏收拢为角色 1 屏</b>按导购/店长/业态权限裁剪，消除重复堆砌与死入口</div>
+            <div class="cwb-item"><b>口径归一重建信任</b>剔除赠品虚增、打通 AI 实时库存，让工具真正回归一线</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 05: DEDUCTIVE FUNNEL (72 -> 7 -> 5) + 5 EQUAL DESIGN STRATEGIES -->
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2>05 · 全局收敛：72 项细节问题 → 7 类痛点 → 5 条设计策略</h2>
+    </div>
+
+    <div class="funnel-bar">
+      <div class="fb-node"><small>STEP 01 · 现场盘点</small><b>72 项一线细节问题</b><span>横跨进货、库存、开单、AI 等 10+ 模块</span></div>
+      <div class="fb-arr" aria-hidden="true">→</div>
+      <div class="fb-node"><small>STEP 02 · 归因聚类</small><b>归纳为 7 大类根因痛点</b><span>链路断点 / 信息层级 / 繁琐操作 / AI 辅助等</span></div>
+      <div class="fb-arr" aria-hidden="true">→</div>
+      <div class="fb-node"><small>STEP 03 · 策略收束</small><b>沉淀 5 条全局设计策略</b><span>告别单点修补，指导中国区系统性升级</span></div>
+    </div>
+
+    <div class="strat-stack">
+      <div class="st-item open" tabindex="0">
+        <div class="st-top">
+          <span class="st-left"><i>01</i>业务链路有断点（16 项）</span>
+          <span class="st-arrow" aria-hidden="true">→</span>
+          <span class="st-right">以「任务闭环」组织界面，而不是以「功能模块」切割</span>
+          <span class="st-toggle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="st-detail">解决看板只看数量看不到串码明细、未核销与报量无法一键串联的问题，按一线任务自然流向打通跨模块跳转。</div>
+      </div>
+
+      <div class="st-item" tabindex="0">
+        <div class="st-top">
+          <span class="st-left"><i>02</i>信息层级与触达弱（14 项）</span>
+          <span class="st-arrow" aria-hidden="true">→</span>
+          <span class="st-right">核心数据聚合 + 待办按紧急度分层触达</span>
+          <span class="st-toggle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="st-detail">首页直接聚合高频核心指标，消除跨后台导出与截图拼接；待办按紧急程度分层，不再用弱红点淹没线上订单。</div>
+      </div>
+
+      <div class="st-item" tabindex="0">
+        <div class="st-top">
+          <span class="st-left"><i>03</i>高频交互路径繁琐（21 项）</span>
+          <span class="st-arrow" aria-hidden="true">→</span>
+          <span class="st-right">以「最短必要路径」承载高频任务，用批量与预填替代重复劳动</span>
+          <span class="st-toggle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="st-detail">攻克逐个扫码入库、单次仅查 1 条串码、演示机二次移库等体力消耗（同步协同产研补齐底层性能与线上分货两类基础痛点）。</div>
+      </div>
+
+      <div class="st-item" tabindex="0">
+        <div class="st-top">
+          <span class="st-left"><i>04</i>成长与回报感知弱（11 项）</span>
+          <span class="st-arrow" aria-hidden="true">→</span>
+          <span class="st-right">让「学了能用、所得可见」在一线被直接感知</span>
+          <span class="st-toggle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="st-detail">学习内容与真实卖点/客流场景绑定而非被动打卡；提成数据及时校准并恢复便捷生物验证，重塑一线激励感。</div>
+      </div>
+
+      <div class="st-item" tabindex="0">
+        <div class="st-top">
+          <span class="st-left"><i>05</i>智能辅助断层（10 项）</span>
+          <span class="st-arrow" aria-hidden="true">→</span>
+          <span class="st-right">把 AI 从「会问才会用」，变成「口语直出结果卡」</span>
+          <span class="st-toggle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="st-detail">针对一线弃用 AI 助手（反问 SKU 编码、入口遮挡误触），推动 AI 主动理解口语机型名、前置场景快捷卡片，零学习成本直达答案。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 06: INTERACTIVE LEDGER GOVERNANCE HUD -->
+  <section class="sec-block">
+    <div class="sec-head">
+      <h2>06 · 全体需求分级推进与落地治理：72 项《体验台账》闭环</h2>
+    </div>
+
+    <div class="ledger-panel">
+      <div class="lp-top">
+        <h3>72 项问题横跨 10+ 模块逐条过审大盘（已脱敏）</h3>
+        <span>56.9% CONFIRMED · 含 2 项跨类复核</span>
+      </div>
+
+      <div class="seg-bar" aria-label="72 项台账沟通结果交互分布条">
+        <button type="button" class="seg-btn ok active" data-seg="ok" aria-label="后续可解决 41 项"></button>
+        <button type="button" class="seg-btn re" data-seg="re" aria-label="需二次回访 11 项"></button>
+        <button type="button" class="seg-btn tech" data-seg="tech" aria-label="技术受限 9 项"></button>
+        <button type="button" class="seg-btn pol" data-seg="pol" aria-label="政策边界 8 项"></button>
+        <button type="button" class="seg-btn cross" data-seg="cross" aria-label="跨产品评估 5 项"></button>
+      </div>
+
+      <div class="seg-pills" id="segPills">
+        <button type="button" class="sp-btn active" data-seg="ok"><b>41 项</b><span>确认后续解决</span></button>
+        <button type="button" class="sp-btn" data-seg="re"><b>11 项</b><span>二次回访补证</span></button>
+        <button type="button" class="sp-btn" data-seg="tech"><b>9 项</b><span>技术限制暂缓</span></button>
+        <button type="button" class="sp-btn" data-seg="pol"><b>8 项</b><span>政策边界无需改</span></button>
+        <button type="button" class="sp-btn" data-seg="cross"><b>5 项</b><span>跨多产品评估</span></button>
+      </div>
+
+      <div class="ledger-readout" id="ledgerReadout">
+        <b>41 项确认纳入后续解决（56.9%）：</b>覆盖进货（6/7）、库存查询（4/5）、门店预订（3/4）、门店经营看板（4/6）等核心高频模块；例如明确确认“按店长 vs 导购角色分离默认订单视图”与“打通顾客预订跨端同步”。
+      </div>
+
+      <div class="gov-mini-grid">
+        <div>
+          <div class="mini-head">P0 — P3 分级标准与 SLA</div>
+          <div class="sla-pills" id="slaPills">
+            <button type="button" class="sla-chip p0 active" data-s="p0"><b>P0 紧急</b><small>≤ 3 工作日</small></button>
+            <button type="button" class="sla-chip p1" data-s="p1"><b>P1 高优</b><small>≤ 2 周</small></button>
+            <button type="button" class="sla-chip p2" data-s="p2"><b>P2 中优</b><small>下版本迭代</small></button>
+            <button type="button" class="sla-chip p3" data-s="p3"><b>P3 优化</b><small>需求池储备</small></button>
+          </div>
+          <div class="sla-box" id="slaBox">
+            <strong>P0 紧急（≤ 3 个工作日）：</strong>阻断核心流程并导致业务损失——主流程无法完成（如支付/登录失败）或单日大面积客诉 &gt; 50 例。
+          </div>
+        </div>
+
+        <div>
+          <div class="mini-head">防烂尾保障机制 · 让台账真正跑起来</div>
+          <div class="mech-pills" id="mechPills">
+            <button type="button" class="mech-chip active" data-mc="0">① 双周晾晒</button>
+            <button type="button" class="mech-chip" data-mc="1">② 超时升级</button>
+            <button type="button" class="mech-chip" data-mc="2">③ 反哺规范</button>
+          </div>
+          <div class="sla-box" id="mechBox">
+            <strong>双周会议透明晾晒：</strong>固定双周公示问题总数、解决率、遗留项与高优进展，用公开节奏代替口头承诺。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 06: COMPACT CROSS-PROJECT BRIDGE TO OPPO AI UX SKILL -->
+  <section class="sec-block">
+    <div class="bridge-card">
+      <div class="bridge-head">
+        <h3>跨项目长期复利：一线调研如何直接塑造 OPPO AI-Native UX Skill</h3>
+        <small>FIELD INSIGHT → UX SKILL</small>
+      </div>
+      <div class="bubble-deck" id="brDeck">
+        <div class="br-grid" role="tablist" aria-label="一线调研反哺 UX Skill 推导链路">
+          <button type="button" class="br-card" data-br="0" role="tab" aria-selected="false">
+            <div>
+              <small>01 · AI 助手反问 SKU 编码</small>
+              <b>→ 沉淀「零术语引导」交互铁律</b>
+            </div>
+            <div style="display:flex;justify-content:flex-end;"><span class="card-dot-dark" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </button>
+          <button type="button" class="br-card" data-br="1" role="tab" aria-selected="false">
+            <div>
+              <small>02 · 体专 vs 综合店体验分化</small>
+              <b>→ 沉淀 8 类细分角色画像库</b>
+            </div>
+            <div style="display:flex;justify-content:flex-end;"><span class="card-dot-dark" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </button>
+          <button type="button" class="br-card" data-br="2" role="tab" aria-selected="false">
+            <div>
+              <small>03 · 政策红线与规范复发</small>
+              <b>→ 催生范围锁与规范反哺闭环</b>
+            </div>
+            <div style="display:flex;justify-content:flex-end;"><span class="card-dot-dark" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </button>
+        </div>
+        <div class="bubble-drawer" id="brDrawer">
+          <div class="bubble-drawer-inner">
+            <div class="speech-bubble dark br-detail-bar">
+              <span class="sb-beak" id="brBeak" aria-hidden="true"></span>
+              <div id="brDetailBar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="work-pager" aria-label="作品集切换导航">
+    <div class="wp-bar">
+      <span class="wp-kicker">SELECTED WORKS · 03 / 04</span>
+      <div class="wp-dots">
+        <a class="wp-dot" href="index.html#works">首页</a>
+        <a class="wp-dot" href="oppo-ai-workflow.html">01</a>
+        <a class="wp-dot" href="case-chatu.html">02</a>
+        <span class="wp-dot now" aria-current="page">03</span>
+        <a class="wp-dot" href="case-b2b.html">04</a>
+      </div>
+    </div>
+    <div class="wp-grid">
+      <a class="wp-card" href="case-chatu.html">
+        <div>
+          <div class="wp-card-top"><span class="wp-dir"><span class="wp-arr left">←</span> 上一篇 · 02</span><span>上海亿阁 · 2024</span></div>
+          <h4>ChatU &amp; 高校招生 AI 智能体平台</h4>
+          <p class="wp-hook">3 周极限产品化 · 支撑 25 所高校 · 交付周期 2 个月 → 3 周</p>
+        </div>
+        <div class="wp-tags"><span>AI 应用产品化</span><span>B2B2C</span><span>零门槛交互</span></div>
+      </a>
+      <a class="wp-card align-r" href="case-b2b.html">
+        <div>
+          <div class="wp-card-top"><span class="wp-dir">下一篇 · 04 <span class="wp-arr right">→</span></span><span>上海亿阁 / 擎创 · 2019–2025</span></div>
+          <h4>复杂 B 端交互底盘精选 &amp; 设计稿全景墙</h4>
+          <p class="wp-hook">复杂流程重构（6→2 步）· 30+ 省 B/C 规则引擎 · 金融级 AIOps</p>
+        </div>
+        <div class="wp-tags"><span>B 端流程重构</span><span>B/C 双端抽象</span><span>高清瀑布流</span></div>
+      </a>
+    </div>
   </nav>
 </main>
 
+<!-- Click-to-Zoom Lightbox -->
+<div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="实证图片放大预览">
+  <button type="button" class="lb-close" id="lbClose" aria-label="关闭预览">×</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
 <script>
+  /* Works Drawer */
   const openBtn = document.getElementById('openDrawerBtn'), closeBtn = document.getElementById('closeDrawerBtn'), drawer = document.getElementById('worksDrawer'), backdrop = document.getElementById('drawerBackdrop');
   const setDrawer = (o) => { drawer.classList.toggle('open', o); backdrop.classList.toggle('open', o); document.body.classList.toggle('drawer-open', o); };
   openBtn.addEventListener('click', () => setDrawer(true)); closeBtn.addEventListener('click', () => setDrawer(false)); backdrop.addEventListener('click', () => setDrawer(false));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+
+  /* Helper: Position Rounded Speech-Bubble Beak directly beneath clicked card */
+  function placeBeak(deckEl, cardEl, beakEl) {
+    if (!deckEl || !cardEl || !beakEl) return;
+    const dr = deckEl.getBoundingClientRect(), cr = cardEl.getBoundingClientRect();
+    beakEl.style.left = Math.max(28, Math.min(dr.width - 28, cr.left - dr.left + cr.width / 2)) + 'px';
+  }
+
+  /* 01: 4-Step Method Cards + Click Speech-Bubble Dialog */
+  const methodItems = [
+    { b: 'STEP 01 · 对标', c: '<b>行业标杆摸底：</b>围绕欧叶云 NPS 提升目标，前期拆解头部行业零售运营系统在工作台聚合、实时库存查询与激励反馈上的成熟范式，带着具体差距假设下店验证。' },
+    { b: 'STEP 02 · 分层', c: '<b>分角色访谈提纲：</b>按「超级旗舰店 / 体验专卖店 / 综合大卖场」3 类业态分层，为外勤业务员、体专导购、综合店导购、店长与库管定制差异化访谈提纲。' },
+    { b: 'STEP 03 · 跟岗', c: '<b>实地录屏与现场抓拍：</b>在营业高峰期贴身跟岗，采集导购边接待顾客边查库开单、开箱批量扫码入库的真实操作录屏与用户原声，拒绝脱离现场的问卷幻想。' },
+    { b: 'STEP 04 · 闭环', c: '<b>建模与台账闭环：</b>输出体专店 / 综合店两套体验地图与 72 项《体验台账》，拉齐 10+ 核心模块产品逐条排定 P0–P3 时限，并通过双周晾晒确保真正落地。' }
+  ];
+  const mDeck = document.getElementById('methodDeck'), mNodes = document.querySelectorAll('.m-node'), mDrawer = document.getElementById('methodDrawer'), mBeak = document.getElementById('methodBeak');
+  let activeMethod = -1;
+  const closeMethod = () => { activeMethod = -1; mNodes.forEach(n => n.classList.remove('active')); mDrawer.classList.remove('open'); };
+  mNodes.forEach((n, i) => {
+    n.addEventListener('click', () => {
+      if (activeMethod === i) { closeMethod(); return; }
+      activeMethod = i;
+      mNodes.forEach((x, idx) => x.classList.toggle('active', idx === i));
+      document.getElementById('methodBadge').textContent = methodItems[i].b;
+      document.getElementById('methodCopy').innerHTML = methodItems[i].c;
+      placeBeak(mDeck, n, mBeak);
+      mDrawer.classList.add('open');
+    });
+  });
+
+  /* 02: Tech Telemetry Timeline (9:30 - 22:00) */
+  const tlData = [
+    { kicker: 'MORNING PREP · 09:30 – 10:15 · LOW LOAD', title: '开店打卡与晨读：到店定位核验、查看当日待办与卖点', desc: '营业前窗口相对充裕，但外勤/门店定位漂移、无首页快捷打卡入口以及待办噪音淹没重要线上预订提醒，容易在开店第一环节消耗耐心。', tags: ['考勤打卡', '卖点晨读', '待办核查', '换装保洁'], pct: 35, pctLbl: '35% · 常规', hot: false, friction: '核心摩擦：打卡定位偶发漂移至隔壁综合店；待办未分层，线上预订仅弱红点易漏看。' },
+    { kicker: 'INVENTORY INBOUND · 10:30 – 11:30 · MEDIUM-HIGH LOAD', title: '集中开箱扫码入库：大批量手机与配件逐件录码', desc: '货品到店后需在客流到来前完成入库；因不支持箱码批量收货且样机无法入库改属性，导购常被迫逐件扫半小时，扫漏还需整批重新排查。', tags: ['开箱扫码', '入库核验', '样机移库', '串码校验'], pct: 62, pctLbl: '62% · 中高', hot: false, friction: '核心摩擦：无批量收货功能、单码出错阻断整单入库、演示机被迫先入好料再电脑移库。' },
+    { kicker: 'PEAK WINDOW · 12:00 – 14:30 · HIGH INTERRUPTION', title: '午间客流高峰：边接待顾客边查库、录补贴与开单结算', desc: '导购需在 15 秒内完成“机型查库存 → 核对活动礼赠 → 办理分期/国补录单 → 开单收款”多任务穿插；任何多步跳转、页面卡顿或活动漏选不可补录都会直接打断成交。', tags: ['接待顾客', '国补录单', '开单结算', '以旧换新', '办理分期'], pct: 95, pctLbl: '95% · 极高', hot: true, friction: '核心摩擦：单屏查库信息过少、预订与开单不同步、系统卡顿或漏选赠品无法补录。' },
+    { kicker: 'AFTERNOON SERVICE · 15:00 – 17:00 · FRAGMENTED', title: '售后穿插与碎片空档：帮客户导数据、查串码、偶尔问 AI', desc: '非高峰期穿插客户数据迁移、贴膜与售后串码追溯；当顾客咨询陌生政策尝试用 AI 助手时，因反问 SKU 编码且响应慢而迅速弃用。', tags: ['传输数据', '教机贴膜', '串码溯源', '政策查询'], pct: 48, pctLbl: '48% · 碎片化', hot: false, friction: '核心摩擦：AI 听不懂口语机型名反问 SKU 编码；串码流转一次只能查一条需反复复制。' },
+    { kicker: 'EVENING PEAK · 17:30 – 19:30 · MAXIMUM LOAD', title: '晚间成交高峰：连续接待下班客流与跨端快速开单', desc: '全天成交密度最高时段，导购高频切换查询现机库存、线上预订核销与综合卖场多平台报量；系统响应超过 5 秒即造成柜台排队与客流流失。', tags: ['连续接待', '实时查现机', '快速开单', '多端报量'], pct: 98, pctLbl: '98% · 峰值', hot: true, friction: '核心摩擦：综合店需三套系统重复报量；提成与销量反馈滞后导致一线缺乏即时正向激励。' },
+    { kicker: 'CLOSING SHIFT · 21:00 – 22:00 · WRAP-UP', title: '闭店数据补录与复盘：补录销售报量、盘点对账与下班打卡', desc: '闭店前集中补齐未核销/无效报量与当日销量复核，因批量报量异常及数据非实时，导购与业务员被迫人工核对甚至手工制表。', tags: ['补录销售数据', '库存对账', '异常排查', '打卡下班'], pct: 54, pctLbl: '54% · 收尾核对', hot: false, friction: '核心摩擦：批量报量偶发异常、下班打卡误判早退提醒、跨端库存账实对不上。' }
+  ];
+  const tlBtns = document.querySelectorAll('.tl-btn');
+  const setTl = (idx) => {
+    const d = tlData[idx];
+    tlBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.getElementById('hudKicker').textContent = d.kicker;
+    document.getElementById('hudTitle').textContent = d.title;
+    document.getElementById('hudDesc').textContent = d.desc;
+    document.getElementById('hudTags').innerHTML = d.tags.map(t => `<span>${t}</span>`).join('');
+    document.getElementById('hudPct').textContent = d.pctLbl;
+    const bar = document.getElementById('hudBar');
+    bar.style.width = d.pct + '%';
+    bar.classList.toggle('hot', d.hot);
+    document.getElementById('hudFriction').textContent = d.friction;
+  };
+  tlBtns.forEach((b, i) => {
+    b.addEventListener('click', () => setTl(i));
+  });
+
+  /* 03: Role Tabs + Master-Detail Frontline Quote Stage */
+  const roleTabs = document.querySelectorAll('.role-tab'), sigLists = document.querySelectorAll('.signal-list');
+  const vcKicker = document.getElementById('vcKicker'), vcQuote = document.getElementById('vcQuote'), vcRole = document.getElementById('vcRole');
+  function showVoice(row) {
+    if (!row) return;
+    const list = row.closest('.signal-list');
+    list.querySelectorAll('.sig-row').forEach(r => r.classList.toggle('active', r === row));
+    vcKicker.textContent = row.dataset.kicker;
+    vcQuote.textContent = row.dataset.quote;
+    vcRole.textContent = row.dataset.roleLbl;
+  }
+  document.querySelectorAll('.sig-row').forEach(row => {
+    row.addEventListener('click', () => showVoice(row));
+  });
+  roleTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const r = tab.dataset.role;
+      roleTabs.forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      sigLists.forEach(l => l.classList.toggle('active', l.id === 'sig-' + r));
+      const activeList = document.getElementById('sig-' + r);
+      if (activeList) showVoice(activeList.querySelector('.sig-row'));
+    });
+  });
+
+  /* 05: Strategy Click-Only Single-Open Accordion */
+  const stItems = document.querySelectorAll('.st-item');
+  stItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('open');
+      stItems.forEach(x => x.classList.remove('open'));
+      if (willOpen) item.classList.add('open');
+    });
+  });
+
+  /* 06: Dark Speech-Bubble Bridge Deck */
+  const brDetails = [
+    '<strong>01 · 推导落地：</strong>直接指导案例 01 的 UX Skill 淘汰重度表单，改为零术语场景对话（question.md）与直观双方案对比选择。',
+    '<strong>02 · 推导落地：</strong>立下铁律：绝不让 AI 用笼统“导购”标签推演，将真实门店环境约束编码进 role-profiles/promoter.md。',
+    '<strong>03 · 推导落地：</strong>延续台账“高频问题反哺设计规范”机制，在 UX Skill V3 引入前置改动范围锁与可追溯《设计依据》。'
+  ];
+  const brDeck = document.getElementById('brDeck'), brCards = document.querySelectorAll('.br-card'), brDrawer = document.getElementById('brDrawer'), brBeak = document.getElementById('brBeak'), brDetailBar = document.getElementById('brDetailBar');
+  let activeBr = -1;
+  const closeBr = () => { activeBr = -1; brCards.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); }); brDrawer.classList.remove('open'); };
+  brCards.forEach((c, idx) => {
+    c.addEventListener('click', () => {
+      if (activeBr === idx) { closeBr(); return; }
+      activeBr = idx;
+      brCards.forEach((x, i) => { x.classList.toggle('active', i === idx); x.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
+      brDetailBar.innerHTML = brDetails[idx];
+      placeBeak(brDeck, c, brBeak);
+      brDrawer.classList.add('open');
+    });
+  });
+  window.addEventListener('resize', () => {
+    if (activeMethod >= 0) placeBeak(mDeck, mNodes[activeMethod], mBeak);
+    if (activeBr >= 0) placeBeak(brDeck, brCards[activeBr], brBeak);
+  });
+
+  /* 03B: Interactive Dual Emotion Curve */
+  const curveDetails = [
+    '<b>① 到店打卡：</b>综合店情绪显著偏低（多次打卡无记录、过下班点仍误判早退）；体专店痛点集中在多班次排班易错选无法修改。',
+    '<b>② 批量入库（体专店谷底）：</b>体专店单次到货量大，无法批量扫箱码、演示机无法入库改属性；综合店则卡在单码报错阻断整单入库。',
+    '<b>③ 接待查库（综合店谷底）：</b>综合店手机端一屏仅看 1 个 SKU 且样机好料混排、账实常不符；体专店则需同步核查预订锁库状态。',
+    '<b>④ 开单核销（体专店谷底）：</b>体专店强耦合线上预订、会员等级与活动礼赠核销，漏选赠品不可补录；综合店需先在卖场 POS 收银再同步报量。',
+    '<b>⑤ 串码与 AI 辅助（综合店谷底）：</b>综合店导购问 AI 库存被反问具体 SKU 编码直接弃用；两类门店均痛于串码流转一次只能查一条。',
+    '<b>⑥ 报量与提成：</b>综合店多平台并行报量易漏报；体专店与综合店均反馈提成滞后不准，一线普遍不信任系统激励数字。'
+  ];
+  const curvePills = document.querySelectorAll('.cc-pill');
+  const curveMono = document.getElementById('curveMono'), curveMulti = document.getElementById('curveMulti');
+  curvePills.forEach(p => {
+    p.addEventListener('click', () => {
+      curvePills.forEach(x => x.classList.toggle('active', x === p));
+      const m = p.dataset.curve;
+      curveMono.style.opacity = (m === 'multi') ? '0.12' : '1';
+      curveMulti.style.opacity = (m === 'mono') ? '0.12' : '1';
+    });
+  });
+  document.querySelectorAll('.cc-node').forEach(node => {
+    const show = () => {
+      const idx = Number(node.dataset.idx);
+      document.getElementById('curveReadout').innerHTML = `<span>${curveDetails[idx]}</span><span style="font-family:var(--mono);font-size:11px;color:var(--teal);font-weight:700;">实线=体专店 · 虚线=综合店</span>`;
+    };
+    node.addEventListener('click', show);
+  });
+
+  /* 05: Interactive 72-Item Ledger Segments + SLA + Governance */
+  const segTexts = {
+    ok: '<b>41 项确认纳入后续解决（56.9%）：</b>覆盖进货（6/7）、库存查询（4/5）、门店预订（3/4）、经营看板（4/6）等高频模块；例如确认按“店长 vs 导购”分离默认订单视图，并排期打通顾客小程序预订跨端同步。',
+    re: '<b>11 项需二次回访补充证据（15.3%）：</b>主要集中在考勤打卡定位异常（3 项）与学习模块（3 项）等场景偶发问题，已制定二次回访清单补充现场录屏与截图定位根因。',
+    tech: '<b>9 项受当前底层技术限制（12.5%）：</b>集中在跨系统实时大数据同步（4 项）与开单端底层架构限制（2 项），已登记为技术债并与产研同步评估中长期演进方案。',
+    pol: '<b>8 项经业务政策对齐无需修改（11.1% · 真实权衡样本）：</b>例如导购希望修改预订顾客手机号，但对齐业务后确认存在“防虚占库存政策红线”（防止空占 10 单再改号）；最终理性折中为导购端保持限制，评估由后台特定角色承接。',
+    cross: '<b>5 项需跨多产品线联合评估（6.9%）：</b>涉及大数据平台与多条下游业务线耦合字段（4 项+），纳入跨团队双周会协同排期（注：个别问题跨类评估，总计沟通基数为 72 项）。'
+  };
+  const segBtns = document.querySelectorAll('[data-seg]');
+  const setSeg = (k) => {
+    segBtns.forEach(b => b.classList.toggle('active', b.dataset.seg === k));
+    document.getElementById('ledgerReadout').innerHTML = segTexts[k];
+  };
+  segBtns.forEach(b => {
+    b.addEventListener('click', () => setSeg(b.dataset.seg));
+  });
+
+  const slaTexts = {
+    p0: '<strong>P0 紧急（≤ 3 个工作日）：</strong>阻断核心流程并导致业务损失——主流程无法完成（如支付/登录失败）或单日大面积客诉 &gt; 50 例。',
+    p1: '<strong>P1 高优（≤ 2 周）：</strong>重要功能受损、显著影响体验或转化——次要流程卡点（如无法修改资料）、关键页面性能 &gt; 5s、高频 NPS 负面反馈占比 &gt; 15%。',
+    p2: '<strong>P2 中优（下一版本迭代）：</strong>体验瑕疵，不阻断但造成困惑或低效——交互不符合平台规范、文案歧义/错别字、视觉颜色与间距不一致。',
+    p3: '<strong>P3 优化建议（需求池储备）：</strong>提升情感化或操作效率——动效流畅度增强、缺少快捷操作入口、可访问性（如 ARIA 标签）增强。'
+  };
+  const slaChips = document.querySelectorAll('.sla-chip');
+  const setSla = (k) => {
+    slaChips.forEach(c => c.classList.toggle('active', c.dataset.s === k));
+    document.getElementById('slaBox').innerHTML = slaTexts[k];
+  };
+  slaChips.forEach(c => {
+    c.addEventListener('click', () => setSla(c.dataset.s));
+  });
+
+  const mechTexts = [
+    '<strong>① 双周会议透明晾晒：</strong>固定双周机制公示整体问题数量、解决率、遗留项与高优问题进展，用透明节奏打破口头承诺。',
+    '<strong>② 超时升级推进机制：</strong>针对跨双周仍无进展的高优体验卡点，会后同步升级至管理层协调资源，防止跨产研扯皮停滞。',
+    '<strong>③ 反哺设计系统机制：</strong>从单点修 Bug 跃迁到系统治本——将台账中反复出现的高频共性体验问题提炼沉淀进平台设计规范。'
+  ];
+  const mechChips = document.querySelectorAll('.mech-chip');
+  const setMech = (i) => {
+    mechChips.forEach((c, idx) => c.classList.toggle('active', idx === i));
+    document.getElementById('mechBox').innerHTML = mechTexts[i];
+  };
+  mechChips.forEach((c, i) => {
+    c.addEventListener('click', () => setMech(i));
+  });
+
+  /* Lightbox with 1:1 Zoom Toggle */
+  const lightbox = document.getElementById('imgLightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbClose = document.getElementById('lbClose');
+  function openLightbox(src, cap) {
+    lightbox.classList.remove('zoomed');
+    lbImg.src = src; lbImg.alt = cap || '放大预览'; lbCap.textContent = cap || '';
+    lightbox.classList.add('open'); document.body.classList.add('drawer-open');
+    lightbox.scrollTop = 0; lightbox.scrollLeft = 0;
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open', 'zoomed');
+    if (!drawer.classList.contains('open')) document.body.classList.remove('drawer-open');
+  }
+  document.querySelectorAll('[data-zoom-src]').forEach(el => {
+    el.addEventListener('click', () => openLightbox(el.dataset.zoomSrc, el.dataset.zoomCap));
+  });
+  lbImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lightbox.classList.toggle('zoomed');
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); setDrawer(false); } });
 </script>
 </body>
 </html>
