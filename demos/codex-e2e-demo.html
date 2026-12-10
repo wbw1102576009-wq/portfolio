@@ -2387,8 +2387,8 @@ let ccaCards = [
     note: ''
   },
   {
-    id: 'CCA-098', level: 'L2 探索待核对', title: '终端 OS 团队提出低保真交互框架试用意向',
-    state: 'pending', scope: '终端 OS 设计团队 · Exploration 探索区（未正式立项）',
+    id: 'CCA-098', level: 'L2 探索待核对', title: 'ColorOS 团队提出低保真交互框架试用意向',
+    state: 'pending', scope: 'ColorOS 设计团队 · Exploration 探索区（未正式立项）',
     why: '先沉淀进探索区供后续跟进，但绝不污染现有 IT 业务线正式规范，避免个人 AI 误把试点意向当成已立项规则。',
     payloads: [
       { tag: '试点意向', txt: '先挑 1 条复杂多角色流程验证“低保真框架前置 + 跨角色交接”' },
@@ -3523,7 +3523,7 @@ function renderVisualCCA(completedRound, isLoading) {
       summary: `已自动过滤 251 条群聊与会议噪音，当前仅剩 ${pendingCnt} 张高价值审核卡需要你花 30 秒决策。`,
       points: [
         '重点 L3 决策：#CCA-096（TL 桌面方案 A 替代旧版 v1.2），附完整差异与适用范围锁',
-        '未立项的终端 OS 试点意向已隔离在 Exploration 探索区，不会打扰现有正式主线'
+        '未立项的ColorOS 试点意向已隔离在 Exploration 探索区，不会打扰现有正式主线'
       ],
       taskIdx: -1,
       nodes: [1, 1, 2, 0, 0]
@@ -3534,7 +3534,7 @@ function renderVisualCCA(completedRound, isLoading) {
     { zone: c0 === 'main' ? 'Main' : c0 === 'returned' ? 'Exploration' : 'Pending', id: 'CCA-096', title: 'TL 桌面 · 本周计划方案 A（v1.3）', why: '经 74/74 门禁过检 · 仅限研发协同台生效' },
     { zone: c0 === 'main' ? 'Archive' : 'Main', id: 'CCA-081', title: 'TL 桌面 · 旧版基线规范（v1.2）', why: c0 === 'main' ? '已被 v1.3 替代，保留历史版本随时溯源' : '当前线上生效版本，批准 v1.3 后自动入 Archive' },
     { zone: ccaCards[1].state === 'main' ? 'Main' : 'Pending', id: 'CCA-097', title: '跨组转派权限与工时归属口径', why: '产品补齐的未决业务规则 · 研发协同台三组' },
-    { zone: ccaCards[2].state === 'main' ? 'Main' : (speakerVerified ? 'Pending' : 'Exploration'), id: 'CCA-098', title: '终端 OS 低保真框架试用意向', why: speakerVerified ? '发言人已人工校正为「终端 OS 接口人」，进入待审' : '探索线索 · 1 处说话人未确认，严禁覆盖正式主线' },
+    { zone: ccaCards[2].state === 'main' ? 'Main' : (speakerVerified ? 'Pending' : 'Exploration'), id: 'CCA-098', title: 'ColorOS 低保真框架试用意向', why: speakerVerified ? '发言人已人工校正为「ColorOS 接口人」，进入待审' : '探索线索 · 1 处说话人未确认，严禁覆盖正式主线' },
     { zone: 'Candidate', id: 'CLUE-104', title: '群聊提及：批量导表导出慢 12s', why: '17:30 群聊巡检刚捞出的原始线索，待筛选查重' }
   ];
   if (digestConverted) {
@@ -3703,9 +3703,9 @@ function renderVisualCCA(completedRound, isLoading) {
               </div>
               <div class="ac-item ${speakerVerified?'':'gap'}">
                 <div class="ac-item-hd"><b>③ [${speakerVerified?'已校正归属':'⚠ 说话人待核对'}] 低保真插件试点排期</b><span class="chip ${speakerVerified?'ok':'warn'}">${speakerVerified?'已实名入待审':'禁止自动派单'}</span></div>
-                <p>${speakerVerified ? '已校正发言人为「终端 OS 设计接口人」，转入 Pending 待审队列。' : '来源：上午会议 09:41 · 未稳定识别发言人，CCA 拒绝乱猜派单。'}</p>
+                <p>${speakerVerified ? '已校正发言人为「ColorOS 设计接口人」，转入 Pending 待审队列。' : '来源：上午会议 09:41 · 未稳定识别发言人，CCA 拒绝乱猜派单。'}</p>
                 <div class="btn-row">
-                  <button type="button" class="act-btn ${speakerVerified?'ok':''}" id="verifySpeakerBtn">${speakerVerified?'✓ 已补全：终端 OS 接口人':'✎ 补全发言人并入待审'}</button>
+                  <button type="button" class="act-btn ${speakerVerified?'ok':''}" id="verifySpeakerBtn">${speakerVerified?'✓ 已补全：ColorOS 接口人':'✎ 补全发言人并入待审'}</button>
                 </div>
               </div>
             </div>
@@ -3823,7 +3823,7 @@ function renderVisualCCA(completedRound, isLoading) {
   if (spBtn) spBtn.onclick = () => {
     if (!speakerVerified) {
       speakerVerified = true;
-      ccaRuntimeLogs.push({ ts: tsNow(), msg: `speaker_guard -> VERIFIED speaker_5="终端OS接口人" -> #CCA-098 unlocked for review ✓`, hi: true });
+      ccaRuntimeLogs.push({ ts: tsNow(), msg: `speaker_guard -> VERIFIED speaker_5="ColorOS接口人" -> #CCA-098 unlocked for review ✓`, hi: true });
       stageEngTab.cca = 'daily';
       flashEngBar();
       renderRightCanvas({ preserveScroll: true });
@@ -3988,7 +3988,7 @@ speaker_attribution: <span class="c-num">4/5 matched</span>  <span class="c-dim"
 - scope_lock: 仅限「研发协同台 · 本周计划」，严禁跨业务线误泛化
 - status_in_sqlite: <span class="c-str">${ccaCards[0].state}</span>
 
-## [Exploration · Open Gap] 终端 OS 低保真试点排期
+## [Exploration · Open Gap] ColorOS 低保真试点排期
 - <span class="c-del">⚠ speaker_unverified: 原始转写 09:41 发言人置信度不足，已拦截自动派单待人工核对</span></pre>`;
   }
 }
