@@ -5503,7 +5503,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    padding: 2px 10px 2px 2px;
+    padding: 3px 22px 3px 2px;
     text-decoration: none;
     cursor: pointer;
   }
@@ -5513,7 +5513,7 @@
     height: 20px;
     border-radius: 99px;
     background: rgba(15, 23, 42, 0.16);
-    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
+    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.2s ease, background 0.22s ease, box-shadow 0.22s ease;
   }
   .sr-seg.passed .sr-bar { background: rgba(37, 99, 235, 0.42); }
   .sr-seg.active .sr-bar {
@@ -5523,31 +5523,44 @@
     box-shadow: 0 0 12px rgba(37, 99, 235, 0.6), 0 0 4px rgba(96, 165, 250, 0.85);
   }
   .sr-seg:hover .sr-bar { width: 4px; background: var(--cobalt); }
+  /* ONLY show hovered segment tip; seamless hit-bridge so mouse can move directly onto tip and click! */
   .sr-tip {
     position: absolute;
-    left: 18px;
+    left: 12px;
     top: 50%;
-    transform: translate(-6px, -50%);
+    transform: translate(-4px, -50%);
     white-space: nowrap;
-    padding: 5px 11px;
+    padding: 6px 13px;
     border-radius: 999px;
-    background: rgba(10, 15, 31, 0.9);
+    background: #0B0F19;
     color: #F8FAFC;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.01em;
-    box-shadow: 0 8px 22px rgba(10, 15, 31, 0.18);
-    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 26px rgba(10, 15, 31, 0.24);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s ease, background 0.18s ease;
   }
-  .slim-rail:hover .sr-tip { opacity: 0.64; transform: translate(0, -50%); }
-  .slim-rail:hover .sr-seg.active .sr-tip,
-  .slim-rail:hover .sr-seg:hover .sr-tip {
+  .sr-tip::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: -6px;
+    bottom: -6px;
+    width: 18px;
+  }
+  .sr-seg:hover .sr-tip,
+  .sr-seg:focus-visible .sr-tip {
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(4px, -50%);
+  }
+  .sr-seg.active:hover .sr-tip,
+  .sr-tip:hover {
     background: var(--cobalt);
-    transform: translate(3px, -50%);
   }
   .sr-pct {
     margin-top: 8px;
@@ -5736,33 +5749,101 @@
     flex: none;
     transition: transform 0.22s ease, background 0.2s ease, color 0.2s ease;
   }
-  .ep-item.active .ep-plus { background: var(--cobalt); color: #fff; transform: rotate(45deg); }
-
-  /* FIGURE 5 BREAK-GRID COBALT VERTICAL SLAB */
-  .ep-item.is-cobalt {
-    background: linear-gradient(170deg, #1E50F0 0%, #153CC4 100%);
-    border-top: 0;
+  .ep-item.active .ep-plus { background: var(--cobalt); border-color: var(--cobalt); color: #fff; transform: rotate(45deg); }
+  .ep-lead-copy {
+    margin: 0 0 36px;
+    max-width: 820px;
+    font-size: 15.5px;
+    line-height: 1.84;
+    color: var(--ink-2);
+  }
+  .ep-lead-copy strong { color: var(--ink); font-weight: 700; }
+  .ep-key-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
     border-radius: 4px;
-    padding: 32px 24px 28px;
-    margin-top: -10px;
-    margin-bottom: -10px;
-    color: #fff;
-    box-shadow: 0 28px 54px -18px rgba(27, 75, 232, 0.48);
-  }
-  @media (max-width: 900px) { .ep-item.is-cobalt { margin: 0; } }
-  .ep-item.is-cobalt .ep-num { color: rgba(255, 255, 255, 0.92); }
-  .ep-item.is-cobalt .ep-pain { color: #FFFFFF; }
-  .ep-item.is-cobalt .ep-tag { color: #BFDBFE; }
-  .ep-item.is-cobalt .ep-foot { border-top-color: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
-  .ep-item.is-cobalt .ep-plus { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
-  .ep-item.is-cobalt.active .ep-plus { background: #fff; color: #153CC4; }
-  .ep-hint-line {
-    margin-top: 10px;
+    background: #0B0F19;
+    color: #FFFFFF;
     font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-3);
-    letter-spacing: 0.04em;
+    font-size: 10px;
+    font-weight: 700;
+    vertical-align: middle;
   }
+
+  /* ==================== GLOBAL V4 EDITORIAL DRAWER (REPLACES ALL CARTOON SPEECH BUBBLES) ==================== */
+  .bubble-drawer-inner { padding: 0; }
+  .bubble-drawer.open .bubble-drawer-inner { padding: 14px 0 8px; }
+  .speech-bubble {
+    position: relative;
+    background: #FFFFFF;
+    border: 0;
+    border-top: 2px solid #0B0F19;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 0;
+    padding: 24px 26px;
+    box-shadow: 0 14px 34px -22px rgba(10, 15, 31, 0.14);
+  }
+  .speech-bubble.red-mode {
+    background: #FFFFFF;
+    border-top: 2px solid #DC2626;
+    border-bottom: 1px solid rgba(220, 38, 38, 0.16);
+    box-shadow: 0 14px 34px -22px rgba(220, 38, 38, 0.12);
+  }
+  .speech-bubble.amber-mode {
+    background: #FFFFFF;
+    border-top: 2px solid #B45309;
+    border-bottom: 1px solid rgba(180, 83, 9, 0.16);
+    box-shadow: none;
+  }
+  /* Sleek flat pointer bar sliding along top rule instead of cartoon triangle beak */
+  .sb-beak {
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 44px;
+    height: 4px;
+    background: var(--cobalt);
+    border: 0;
+    border-radius: 99px;
+    transform: translateX(-50%);
+    transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .speech-bubble.red-mode .sb-beak { background: #DC2626; border: 0; }
+  .ps-readout-hud, .scale-readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  @media (max-width: 720px) { .ps-readout-hud, .scale-readout { grid-template-columns: 1fr; gap: 18px; } }
+  .prh-col {
+    padding: 2px 24px 2px 0;
+    border-radius: 0;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.72;
+  }
+  .prh-col.sol {
+    padding: 2px 0 2px 28px;
+    border-left: 1px solid rgba(15, 23, 42, 0.12) !important;
+  }
+  @media (max-width: 720px) {
+    .prh-col, .prh-col.sol { padding: 0; border-left: 0 !important; }
+    .prh-col.sol { padding-top: 16px; border-top: 1px solid rgba(15, 23, 42, 0.1) !important; }
+  }
+  .prh-col b { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .speech-bubble.et-dark-bubble {
+    background: rgba(255, 255, 255, 0.045);
+    border: 0;
+    border-top: 2px solid #5EEAD4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+    padding: 18px 22px;
+    box-shadow: none;
+  }
+  .speech-bubble.et-dark-bubble .sb-beak { background: #5EEAD4; }
 
   /* FULL-BLEED PURE-BLACK EDITORIAL MANIFESTO BAND (FIGURE 6 INSPIRED) */
   .manifesto-band {
@@ -6052,13 +6133,16 @@
     transition: opacity 0.24s ease;
   }
   .flow-modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  /* 6-STAGE HORIZONTAL SCROLLABLE PIPELINE MODAL */
   .flow-modal {
-    width: min(980px, 100%);
-    max-height: 86vh;
-    overflow-y: auto;
+    width: min(1120px, 100%);
+    max-height: 88vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     background: #FFFFFF;
     border-radius: 22px;
-    padding: 28px 30px;
+    padding: 26px 28px 24px;
     box-shadow: 0 32px 80px rgba(7, 10, 20, 0.36);
     transform: translateY(14px) scale(0.98);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -6069,12 +6153,12 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--line);
   }
   .fm-head h3 { margin: 4px 0 0; font-size: 20px; font-weight: 800; color: var(--ink); }
-  .fm-head small { font-family: var(--mono); font-size: 11px; color: var(--cobalt); font-weight: 700; letter-spacing: 0.1em; }
+  .fm-head small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-weight: 700; letter-spacing: 0.1em; }
   .fm-close {
     width: 34px;
     height: 34px;
@@ -6088,43 +6172,130 @@
     flex: none;
   }
   .fm-close:hover { background: var(--ink); color: #fff; }
-  .fm-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+  .fm-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
   }
-  @media (max-width: 720px) { .fm-grid { grid-template-columns: 1fr; } }
-  .fm-card {
-    padding: 16px 18px;
-    border-radius: 14px;
+  .fm-step-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fm-step-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
     border: 1px solid var(--line);
+    background: #F8FAFC;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .fm-step-pill:hover { border-color: var(--ink); color: var(--ink); }
+  .fm-step-pill.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .fm-nav-arrows { display: flex; align-items: center; gap: 8px; }
+  .fm-nav-hint { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-right: 4px; }
+  .fm-arr-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fm-arr-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .fm-pipe-track {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 6px 4px 16px;
+    cursor: grab;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15,23,42,0.2) transparent;
+  }
+  .fm-pipe-track.dragging { cursor: grabbing; user-select: none; }
+  .fm-pipe-track::-webkit-scrollbar { height: 6px; }
+  .fm-pipe-track::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.18); border-radius: 99px; }
+  .fm-node {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+    padding: 20px 20px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
     background: #FAFBFD;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px;
   }
-  .fm-card.hub { border-color: rgba(37, 99, 235, 0.26); background: #F5F8FF; }
-  .fm-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .fm-card-top b { font-size: 14.5px; color: var(--ink); }
-  .fm-card-top span { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--cobalt); }
+  .fm-node.hub {
+    background: #FFFFFF;
+    border-color: rgba(15, 23, 42, 0.22);
+    border-top: 3px solid #0B0F19;
+    box-shadow: 0 12px 28px -18px rgba(10, 15, 31, 0.16);
+  }
+  .fm-conn {
+    flex: 0 0 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+  }
+  .fm-conn-line {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(15,23,42,0.14), rgba(37,99,235,0.55));
+    position: relative;
+  }
+  .fm-conn-line::after {
+    content: '▶';
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9px;
+    color: var(--cobalt);
+  }
+  .fm-conn small { font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); white-space: nowrap; }
+  .fm-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .fm-card-top b { font-size: 15.5px; color: var(--ink); }
+  .fm-card-top span { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
+  .fm-node.hub .fm-card-top span { color: #0B0F19; }
   .fm-rows { display: flex; flex-wrap: wrap; gap: 6px; }
   .fm-tag {
-    font-size: 11.5px;
-    padding: 3px 9px;
+    font-size: 12px;
+    padding: 4px 10px;
     border-radius: 6px;
     background: #FFFFFF;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(15, 23, 42, 0.1);
     color: var(--ink-2);
   }
-  .fm-tag em { font-style: normal; font-weight: 700; color: var(--cobalt); margin-left: 4px; }
-  .fm-io { font-size: 12.2px; color: var(--ink-3); line-height: 1.6; padding-top: 6px; border-top: 1px dashed rgba(15,23,42,0.1); }
-  .fm-io strong { color: var(--ink-2); }
+  .fm-tag em { font-style: normal; font-weight: 800; color: #0B0F19; margin-left: 5px; font-family: var(--mono); font-size: 10.5px; }
+  .fm-io {
+    font-size: 12.4px;
+    color: var(--ink-3);
+    line-height: 1.65;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(15,23,42,0.12);
+  }
+  .fm-io strong { color: var(--ink); }
   .fm-foot-note {
-    margin-top: 16px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: #F4F7FC;
-    font-size: 12.8px;
+    margin-top: 10px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #F4F6FA;
+    font-size: 12.6px;
     color: var(--ink-2);
   }
 
@@ -6202,21 +6373,227 @@
   .bi-card-white h3 { margin: 0; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
   .bi-card-white p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
 
-  .bi-card-cobalt {
+  /* STATIC EDITORIAL EMPHASIS CARD (STRICTLY NO FAKE-SELECTED SOLID COBALT!) */
+  .bi-card-slate {
     flex: 1;
-    background: linear-gradient(145deg, #1E4EEB 0%, #153CC4 100%);
-    color: #FFFFFF;
+    background: #F2F4F8;
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    border-left: 4px solid #0B0F19;
     border-radius: 22px;
     padding: 26px 28px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 20px 44px -18px rgba(27, 75, 232, 0.5);
   }
-  .bi-card-cobalt small { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: #BFDBFE; }
-  .bi-card-cobalt h3 { margin: 0; font-size: 20px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; }
-  .bi-card-cobalt p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.86); line-height: 1.65; }
+  .bi-card-slate small { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-3); }
+  .bi-card-slate h3 { margin: 0; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .bi-card-slate p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+  .bi-card-slate strong { color: #0B0F19; text-decoration: underline; text-decoration-color: rgba(15,23,42,0.28); text-underline-offset: 3px; }
+
+  /* NOW 6-STAGE STATIC CARDS: CHARCOAL TOP ACCENT (NOT FAKE-SELECTED COBALT!) */
+  .nc-stage.is-hub {
+    background: #FFFFFF;
+    border-color: rgba(15, 23, 42, 0.16);
+    border-top: 3px solid #0B0F19;
+  }
+  .nc-stage.is-hub .nc-num { color: #0B0F19; }
+  .nc-stage.is-hub .nc-flag { background: #0B0F19; color: #FFFFFF; }
+  .ea-pill.now { background: #0B0F19; color: #FFFFFF; }
+
+  /* ==================== PART 02 & 03 EDITORIAL UNIFICATION (ACTS 01–04 & METHODOLOGY) ==================== */
+  .evo-telemetry {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background:
+      radial-gradient(640px 260px at 22% 0%, rgba(37, 99, 235, 0.18), transparent 68%),
+      #07090F;
+    padding: 68px max(24px, calc((100vw - 1116px) / 2)) 58px;
+    margin-top: 24px;
+    margin-bottom: 56px;
+  }
+  /* Strip repetitive heavy outer white-box cards from ACT 01–04 -> Open Swiss Editorial Flow */
+  .act-sheet {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.14) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 64px !important;
+    overflow: visible !important;
+  }
+  /* Replace 4 repetitive dark/crimson box banners with crisp open editorial headers */
+  .act-cap, .act-cap.crisis {
+    background: transparent !important;
+    color: var(--ink) !important;
+    padding: 48px 0 28px !important;
+    border-bottom: 0 !important;
+  }
+  .act-cap::before, .act-cap.crisis::before { display: none !important; }
+  .act-cap .ac-kicker { color: var(--ink-3) !important; letter-spacing: 0.14em; }
+  .act-cap.crisis .ac-kicker { color: #DC2626 !important; }
+  .act-cap .ac-badge {
+    background: #F1F4F9 !important;
+    color: var(--ink-2) !important;
+    border: 1px solid rgba(15,23,42,0.1) !important;
+  }
+  .act-cap h2 {
+    color: var(--ink) !important;
+    font-size: clamp(26px, 3vw, 36px) !important;
+    letter-spacing: -0.03em !important;
+    margin: 12px 0 12px !important;
+  }
+  .act-cap p {
+    color: var(--ink-2) !important;
+    max-width: 820px !important;
+    font-size: 15px !important;
+    line-height: 1.78 !important;
+  }
+  .act-cap p strong { color: var(--ink) !important; }
+  .act-body { padding: 8px 0 12px !important; }
+
+  /* Monochrome architectural spine markers (no fake cobalt on static step numbers) */
+  .spine-step::before { background: rgba(15, 23, 42, 0.12) !important; }
+  .spine-num {
+    background: #FFFFFF !important;
+    border: 1.5px solid rgba(15, 23, 42, 0.24) !important;
+    color: #0B0F19 !important;
+  }
+  .spine-step.crisis-step .spine-num {
+    background: #FEF2F2 !important;
+    border-color: #FCA5A5 !important;
+    color: #DC2626 !important;
+  }
+
+  /* Flat Editorial V1/V2/V3 Version Switcher (no cartoon triangle beak; cobalt ONLY on active tab) */
+  .evo-seg-bar {
+    background: #F2F4F8 !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-radius: 10px !important;
+  }
+  .evo-seg-btn.active::after { display: none !important; }
+  .evo-stage-canvas, .evo-stage-canvas.final {
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-top: 2px solid #0B0F19 !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+    border-radius: 0 !important;
+    padding: 22px 4px !important;
+  }
+  .esc-lbl.blue { background: #F1F4F9 !important; color: #0B0F19 !important; }
+
+  /* Open Architectural 3-Column Metric Strip (breaks card monotony, zero static blue) */
+  .act-body .outcome-bar {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 2px solid #0B0F19 !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+    border-radius: 0 !important;
+    padding: 24px 0 !important;
+    gap: 28px !important;
+  }
+  .act-body .outcome-bar .ob-val { color: #0B0F19 !important; font-size: clamp(24px, 2.4vw, 30px) !important; }
+
+  /* Neutralize static blue inline findings */
+  .inline-finding.blue {
+    background: #F4F6FA !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    border-left-color: #0B0F19 !important;
+  }
+  .inline-finding.blue .if-stat { color: #0B0F19 !important; }
+
+  /* ACT 02 DARK GALLERY SHOWCASE FOR TL REAL SCREENSHOT (RHYTHM VARIATION!) */
+  #tlDiagBox {
+    background: #0B0F19 !important;
+    padding: 26px !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    box-shadow: 0 28px 60px -24px rgba(7, 9, 15, 0.35) !important;
+  }
+  #tlDiagBox .diag-head h4 { color: #F8FAFC !important; }
+  #tlDiagBox .diag-head span { color: #FCA5A5 !important; }
+  #tlDiagBox img { border-radius: 10px !important; }
+
+  /* UNIFY PART 02 INTERACTIVE DECKS (NO FAKE COBALT ON RESTING CARDS; COBALT STRICTLY ON ACTIVE!) */
+  .wwq-btn, .sd3-card, .cca-chip {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+  .wwq-btn:hover, .sd3-card:hover, .cca-chip:hover {
+    border-color: rgba(15, 23, 42, 0.34) !important;
+  }
+  .wwq-btn.active, .sd3-card.active, .cca-chip.active {
+    border-color: var(--cobalt) !important;
+    background: #F5F8FF !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14) !important;
+  }
+  .cca-chip.entry small { color: var(--ink-3) !important; }
+  .cca-chip.entry.active small { color: var(--cobalt) !important; }
+  .sd3-sol {
+    background: #F1F4F9 !important;
+    color: var(--ink-2) !important;
+    border: 1px solid rgba(15,23,42,0.08);
+  }
+
+  /* ACT 04 CCA HUD & 5-Step Flow: Reserve cobalt strictly for active tab & chat query */
+  .cca-hud {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+  }
+  .cca-tab small { color: var(--ink-3) !important; }
+  .cca-tab.active small { color: rgba(255, 255, 255, 0.82) !important; }
+  .cca-pane .cp-k { color: var(--ink-3) !important; }
+  .cca-after-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 6px 0 0 !important;
+  }
+  .cpf-node {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    border-top: 2px solid #0B0F19 !important;
+    border-radius: 10px !important;
+  }
+  .cpf-num { color: #0B0F19 !important; }
+  .sf-card {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 2px solid #0B0F19 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 18px 4px 6px !important;
+  }
+  .sf-label { color: var(--ink-3) !important; }
+
+  /* PART 03 METHODOLOGY: Open Editorial Hairline Statements */
+  .in-card {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 2px solid #0B0F19 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 20px 4px 10px !important;
+  }
+  .in-num { color: var(--ink-3) !important; }
+  .rf-card {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 2px solid #0B0F19 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 20px 4px 12px !important;
+  }
+  .rf-card.guard { border-top-color: #B45309 !important; }
+  .rf-card small { color: var(--ink-3) !important; }
 
   @media (max-width: 900px) {
     .bi-hero, .bi-side-stack { grid-column: span 12; }
@@ -6253,7 +6630,7 @@
     font-family: var(--mono);
     font-size: 14px;
     font-weight: 800;
-    color: var(--cobalt);
+    color: #0B0F19;
     padding-top: 3px;
   }
   .oeg-top {
@@ -6269,8 +6646,9 @@
     font-family: var(--mono);
     font-size: 11.5px;
     font-weight: 700;
-    color: var(--cobalt);
-    background: rgba(37, 99, 235, 0.08);
+    color: var(--ink-2);
+    background: #F1F4F9;
+    border: 1px solid rgba(15, 23, 42, 0.08);
     padding: 2px 9px;
     border-radius: 999px;
   }
@@ -6427,13 +6805,16 @@
 
     <!-- ==================== PART 1.1: OPEN EDITORIAL PAIN GRID + FULL-BLEED MANIFESTO ==================== -->
     <section class="chapter" id="sec-bg">
-      <div class="ed-head">
+      <div class="ed-head" style="margin-bottom:18px;">
         <div>
           <span class="ed-kicker">01 / BACKGROUND · 项目背景</span>
-          <h2 class="ed-title">单点用 AI 提效，为什么反而更混乱？</h2>
+          <h2 class="ed-title">全员都用上了 AI，为什么效率没起飞、协作反而更乱？</h2>
         </div>
-        <div class="ed-side-note">点击任意编号展开根因与破局细节</div>
       </div>
+
+      <p class="ep-lead-copy">
+        在 <strong>OPPO 集团 IT 部门平台设计中枢</strong>，产品、设计、研发、测试各角色很早就全面接入了 AI 工具。按理说每个岗位单点提速后，整体交付效率应该呈<strong>几何级增长</strong>；但真实跑了一段时间下来，后台 <strong>Token 消耗一路飙升</strong>，整体效率却远不如预期——甚至不少团队上下游对接起来比以前更加混乱、返工更频繁。复盘拆解后，我们定位出 4 个结构性卡点：
+      </p>
 
       <div class="bubble-deck" id="psDeckWrap">
         <div class="ed-pain-grid" id="psDeck">
@@ -6455,10 +6836,10 @@
             <div class="ep-foot"><span>首次读仓固化 Token</span><span class="ep-plus">+</span></div>
           </button>
 
-          <button type="button" class="ep-item is-cobalt" data-ps="2">
+          <button type="button" class="ep-item" data-ps="2">
             <div>
               <span class="ep-num">03</span>
-              <span class="ep-tag">核心转折 · 体验反转</span>
+              <span class="ep-tag">体验反转<span class="ep-key-badge">核心转折</span></span>
               <span class="ep-pain">业务高频挑战“不好用”</span>
             </div>
             <div class="ep-foot"><span>全量拉齐 80 分体验基线</span><span class="ep-plus">+</span></div>
@@ -6650,7 +7031,7 @@
             <h3>生成源码正式合入生产仓</h3>
             <p>多条业务需求跑通「交互原型 → 规范出码 → 自动门禁」全链，前端代码已通过研发评审直接合仓上线。</p>
           </div>
-          <div class="bi-card-cobalt">
+          <div class="bi-card-slate">
             <small>CROSS-ORG CO-CREATION · 组织级延展</small>
             <h3>CCA 协作中枢 × ColorOS 团队共创</h3>
             <p>在 7 人先锋小组跑通可信上下文闭环，并正与 <strong>OPPO ColorOS 设计团队</strong>深化真实产设研交接试点。</p>
@@ -7488,12 +7869,13 @@
     </div>
 
     <!-- ==================== PART 3: REFLECTIONS ==================== -->
-    <div class="part-eyebrow">
-      <span class="part-eyebrow-pill">PART 03 · 复盘沉淀</span>
-      <span class="part-eyebrow-txt">一线实战最笃定的 3 条 AI 体验认知</span>
-    </div>
-    <section class="chapter" id="sec-ref" style="margin-bottom:0;">
-      <h2>一线实战最笃定的 3 条 AI 体验认知</h2>
+    <section class="chapter" id="sec-ref" style="margin-bottom:0;border-top:1px solid rgba(15,23,42,0.14);padding-top:48px;">
+      <div class="ed-head" style="margin-bottom:28px;">
+        <div>
+          <div class="ed-kicker">08 / METHODOLOGY · 复盘沉淀</div>
+          <h2 class="ed-title">一线实战最笃定的 3 条 AI 体验认知</h2>
+        </div>
+      </div>
 
       <div class="insight-grid">
         <div class="in-card">
@@ -7591,72 +7973,117 @@
   </main>
 </div>
 
-<!-- ==================== 6-STAGE WORKFLOW DETAILS MODAL ==================== -->
+<!-- ==================== 6-STAGE HORIZONTAL SCROLLABLE WORKFLOW MODAL ==================== -->
 <div class="flow-modal-backdrop" id="flowDetailModal" role="dialog" aria-modal="true" aria-labelledby="flowModalTitle">
   <div class="flow-modal">
     <div class="fm-head">
       <div>
-        <small>WORKFLOW SPECIFICATION · 6 阶段人机分工与输入输出明细</small>
-        <h3 id="flowModalTitle">6 阶段 AI-Native 端到端协作契约</h3>
+        <small>END-TO-END WORKFLOW PIPELINE · 6 阶段端到端流转契约</small>
+        <h3 id="flowModalTitle">6 阶段 AI-Native 工作流（人机分工 &amp; 输入输出流转）</h3>
       </div>
       <button type="button" class="fm-close" id="closeFlowDetailBtn" aria-label="关闭明细">×</button>
     </div>
-    <div class="fm-grid">
-      <div class="fm-card">
-        <div class="fm-card-top"><b>01 · 需求意图规划</b><span>上游入口</span></div>
-        <div class="fm-rows">
-          <span class="fm-tag">编写结构化意图<em>AI</em></span>
-          <span class="fm-tag">按复杂度分流<em>AI</em></span>
-          <span class="fm-tag">确认业务目标<em>人</em></span>
-        </div>
-        <div class="fm-io"><strong>输入：</strong>工单 / 业务痛点　<strong>输出：</strong>结构化意图文档</div>
+
+    <div class="fm-toolbar">
+      <div class="fm-step-pills" id="fmStepPills">
+        <button type="button" class="fm-step-pill active" data-fm-jump="0">01 意图</button>
+        <button type="button" class="fm-step-pill" data-fm-jump="1">02 体验</button>
+        <button type="button" class="fm-step-pill" data-fm-jump="2">03 出码</button>
+        <button type="button" class="fm-step-pill" data-fm-jump="3">04 门禁</button>
+        <button type="button" class="fm-step-pill" data-fm-jump="4">05 上线</button>
+        <button type="button" class="fm-step-pill" data-fm-jump="5">06 回流</button>
       </div>
-      <div class="fm-card hub">
-        <div class="fm-card-top"><b>02 · 体验决策与高阶设计</b><span>★ UX / DeepDesign Skill</span></div>
-        <div class="fm-rows">
-          <span class="fm-tag">专家级多轮追问<em>AI</em></span>
-          <span class="fm-tag">人机纠偏锁约束<em>设计</em></span>
-          <span class="fm-tag">多方案比选拍板<em>人</em></span>
-        </div>
-        <div class="fm-io"><strong>输入：</strong>结构化意图 + 部门画像　<strong>输出：</strong>多方案原型与《设计依据》</div>
-      </div>
-      <div class="fm-card hub">
-        <div class="fm-card-top"><b>03 · 规范固化与源码生成</b><span>★ UI Skill · Token 固化</span></div>
-        <div class="fm-rows">
-          <span class="fm-tag">仓内分级复用<em>AI</em></span>
-          <span class="fm-tag">首次读仓沉淀规范<em>设计</em></span>
-          <span class="fm-tag">多视口自查修复<em>AI</em></span>
-        </div>
-        <div class="fm-io"><strong>输入：</strong>确认原型 + 专属规范　<strong>输出：</strong>可合入前端页面源码（4–5min）</div>
-      </div>
-      <div class="fm-card hub">
-        <div class="fm-card-top"><b>04 · 开发自测与布局门禁</b><span>★ Playwright 74 项门禁</span></div>
-        <div class="fm-rows">
-          <span class="fm-tag">接口与 UI 自动测<em>AI</em></span>
-          <span class="fm-tag">源码交接契约<em>设计</em></span>
-          <span class="fm-tag">0px 塌陷硬拦截<em>门禁</em></span>
-        </div>
-        <div class="fm-io"><strong>输入：</strong>页面源码 + 交接清单　<strong>输出：</strong>测试报告与门禁过检日志</div>
-      </div>
-      <div class="fm-card">
-        <div class="fm-card-top"><b>05 · 发布与上线验证</b><span>发布把关</span></div>
-        <div class="fm-rows">
-          <span class="fm-tag">研发审核合入<em>人</em></span>
-          <span class="fm-tag">生产验证与回滚<em>人</em></span>
-        </div>
-        <div class="fm-io"><strong>输入：</strong>过检制品与流水线　<strong>输出：</strong>合入记录与线上版本</div>
-      </div>
-      <div class="fm-card hub">
-        <div class="fm-card-top"><b>06 · 运营与共脑资产回流</b><span>★ CCA 团队协作中枢</span></div>
-        <div class="fm-rows">
-          <span class="fm-tag">反馈与决策提炼<em>AI</em></span>
-          <span class="fm-tag">5 区共识归档<em>共治</em></span>
-        </div>
-        <div class="fm-io"><strong>输入：</strong>线上反馈 / 评审决议　<strong>输出：</strong>反哺下一轮的知识仓</div>
+      <div class="fm-nav-arrows">
+        <span class="fm-nav-hint">左右滑动或滚轮浏览 →</span>
+        <button type="button" class="fm-arr-btn" id="fmPrevBtn" aria-label="向左滑动">←</button>
+        <button type="button" class="fm-arr-btn" id="fmNextBtn" aria-label="向右滑动">→</button>
       </div>
     </div>
+
+    <div class="fm-pipe-track" id="fmPipeTrack">
+      <div class="fm-node" data-fm-node="0">
+        <div>
+          <div class="fm-card-top"><b>01 · 需求意图规划</b><span>上游入口</span></div>
+          <div class="fm-rows" style="margin-top:12px;">
+            <span class="fm-tag">编写结构化意图<em>AI</em></span>
+            <span class="fm-tag">按复杂度分流<em>AI</em></span>
+            <span class="fm-tag">确认业务目标<em>人</em></span>
+          </div>
+        </div>
+        <div class="fm-io"><strong>输入：</strong>工单 / 业务痛点<br><strong>输出：</strong>结构化意图文档</div>
+      </div>
+
+      <div class="fm-conn" aria-hidden="true"><div class="fm-conn-line"></div><small>意图</small></div>
+
+      <div class="fm-node hub" data-fm-node="1">
+        <div>
+          <div class="fm-card-top"><b>02 · 体验决策与原型</b><span>★ UX / DeepDesign</span></div>
+          <div class="fm-rows" style="margin-top:12px;">
+            <span class="fm-tag">专家级多轮追问<em>AI</em></span>
+            <span class="fm-tag">人机纠偏锁约束<em>设计</em></span>
+            <span class="fm-tag">多方案比选拍板<em>人</em></span>
+          </div>
+        </div>
+        <div class="fm-io"><strong>输入：</strong>结构化意图 + 部门画像<br><strong>输出：</strong>多方案原型与《设计依据》</div>
+      </div>
+
+      <div class="fm-conn" aria-hidden="true"><div class="fm-conn-line"></div><small>契约</small></div>
+
+      <div class="fm-node hub" data-fm-node="2">
+        <div>
+          <div class="fm-card-top"><b>03 · 规范固化与出码</b><span>★ UI Skill</span></div>
+          <div class="fm-rows" style="margin-top:12px;">
+            <span class="fm-tag">仓内分级复用<em>AI</em></span>
+            <span class="fm-tag">首次读仓沉淀规范<em>设计</em></span>
+            <span class="fm-tag">多视口自查修复<em>AI</em></span>
+          </div>
+        </div>
+        <div class="fm-io"><strong>输入：</strong>确认原型 + 专属 Token<br><strong>输出：</strong>可合入前端源码（4–5min）</div>
+      </div>
+
+      <div class="fm-conn" aria-hidden="true"><div class="fm-conn-line"></div><small>源码</small></div>
+
+      <div class="fm-node hub" data-fm-node="3">
+        <div>
+          <div class="fm-card-top"><b>04 · 自测与布局门禁</b><span>★ Playwright 74 项</span></div>
+          <div class="fm-rows" style="margin-top:12px;">
+            <span class="fm-tag">接口与 UI 自动测<em>AI</em></span>
+            <span class="fm-tag">源码交接契约<em>设计</em></span>
+            <span class="fm-tag">0px 塌陷硬拦截<em>门禁</em></span>
+          </div>
+        </div>
+        <div class="fm-io"><strong>输入：</strong>页面源码 + 交接清单<br><strong>输出：</strong>测试报告与过检门禁日志</div>
+      </div>
+
+      <div class="fm-conn" aria-hidden="true"><div class="fm-conn-line"></div><small>过检</small></div>
+
+      <div class="fm-node" data-fm-node="4">
+        <div>
+          <div class="fm-card-top"><b>05 · 审核与上线验证</b><span>发布把关</span></div>
+          <div class="fm-rows" style="margin-top:12px;">
+            <span class="fm-tag">研发审核合入<em>人</em></span>
+            <span class="fm-tag">生产验证与回滚<em>人</em></span>
+          </div>
+        </div>
+        <div class="fm-io"><strong>输入：</strong>过检制品与流水线<br><strong>输出：</strong>合入记录与线上版本</div>
+      </div>
+
+      <div class="fm-conn" aria-hidden="true"><div class="fm-conn-line"></div><small>反馈</small></div>
+
+      <div class="fm-node hub" data-fm-node="5">
+        <div>
+          <div class="fm-card-top"><b>06 · 共脑资产回流</b><span>★ CCA 中枢</span></div>
+          <div class="fm-rows" style="margin-top:12px;">
+            <span class="fm-tag">反馈与决策提炼<em>AI</em></span>
+            <span class="fm-tag">5 区共识归档<em>共治</em></span>
+          </div>
+        </div>
+        <div class="fm-io"><strong>输入：</strong>线上反馈 / 评审决议<br><strong>输出：</strong>反哺下一轮的知识仓</div>
+      </div>
+    </div>
+
     <div class="fm-foot-note">
-      <strong>动态路由机制：</strong>常规简单需求自动跳过 <strong>02 阶段</strong>直通 <strong>03 规范出码</strong>；涉及多角色与核心体验的复杂需求则强制走 02 阶段锁定体验契约后再向下流转。
+      <strong>动态路由机制：</strong>常规简单需求可跳过 <strong>02 阶段</strong>直通 <strong>03 规范出码</strong>；涉及多角色与核心体验的复杂需求则经 02 阶段锁死体验契约后再向下流转。
     </div>
   </div>
 </div>
@@ -7773,10 +8200,16 @@
   window.addEventListener('resize', updateRailSpy, { passive: true });
   updateRailSpy();
 
-  /* 6-Stage Flow Details Modal */
+  /* 6-Stage Horizontal Scrollable Pipeline Modal */
   const flowModal = document.getElementById('flowDetailModal');
   const openFlowDetailBtn = document.getElementById('openFlowDetailBtn');
   const closeFlowDetailBtn = document.getElementById('closeFlowDetailBtn');
+  const fmTrack = document.getElementById('fmPipeTrack');
+  const fmPills = Array.from(document.querySelectorAll('#fmStepPills .fm-step-pill'));
+  const fmNodes = Array.from(document.querySelectorAll('#fmPipeTrack .fm-node'));
+  const fmPrevBtn = document.getElementById('fmPrevBtn');
+  const fmNextBtn = document.getElementById('fmNextBtn');
+
   function setFlowModal(open) {
     if (!flowModal) return;
     flowModal.classList.toggle('open', open);
@@ -7786,6 +8219,44 @@
   if (closeFlowDetailBtn) closeFlowDetailBtn.addEventListener('click', () => setFlowModal(false));
   if (flowModal) {
     flowModal.addEventListener('click', (e) => { if (e.target === flowModal) setFlowModal(false); });
+  }
+  if (fmTrack && fmNodes.length) {
+    const syncFmPills = () => {
+      const tr = fmTrack.getBoundingClientRect();
+      let best = 0, bestDist = Infinity;
+      fmNodes.forEach((n, i) => {
+        const d = Math.abs(n.getBoundingClientRect().left - tr.left - 16);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      fmPills.forEach((p, i) => p.classList.toggle('active', i === best));
+    };
+    fmTrack.addEventListener('scroll', syncFmPills, { passive: true });
+    fmPills.forEach((pill, i) => {
+      pill.addEventListener('click', () => {
+        const target = fmNodes[i];
+        if (target) fmTrack.scrollTo({ left: Math.max(0, target.offsetLeft - 8), behavior: 'smooth' });
+      });
+    });
+    if (fmPrevBtn) fmPrevBtn.addEventListener('click', () => fmTrack.scrollBy({ left: -374, behavior: 'smooth' }));
+    if (fmNextBtn) fmNextBtn.addEventListener('click', () => fmTrack.scrollBy({ left: 374, behavior: 'smooth' }));
+    fmTrack.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        fmTrack.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+    let fmDrag = false, fmStartX = 0, fmStartScroll = 0;
+    fmTrack.addEventListener('pointerdown', (e) => {
+      fmDrag = true; fmStartX = e.clientX; fmStartScroll = fmTrack.scrollLeft;
+      fmTrack.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!fmDrag) return;
+      fmTrack.scrollLeft = fmStartScroll - (e.clientX - fmStartX);
+    });
+    window.addEventListener('pointerup', () => {
+      fmDrag = false; fmTrack.classList.remove('dragging');
+    });
   }
 
   document.addEventListener('keydown', (e) => {
