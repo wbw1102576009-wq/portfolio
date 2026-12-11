@@ -6848,6 +6848,306 @@
   .cfl-item b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
   .cfl-item span { font-size: 12.2px; color: var(--ink-2); line-height: 1.52; display: block; }
 
+  /* ==================== V6 PROGRESSIVE REASONING CHAINS & LIVE UX DEMO ==================== */
+  /* ACT 01: 4-Beat Root-Cause Reasoning Grid inside V1/V2/V3 */
+  .esc-cols.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .esc-cols.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .esc-cols.cols-4 { grid-template-columns: 1fr; } }
+  .esc-lbl.amber { background: #FEF3C7; color: #92400E; }
+
+  /* ACT 02: 4-Step Progressive Reasoning Chain Accordion (Right of TL Gallery) */
+  .ux-story-chain {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .usc-step {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .usc-step.open {
+    border-color: rgba(15, 23, 42, 0.36);
+    border-left: 3.5px solid #0B0F19;
+  }
+  .usc-step.open.is-red { border-left-color: #DC2626; }
+  .usc-btn {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 13px 16px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .usc-btn:hover { background: rgba(15, 23, 42, 0.02); }
+  .usc-head-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .usc-num {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 23, 42, 0.22);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0B0F19;
+    display: grid;
+    place-items: center;
+  }
+  .usc-step.open .usc-num { background: #0B0F19; border-color: #0B0F19; color: #FFFFFF; }
+  .usc-step.open.is-red .usc-num { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .usc-title-wrap small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 800;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+  .usc-step.is-red .usc-title-wrap small { color: #DC2626; }
+  .usc-title-wrap b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .usc-chev {
+    flex: none;
+    font-size: 12px;
+    color: var(--ink-3);
+    transition: transform 0.2s ease, color 0.16s ease;
+  }
+  .usc-step.open .usc-chev { transform: rotate(180deg); color: var(--ink); }
+  .usc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .usc-step.open .usc-body { grid-template-rows: 1fr; }
+  .usc-body-inner { overflow: hidden; }
+  .usc-body-copy {
+    padding: 0 16px 14px 48px;
+    font-size: 12.8px;
+    line-height: 1.66;
+    color: var(--ink-2);
+  }
+  .usc-body-copy strong { color: var(--ink); }
+
+  /* ACT 02: Experience-Transfer Architectural Bridge (UI Skill -> UX Skill 0->1 Derivation) */
+  .ux-transfer-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+    gap: 16px 20px;
+    align-items: center;
+    padding: 18px 22px;
+    background: #F4F6FA;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-left: 3.5px solid #0B0F19;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) {
+    .ux-transfer-box { grid-template-columns: 1fr; }
+    .utb-arr { display: none; }
+  }
+  .utb-col small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .utb-col b { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .utb-col p { margin: 0; font-size: 12.8px; color: var(--ink-2); line-height: 1.6; }
+  .utb-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .utb-pills span {
+    font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .utb-arr {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 900;
+    color: #0B0F19;
+  }
+
+  /* ACT 02: 3-Column Structured Spec inside WWQ Drawer (Problem | Asset | Accuracy Guardrail) */
+  .wwq-tri-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 780px) { .wwq-tri-grid { grid-template-columns: 1fr; gap: 12px; } }
+  .wtg-col {
+    padding-right: 16px;
+    border-right: 1px solid rgba(15, 23, 42, 0.1);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .wtg-col:last-child { padding-right: 0; border-right: 0; }
+  @media (max-width: 780px) { .wtg-col { padding-right: 0; border-right: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(15, 23, 42, 0.08); } .wtg-col:last-child { border-bottom: 0; padding-bottom: 0; } }
+  .wtg-col small {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #0B0F19;
+    background: #EEF2F7;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+  }
+  .wtg-col.guard small { background: #DCFCE7; color: #047857; }
+  .wtg-col strong { color: var(--ink); }
+
+  /* ACT 02: Live Interactive Embedded UX Skill Dual-Plan Demo Shell */
+  .ux-live-demo-shell {
+    margin-top: 28px;
+    border-radius: 18px;
+    background: #0B0F19;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+    box-shadow: 0 24px 56px -24px rgba(7, 9, 15, 0.28);
+  }
+  .ulds-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .ulds-title-group small {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #5EEAD4;
+    margin-bottom: 4px;
+  }
+  .ulds-title-group h3 { margin: 0; font-size: 16.5px; font-weight: 800; color: #F8FAFC; }
+  .ulds-title-group p { margin: 3px 0 0; font-size: 12.4px; color: rgba(255, 255, 255, 0.68); }
+  .ulds-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .ulds-open-btn:hover { background: var(--cobalt); border-color: var(--cobalt); }
+  .ulds-frame-wrap {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background: #E8EDF5;
+  }
+  @media (max-width: 780px) { .ulds-frame-wrap { height: 500px; } }
+  .ulds-frame-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* ACT 03: 3-Step Root-Cause Reasoning Ladder (Problem -> Root-Cause Investigation -> Solution) */
+  .rc-ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rcl-step {
+    position: relative;
+    padding-left: 22px;
+    border-left: 2px solid rgba(15, 23, 42, 0.12);
+  }
+  .rcl-step.is-root { border-left-color: #D97706; }
+  .rcl-step.is-fix { border-left-color: #0B0F19; }
+  .rcl-step::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #DC2626;
+  }
+  .rcl-step.is-root::before { background: #D97706; }
+  .rcl-step.is-fix::before { background: #0B0F19; }
+  .rcl-step small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #DC2626;
+    margin-bottom: 2px;
+  }
+  .rcl-step.is-root small { color: #B45309; }
+  .rcl-step.is-fix small { color: #0B0F19; }
+  .rcl-step p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.64;
+  }
+  .rcl-step p strong { color: var(--ink); }
+
+  /* ACT 04: 2-Column Root-Cause & Architecture Tradeoff Strip */
+  .cca-reason-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0 22px;
+  }
+  @media (max-width: 780px) { .cca-reason-strip { grid-template-columns: 1fr; } }
+  .crs-card {
+    padding: 16px 20px;
+    background: #F4F6FA;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-left: 3px solid #D97706;
+    border-radius: 10px;
+  }
+  .crs-card.arch { border-left-color: #0B0F19; }
+  .crs-card small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.2px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #B45309;
+    margin-bottom: 5px;
+  }
+  .crs-card.arch small { color: #0B0F19; }
+  .crs-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+  .crs-card p strong { color: var(--ink); }
+
   /* Monochrome architectural spine markers (no fake cobalt on static step numbers) */
   .spine-step::before { background: rgba(15, 23, 42, 0.12) !important; }
   .spine-num {
@@ -7573,26 +7873,29 @@
           </div>
 
           <div class="evo-stage-canvas active" data-evo-panel="v1">
-            <div class="esc-cols">
-              <div class="esc-col"><span class="esc-lbl red">遇到真问题</span><br>各角色用 AI 自出页面，<strong>毫无规范、无法合仓</strong>。</div>
-              <div class="esc-col"><span class="esc-lbl blue">V1 做法</span><br>全文喂入公共组件与视觉文档，率先跑通 AI 直出合规源码。</div>
-              <div class="esc-col"><span class="esc-lbl red">撞上新墙</span><br><strong>生成慢、Token 耗费高</strong>，总硬套基础组件，丢掉仓内业务组件。</div>
+            <div class="esc-cols cols-4">
+              <div class="esc-col"><span class="esc-lbl red">① 遇到现场</span><br>各角色用 AI 自出页面，<strong>毫无规范、无法合进代码仓</strong>。</div>
+              <div class="esc-col"><span class="esc-lbl amber">② 排查根因</span><br>AI 脑中只有通用互联网样式，完全不知道公司组件与设计规则。</div>
+              <div class="esc-col"><span class="esc-lbl blue">③ V1 做法</span><br>把公共组件与视觉文档全文塞进上下文，先跑通 AI 直出合规源码。</div>
+              <div class="esc-col"><span class="esc-lbl red">④ 暴露新墙</span><br><strong>Token 耗费高、出码慢</strong>，且硬套基础组件丢掉了仓内现成业务组件。</div>
             </div>
           </div>
 
           <div class="evo-stage-canvas" data-evo-panel="v2">
-            <div class="esc-cols">
-              <div class="esc-col"><span class="esc-lbl red">承接 V1</span><br>压降生成耗时，强制 AI <strong>优先复用代码仓存量业务组件</strong>。</div>
-              <div class="esc-col"><span class="esc-lbl blue">V2 做法</span><br>立死<strong>高阶业务 &gt; 公共封装 &gt; 基础兜底</strong>顺位，拆分知识库按需读。</div>
-              <div class="esc-col"><span class="esc-lbl red">撞上新墙</span><br>强推统一皮肤受阻；AI 高频改码把仓写脏，<strong>每次扫仓越扫越偏</strong>。</div>
+            <div class="esc-cols cols-4">
+              <div class="esc-col"><span class="esc-lbl red">① 承接问题</span><br>必须压降生成耗时，并让 AI <strong>优先复用代码仓里的存量业务组件</strong>。</div>
+              <div class="esc-col"><span class="esc-lbl amber">② 排查根因</span><br>全量灌文档造成上下文噪音，且没有显式定义组件选型优先级。</div>
+              <div class="esc-col"><span class="esc-lbl blue">③ V2 优化</span><br>立死<strong>高阶业务 &gt; 公共封装 &gt; 基础兜底</strong>三级顺位，拆知识库按需读。</div>
+              <div class="esc-col"><span class="esc-lbl red">④ 暴露新墙</span><br>推向多战队强推统一皮肤受阻；且 AI 改码把仓写脏，<strong>每次扫仓越扫越偏</strong>。</div>
             </div>
           </div>
 
           <div class="evo-stage-canvas final" data-evo-panel="v3">
-            <div class="esc-cols">
-              <div class="esc-col"><span class="esc-lbl red">承接 V2</span><br>30+ 战队视觉各异，必须彻底解耦「长期规范」与「高频改码脏代码」。</div>
-              <div class="esc-col"><span class="esc-lbl blue">V3 终态</span><br>只定义全局 <strong>Design Token 变量维度</strong>；首次读仓固化专属规范，后续直用。</div>
-              <div class="esc-col"><span class="esc-lbl green">★ 最终定型</span><br>各战队风格自治、跨多轮迭代零漂移，形成下方稳定交付水准。</div>
+            <div class="esc-cols cols-4">
+              <div class="esc-col"><span class="esc-lbl red">① 承接问题</span><br>30+ 战队视觉基因各异，多轮 AI 迭代后样式持续漂移难维护。</div>
+              <div class="esc-col"><span class="esc-lbl amber">② 核心根因</span><br>把「长期设计规范」与「高频改码滋生的脏代码」绑在一起动态读取。</div>
+              <div class="esc-col"><span class="esc-lbl blue">③ V3 终态</span><br>只定义全局 <strong>Design Token 变量维度</strong>；首次读仓冻结专属规范，后续直用。</div>
+              <div class="esc-col"><span class="esc-lbl green">★ 验证定型</span><br>各战队风格自治、跨轮零漂移，稳定达到下方 <strong>4–5 min / ≤ 3 轮</strong>水准。</div>
             </div>
           </div>
         </div>
@@ -7666,19 +7969,18 @@
       </div>
     </div>
 
-    <!-- ==================== ACT 02 SHEET: 60/40 LEFT VISUAL + RIGHT CONCLUSION + DUAL DEEP DIVE ==================== -->
+    <!-- ==================== ACT 02 SHEET: PROGRESSIVE REASONING + 0->1 ARCHITECTURE + LIVE UX DEMO ==================== -->
     <section class="act-sheet" id="sec-act2" style="border-top:0 !important;">
-      <div class="act-cap crisis" style="padding-top:18px !important;">
+      <div class="act-cap crisis" style="padding-top:18px !important;padding-bottom:18px !important;">
         <div class="ac-meta">
           <span class="ac-kicker">ACT 02 · 1→10 体验破局（UX SKILL）</span>
           <span class="ac-badge">一次救火引发的全量体验升级</span>
         </div>
         <h2>视觉 90 分仍被否决：把资深交互框架装进 AI，全量拉齐 80 分基线</h2>
-        <p>下面这页 TL 桌面只是真实翻车的切面之一——救火复盘后，我们顺藤摸瓜挖出全公司共性盲区，倒逼出低门槛 UX Skill：</p>
       </div>
 
       <div class="act-body">
-        <!-- Block 1: Asymmetric 60/40 Split (Compact TL Gallery on Left + Clear Conclusion & 80% Takeaway on Right) -->
+        <!-- Step A: Asymmetric 60/40 Split (Compact TL Gallery on Left + 4-Step Progressive Reasoning Chain on Right) -->
         <div class="ux-crisis-split">
           <div class="diag-box" id="tlDiagBox">
             <div class="diag-head">
@@ -7726,47 +8028,103 @@
             </div>
           </div>
 
-          <div class="ux-conclusion-col">
-            <div class="ucc-item">
-              <span class="ucc-tag red">01 · 紧急救火结论</span>
-              <h4>视觉 90 分照样被打回，3 人救火 1 天</h4>
-              <p>AI 只学会了画组件皮相，完全不懂 TL 晨间巡查习惯；我们不得不把整条研发协同链路彻底重梳了一遍。</p>
+          <!-- 4-Step Progressive Reasoning Chain (Click Each Step to Walk Through the Thinking) -->
+          <div class="ux-story-chain" id="uxStoryChain" aria-label="从翻车到立项 UX Skill 的四步层层递进推导">
+            <div class="usc-step is-red open" data-usc="0">
+              <button type="button" class="usc-btn" aria-expanded="true">
+                <span class="usc-head-l">
+                  <span class="usc-num">1</span>
+                  <span class="usc-title-wrap"><small>STEP 01 · 发生了什么</small><b>视觉 90 分，评审却因“不好用”当场打回</b></span>
+                </span>
+                <span class="usc-chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="usc-body"><div class="usc-body-inner"><div class="usc-body-copy">
+                某研发协同系统用 UI Skill 生成了视觉完整度极高的 TL 桌面，但评审会上业务方直接否决——<strong>指标顺位倒挂、导航机械切碎、工具栏塞满宣传词</strong>，完全违背 TL 晨间巡查心智。
+              </div></div></div>
             </div>
-            <div class="ucc-item">
-              <span class="ucc-tag red">02 · 跨战队回访摸底</span>
-              <div class="ucc-stat-inline"><b>80%</b><span>合作 AI 战队同痛</span></div>
-              <p>回访其他战队发现这绝非个案——绝大多数产品「视觉变好看了，但交互和业务流依旧不好用」。</p>
+
+            <div class="usc-step" data-usc="1">
+              <button type="button" class="usc-btn" aria-expanded="false">
+                <span class="usc-head-l">
+                  <span class="usc-num">2</span>
+                  <span class="usc-title-wrap"><small>STEP 02 · 现场怎么处理的</small><b>调 3 名交互救火 1 天，重梳整条业务主链</b></span>
+                </span>
+                <span class="usc-chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="usc-body"><div class="usc-body-inner"><div class="usc-body-copy">
+                我们没有只修左图这一页表面排版，而是紧急访谈 TL 真实晨间动作，把<strong>「先扫全局异常 → 按小组/成员钻取 → 核查再分配」</strong>整条业务链路彻底重梳并过审。
+              </div></div></div>
             </div>
-            <div class="ucc-item">
-              <span class="ucc-tag">03 · 推导决策 → 构建 UX Skill</span>
-              <h4>把资深交互思考装进 AI，稳拉 80 分基线</h4>
-              <p>交互人力顾不上所有基础系统；唯一解法是前置一套<strong>低门槛 UX Skill</strong>，出 UI 前先把场景、边界与方案依据锁死。</p>
+
+            <div class="usc-step is-red" data-usc="2">
+              <button type="button" class="usc-btn" aria-expanded="false">
+                <span class="usc-head-l">
+                  <span class="usc-num">3</span>
+                  <span class="usc-title-wrap"><small>STEP 03 · 怎么定位共性根因</small><b>回访 80% 合作战队同痛：AI 只懂皮相不懂心智</b></span>
+                </span>
+                <span class="usc-chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="usc-body"><div class="usc-body-inner"><div class="usc-body-copy">
+                救火结束立刻逐一回访其他合作 AI 战队，确认 <strong>80% 都陷入“长得规范但不好用”</strong>。核心根因彻底明确：<strong>UI Skill 只管住了组件与样式，AI 缺的是“先诊断场景与心智，再定结构”的前置交互推理</strong>。
+              </div></div></div>
+            </div>
+
+            <div class="usc-step" data-usc="3">
+              <button type="button" class="usc-btn" aria-expanded="false">
+                <span class="usc-head-l">
+                  <span class="usc-num">4</span>
+                  <span class="usc-title-wrap"><small>STEP 04 · 推导决策</small><b>立项低门槛 UX Skill，全量拉齐 80 分基线</b></span>
+                </span>
+                <span class="usc-chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="usc-body"><div class="usc-body-inner"><div class="usc-body-copy">
+                设计人力不可能覆盖全公司海量基础系统。唯一可持续的破局，是在出 UI 之前<strong>把资深交互的诊断流程、业务知识库与评审依据沉淀成 UX Skill</strong>，让无设计产品也能稳达 80 分体验基线。
+              </div></div></div>
             </div>
           </div>
         </div>
 
-        <!-- Block 2: Compact 望·闻·问·切 Interactive Strip (Details Revealed On Click) -->
+        <!-- Step B: 0->1 Architecture Derivation (No Industry Reference -> Transferring Proven UI Skill Structure) -->
         <div class="ux-sub-bar" style="margin-bottom:10px;">
-          <h3>落地机制：「望 · 闻 · 问 · 切」四步推理链</h3>
-          <span style="font-family:var(--mono);font-size:11px;color:var(--ink-3);">点击任意一步展开机制细节</span>
+          <h3>0→1 架构推导：市面上没有 UX Skill 参考，怎么搭出准确可用的结构？</h3>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--ink-3);">点击「望·闻·问·切」查看每步放什么资产 &amp; 怎么保准</span>
         </div>
-        <div class="bubble-deck" id="wwqDeckWrap" style="margin-bottom:24px;">
+
+        <div class="ux-transfer-box" aria-label="从 UI Skill 经验反向推演 UX Skill 架构">
+          <div class="utb-col">
+            <small>START · 借 UI SKILL 成功骨架迁移</small>
+            <b>当时行业无现成 UX Skill 参考，复盘 UI Skill 跑通的三条铁律</b>
+            <div class="utb-pills">
+              <span>① 先读代码仓拿真实上下文</span>
+              <span>② 拆结构化知识库按需读</span>
+              <span>③ 硬规则锁死防漂移</span>
+            </div>
+          </div>
+          <div class="utb-arr" aria-hidden="true">──▶</div>
+          <div class="utb-col">
+            <small>DERIVATION · 反向拆解出 UX SKILL 四大核心环节</small>
+            <b>把资深交互做方案的隐性直觉，拆成 AI 可执行、可核验的四步闭环</b>
+            <p>每个环节明确<strong>「喂入什么真实资产」</strong>与<strong>「怎么防止 AI 瞎猜/乱改」</strong>，点下方四步逐一展开细节：</p>
+          </div>
+        </div>
+
+        <div class="bubble-deck" id="wwqDeckWrap" style="margin-bottom:26px;">
           <div class="wwq-bar" id="wwqBar">
             <button type="button" class="wwq-btn" data-wwq="0">
               <span class="wwq-char">望</span>
-              <div><b>读仓 + 画像匹配</b><small>自动挂载部门调研库</small></div>
+              <div><b>读仓 + 画像挂载</b><small>解决“不懂业务现状”</small></div>
             </button>
             <button type="button" class="wwq-btn" data-wwq="1">
               <span class="wwq-char">闻</span>
-              <div><b>零术语场景追问</b><small>库外新项目多轮摸底</small></div>
+              <div><b>零术语场景追问</b><small>解决“库外项目瞎猜”</small></div>
             </button>
             <button type="button" class="wwq-btn" data-wwq="2">
               <span class="wwq-char">问</span>
-              <div><b>范围锁 + 三维检索</b><small>内部案例 + 竞品 + 原则</small></div>
+              <div><b>范围锁 + 三维检索</b><small>解决“乱改与拍脑袋”</small></div>
             </button>
             <button type="button" class="wwq-btn" data-wwq="3">
               <span class="wwq-char">切</span>
-              <div><b>双方案 + 设计依据</b><small>交互原型助力过评审</small></div>
+              <div><b>双方案 + 设计依据</b><small>解决“评审难说服”</small></div>
             </button>
           </div>
           <div class="bubble-drawer" id="wwqDrawer">
@@ -7779,12 +8137,12 @@
           </div>
         </div>
 
-        <!-- Block 3: Dual-Mode Switcher (Evolution V1->V3 vs Architecture Tree & Whiteboards — Zero Vertical Stacking Bloat!) -->
+        <!-- Step C: Progressive Trial-and-Error Evolution (V1->V3) vs Architecture Tree & Whiteboards -->
         <div class="ux-sub-section">
           <div class="ux-sub-bar">
-            <h3>演进复盘与架构实证</h3>
+            <h3>逐步试错定型（V1 → V3）与白板实证</h3>
             <div class="ux-mode-tabs" id="uxModeTabs" role="tablist" aria-label="切换 UX Skill 演进与白板实证">
-              <button type="button" class="ux-mode-btn active" data-ux-mode="evo" role="tab" aria-selected="true">V1→V3 踩坑演进</button>
+              <button type="button" class="ux-mode-btn active" data-ux-mode="evo" role="tab" aria-selected="true">V1→V3 试错演进</button>
               <button type="button" class="ux-mode-btn" data-ux-mode="proof" role="tab" aria-selected="false">模块结构树 &amp; 3 张白板</button>
             </div>
           </div>
@@ -7847,6 +8205,21 @@
             </div>
           </div>
         </div>
+
+        <!-- Step D: Live Interactive UX Skill Output Demo (TL Desktop Dual-Plan Prototype!) -->
+        <div class="ux-live-demo-shell" aria-label="UX Skill 真实产出：TL 桌面可交互双方案原型演示">
+          <div class="ulds-head">
+            <div class="ulds-title-group">
+              <small><span class="live-dot"></span>LIVE UX SKILL OUTPUT · 可亲自上手体验最终产出效果</small>
+              <h3>UX Skill 真实产出：TL 桌面双方案可交互原型（对照上方翻车图）</h3>
+              <p>支持直接点击底部切换「方案 A · 按小组逐层查看」与「方案 B · 需关注对象优先」、展开人员下钻，并点击右下角「设计依据」查看每处取舍理由。</p>
+            </div>
+            <a class="ulds-open-btn" href="demos/tl-ux-demo.html" target="_blank" rel="noopener">全屏独立体验 ↗</a>
+          </div>
+          <div class="ulds-frame-wrap">
+            <iframe src="demos/tl-ux-demo.html?embed=1" title="TL 桌面 · UX Skill 双方案可交互原型" loading="lazy"></iframe>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -7900,10 +8273,22 @@
             <div class="scale-pane active" data-spane="0">
               <div class="sp-split">
                 <div class="sp-copy">
-                  <small>PROOF 01 · DETERMINISTIC LAYOUT GATE</small>
-                  <h4>常规单测全漏过间距塌陷，唯有双视口几何门禁硬拦截</h4>
-                  <p>AI 高频改码会导致间距塌陷、样式回退静默入仓。我们在故障注入压测中故意删掉一处关键 <code>16px</code> 间距——组件校验和运行报错校验全部放行，<strong>只有 Playwright 74 项双视口几何断言当场拦下并触发自愈</strong>。</p>
-                  <p><strong>试试右侧终端：</strong>点击「模拟删掉 16px 间距」亲眼看三层校验的实时拦截过程。</p>
+                  <small>RED LINE 01 · 从排查漏检到确定性门禁</small>
+                  <h4>常规单测为何全漏过？把走查译成几何断言</h4>
+                  <div class="rc-ladder">
+                    <div class="rcl-step">
+                      <small>① 遇到现场</small>
+                      <p>推向 8 部门后需求暴涨 10×，AI 高频改码常<strong>静默破坏间距与对齐</strong>，肉眼走查彻底崩盘。</p>
+                    </div>
+                    <div class="rcl-step is-root">
+                      <small>② 排查定位根因</small>
+                      <p>先试过接入常规单测，却发现组件存在性与运行报错校验对 <code>0px</code> 间距塌陷 <strong>100% 漏检</strong>（代码无报错，视觉已崩）。</p>
+                    </div>
+                    <div class="rcl-step is-fix">
+                      <small>③ 推导优化解法</small>
+                      <p>直连代码仓落地 <strong>Playwright 74 项双视口几何门禁</strong>，机器硬拦塌陷并回传 AI 自动修复。右侧可点击现场模拟：</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="gate-terminal" id="gateTerminal" style="margin:0;" aria-label="布局门禁故障注入验证记录">
                   <div class="gt-top">
@@ -7934,10 +8319,22 @@
             <div class="scale-pane" data-spane="1">
               <div class="sp-split">
                 <div class="sp-copy">
-                  <small>PROOF 02 · 8-DEPT ANTI-ENTROPY MATRIX</small>
-                  <h4>不强推统一皮肤，用“首次固化 + 双轨解耦”对抗 AI 屎山</h4>
-                  <p>30+ 战队视觉基因各异，每次动态扫仓反而被脏代码带偏。我们立死双轨铁律：<strong>存量老仓首次运行冻结专属 Design Token</strong> 与高频改码物理隔离；<strong>新项目提供高标默认模板</strong>起步。</p>
-                  <p>配套 8 部门三层资产盘点矩阵与 <strong>1 对 4 深入战队推广机制</strong>，低阻力跑通规模化复制。</p>
+                  <small>RED LINE 02 · 从脏仓污染到双轨解耦</small>
+                  <h4>为什么动态扫仓越改越乱？物理隔离“长期规范”与“脏代码”</h4>
+                  <div class="rc-ladder">
+                    <div class="rcl-step">
+                      <small>① 遇到现场</small>
+                      <p>30+ 战队视觉基因各异，强推统一规范被老项目抵制；改成每次实时扫仓又越改越丑。</p>
+                    </div>
+                    <div class="rcl-step is-root">
+                      <small>② 排查定位根因</small>
+                      <p>抽检老仓源码发现，高频 AI 迭代已滋生大量脏样式——<strong>实时扫仓等于把“脏代码”当规范反向喂给 AI</strong>，形成恶性熵增。</p>
+                    </div>
+                    <div class="rcl-step is-fix">
+                      <small>③ 推导优化解法</small>
+                      <p>确立双轨铁律：<strong>存量仓首次运行冻结专属 Token</strong> 隔离脏代码、新项目用高标模板起步，配合 1 对 4 矩阵推进。</p>
+                    </div>
+                  </div>
                 </div>
                 <figure class="evidence-figure" style="margin:0;">
                   <div class="ef-media" data-zoom-src="assets/diagram-scaling-matrix.svg" data-zoom-cap="脱敏重构蓝图 · 跨 8 部门 Design Token / 业务组件 / 页面模板三层资产盘点矩阵与 1 对 4 推广节奏">
@@ -7954,16 +8351,36 @@
 
             <!-- Proof 03: Team Co-Governance & Org Leverage -->
             <div class="scale-pane" data-spane="2">
-              <div class="sp-gov-grid">
-                <div class="sp-gov-card">
-                  <div class="sp-gov-num">3 人共治</div>
-                  <h4>建立知识库分工维护机制，消除单点瓶颈</h4>
-                  <p>制定清晰的业务规范分类与命名契约，组织 3 位设计师按线分工维护，让 Skill 资产随业务演进持续保鲜，彻底打破个人精力上限。</p>
+              <div class="sp-split">
+                <div class="sp-copy">
+                  <small>RED LINE 03 · 从单人过载到组织共治外溢</small>
+                  <h4>单人维护为何触顶？立目录契约 + 团队共治</h4>
+                  <div class="rc-ladder">
+                    <div class="rcl-step">
+                      <small>① 遇到现场</small>
+                      <p>8 部门 30+ 战队同步接入，规则更新、知识维护与日常答疑迅速压垮单人精力上限。</p>
+                    </div>
+                    <div class="rcl-step is-root">
+                      <small>② 排查定位根因</small>
+                      <p>复盘答疑工单发现 <strong>70% 耗时在反复解释“规则放哪、怎么扩”</strong>——症结是知识资产缺目录契约，能力强绑定个人。</p>
+                    </div>
+                    <div class="rcl-step is-fix">
+                      <small>③ 推导优化解法</small>
+                      <p>制定标准分类命名契约，组织 <strong>3 人分工共治</strong>，并通过内部实战带教催化同事自发衍生新能力。</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="sp-gov-card">
-                  <div class="sp-gov-num">+ UR Skill</div>
-                  <h4>内部实战培训带动同事自发孵化衍生能力</h4>
-                  <p>持续开展 AI 设计工作流实战带教，帮助部门同事跨过工具门槛，自发孵化出用户研究 <strong>UR Skill</strong>，实现从单人工具到组织能力的外溢。</p>
+                <div class="sp-gov-grid">
+                  <div class="sp-gov-card">
+                    <div class="sp-gov-num">3 人共治</div>
+                    <h4>业务知识库按线分工持续演进</h4>
+                    <p>明确分类与命名契约，让规范演进成为团队可持续运转机制，彻底消除单点瓶颈。</p>
+                  </div>
+                  <div class="sp-gov-card">
+                    <div class="sp-gov-num">+ UR Skill</div>
+                    <h4>实战培训催化衍生用户研究能力</h4>
+                    <p>帮助部门同事跨过 AI 工具门槛，带动受训同事自发孵化出用户研究 <strong>UR Skill</strong>。</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -8032,6 +8449,18 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Root-Cause Diagnosis -> Architecture Tradeoff Bridge (Before Showing the 5 Capabilities) -->
+        <div class="cca-reason-strip" aria-label="从协作断链定位根因与架构取舍">
+          <div class="crs-card">
+            <small>② 排查定位核心根因</small>
+            <p>根因绝不是缺文档平台（大家文档本就搬不动），而是<strong>「群聊闲聊」与「正式决议」混在一起</strong>，且文档扔进群后无法核验<strong>接收人和他的个人 AI 是否读对了最新版</strong>。</p>
+          </div>
+          <div class="crs-card arch">
+            <small>③ 推导架构取舍</small>
+            <p><strong>绝不造新孤岛逼团队搬家</strong>——直接嵌入 IM、个人 AI 与会议，架一层轻量「最新生效目录 + 30 秒拍板确认卡 + 交接回执」，拆出下方 5 大日常能力：</p>
           </div>
         </div>
 
@@ -8992,12 +9421,46 @@
       activeBubbles.push(buildEtChart);
     }
 
-    /* 4. Act 02: 望·闻·问·切 Speech-Bubble Deck & UX V1/V2/V3 */
+    /* 4. Act 02: 4-Step Progressive Reasoning Chain + 3-Col Structured WWQ Drawer */
+    const uscSteps = Array.from(document.querySelectorAll('#uxStoryChain .usc-step'));
+    uscSteps.forEach(step => {
+      const btn = step.querySelector('.usc-btn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const willOpen = !step.classList.contains('open');
+        uscSteps.forEach(s => {
+          s.classList.remove('open');
+          const b = s.querySelector('.usc-btn');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          step.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
     const wwqData = [
-      '<b>望 · 先读代码仓 + 自动匹配分部门调研与画像库：</b>先扫描业务代码仓摸清既有结构，再自动匹配按部门沉淀的全量历史调研资料与 8 类角色画像库——读到不同部门需求立刻挂载真实用户场景，绝不“产品说什么就画什么”。',
-      '<b>闻 · 知识库外新项目触发多轮零术语对话：</b>若命中尚未覆盖的新业务，不靠 AI 凭空臆造——基于 <code>question.md</code> 展开多轮零术语对话，逐层问清目标用户、高频使用场景、任务主链路与业务卡点。',
-      '<b>问 · 前置圈定改动边界 + 三维知识联合检索：</b>动笔前先由用户锁定微调 / 模块 / 重构边界杜绝掀翻存量导航；随后联合检索内部案例库 + 行业优秀竞品 + ISO 9241（7 条交互 + 6 条信息原则）推导最优解。',
-      '<b>切 · 多套可交互 Demo 对比 + 附《设计依据》：</b>不只给单一静图，而是同步输出多套可交互对比原型，并把每处布局与控件取舍背后的《设计依据与推导原因》写进方案，帮产品高效过评审。'
+      `<div class="wwq-tri-grid">
+        <div class="wtg-col"><small>① 解决什么痛点</small><br>解决 AI <strong>“产品说什么就画什么”</strong>、完全脱离存量系统结构与真实业务场景。</div>
+        <div class="wtg-col"><small>② 往里面放什么资产</small><br>自动扫描<strong>业务代码仓结构</strong>，叠加按部门沉淀的全量历史调研资料与 <strong>8 类角色画像库</strong>。</div>
+        <div class="wtg-col guard"><small>③ 怎么保证准确性</small><br>读到不同部门需求立刻自动挂载该部门真实画像与老页面上下文，先认现状再出方案。</div>
+      </div>`,
+      `<div class="wwq-tri-grid">
+        <div class="wtg-col"><small>① 解决什么痛点</small><br>解决知识库未覆盖的<strong>新业务信息缺失</strong>，避免 AI 凭空臆造交互流程。</div>
+        <div class="wtg-col"><small>② 往里面放什么资产</small><br>内置 <strong>question.md 零术语追问模板</strong>，把专业 UX 调研转成产品可直接回答的业务对话。</div>
+        <div class="wtg-col guard"><small>③ 怎么保证准确性</small><br>强制信息闸门：未问清目标用户、高频场景与任务主链路前，<strong>禁止 AI 跳过追问直接画图</strong>。</div>
+      </div>`,
+      `<div class="wwq-tri-grid">
+        <div class="wtg-col"><small>① 解决什么痛点</small><br>解决 AI 改小功能顺手<strong>掀翻存量导航</strong>，以及拍脑袋给布局、缺乏专业依据。</div>
+        <div class="wtg-col"><small>② 往里面放什么资产</small><br>前置<strong>改动范围锁（微调/模块/重构）</strong> + 内部交互案例库 + 行业竞品库 + <strong>ISO 9241 原则</strong>。</div>
+        <div class="wtg-col guard"><small>③ 怎么保证准确性</small><br>先由人锁死改动边界防越界，再用「内部案例 + 外部竞品 + 13 条通用原则」三重校验推导。</div>
+      </div>`,
+      `<div class="wwq-tri-grid">
+        <div class="wtg-col"><small>① 解决什么痛点</small><br>解决单一静态稿缺乏说服力，评审会上产品讲不清取舍理由、易被单一意见带偏。</div>
+        <div class="wtg-col"><small>② 往里面放什么资产</small><br>同步生成 <strong>A / B 多套可交互对比 Demo</strong> + 结构化<strong>《设计依据与边界说明》</strong>。</div>
+        <div class="wtg-col guard"><small>③ 怎么保证准确性</small><br>把最终决策权牢牢交给人——对比呈现每套方案的好处与不适用边界，高效支撑业务评审。</div>
+      </div>`
     ];
     const wwqOut = document.getElementById('wwqReadout');
     bindBubbleDeck({
