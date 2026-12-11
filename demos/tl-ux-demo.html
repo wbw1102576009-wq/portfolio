@@ -43,7 +43,7 @@
 .bs-rule-row code{font-family:ui-monospace,Menlo,monospace;font-size:10.8px;color:#286ee8;background:#edf4ff;padding:1px 5px;border-radius:4px;margin-left:4px;font-weight:600}
 .bs-note{font-size:11.5px;line-height:1.6;color:#677383;background:#f8fafc;border:1px solid #e7ebf0;border-radius:6px;padding:9px 11px}
 .bs-note b{color:#364155}
-.narrow{display:none}@media(max-width:1119px){body{min-width:1120px}.narrow{display:block;position:fixed;bottom:0;left:0;background:#fff8da;padding:5px;z-index:100;font-size:11px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.narrow{display:none}@media(max-width:1119px){body:not(.is-embed){min-width:1120px}body:not(.is-embed) .narrow{display:block;position:fixed;bottom:0;left:0;background:#fff8da;padding:5px;z-index:100;font-size:11px}}body.is-embed{grid-template-rows:minmax(0,1fr) 82px;background:#E8EDF5}body.is-embed .reqbar{display:none}body.is-embed .demo-area{padding:10px 14px}body.is-embed .analysis-panel{padding:9px 20px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 <style data-ux-guide-style="1">
 .ux-guide-layer{position:absolute;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
@@ -302,6 +302,7 @@ function openBasis(rules=false){guide.hide();renderBasis(rules?'rules':scheme);$
 $('#uxBasisOpen').onclick=()=>openBasis(false);$('#uxBasisDialog').addEventListener('click',e=>{if(e.target===$('#uxBasisDialog'))$('#uxBasisDialog').close()});$('#uxBasisDialog').addEventListener('close',()=>{guide.resume();$('#uxBasisOpen').focus()});
  document.querySelectorAll('[data-scheme]').forEach(b=>{b.onclick=()=>reset(b.dataset.scheme);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const next=scheme==='A'?'B':'A';reset(next);$('#scheme'+next).focus()}}});
  document.addEventListener('keydown',e=>{const drawer=$('.drawer');if(!drawer)return;if(e.key==='Escape'){e.preventDefault();activeTask=null;closeDrawer()}if(e.key==='Tab'){const fs=[...drawer.querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled),first=fs[0],last=fs[fs.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-function fit(){const a=$('#demoArea').getBoundingClientRect();const availH=Math.max(420,a.height-20);const width=Math.min(a.width-384,availH*1.68,1440);$('#browser').style.width=Math.max(680,width)+'px';$('#browser').style.height=availH+'px';const b=$('#browser').getBoundingClientRect(),scale=(b.width-2)/1160;$('#canvas').style.height=(b.height-30)/scale+'px';$('#canvas').style.transform='scale('+scale+')';guide?.refresh()}
+if(location.search.includes('embed=1'))document.body.classList.add('is-embed');
+function fit(){const isEmbed=document.body.classList.contains('is-embed');const a=$('#demoArea').getBoundingClientRect();const availH=Math.max(360,a.height-18);const marginX=isEmbed?(a.width>=980?220:24):384;const width=Math.min(a.width-marginX,availH*1.85,1440);$('#browser').style.width=Math.max(isEmbed?Math.min(a.width-20,680):680,width)+'px';$('#browser').style.height=availH+'px';const b=$('#browser').getBoundingClientRect(),scale=(b.width-2)/1160;$('#canvas').style.height=(b.height-30)/scale+'px';$('#canvas').style.transform='scale('+scale+')';guide?.refresh()}
 const guide=createReviewGuide({area:'#demoArea',frame:'#browser',scope:document});fit();window.addEventListener('resize',fit);render();
 </script></body></html>
