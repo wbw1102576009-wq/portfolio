@@ -711,17 +711,17 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <text id="tape" fill="#fff"><textPath href="#strap" startOffset="4%">W　 /　 WEN BOWEN　　 ✳　　 PRODUCT DESIGN　　 /　　 WEN BOWEN　　 ✳</textPath></text></svg>
 <div id="carrier">
 <div class="clip"></div>
-<button id="pass" aria-label="文博文，AI 产品体验设计师，6+ Years，查看个人介绍">
+<button id="pass" aria-label="文博文，AI 产品体验设计师，7 Years，查看个人介绍">
 <span class="flip">
 <span class="front face">
 <span class="slot"></span><span class="meta"><b>WB.</b><small>DESIGNER<br>PASS　 07</small></span>
 <span class="portrait"><img src="assets/portrait-3d.png" class="new" draggable="false" alt="文博文成熟 3D 形象"></span>
-<span class="identity">文博文 <small>WEN BOWEN</small></span><span class="job">AI 产品体验设计师 · 6+ Years</span>
+<span class="identity">文博文 <small>WEN BOWEN</small></span><span class="job">AI 产品体验设计师 · 7 Years</span>
 <span class="barcode"></span><span class="star">✳</span></span>
 <span class="back face"><span class="slot"></span><span class="meta"><b>WB.</b><small>DESIGNER<br>2019 — 26</small></span>
 <svg id="foil" viewBox="0 0 300 240" fill="none" aria-hidden="true"></svg>
 <span class="identity">文博文 <small>WEN BOWEN</small></span><span class="barcode"></span><span class="star">✳</span></span></span></button></div>
-<div class="caption"><strong>AI 不应该只是画页面，<wbr><span style="display:inline;font:inherit;white-space:nowrap">而是要重塑整个企业工作流。</span></strong><span>AI 企业工作流丨AI 智能体产品丨多年 B 端复杂系统设计</span></div><div class="edge"><span>SELECTED WORKS　·　2019 — 2026</span><a href="#profile" id="more">向下探索　↓</a></div>
+<div class="caption"><strong><span style="display:inline-block;font:inherit;white-space:nowrap">AI 不应该只是画页面，</span><wbr><span style="display:inline-block;font:inherit;white-space:nowrap">而是要重塑整个企业工作流。</span></strong><span>AI 企业工作流丨AI 智能体产品丨多年 B 端复杂系统设计</span></div><div class="edge"><span>SELECTED WORKS　·　2019 — 2026</span><a href="#profile" id="more">向下探索　↓</a></div>
 
 <div class="sky"></div>
 <canvas id="threads" aria-hidden="true"></canvas>
@@ -738,8 +738,8 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <div class="micro">OPPO　 /　 首月试点结果</div>
 <h2><span style="white-space:nowrap">从一次设计判断，</span><wbr>到跨团队交付</h2>
 <div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>从需求定稿到交付首版可运行的前端代码</p></div>
-</div><div class="outBottom"><dl class="stats"><div><dt>试点部门</dt><dd>8</dd></div><div><dt>业务战队 <small>（150+ 产研）</small></dt><dd>30+</dd></div><div><dt>完整需求</dt><dd>200+</dd></div><div class="tasks"><dt>模块 / 页面级子任务</dt><dd>3,700+<sup title="预览数值，待核对统计记录">*</sup></dd></div></dl>
-<div class="end"><p>200+ 个完整需求按模块和页面拆分，AI 逐项实现和验证。<small> * 子任务数待核实</small></p><a href="oppo-ai-workflow.html" class="action">查看完整项目 <svg class="arrow"><use href="#arr"/></svg></a></div></div></div>
+</div><div class="outBottom"><dl class="stats"><div><dt>试点部门</dt><dd>8</dd></div><div><dt>业务战队 <small>（150+ 产研）</small></dt><dd>30+</dd></div><div><dt>完整需求</dt><dd>200+</dd></div><div class="tasks"><dt>AI 拆解子任务</dt><dd>3,000+</dd></div></dl>
+<div class="end"><p>200+ 个完整需求按模块和页面拆分，AI 逐项实现并经过门禁验证。</p><a href="oppo-ai-workflow.html" class="action">查看完整项目 <svg class="arrow"><use href="#arr"/></svg></a></div></div></div>
 </div></section>
 
 <section id="selected" aria-label="更多精选作品">
@@ -1164,7 +1164,7 @@ function render(now){
  p=clamp(scrollY/(unit*1.55));
  const t=quiet?+(p>.5):ease((p-.045)/.91);
  if((p>.12&&previous<=.12)||(p<.88&&previous>=.88))manual=0;
- if((p>=.9)!==(previous>=.9))pass.setAttribute('aria-label','文博文，AI 产品体验设计师，6+ Years，'+(p>=.9?'返回封面':'查看个人介绍'));
+ if((p>=.9)!==(previous>=.9))pass.setAttribute('aria-label','文博文，AI 产品体验设计师，7 Years，'+(p>=.9?'返回封面':'查看个人介绍'));
  previous=p;
  px=quiet?0:mix(px,mx,.1);py=quiet?0:mix(py,my,.1);
  const q=scrollY/unit,enter=quiet?+(q>3.31):ease((q-2.55)/.48),out=quiet?+(q>5.3):ease((q-4.94)/.84);
@@ -1174,7 +1174,7 @@ function render(now){
    return
  }
  prevQ=q;
- const a=(1-ease(t/.42))*(quiet?1:ease(age/.48)),b=ease((t-.47)/.5)*(1-ease(enter*1.65));
+ const a=(1-ease(t/.42))*(quiet?1:ease(age/.48)),b=ease((t-.32)/.34)*(1-ease((enter-.15)/.55));
  book.style.opacity=a;profile.style.opacity=b;profile.inert=b<.32;
  book.style.transform='translate3d('+(-t*80)+'px,'+((1-a)*-24)+'px,0)';
  profile.style.transform='translate3d('+((1-b)*55)+'px,0,0)';
