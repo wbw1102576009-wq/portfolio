@@ -7345,6 +7345,242 @@
   }
   .oeg-why { margin: 0; font-size: 13.8px; color: var(--ink-2); line-height: 1.68; }
   .oeg-why strong { color: var(--ink); }
+
+  /* ==================== V7 EDITORIAL ARCHITECTURAL HERO (MATCHES NEW HOMEPAGE DNA) ==================== */
+  .case-hero {
+    position: relative;
+    background: #07090F !important;
+    color: #F8FAFC;
+    padding: clamp(48px, 6vw, 72px) 24px clamp(44px, 5.5vw, 62px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .case-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, transparent 95%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, transparent 95%);
+    pointer-events: none;
+  }
+  .case-hero::after {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: 8%;
+    width: 520px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1116px !important;
+    margin: 0 auto;
+  }
+  .hero-ed-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 44px;
+    align-items: center;
+  }
+  @media (max-width: 960px) { .hero-ed-grid { grid-template-columns: 1fr; gap: 30px; } }
+  .hero-ed-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.56);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-ed-kicker::before {
+    content: "";
+    width: 18px;
+    height: 1.5px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .case-hero h1 {
+    margin: 0 0 18px !important;
+    font-size: clamp(32px, 3.85vw, 48px) !important;
+    font-weight: 800 !important;
+    line-height: 1.14 !important;
+    letter-spacing: -0.032em !important;
+    color: #FFFFFF !important;
+    text-wrap: balance;
+  }
+  .case-hero .hero-lead {
+    margin: 0 0 28px !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    max-width: 560px;
+  }
+  .case-hero .hero-lead strong { color: #FFFFFF; font-weight: 700; }
+  .hero-meta-rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  @media (max-width: 600px) { .hero-meta-rows { grid-template-columns: 1fr; } }
+  .hm-item.full { grid-column: 1 / -1; }
+  .hm-item small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.44);
+    margin-bottom: 4px;
+  }
+  .hm-item span {
+    display: block;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.5;
+  }
+
+  /* Right Column: Ultra-Clean Architectural 5-Layer Stack (Interactive Anchor Jump, Zero Cheesy Glow) */
+  .hero-arch-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 18px;
+  }
+  .hero-arch-stack::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 16px;
+    bottom: 16px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0.12) 100%);
+  }
+  .has-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.44);
+    margin-bottom: 2px;
+  }
+  .has-layer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.032);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #F8FAFC;
+    text-decoration: none;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .has-layer::before {
+    content: "";
+    position: absolute;
+    left: -17px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #07090F;
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    transform: translateY(-50%);
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .has-layer:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(3px);
+  }
+  .has-layer:hover::before {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+  }
+  .has-idx {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.46);
+  }
+  .has-layer:hover .has-idx { color: #FFFFFF; }
+  .has-body b { display: block; font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1.3; }
+  .has-body span { display: block; font-size: 11.8px; color: rgba(255, 255, 255, 0.56); margin-top: 2px; line-height: 1.4; }
+  .has-arr {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.32);
+    transition: color 0.18s ease, transform 0.18s ease;
+  }
+  .has-layer:hover .has-arr { color: #FFFFFF; transform: translateX(2px); }
+
+  /* Bottom Open Architectural Metric Strip (Mirrors Homepage Dark Results Screen!) */
+  .hero-metric-strip {
+    margin-top: 42px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+    gap: 24px 0;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .hero-metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
+  }
+  @media (max-width: 520px) {
+    .hero-metric-strip { grid-template-columns: 1fr; }
+  }
+  .hms-primary {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding-right: 28px;
+  }
+  .hms-big {
+    font-family: var(--mono);
+    font-size: clamp(44px, 4.6vw, 60px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+  .hms-p-copy b { display: block; font-size: 14.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
+  .hms-p-copy span { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.56); line-height: 1.5; }
+  .hms-col {
+    padding-left: 26px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  @media (max-width: 900px) { .hms-col { padding-left: 0; border-left: 0; } }
+  .hms-col strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+    margin-bottom: 5px;
+    letter-spacing: -0.02em;
+  }
+  .hms-col span { display: block; font-size: 12.5px; color: rgba(255, 255, 255, 0.64); }
+  .hms-col small { display: block; font-size: 11px; color: rgba(255, 255, 255, 0.42); margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -7420,45 +7656,88 @@
   </div>
 </aside>
 
-<!-- ==================== CASE HERO ==================== -->
+<!-- ==================== CASE HERO (V7 SWISS ARCHITECTURAL) ==================== -->
 <section class="case-hero">
   <div class="hero-inner">
-    <div class="hero-kicker">
-      <span class="pill">01 · 核心代表作</span>
-      <span>OPPO · 2025.08 – 至今 · ENTERPRISE AI-NATIVE WORKFLOW</span>
-    </div>
-    <h1>OPPO 企业级 AI-Native 设计研发工作流</h1>
-    <p class="hero-lead">
-      当 AI 让实现不再稀缺，设计师的核心壁垒不是画图更快，而是<strong>把体验判断、规范契约与确定性门禁编织进公司 Agent 研发主链路</strong>。
-    </p>
+    <div class="hero-ed-grid">
+      <div>
+        <div class="hero-ed-kicker">01 / FLAGSHIP CASE · OPPO · 2025.08 – 至今</div>
+        <h1>OPPO 企业级 AI-Native<br>设计研发工作流</h1>
+        <p class="hero-lead">
+          从需求定稿到可运行前端源码，将<strong>体验判断、规范契约与确定性布局门禁</strong>编织进企业 Agent 研发主链路，让多个产研团队可直接复用。
+        </p>
 
-    <div class="hero-stats">
-      <div class="hs-card">
-        <div class="hs-val">8</div>
-        <div class="hs-lbl">个部门试点</div>
-        <div class="hs-sub">跨部门规模化推广</div>
+        <div class="hero-meta-rows">
+          <div class="hm-item">
+            <small>ORGANIZATION · 组织定位</small>
+            <span>OPPO 集团 IT 部门平台设计中枢</span>
+          </div>
+          <div class="hm-item">
+            <small>ROLE · 我的角色</small>
+            <span>高级交互设计师 · 设计侧 AI-Native 0→1 主导</span>
+          </div>
+          <div class="hm-item full">
+            <small>OWNERSHIP · 主导建设范围（工程接入与研发 / 算法深度协同）</small>
+            <span>UI / UX Skill 体系构建 · 代码仓 Token 固化与双视口门禁 · 知识库共治与跨部门推广 · CCA 试点架构</span>
+          </div>
+        </div>
       </div>
-      <div class="hs-card">
-        <div class="hs-val">30+</div>
-        <div class="hs-lbl">业务战队支持</div>
-        <div class="hs-sub">AI-Native 协同落地</div>
-      </div>
-      <div class="hs-card">
-        <div class="hs-val">3,000+</div>
-        <div class="hs-lbl">AI 执行任务</div>
-        <div class="hs-sub">200+ 完整需求拆解</div>
-      </div>
-      <div class="hs-card hl">
-        <div class="hs-val">72%</div>
-        <div class="hs-lbl">平均提效</div>
-        <div class="hs-sub">首月试点后台统计</div>
-      </div>
+
+      <!-- Right: Architectural 5-Layer Capability Stack (Click to Jump) -->
+      <nav class="hero-arch-stack" aria-label="五层 AI-Native 能力架构快速导航">
+        <div class="has-head"><span>ARCHITECTURE · 5-LAYER STACK</span><span>点击定位对应章节</span></div>
+        <a class="has-layer" href="#sec-flow">
+          <span class="has-idx">L01</span>
+          <div class="has-body"><b>DeepDesign 意图共创</b><span>前置澄清目标与假设，锁定上游需求边界</span></div>
+          <span class="has-arr" aria-hidden="true">→</span>
+        </a>
+        <a class="has-layer" href="#sec-act2">
+          <span class="has-idx">L02</span>
+          <div class="has-body"><b>UX Skill 体验推导</b><span>读仓 + 部门画像 + 追问，输出双方案可交互原型</span></div>
+          <span class="has-arr" aria-hidden="true">→</span>
+        </a>
+        <a class="has-layer" href="#sec-act1">
+          <span class="has-idx">L03</span>
+          <div class="has-body"><b>UI Skill 规范出码</b><span>首次读仓冻结专属 Design Token，直出合仓源码</span></div>
+          <span class="has-arr" aria-hidden="true">→</span>
+        </a>
+        <a class="has-layer" href="#sec-act3">
+          <span class="has-idx">L04</span>
+          <div class="has-body"><b>Layout Gate 布局门禁</b><span>Playwright 双视口 74 项几何断言硬拦截与自愈</span></div>
+          <span class="has-arr" aria-hidden="true">→</span>
+        </a>
+        <a class="has-layer" href="#sec-act4">
+          <span class="has-idx">L05</span>
+          <div class="has-body"><b>CCA 上下文协同中枢</b><span>生效目录、30 秒决议确认与交接回执（7 人 / ColorOS 试点）</span></div>
+          <span class="has-arr" aria-hidden="true">→</span>
+        </a>
+      </nav>
     </div>
 
-    <div class="hero-role-bar">
-      <span><strong>组织定位：</strong>OPPO 集团 IT 部门平台设计中枢（横向赋能全公司多条业务线）</span>
-      <span><strong>我的角色：</strong>高级交互设计师 · 设计侧 AI-Native 0→1 主导</span>
-      <span><strong>核心负责：</strong>UI / UX Skill 体系构建 · 代码仓工程接入 · 知识库分工与部门培训</span>
+    <!-- Bottom Open Architectural Metric Strip (Exact Alignment with Homepage Results) -->
+    <div class="hero-metric-strip" aria-label="AI 工作流首月试点实测结果">
+      <div class="hms-primary">
+        <div class="hms-big">72%</div>
+        <div class="hms-p-copy">
+          <b>平均交付耗时缩短</b>
+          <span>需求定稿 → 首版可运行前端代码（试点首月统计）</span>
+        </div>
+      </div>
+      <div class="hms-col">
+        <strong>8</strong>
+        <span>参与试点部门</span>
+        <small>横向跨线推广</small>
+      </div>
+      <div class="hms-col">
+        <strong>30+</strong>
+        <span>真实业务战队</span>
+        <small>150+ 产研协同接入</small>
+      </div>
+      <div class="hms-col">
+        <strong>200+</strong>
+        <span>完整业务需求</span>
+        <small>拆解 3,000+ AI 子任务</small>
+      </div>
     </div>
   </div>
 </section>
@@ -7705,8 +7984,8 @@
           <div class="bi-big-row">
             <span class="bi-num">72%</span>
             <div class="bi-num-lbl">
-              平均交付提效
-              <small>需求定稿 → 可运行前端首版代码交付耗时实测降幅</small>
+              平均交付耗时缩短
+              <small>需求定稿 → 首版可运行前端代码交付耗时实测降幅</small>
             </div>
           </div>
           <div class="bi-mini-metrics">
