@@ -131,7 +131,7 @@
   .master-stepper {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -1788,13 +1788,59 @@
     .cca-pipe .cp-arr { display: none; }
   }
 
+  @media (max-width: 1220px) {
+    .tb-title { display: none; }
+  }
+  @media (max-width: 1024px) {
+    .mac-dots, .ms-sep { display: none; }
+  }
   @media (max-width: 960px) {
     html, body { height: auto; overflow: auto; }
     .app { height: auto; }
-    .studio { grid-template-columns: 1fr; }
+    .topbar { flex-direction: column; align-items: stretch; height: auto; padding: 8px 12px; gap: 8px; }
+    .round-chip { position: absolute; right: 12px; top: 9px; }
+    .master-stepper { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ms-stage { justify-content: center; padding: 5px; border-radius: 9px; gap: 4px; }
+    .studio { grid-template-columns: minmax(0, 1fr); }
+    .chat-pane, .canvas-pane { min-width: 0; }
     .chat-pane { border-right: none; border-bottom: 1px solid var(--line); max-height: 75vh; }
-    .tb-title { display: none; }
+    .about-pop { max-height: calc(100vh - 80px); overflow-y: auto; }
     .evo-compare, .tri-grid, .chk-grid, .ev-chain, .funnel-4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .master-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ms-stage { flex-direction: column; gap: 0; padding: 1px 4px; }
+    .ms-lbl { justify-content: center; width: 100%; min-height: 24px; }
+    .ms-dots { gap: 0; padding: 0; }
+    .ms-dot { width: 24px; height: 22px; border: 7px solid transparent; border-inline-width: 8px; background-clip: content-box; }
+    .ms-dot.cur, .ms-dot:hover { background-clip: content-box; transform: none; box-shadow: none; }
+    .demo-dock, .chat-feed, .visual-zone, .stage-prog-wrap { padding: 12px; }
+    .pane-head, .canvas-subbar { height: auto; min-height: 42px; flex-wrap: wrap; padding: 7px 12px; gap: 5px; }
+    .canvas-sub-left { flex-wrap: wrap; }
+    .runtime-pill, .canvas-stage-pill { white-space: normal; }
+    .chat-feed, .visual-zone { overflow-wrap: anywhere; }
+    .chat-divider span { white-space: normal; text-align: center; }
+    .dock-input-box textarea { min-width: 0; }
+    .eng-console.open .eng-drag-hint { display: none; }
+    .standby-hero { padding: 14px; }
+    .sh-cta-row { flex-wrap: wrap; }
+  }
+  @media (max-width: 520px) {
+    .chat-pane { max-height: min(75vh, calc(100svh - 160px)); }
+    .dock-input-box { flex-direction: column; align-items: stretch; gap: 6px; }
+    .dock-input-box textarea { flex: none; }
+    .dock-send, .dock-sec { justify-content: center; min-height: 38px; width: 100%; }
+    .sh-grid, .sh-split-guide, .evo-compare, .tri-grid, .chk-grid { grid-template-columns: minmax(0, 1fr); }
+    .sp-steps { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .seg-tabs, .pl-head, .tl-phd { flex-wrap: wrap; }
+    .seg-tab { flex: 1 0 auto; }
+    .tl-top { flex-wrap: wrap; height: auto; padding: 6px 8px; }
+    .tl-shell { grid-template-columns: minmax(0, 1fr); }
+    .tl-nav { flex-flow: row wrap; align-items: center; padding: 6px; border-right: 0; }
+    .tl-main { padding: 8px; }
+    .tl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tl-row { grid-template-columns: 1fr 34px 34px 58px; padding-inline: 6px; }
+    .tl-row.sub { padding-left: 12px; }
   }
 </style>
 </head>

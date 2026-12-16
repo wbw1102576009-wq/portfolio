@@ -1,0 +1,130 @@
+/* Homepage project imagery, animated by the existing spread observer */
+#sheet.open{max-height:calc(100dvh - var(--bar) - 14px);overflow-y:auto}
+/* Retain the full frames of the screenshots in each project. */
+#selected .spread img:not(.fieldMain img){height:auto}
+#selected .field{aspect-ratio:auto}
+.fieldPrint small{font:inherit}
+.campusCopy{display:contents}
+.assistantPreview{left:0;bottom:8%;width:42%;transform:rotate(-4deg) translateY(calc(var(--lift)*68px));border-radius:9px;overflow:hidden;box-shadow:0 13px 38px -9px #19295b55}
+#school{background:#f2f7fc;color:#0a2842}
+.admission{display:grid;grid-template-columns:39% 56%;align-items:center;gap:4% 5%;padding:clamp(68px,7.5vw,132px) 0 clamp(52px,5.4vw,108px)}
+.schoolKey{font-size:14px;letter-spacing:.08em;color:#24587f}
+.admission h2{font-size:clamp(35px,4.3vw,76px);letter-spacing:-.04em;margin:18px 0 32px}
+.admission h3{font-size:clamp(18px,1.8vw,31px);line-height:1.55;margin:0 0 16px}
+.admission p{max-width:23em;color:#3a5268}
+.schoolScreens{position:relative;aspect-ratio:1.43;width:100%;isolation:isolate}
+.schoolScreens button{overflow:hidden}
+.schoolScreens .config{top:5%;width:91%;right:0;rotate:3deg;box-shadow:0 12px 45px #12294520;translate:0 calc(var(--lift)*42px);border:1px solid #c6d7e5;border-radius:9px;background:white}
+.schoolScreens .phoneScreen{width:27%;bottom:1%;left:2%;rotate:-5deg;translate:0 calc(var(--lift)*75px);padding: .6%;background:#111927;box-shadow:0 15px 32px #17324933;border-radius:14% / 7%}
+.phoneScreen img{border-radius:13% / 6%}
+#school .phoneScreen:after{top:auto;bottom:5%;right:8%}
+.schoolFoot{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;border-top:1px solid #223d5a38;padding-top:24px;margin-top:14px;color:#30506d}
+.schoolFoot strong{font-size:1.4em;color:#165180}
+#systems .archiveHead span{white-space:nowrap}
+@media(max-width:760px){
+ .admission{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:58px 0 36px}
+ .admission h2{margin:12px 0 20px}.schoolKey{font-size:12px}
+ .schoolScreens{width:94%;margin:4px auto 0}
+ .schoolFoot{font-size:13px;gap:4px 20px;margin-top:0;padding-top:18px}
+ .schoolFoot strong{font-size:1.16em}
+ .admission p{max-width:34em}
+}
+
+/* Each desktop project is a single spread. Use the available height as well as
+   width for the art and whitespace. Allow extra lines to grow naturally. */
+@media(min-width:761px){
+ #selected .folioPage{
+  width:min(85%,clamp(930px,147svh,1160px));
+  min-height:min(800px,calc(100svh - var(--bar)));
+  padding-block:clamp(24px,5.2svh,54px);
+  align-content:center;
+ }
+ #selected .folioPage p{font-size:clamp(15px,1.72svh,17px);line-height:1.75}
+ #selected .chapterLink{margin-top:clamp(16px,2.8svh,28px);padding:10px 16px;font-size:14px}
+ #selected [data-zoom]:after{width:29px;font-size:17px;top:9px;right:9px}
+ #selected #school .phoneScreen:after{top:auto;bottom:5%}
+
+ /* Keep the name, description and link together beside the product. */
+ .campus{grid-template-columns:40% 57%;justify-content:space-between;grid-template-rows:1fr auto;align-items:center;row-gap:3svh}
+ .campusCopy{display:block}
+ .campusName{display:flex;align-items:center}
+ .campusName h2{font-size:min(9.2vw,14.7svh,116px)}
+ .campusName .mascot{position:static;width:min(9.8vw,15.5svh,122px);translate:0 -12%}
+ .campusText{margin:clamp(18px,3.6svh,36px) 0 0;max-width:94%}
+ .campusText h3{font-size:clamp(23px,min(2.7vw,4.8svh),38px);margin-bottom:14px}
+ .campusStudio{position:relative;inset:auto;width:94%;height:auto;aspect-ratio:1.45}
+ .teacher{right:0;top:4%;width:92%;border-radius:16px}
+ .assistantPreview{width:40%;bottom:2%}
+ .campusFoot,.schoolFoot{margin:0;padding-top:clamp(14px,2.3svh,22px);font-size:14px}
+
+ .field{grid-template-columns:49% 44%;grid-template-rows:auto auto auto}
+ .fieldHeading{padding-bottom:clamp(11px,1.9svh,20px);margin-bottom:clamp(20px,4svh,36px)}
+ .fieldHeading h2{font-size:clamp(23px,3.9svh,34px)}
+ .fieldPhotos{align-self:center;width:100%;height:100%;max-height:min(65svh,500px)}
+ .fieldMain{width:72%;top:0}
+ .fieldPrint{right:1%;width:43%;bottom:1%}
+ .fieldNotes{margin:0}
+ .fieldNotes h3{font-size:clamp(23px,min(2.5vw,4.6svh),37px);margin-bottom:14px}
+ .fieldNotes p{max-width:29em}
+ #selected .fieldMap{width:min(86%,49svh,380px);margin-top:clamp(16px,2.9svh,30px)}
+ .fieldPrint span,.fieldMap span{margin:8px 0 0}
+
+ #school .admission{display:grid;grid-template-columns:40% 55%;grid-template-rows:1fr auto;gap:3svh 5%}
+ .admission h2{font-size:clamp(32px,min(4.25vw,6.7svh),56px);margin:12px 0 20px}
+ .admission h3{font-size:clamp(19px,3svh,25px);margin-bottom:12px}
+ .admission p{max-width:25em}
+ .schoolScreens{width:98%;max-width:86svh;justify-self:center}
+
+ .archive{grid-template-columns:47% 47%;grid-template-rows:auto auto auto}
+ .archiveArt{width:100%;max-width:69svh;aspect-ratio:1.13}
+ .archiveHead{gap:1.5em}
+ .archiveHead h2{font-size:clamp(34px,6.5svh,54px)}
+ .archive .decisions{margin-top:clamp(18px,3.5svh,32px)}
+ .archive .decisions>div{padding-block:clamp(10px,1.85svh,20px);gap:5px 0}
+ .archive .decisions>div:first-child{padding-top:0}
+ .archive .decisions h3{font-size:clamp(18px,2.75svh,22px)}
+ #selected .archive .decisions p{line-height:1.6;font-size:clamp(14px,1.82svh,16px)}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .archive{grid-template-columns:42% 53%}
+ .archiveHead{gap:14px}
+ .archiveHead h2{font-size:min(4.4vw,42px)}
+ .field{grid-template-columns:44% 51%}
+ .fieldMain{width:88%}
+ .fieldPrint{width:56%;right:-2%}
+ .campusText h3,.fieldNotes h3{font-size:2.9vw}
+ .fieldHeading span{font-size:11px}
+}
+@media(max-width:760px){
+ .campus,.field,.archive,.admission{padding-block:40px 32px}
+ .campusName h2{font-size:min(21vw,108px)}
+ .mascot{left:min(69%,365px);width:min(30%,125px)}
+ .campusText{margin-top:24px}
+ .campusStudio{margin:26px auto 0;width:91%;max-width:500px}
+ .fieldHeading{margin-bottom:20px}
+ .archiveArt{width:74%;max-width:430px;margin:22px auto 0;aspect-ratio:1.1}
+ .archive .decisions{margin-top:18px}
+ .schoolScreens{max-width:490px}
+}
+@media(min-width:761px) and (max-height:645px){
+ #selected .folioPage{padding-block:22px}
+ .archive .decisions{margin-top:16px}
+ .archive .decisions>div{padding-block:9px}
+ .fieldHeading{margin-bottom:18px;padding-bottom:10px}
+ .fieldNotes h3{margin-bottom:10px}
+ #selected .fieldMap{margin-top:14px;width:min(72%,45svh)}
+}
+@media(max-width:760px){
+ .field,.archive{padding-block:24px}
+ .fieldPhotos{aspect-ratio:1.33;max-width:390px;margin:auto}
+ .fieldMain{width:65%}
+ .fieldPrint{width:40%;right:2%}
+ .fieldPrint small{display:block;height:0;overflow:hidden}
+ #selected .fieldPrint span{white-space:normal;text-align:center;text-wrap:balance}
+ .fieldNotes{margin-top:24px}
+ .fieldNotes h3{margin-bottom:10px}
+ #selected .fieldMap{width:80%;margin-top:16px}
+ .archive .decisions>div{padding-block:12px;row-gap:4px}
+ .archive .decisions h3{font-size:18px}
+ .archive .chapterLink{margin-top:20px}
+}

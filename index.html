@@ -11,8 +11,23 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 </script>
 <meta charset="utf-8"><meta name="format-detection" content="telephone=no,email=no">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="script" href="assets/wb-intro.js">
+<script async src="assets/wb-foil.js"></script>
+<link rel="preload" as="image" href="assets/portrait-cover.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/wb-orbit.webp">
+<script>
+// Returning visitors and links to a section go straight to the work.
+try {
+ const replay=new URLSearchParams(location.search).get('intro')==='1';
+ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    performance.getEntriesByType('navigation')[0]?.type!=='back_forward' && (replay || !sessionStorage.getItem('wb:intro'))) {
+   document.documentElement.classList.add('entering');
+   sessionStorage.setItem('wb:intro','seen');
+ }
+} catch {}
+</script>
 <title>文博文｜高级交互设计师 · AI 产品体验设计师</title>
-<meta name="description" content="文博文的个人作品集。OPPO 企业级 AI-Native 设计研发工作流、ChatU 高校招生智能体平台、OPPO 全球零售 App零售体验研究与复杂企业系统设计。">
+<meta name="description" content="文博文的个人作品集。OPPO 企业级 AI-Native 设计研发工作流、ChatU 高校招生智能体平台、OPPO 全球零售 App 门店体验研究与复杂企业系统设计。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 9L12 31L20 13L28 31L37 9' fill='none' stroke='%230B0F19' stroke-width='5'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#0b0f19;--gray:#515c6d;--line:#dce1e8;--blue:#1b4dff;--wash:#f2f4f8;--mono:'SF Mono',Menlo,Consolas,monospace}
@@ -79,7 +94,7 @@ details[open] .plus:after,.row[aria-pressed=true] .plus:after{opacity:0}
 .feature h2{font-size:clamp(30px,3.4vw,48px);margin:13px 0 18px}
 .feature p{color:#c3c9d4;line-height:1.85;text-wrap:pretty}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid #ffffff30;padding:24px 0}
-.stats>div{display:flex;flex-direction:column-reverse;padding-left:28px;border-left:1px solid #ffffff30}
+.stats>div{display:flex;flex-direction:column-reverse}
 .stats>div:first-child{padding-left:0;border:none}
 .stats dd{font:500 clamp(36px,3.75vw,56px)/1.1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.045em}
 .stats dt{color:#c4cbd6;font-size:14px;margin-top:8px}
@@ -101,13 +116,7 @@ h3{font-size:clamp(25px,2.3vw,34px);font-weight:650;margin:14px 0 16px}
 .retail .end{align-items:flex-end}
 .retail .end>div{max-width:75%}
 .retail .jump{flex-shrink:0}
-.gallery{display:grid;grid-template-columns:1.24fr .75fr 1fr;gap:14px;margin:26px 0 13px}
 .zoom{display:block;position:relative;background:#eef1f5;overflow:hidden}
-.gallery img{width:100%;height:clamp(190px,20vw,286px);object-fit:cover;transition:.4s}
-.gallery .map img{object-position:22% center}
-.gallery img:hover{transform:scale(1.035)}
-.gallery-foot{display:flex;gap:14px;align-items:center;color:var(--gray);font-size:14px}
-.gallery-foot strong{font-weight:650;color:var(--ink)}
 .systems{padding-top:56px;grid-template-columns:1fr 1.34fr}
 .row{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:1px solid var(--line);padding:14px 0;text-align:left}
 .row strong{font-size:17px}
@@ -144,7 +153,7 @@ body:has(dialog[open]){overflow:hidden}
 .rail span{display:none;position:absolute;left:100%;white-space:nowrap;background:var(--ink);color:white;border-radius:5px;padding:6px 12px;font-size:13px;box-shadow:0 2px 14px #0002}
 .rail a:is(:hover,:focus-visible) span{display:block}
 .rail:has(a:hover) a:not(:hover) span{display:none}
-.rail em{color:#828b9b;font-size:10px;margin-top:8px}
+.rail em{color:#5b677b;font-size:12px;margin-top:8px}
 #menu,#sheet{display:none}
 @media(max-width:980px){
 .wrap{width:86%}.rail{left:5px}
@@ -187,9 +196,6 @@ summary .plus{grid-column:2;grid-row:1/4}.bio{margin:0 0 18px;padding:12px 14px;
 .split{display:flex;flex-direction:column;gap:22px;align-items:stretch}
 .copy{order:-1}h3{margin:10px 0 13px;font-size:24px}.result{margin:14px 0}
 .retail{margin:36px 0;padding-top:34px}.retail .end>div{max-width:none}
-.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:20px 0 10px}
-.gallery button{flex:0 0 82%;scroll-snap-align:start}.gallery img{height:190px}
-.gallery-foot{display:block}.gallery-foot strong{display:block}
 .systems{padding-top:34px}.row{padding:12px 0}.row strong{font-size:15px}
 .systems .jump{margin-top:10px}.panel p{font-size:14px}
 .data-map{aspect-ratio:auto;padding:16px}.data-map div{font-size:13px}
@@ -217,9 +223,6 @@ h1{font-size:clamp(96px,11.5vw,154px);margin:32px 0 0;letter-spacing:-.065em}
 .impact{border-top:1px solid #ffffff30;padding-top:48px}
 .stats{grid-template-columns:repeat(4,1fr)}.stats>div:last-child dd{font-weight:500}
 #selected{overflow:clip;overflow-clip-margin:24px}
-.gallery{gap:1.8%;margin:60px 0 48px;align-items:start}
-.gallery button:nth-child(2){margin-top:52px}.gallery button:nth-child(2) img{height:clamp(200px,23vw,330px)}
-.gallery button:last-child{margin-top:24px}
 .retail{margin:110px 0 90px;padding-top:85px}
 .systems{padding-top:88px}
 #chatu{padding:28px 0 0}.copy h3,.retail h3,.systems h3{font-size:clamp(27px,2.7vw,39px)}
@@ -232,12 +235,11 @@ h1{font-size:min(25vw,120px);margin:24px 0 0}
 .lead{padding-top:38px}.role{font-size:min(5vw,26px)}.intro{font-size:15px}
 .casehead{display:block}.casehead p{font-size:15px}.feature h2{margin:19px 0}.impact{padding-top:32px}
 .impact{display:block;margin:32px 0}.impact strong{font-size:98px}.impact p{font-size:16px;margin-top:22px}.impact br{display:none}
-.stats>div:nth-child(n){width:50%;padding-left:20px;border-left:1px solid #ffffff30}
+.stats>div:nth-child(n){width:50%}
 .stats>div:nth-child(odd){padding:0;border:none}
 .feature{padding:26px 0 55px}
 #selected,.career{padding-block:54px}.career{padding-top:26px}
 .retail{margin:52px 0;padding-top:44px}.systems{padding-top:42px}
-.gallery{margin:24px 0 12px;gap:10px}.gallery button:nth-child(n){margin:0}.gallery button:nth-child(n) img{height:210px}
 .copy p,.retail p,.panel p{font-size:15px}
 #chatu{padding-top:0}
 }
@@ -291,10 +293,10 @@ header{border-color:#10285013;background:#fcfdffed}
 #opening{height:calc(max(610px,100svh - var(--bar)) + var(--travel) + 12svh)}
 #board{height:max(610px,100svh - var(--bar))}
 .book,.profile{left:7%;width:86%;top:4.5%;translate:none}
-.edition{font-size:10px}.edition b{font-size:13px}
+.edition{font-size:12px}.edition b{font-size:13px}
 .book h1{font-size:min(20.8vw,max(11.9svh,69px));margin:2.6svh 0}
-.caption{font-size:clamp(10px,2.75vw,14px);gap:10px;letter-spacing:0}.caption b{font-size:1.38em;padding-right:10px}
-.edge{left:6%;right:6%;font-size:10px;padding-top:12px;bottom:2.8%}
+.caption{font-size:clamp(12px,2.75vw,14px);gap:10px;letter-spacing:0}.caption b{font-size:1.38em;padding-right:10px}
+.edge{left:6%;right:6%;font-size:12px;padding-top:12px;bottom:2.8%}
 .edge span:first-child{display:none}
 #lanyard{mask-image:linear-gradient(transparent 45%,black 49%)}
 .draft:after{background-size:42px 42px}
@@ -308,7 +310,7 @@ header{border-color:#10285013;background:#fcfdffed}
 .book h1{letter-spacing:-.056em;font-weight:500}
 .book h1 span+span{padding-right:.12em}
 .caption b{flex:none}
-@media(max-width:365px){.caption{font-size:9px;gap:6px}.caption b{padding-right:6px}}
+@media(max-width:365px){.caption{gap:6px}.caption b{padding-right:6px}}
 
 
 .book h1{font-size:min(10.8vw,17.6svh);margin-block:4.6svh 5.4svh}
@@ -451,7 +453,6 @@ header{border-color:#10285013;background:#fcfdffed}
 @media(max-width:760px){
 .outcome .stats>div{justify-content:flex-end}
 }
-.outcome .stats .tasks{border-left:1px solid #ffffff30;padding-left:clamp(12px,2vw,28px)}
 .outcome .stats .tasks dt:before{content:'单个需求拆出的';display:inline}
 .outcome .stats .tasks dt{font-size:clamp(11px,.95vw,14px)}
 @media(max-width:1100px){.outcome .stats .tasks dt:before{display:block}}
@@ -460,7 +461,7 @@ header{border-color:#10285013;background:#fcfdffed}
 .handoff{position:absolute;top:-5px;right:0}
 .handoff svg{width:20px}
 .handoff div{font-size:0}.handoff b{font-size:11px;margin:0}
-.wfHead .micro{font-size:10px;letter-spacing:0}
+.wfHead .micro{font-size:12px;letter-spacing:0}
 .wfHead p{font-size:13px}
 }
 @media(max-width:360px){.handoff{display:none}}
@@ -569,10 +570,10 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 }
 @media(max-width:760px){
 .wfHead .skills{gap:3px;margin-left:4px}
-.wfHead .skills span{font-size:10px;padding:1px 5px}
+.wfHead .skills span{font-size:12px;padding:1px 5px}
 .wfHead .micro{display:flex;align-items:center;gap:4px}
 .wfHead .handoff{position:static;margin:6px 0 0;display:flex}
-.wfHead .handoff div{font-size:10px}
+.wfHead .handoff div{font-size:12px}
 .timeline summary .plus{top:46px}
 .skills{margin-bottom:16px}
 }
@@ -680,127 +681,199 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 .contactLine output{position:absolute;left:100%;white-space:nowrap;font-size:13px;color:#235348}
 @media(max-width:760px){.contactLine{font-size:clamp(15px,4.55vw,19px);gap:2px}.contactLine output:not(:empty){left:auto;right:0;bottom:95%;padding:4px 10px;background:#172333;color:#fff;border-radius:6px}}
 </style>
+<link rel="stylesheet" href="assets/wb-cover.css">
+<link rel="stylesheet" href="assets/wb-edition.css">
+<link rel="stylesheet" href="assets/collection.css">
 </head>
 <body id="cover">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol></svg>
+<svg class="wb-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <path id="wb-mono" d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/>
+ <path id="wb-o" fill-rule="evenodd" d="M71 0C114 0 142 29 142 72S114 144 71 144 0 115 0 72 28 0 71 0ZM71 27C47 27 33 44 33 72S47 117 71 117 109 100 109 72 95 27 71 27Z"/>
+ <linearGradient id="facet" x1="0%" y1="0%" x2="100%" y2="70%"><stop stop-color="#00268c"/><stop offset=".52" stop-color="#2255fa"/><stop offset="1" stop-color="#749bff"/></linearGradient>
+ <g id="wb-beam"><path d="M-6-55H6L6 1H-6Z"/><path fill="url(#facet)" d="M6-55 11-50 11-13 6-9Z"/></g>
+ <g id="wb-star">
+   <use href="#wb-beam"/><use href="#wb-beam" transform="rotate(30)"/><use href="#wb-beam" transform="rotate(60)"/><use href="#wb-beam" transform="rotate(90)"/>
+   <use href="#wb-beam" transform="rotate(120)"/><use href="#wb-beam" transform="rotate(150)"/><use href="#wb-beam" transform="rotate(180)"/><use href="#wb-beam" transform="rotate(210)"/>
+   <use href="#wb-beam" transform="rotate(240)"/><use href="#wb-beam" transform="rotate(270)"/><use href="#wb-beam" transform="rotate(300)"/><use href="#wb-beam" transform="rotate(330)"/>
+ </g>
+</defs></svg>
+<div id="overture" aria-hidden="true">
+ <svg viewBox="0 0 44 30" class="intro-mark"><use href="#wb-mono"/></svg>
+</div>
 <header><div class="wrap flex">
-<a class="brand" href="#cover" aria-label="文博文，返回首页顶部"><svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><path d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/></svg>WEN BOWEN</a>
-<nav aria-label="首页导航"><a href="#profile">关于我</a><a href="#works">精选作品</a><a href="#experience">工作经历</a><a class="contact" href="#contact">联系我</a></nav>
+<a class="brand" href="#cover" aria-label="文博文，返回首页顶部"><svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><use href="#wb-mono"/></svg>WEN BOWEN</a>
+<nav aria-label="首页导航"><a href="#profile">关于我</a><a href="#works">精选作品</a><a href="#experience">工作经历</a><a class="contact" href="#contact">联系我 <svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></nav>
 </div></header>
 <main>
 <section id="opening" aria-label="作品集封面与个人介绍"><div id="profile"></div><div id="works"><span id="flagship"></span></div><div id="results"></div>
 <div id="board">
-<div class="draft"></div>
+<div class="draft"><img class="orbit" width="2000" height="1680" src="assets/wb-orbit.webp" alt="" draggable="false"></div>
 <div class="book">
-<div class="edition"><span>AI EXPERIENCE DESIGN</span><b>2026 EDITION</b></div>
-<h1 aria-label="作品集 Portfolio"><span>PORT<i aria-hidden="true">✳</i></span><span>FOLIO</span></h1>
-
+<h1 aria-label="作品集 Portfolio">
+ <svg class="wb-title" role="img" aria-label="Portfolio" viewBox="0 0 640 302" fill="currentColor">
+   <g class="print-top">
+    <path fill-rule="evenodd" d="M0 3H66C99 3 118 21 118 51S99 99 66 99H33V141H0ZM33 30V72H62C77 72 85 65 85 51S77 30 62 30Z"/>
+    <use href="#wb-o" x="122"/>
+    <path fill-rule="evenodd" d="M273 3H344C375 3 394 21 394 49C394 69 384 84 365 91L399 141H360L330 96H306V141H273ZM306 30V69H341C354 69 361 62 361 49S353 30 340 30Z"/>
+    <path d="M398 3H521V31H476V141H443V31H398Z"/>
+    <g transform="translate(585 68)"><use class="ink-star" href="#wb-star"/></g>
+   </g>
+   <g class="print-bottom" transform="translate(82 155)">
+    <path d="M0 3H107V31H33V61H97V88H33V141H0Z"/>
+    <use href="#wb-o" x="110"/>
+    <path d="M261 3H294V113H365V141H261Z M373 3H406V141H373Z"/>
+    <use href="#wb-o" x="415"/>
+   </g>
+ </svg>
+</h1>
+<div class="caption">
+ <strong>文博文 <span>高级交互设计师 <i></i> AI 产品体验设计师</span></strong>
+ <p>7 年设计经验，在 OPPO 主导设计侧 AI 工作流建设</p>
+ <div class="cover-links">
+  <a href="oppo-ai-workflow.html">查看 AI 工作流<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+  <a href="resume.html">在线简历<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+ </div>
+</div>
 </div>
 <div class="profile" inert>
-<div class="edition">ABOUT　 /　 2019 — 2026</div>
-<h2>文博文</h2>
-<h3>高级交互设计师 <em>/</em> AI 产品体验设计师</h3>
-<p>7 年设计经验，现任职于 OPPO 集团 IT 部门平台设计中枢，主导设计侧 AI-Native 工作流建设。</p>
-<p>从金融运维、高校招生到全球零售，我一直在做同一件事，让复杂系统更贴近人们实际工作的方式。</p>
+<div class="edition">文博文 <i></i> 交互设计师 · 2019 — 2026</div>
+<h2>从交互设计，<br>到 <em>AI</em> 工作流。</h2>
+<p>过去 7 年，我设计过金融运维人员的故障排查流程、高校老师的招生助手，也到门店看导购怎么查货。</p>
+<p>现在，我在 OPPO 集团 IT 部门主导设计侧 AI 工作流建设，把设计师判断业务需求、选择方案和检验界面的方法，做成团队可以复用的工具。</p>
 <div class="actions"><a class="action" href="#works">查看代表作 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
 </div>
 <svg id="lanyard" aria-hidden="true"><defs>
-<linearGradient id="fabric"><stop stop-color="#101318"/><stop offset=".38" stop-color="#33363b"/><stop offset=".51" stop-color="#191b21"/><stop offset="1" stop-color="#15161c"/></linearGradient>
+<pattern id="fabric" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="4" height="4" fill="#103cdd"/><path d="M0 0H4 M0 2H4" stroke="#779aff" stroke-opacity=".48" stroke-width=".85"/><path d="M0 1H4 M0 3H4" stroke="#07187d" stroke-opacity=".56" stroke-width=".9"/></pattern>
 </defs>
-<path id="strap" stroke="url(#fabric)" fill="none"/><path id="stitch" stroke="#fff" stroke-opacity=".18" fill="none" stroke-dasharray="2 3"/>
-<text id="tape" fill="#fff"><textPath href="#strap" startOffset="4%">W　 /　 WEN BOWEN　　 ✳　　 PRODUCT DESIGN　　 /　　 WEN BOWEN　　 ✳</textPath></text></svg>
+<path id="strap" stroke="url(#fabric)" fill="none"/><path id="stitch" stroke="#123fff" fill="none"/>
+<text id="tape" fill="#fff" dominant-baseline="central"><textPath href="#strap" startOffset="37">WEN BOWEN　　 ✳　　 PRODUCT DESIGN　　 /　　 WEN BOWEN　　 ✳</textPath></text></svg>
 <div id="carrier">
-<div class="clip"></div>
+<div class="clip"><i></i></div>
 <button id="pass" aria-label="文博文，AI 产品体验设计师，7 Years，查看个人介绍">
 <span class="flip">
 <span class="front face">
-<span class="slot"></span><span class="meta"><b>WB.</b><small>DESIGNER<br>PASS　 07</small></span>
-<span class="portrait"><img src="assets/portrait-3d.png" class="new" draggable="false" alt="文博文成熟 3D 形象"></span>
+<span class="slot"></span><span class="meta"><svg viewBox="0 0 44 30" fill="currentColor"><use href="#wb-mono"/></svg><small>DESIGNER<br>PASS　 07</small></span>
+<span class="portrait"><img src="assets/portrait-cover.webp" fetchpriority="high" class="new" draggable="false" alt="文博文的 3D 形象"></span>
 <span class="identity">文博文 <small>WEN BOWEN</small></span><span class="job">AI 产品体验设计师 · 7 Years</span>
-<span class="barcode"></span><span class="star">✳</span></span>
+<span class="barcode"></span><span class="stamp"><svg viewBox="-70 -70 140 140"><use href="#wb-star"/></svg></span></span>
 <span class="back face"><span class="slot"></span><span class="meta"><b>WB.</b><small>DESIGNER<br>2019 — 26</small></span>
 <svg id="foil" viewBox="0 0 300 240" fill="none" aria-hidden="true"></svg>
 <span class="identity">文博文 <small>WEN BOWEN</small></span><span class="barcode"></span><span class="star">✳</span></span></span></button></div>
-<div class="caption"><strong><span style="display:inline-block;font:inherit;white-space:nowrap">AI 不应该只是画页面，</span><wbr><span style="display:inline-block;font:inherit;white-space:nowrap">而是要重塑整个企业工作流。</span></strong><span>AI 企业工作流丨AI 智能体产品丨多年 B 端复杂系统设计</span></div><div class="edge"><span>SELECTED WORKS　·　2019 — 2026</span><a href="#profile" id="more">向下探索　↓</a></div>
+<div class="edge"><span>SELECTED WORKS　　 2019 — 2026</span><a href="#profile" id="more">向下探索　↓</a></div>
 
 <div class="sky"></div>
 <canvas id="threads" aria-hidden="true"></canvas>
 <div id="workflow" inert>
-<div class="wfHead"><div class="micro">01　 /　 OPPO <span class="skills"><span>企业 AI</span><span>人机协作</span><span>设计工程化</span></span></div>
-<h2>企业级 AI 研发交付工作流</h2>
-<p>产品、设计和研发共享同一套业务规则。数十个 Skill 接力执行，人来确认目标、方案和发布时机。</p></div>
+<div class="wfHead"><div class="wfTitle">
+<h2><span>OPPO</span> AI 设计研发工作流</h2>
+<p>产品、设计和研发共享业务规则。AI 执行各阶段任务，由人确认目标、方案和发布时机。</p></div></div>
 <div id="stages" role="group" aria-label="选择工作流阶段"></div>
 <div class="readout">
-<div class="readTop"><span>运维工作台　/　需求示例</span><div><button id="backStep" aria-label="上一步">←</button><span id="countStep"></span><button id="nextStep" aria-label="下一步">→</button></div></div>
+<div class="readTop"><span>运维工作台 <small>需求示例</small></span><div><button id="backStep" aria-label="上一步">←</button><span id="countStep"></span><button id="nextStep" aria-label="下一步">→</button></div></div>
 <div id="facts" aria-live="polite"></div>
 </div></div>
-<div class="outcome" inert><div class="outTop">
-<div class="micro">OPPO　 /　 首月试点结果</div>
-<h2><span style="white-space:nowrap">从一次设计判断，</span><wbr>到跨团队交付</h2>
-<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>从需求定稿到交付首版可运行的前端代码</p></div>
+<div class="outcome" inert>
+<div class="plateArt" aria-hidden="true">
+ <div class="slab lower"><code>&lt;Dashboard /&gt;</code></div>
+ <div class="slab amber"><b>UX</b> 交互方案</div>
+ <div class="slab display">
+  <div class="panelhead"><i></i>主管工作台 <span>•••</span></div>
+  <div class="panelbody"><b>优先处理</b><span>按逾期时间排序</span></div>
+  <div class="panelrow"><b>逾期</b>订单审核<i></i></div>
+  <div class="panelrow"><b>逾期</b>库存调拨<i></i></div>
+  <div class="panelrow"><b>今日</b>售后跟进<i></i></div>
+  <svg viewBox="0 0 24 26" fill="#111" stroke="white" stroke-width="1.4"><path d="M2 2l19 14-8 1 4 7-4 1-4-8-6 5Z"/></svg>
+ </div>
+ <span class="plateNote">运维工作台 · 方案示意</span>
+</div>
+<div class="outTop">
+<h2>OPPO AI 工作流 <span>首月试点</span></h2>
+<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>需求定稿至交付首版可运行的前端代码</p></div>
 </div><div class="outBottom"><dl class="stats"><div><dt>试点部门</dt><dd>8</dd></div><div><dt>业务战队 <small>（150+ 产研）</small></dt><dd>30+</dd></div><div><dt>完整需求</dt><dd>200+</dd></div><div class="tasks"><dt>AI 拆解子任务</dt><dd>3,000+</dd></div></dl>
-<div class="end"><p>200+ 个完整需求按模块和页面拆分，AI 逐项实现并经过门禁验证。</p><a href="oppo-ai-workflow.html" class="action">查看完整项目 <svg class="arrow"><use href="#arr"/></svg></a></div></div></div>
+<div class="end"><p>从试点到跨团队复用，设计师如何把交互判断和验收规则写进工作流？</p><a href="oppo-ai-workflow.html" class="action">查看完整项目 <svg class="arrow"><use href="#arr"/></svg></a></div></div></div>
 </div></section>
 
 <section id="selected" aria-label="更多精选作品">
 <article class="spread" id="chatu">
-<svg aria-hidden="true" class="orbits" viewBox="0 0 1200 720" preserveAspectRatio="none"><g fill="none" stroke="white" stroke-width="1.2"><ellipse cx="836" cy="427" rx="585" ry="166" transform="rotate(-28 836 427)"/><ellipse cx="836" cy="427" rx="620" ry="185" transform="rotate(-28 836 427)" stroke-dasharray="2 6"/></g></svg>
-<div class="folioPage">
-<div class="folioKey"><b>02</b> ChatU　/　2024 <i></i><span>AI PRODUCT DESIGN</span></div>
-<div class="composition">
-<div class="pitch">
-<h2>高校招生 <br>AI 智能体平台</h2>
-<div class="skills"><span>B + C 双端</span><span>智能体搭建</span><span>SaaS 产品化</span></div>
-<h3>老师自己搭建，考生随时提问。</h3>
-<p>老师在工作台更新招生政策，试问并核对答案，再发布到官网和小程序。把一所学校的定制经验做成了 <strong>25 所高校</strong>都能用的产品。</p>
-<a class="chapterLink" href="case-chatu.html">查看双端设计 <span>↗</span></a></div>
-<div class="devices">
-<button class="screenPC" data-zoom><img src="assets/chatu-builder.png" loading="lazy" alt="教师端 · 智能体搭建与对话调试"><span>01　/　教师工作台</span></button>
-<button class="screenMini" data-zoom><img src="assets/zhaosheng-mini.png" loading="lazy" alt="考生端 · 招生咨询小程序"><span>02　/　考生小程序</span></button>
-</div></div></div></article>
+<div class="folioPage campus">
+ <div class="campusCopy">
+ <div class="campusName"><h2>ChatU</h2><img class="mascot" alt="" src="assets/icon-3d-chatu.png" width="512" height="512" loading="lazy"></div>
+ <div class="campusText">
+  <h3>智能客服搭建平台</h3>
+  <p>第一次搭建 AI 客服，能不能先试着问一句？招生老师在左侧调整配置，右侧立刻试问，看到效果后再补充知识。</p>
+  <a class="chapterLink" href="chatu.html">查看 ChatU 项目 <span>↗</span></a>
+ </div>
+ </div>
+ <div class="campusStudio gallery">
+  <button class="teacher" data-zoom><img src="assets/chatu-builder.png" width="1290" height="724" loading="lazy" alt="教师端 · 智能体搭建与对话调试"></button>
+  <button class="assistantPreview" data-zoom><img src="assets/chatu-ai-gen.png" width="1164" height="912" loading="lazy" alt="用一句话生成机器人初始配置"></button>
+ </div>
+ <div class="campusFoot"><span>2024 <i></i> 设计周期 <strong>3 周</strong>　·　年度创新项目奖</span><span>从单校定制到自助搭建</span></div>
+</div></article>
 <article class="spread" id="retail">
-<div class="folioPage">
-<div class="folioKey"><b>03</b> OPPO　/　全球零售 <i></i><span>FIELD RESEARCH</span></div>
-<div class="composition">
-<div class="pitch">
-<h2>OPPO <br>全球零售 App</h2>
-<div class="skills"><span>C 端 App</span><span>情境访谈</span><span>多角色旅程</span></div>
-<h3>有库存查询，导购为什么还在群里问？</h3>
-<p>跟着导购查一次货，才发现每次只能查一个型号，账面库存也常与实物对不上。团队走访 <strong>20+ 家门店</strong>，梳理出 72 项体验问题，其中 <strong>41 项确认落地</strong>。</p>
-<a class="chapterLink" href="case-ouyeyun.html">查看门店研究 <span>↗</span></a></div>
-<div class="research">
-<button class="scenePic" data-zoom><img src="assets/ouyeyun-interview-4grid.jpg" loading="lazy" alt="门店现场 · 访谈与操作观察"></button>
-<button class="handsPic" data-zoom><img src="assets/ouyeyun-boxes-real.jpg" loading="lazy" alt="现场还原 · 导购与业务员的操作"></button>
-<button class="mapPic" data-zoom><span>多角色体验地图　↗</span><img src="assets/ouyeyun-journey-multi.jpg" loading="lazy" alt="多角色用户旅程与需求梳理"></button>
-</div></div></div></article>
-<article class="spread" id="systems"><div class="folioPage">
-<div class="folioKey"><b>04</b> 企业系统　/　2019 — 2025 <i></i><span>ENTERPRISE UX</span></div>
-<div class="systemGrid">
-<div class="pitch"><h2>复杂 B 端 <br>交互设计</h2><div class="skills"><span>企业系统</span><span>流程重构</span><span>信息架构</span></div>
-<a class="chapterLink" href="case-b2b.html">查看三个案例 <span>↗</span></a></div>
+<div class="field folioPage">
+ <div class="fieldHeading"><h2>OPPO 全球零售 App</h2><span>门店体验研究 <i></i> FIELD STUDY</span></div>
+ <div class="fieldPhotos">
+  <button class="fieldMain" data-zoom><img src="assets/ouyeyun-boxes-real.jpg" width="406" height="542" loading="lazy" alt="门店现场 · 导购与业务员的操作"></button>
+  <button class="fieldPrint" data-zoom><img src="assets/ouyeyun-interview-4grid.jpg" width="902" height="1024" loading="lazy" alt="跟岗访谈与操作观察"><span>现场记录<small>　/　</small>跟岗访谈</span></button>
+ </div>
+ <div class="fieldNotes">
+  <h3>顾客一来，<br>导购手上的事<span>怎么办？</span></h3>
+  <p>培训课可以先放一放，顾客问有没有现货，却得马上回答。同一款工作 App，怎样跟上门店的节奏？</p>
+  <p>走访 <strong>12 家门店</strong>，访谈 <strong>18 位一线员工</strong>。从查库存和小欧课堂，看导购怎样利用零碎的时间。</p>
+  <a class="chapterLink" href="retail.html">查看门店调研 <span>↗</span></a>
+ </div>
+ <button class="fieldMap" data-zoom><img src="assets/ouyeyun-journey-multi.jpg" width="3200" height="825" loading="lazy" alt="综合卖场的导购体验地图"><span>综合卖场导购体验地图</span></button>
+</div></article>
+<article class="spread" id="school">
+ <div class="folioPage admission">
+  <div class="admissionCopy">
+   <div class="schoolKey">教育服务　 /　 小程序与配置后台</div>
+   <h2>高校招生小程序</h2>
+   <h3>考生想快速查到分数线，<br>学校想展示自己的特色。</h3>
+   <p>把查专业、查分数和录取查询做成通用组件。各校招生办可以按自己的需要编排首页，展示校园、课程和特色专业。</p>
+   <a class="chapterLink" href="school.html">查看招生小程序 <span>↗</span></a>
+  </div>
+  <div class="schoolScreens gallery">
+   <button class="config" data-zoom><img src="assets/zhaosheng-saas.png" width="1290" height="726" alt="招生办使用的小程序配置后台" loading="lazy"></button>
+   <button class="phoneScreen" data-zoom><img src="assets/zhaosheng-mini.png" width="506" height="1120" alt="考生看到的招生小程序首页" loading="lazy"></button>
+  </div>
+  <div class="schoolFoot"><span><strong>25 所</strong> 高校上线</span><span>单校交付周期由 <strong>2 个月</strong> 缩至 <strong>3 周</strong></span></div>
+ </div>
+</article>
+<article class="spread" id="systems"><div class="folioPage archive">
+<div class="archiveHead"><h2>优代理 2.0</h2><span>企业业务平台</span></div>
+<div class="archiveArt gallery">
+ <button class="journey" data-zoom><img src="assets/youdaili-journey.png" width="1600" height="1240" loading="lazy" alt="优代理 · 发卡业务流程"></button>
+ <button class="orders" data-zoom><img src="assets/youdaili-after.png" width="1600" height="898" loading="lazy" alt="优代理 · 订单与发卡管理"></button>
+</div>
 <div class="decisions">
-<div><em>01</em><h3>优代理 2.0</h3><b>流程重构</b><p>把分散的发卡操作合并到订单里，保留发货前核对，主流程从 6 步缩至 2 步。</p></div>
-<div><em>02</em><h3>高考 SaaS</h3><b>AI 结果解释</b><p>用历年位次解释录取风险，让考生能核对 AI 推荐院校的依据。</p></div>
-<div><em>03</em><h3>金融 AIOps</h3><b>信息架构</b><p>从交易异常逐层追到具体服务，让值班人员先判断影响，再排查原因。</p></div>
-</div></div></div></article>
+<div><em>01</em><h3>从订单直接发卡</h3><b>流程重构</b><p>商务人员不用再跨菜单核对订单、制卡和发货，主流程从 6 步缩至 2 步。</p></div>
+<div><em>02</em><h3>保留最后一次确认</h3><b>防止错发</b><p>系统用订单信息代填，发货前由人核对。减少重复操作，同时保留关键决定。</p></div>
+<div><em>03</em><h3>查卡时也能查到订单</h3><b>售后查询</b><p>同一手机号可能对应多张卡。售后人员从卡片追溯到订单，核对这次要处理的记录。</p></div>
+</div><a class="chapterLink" href="agency.html">查看发卡流程重构 <span>↗</span></a></div></article>
 </section>
 <section class="wrap career" id="experience">
-<div class="linehead"><h2>工作经历</h2><span class="micro">EXPERIENCE　 /　 2019 — 2026</span></div><div class="timeline">
+<div class="linehead"><h2>工作经历</h2><a class="chapterLink" href="resume.html">在线简历 <span>↗</span></a></div><div class="timeline">
 <details><summary><span class="date">2019.03 — 2022.04</span><strong>上海擎创信息技术</strong><span class="sub">交互设计师</span><span class="brief">设计金融运维监控与故障诊断流程，帮助值班人员定位异常。</span><i class="plus"></i></summary>
-<div class="bio"><b>帮助运维人员从大量告警中找到故障源头</b>参与中国工商银行等企业客户的智能运维平台设计。根据值班人员的排查顺序，组织全局监控、告警分级、调用关系和异常诊断信息。</div></details>
+<div class="bio"><b>帮助运维人员从大量告警中找到故障源头</b>参与企业智能运维平台设计。根据值班人员的排查顺序，组织全局监控、告警分级、调用关系和异常诊断信息。</div></details>
 <details><summary><span class="date">2022.04 — 2025.08</span><strong>上海亿阁科技</strong><span class="sub">用户体验设计师</span><span class="brief">从 0 到 1 设计高校招生智能体平台，让老师自主配置咨询服务。</span><i class="plus"></i></summary>
 <div class="bio"><b>把单校定制变成可复用的招生产品</b>从 0 到 1 设计 ChatU 智能体搭建平台与招生小程序配置后台，让高校老师自己维护知识库和咨询服务。参与优代理 2.0 重构及覆盖 30 多个省份的高考 SaaS 设计。<br>2024 年度创新项目奖</div></details>
 <details><summary><span class="date">2025.08 — 至今</span><strong>OPPO 集团 IT 部门</strong><span class="sub">高级交互设计师</span><span class="brief">主导设计侧 AI 工作流建设，推动设计方案接入研发流程。</span><i class="plus"></i></summary>
-<div class="bio"><b>从一个设计工具，到跨部门协作</b>独立搭建首版 UI Skill，带领 3 位同事分工维护不同业务的知识库。在真实需求评审中发现交互问题后，继续搭建 UX Skill，推动设计方案接入研发流程，并与 OPPO ColorOS 设计团队开展协同试点。<br>OPPO「闪光之星」 · 2026 半年度绩效 A</div></details></div>
+<div class="bio"><b>从一个设计工具，到跨部门协作</b>独立搭建首版 UI Skill，带领 3 位同事分工维护不同业务的知识库。在真实需求评审中发现交互问题后，继续搭建 UX Skill，推动设计方案接入研发流程。参与搭建 CCA 团队协作助手，目前正与 ColorOS 团队开展试点。<br>OPPO「闪光之星」 · 2026 半年度绩效 A</div></details></div>
 </section>
 </main>
 <footer id="contact"><div class="wrap"><div class="flex"><div><div class="micro">CONTACT　/　文博文</div><h2>保持联系<span aria-hidden="true">✳</span></h2><div class="contactLine"><span>wenbowen_ux@foxmail.com</span><button type="button" data-copy="wenbowen_ux@foxmail.com" aria-label="复制邮箱"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div><div class="contactLine"><span>152 4388 5800</span><button type="button" data-copy="15243885800" aria-label="复制电话"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div></div>
+<img class="closeRing" src="assets/wb-orbit.webp" alt="" loading="lazy">
 <figure><button data-zoom aria-label="放大微信二维码"><img loading="lazy" src="assets/wechat-qr.jpg" alt="文博文微信二维码"></button><figcaption>扫码添加微信</figcaption></figure></div>
 <div class="end"><span class="micro">© 2026 WEN BOWEN</span><a href="resume.html">在线简历 ↗</a><a href="#cover">回到顶部 ↑</a></div></div></footer>
 <aside class="rail" id="slimRail" aria-label="阅读进度"></aside>
 <button id="menu" aria-controls="sheet" aria-expanded="false">目录</button>
 <aside id="sheet" aria-label="移动端目录"></aside>
 <dialog aria-label="图片预览"><div class="flex"><span id="label"></span><div class="controls"><button aria-label="上一张">←</button><button aria-label="下一张">→</button><button aria-label="关闭">×</button></div></div><img alt=""></dialog>
+<script defer src="assets/wb-intro.js"></script>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const slim=matchMedia('(max-width:760px)'),quiet=matchMedia('(max-height:560px),(prefers-reduced-motion:reduce)');
@@ -821,7 +894,7 @@ function paint(){
 }
 quiet.addEventListener('change',()=>queueSync());
 
-const sections=[['profile','关于我'],['works','OPPO 工作流'],['chatu','ChatU'],['retail','OPPO 全球零售 App'],['systems','复杂 B 端'],['experience','工作经历'],['contact','联系方式']];
+const sections=[['profile','关于我'],['works','OPPO 工作流'],['chatu','ChatU'],['retail','OPPO 全球零售 App'],['school','高校招生小程序'],['systems','优代理 2.0'],['experience','工作经历'],['contact','联系方式']];
 const rail=$('#slimRail'),menu=$('#menu'),sheet=$('#sheet');
 for(const [id,title] of sections){
   const link=document.createElement('a');link.href='#'+id;link.setAttribute('aria-label',title);
@@ -835,16 +908,18 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(fal
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open')){toggleMenu(false);menu.focus()}});
 let frame;
 function sync(){
-  frame=0;if(scrollY>innerHeight*5)paint();
+  frame=0;
+  const step=targets[0].offsetTop/1.55;
+  if(scrollY>step*5)paint();
   const max=document.documentElement.scrollHeight-innerHeight;
   const n=Math.max(0,Math.min(100,Math.round(100*scrollY/Math.max(1,max))));
-  const shown=scrollY>innerHeight*2.7;
+  const shown=scrollY>step*2.7;
   rail.classList.toggle('show',shown);menu.classList.toggle('show',shown);
   if(!shown)toggleMenu(false);
-  const index=scrollY>innerHeight*3.36&&scrollY<targets[1].offsetTop?1:scrollY>=max-2?targets.length-1:Math.max(0,targets.findLastIndex(el=>el.getBoundingClientRect().top<=Math.min(180,innerHeight*.27)));
+  const index=scrollY>step*3.36&&scrollY<targets[1].offsetTop?1:scrollY>=max-2?targets.length-1:Math.max(0,targets.findLastIndex(el=>el.getBoundingClientRect().top<=Math.min(180,innerHeight*.27)));
   links.forEach(link=>{
     let id=targets[index].id;
-    if(link.closest('nav')&&index>=1&&index<=4)id='works';
+    if(link.closest('nav')&&index>=1&&index<targets.length-2)id='works';
     if(scrollY>innerHeight*.44&&link.hash==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')
   });
   pct.textContent=n+'%';menu.textContent=n+'%  目录'
@@ -879,9 +954,9 @@ for(let i=0;i<51;i++){
 }
 function resize(){
  w=$('#board').clientWidth;h=$('#board').clientHeight;mob=w<=760;
- size=mob?Math.min(w*.48,h*.237):Math.min(w*.252,h*.412,392);
+ size=mob?Math.min(w*.52,h*.235):Math.min(w*.26,h*.426,465);
  document.documentElement.style.setProperty('--size',size+'px');
- $('#strap').setAttribute('stroke-width',size*.114);$('#stitch').setAttribute('stroke-width',size*.083);$('#stitch').setAttribute('stroke-opacity','.06')
+ $('#strap').setAttribute('stroke-width',size*.133);$('#stitch').setAttribute('stroke-width',size*.108);$('#stitch').setAttribute('stroke-opacity','.24')
 }
 // Damped motion solved in seconds so the release feels consistent at 60 and 120 Hz.
 function spring(q,v,frequency,decay,dt){
@@ -891,37 +966,48 @@ function spring(q,v,frequency,decay,dt){
 }
 const resist=(distance,limit)=>distance/Math.hypot(1,distance/limit);
 const cord=$('#strap'),seam=$('#stitch'),clip=$('.clip');
-let bend=0,db=0,grip=0;
-function badge(dt,t,load,enter){
- const baseX=w*(mob?.5:mix(.739,.268,t)+.232*enter),baseY=h*(mob?.53-.204*enter:.48)-size*(mob?0:.65);
+let bend=0,db=0,grip=0,tugDistance=0;
+const badgeTop=()=>mob?h*.30:h*.454-size*.679;
+function badge(dt,t,tug,enter){
+ const baseX=w*(mob?mix(.663,.488,t):mix(.758,.26,t)+.24*enter),baseY=badgeTop()+(mob?h*(.23*t-.204*enter):0);
  const quiet=reduced.matches;
  if(!drag){
   if(quiet)x=y=vx=vy=0;
   else{
    [x,vx]=spring(x,vx,8.4,3.8,dt);
-   [y,vy]=spring(y,vy,17.8,4.95,dt)
+   // A short first-visit pull releases into the same spring as a real drag.
+   if(tug>0){y=tug;vy=0}
+   else [y,vy]=spring(y,vy,17.8,4.95,dt)
   }
  }
  const arc=Math.min(size*.19,x*x/(2*(baseY+size*.43)));
- const ax=baseX+x,ay=baseY+y-arc-(1-load)*(h*.65+size);
+ const ax=baseX+x,ay=baseY+y-arc;
  // Release velocity bends the ribbon; tension straightens it.
  const slack=clamp((-y+arc)/(size*.38)),pull=clamp(y/(size*.4));
  const speed=drag?vx*Math.exp(-Math.max(0,performance.now()-drag.at-12)/50):vx;
  const bow=quiet?0:clamp(-speed*.033+slack*size*.19,-size*.22,size*.22)*(1-pull*.86);
  [bend,db]=spring(bend-bow,db,16,7,dt);bend+=bow;
- const rest=mix(5,-4,t)*(1-pull)+px*1.7;
+ const rest=mix(8.2,-5,t)*(1-pull)+px*1.7;
  const target=quiet?rest:rest+clamp(-x*22/size+speed*3/size+grip,-25,25);
- [angle,vel]=spring(angle-target,vel,drag?19:12,drag?16:5.6,dt);angle+=target;
+ if(quiet){angle=target;vel=0}
+ else{[angle,vel]=spring(angle-target,vel,drag?19:12,drag?16:5.6,dt);angle+=target}
  face=quiet?manual:mix(face,manual,1-Math.exp(-dt*13));
  card.style.transform='translate3d('+(ax-size/2)+'px,'+ay+'px,0) rotate('+angle*(1-enter)+'deg)';
  const tilt=quiet?0:clamp(-vy*1.7/size,-8,8)*(drag?0:1);
  flip.style.transform='rotateY('+(180*(t+face)+px*6*(1-enter))+'deg) rotateX('+((-py*4+tilt)*(1-enter))+'deg)';
  card.style.setProperty('--gleam',px*38+angle*2+tilt*1.5+'%');
- const endY=ay+size*.012,off=x*(.29+.04*pull);
- const path='M'+baseX+' -34 C'+(baseX+off+bend)+' '+(ay*.31)+' '+(ax-off+bend*.72)+' '+(ay*.68)+' '+ax+' '+endY;
+ card.style.setProperty('--tilt',(px*80+angle*3)+'deg');
+ // Hinge on the actual badge slot. The last part of the strap follows the clip.
+ const tiltRad=angle*(1-enter)*Math.PI/180;
+ const endY=ay+size*.069*Math.cos(tiltRad),endX=ax-size*.069*Math.sin(tiltRad);
+ const pivotX=baseX+(mob?w*.61*(1-t):size*.108*(1-2*t));
+ const direction=Math.atan2(pivotX-endX+bend,Math.max(60,endY+34));
+ const hinge=clamp(direction*.8,-.82,.82);
+ const endTieX=endX+size*.099*Math.sin(hinge),endTieY=endY-size*.099*Math.cos(hinge);
+ const reach=clamp((endTieY+34)*.36,0,h*.31);
+ const path='M'+pivotX+' -34 C'+(pivotX+x*.33+bend)+' '+(endTieY*.36)+' '+(endTieX+reach*Math.tan(hinge))+' '+(endTieY-reach)+' '+endTieX+' '+endTieY;
  if(cord.getAttribute('d')!==path){cord.setAttribute('d',path);seam.setAttribute('d',path)}
- cord.setAttribute('stroke-width',size*.114*(1-.07*pull));
- clip.style.transform='rotate('+clamp(-Math.atan2(off-bend*.72,Math.max(40,endY-ay*.68))*35-angle*.6,-24,24)+'deg)';
+ clip.style.transform='rotate('+(hinge-tiltRad)+'rad)';
 
 }
 pass.onpointerdown=e=>{
@@ -942,7 +1028,7 @@ pass.onpointermove=e=>{
  vx=mix(vx,clamp((xx-x)/dt,-size*5,size*5),weight);
  vy=mix(vy,clamp((yy-y)/dt,-size*6,size*6),weight);
  grip=drag.side*clamp(yy/size,-.5,.5)*32;
- x=clamp(xx,-.27*w,.27*w);y=clamp(yy,-h*.18,h*(mob?.14:.18));drag.at=now
+ x=clamp(xx,-.27*w,.27*w);y=clamp(yy,-h*.18,h*(mob?.14:.18));drag.at=now;resume()
 }
 let glide=0;
 function interrupt(){cancelAnimationFrame(glide);glide=0}
@@ -975,7 +1061,7 @@ const board=$('#board'),book=$('.book'),profile=$('.profile'),more=$('#more');
 
 // Read the actual badge engraving once and unfold each strand into the same six stations.
 const threads=$('#threads'), g=threads.getContext('2d'),foil=$('#foil'),sky=$('.sky'),
- work=$('#workflow'),results=$('.outcome'),footer=$('.edge'),caption=$('.caption'),
+ work=$('#workflow'),results=$('.outcome'),footer=$('.edge'),orbit=$('.orbit'),
  draft=$('.draft'),facts=$('#facts'),rope=$('#lanyard');
 const example=[
  ['业务需求','主管想在早会前找出积压风险。','从反馈中提取角色、任务和限制。','主管确认先查逾期，再跟进责任人。'],
@@ -1042,24 +1128,33 @@ function choose(i){
 $('#backStep').onclick=()=>choose((selected+5)%6);$('#nextStep').onclick=()=>choose((selected+1)%6);choose(2);
 function measure(){
  unit=$('#profile').offsetTop/1.55;
+ if(document.documentElement.classList.contains('entering')){
+  const limit=(mob?book.querySelector('.caption'):footer).offsetTop;
+  tugDistance=clamp(limit-badgeTop()-card.offsetHeight-size*.07-12,0,size*.22);
+ }
  ratio=Math.min(1.5,devicePixelRatio);threads.width=w*ratio;threads.height=h*ratio;g.setTransform(ratio,0,0,ratio,0,0);
  anchor=null
 }
 const segments=132;
 function traces(){
- return Array.from(foil.children,path=>{
-  const len=path.getTotalLength();
-  const points=Array.from({length:segments+1},(_,j)=>path.getPointAtLength(j*len/segments));
-  return points.map(({x,y})=>[clamp(x,0,300),y])
- })
+ // Cached positions come from the engraved curves. Only even paths are painted.
+ const bytes=typeof foilCoordinates==='string'?atob(foilCoordinates):'';
+ const val=n=>(bytes.charCodeAt(n)|bytes.charCodeAt(n+1)<<8)/128;
+ return Array.from({length:26},(_,i)=>Array.from({length:segments+1},(_,j)=>{
+  const start=(i*(segments+1)+j)*4;
+  return bytes?[val(start),val(start+2)]:[300*j/segments,120];
+ }))
 }
-if(window.requestIdleCallback)requestIdleCallback(()=>{cache??=traces()},{timeout:1500});
+// A delayed decorative asset must not hold up the badge or navigation.
+const coordinates=document.querySelector('script[src="assets/wb-foil.js"]');
+if(typeof foilCoordinates!=='string')coordinates.addEventListener('load',()=>{cache=null;prevQ=-1;resume()},{once:true});
 const sequence=(v,lo,hi)=>ease((v-lo)/(hi-lo));
 function place(el,opacity,dy){
  el.style.opacity=opacity;el.style.transform='translateY('+dy+'px)';el.inert=opacity<.55
 }
 const tau=Math.PI*2;
 function ribbon(now,m,fold,fade,quiet){
+ if(!cache)cache=traces();
  const clock=quiet?0:now*.00065;
  const middle=h*(mob?.386:.444),line=h*(mob?.48:.56),padding=mob?.092:.115;
  const peak=(mob?.033:.045)*h;
@@ -1073,7 +1168,6 @@ function ribbon(now,m,fold,fade,quiet){
   button.style.opacity=reveal;
   button.style.translate='0 '+((1-reveal)*14)+'px'
  });
- if(!cache)cache=traces();
  if((!anchor||m===0)&&m<1){
   const r=foil.getBoundingClientRect(),b=board.getBoundingClientRect(),scale=Math.min(r.width/300,r.height/240);
   anchor=[r.left-b.left+r.width/2,r.top-b.top+r.height/2,scale]
@@ -1094,11 +1188,11 @@ function ribbon(now,m,fold,fade,quiet){
   twist[j]=z*2.15+clock*.75;
   glow[j]=Math.exp(-((z-active)**2)*2)
  }
- for(let i=0;i<cache.length;i+=2){
-  const f=i/50,r=2*f-1;
+ for(let i=0;i<cache.length;i++){
+  const f=i/25,r=2*f-1;
   const morph=clamp(m+.058*r*expansion);
-  const shade=mix(222,26,lit)+dark*168;
-  g.strokeStyle='rgb('+shade+','+(shade+lit*(12+f*35))+','+(shade+lit*(21+f*36))+')';
+  const edge=Math.abs(r),shade=mix(222,17+edge*41,lit)+dark*135;
+  g.strokeStyle='rgb('+shade+','+(shade+lit*(26+f*37))+','+(shade+lit*(98+f*62))+')';
   g.globalAlpha=fade*mix(.98,.59+.2*f,lit)*(1-.92*fold);
   g.lineWidth=mix(k*1.15,mob?.63:.86,lit);
   g.beginPath();
@@ -1138,9 +1232,9 @@ function progression(q,now,enter,out,quiet){
  const dark=sequence(out,.08,.87);
  const textIn=sequence(u,.45,.98),textOut=sequence(out,.01,.34);
  const visible=textIn*(1-textOut);
- caption.style.opacity=book.style.opacity;caption.style.transform=book.style.transform;
  card.inert=enter>.05;
- card.style.opacity=1-dissolve;rope.style.opacity=1-dissolve;rope.style.maskImage=mob?"linear-gradient(transparent "+(45-20.4*enter)+"%,black "+(49-20.4*enter)+"%)":"";
+ card.style.opacity=1-dissolve;rope.style.opacity=1-dissolve;
+ rope.style.maskImage=mob&&q>.55?"linear-gradient(transparent "+(45*sequence(q,.55,1.2)-20.4*enter)+"%,black "+(49*sequence(q,.55,1.2)-20.4*enter)+"%)":"";
  foil.style.opacity=1-sequence(q,3.035,3.09);
  threads.style.opacity=+(q>3.035&&out<1);
  if(q>3.035&&out<1)ribbon(now,u,out,quiet?u:sequence(q,3.035,3.09),quiet);
@@ -1161,12 +1255,13 @@ let previous=0,prevQ=-1;
 function render(now){
  const dt=clamp((now-last)/1000,.001,.09);last=now;
  const quiet=reduced.matches,age=(now-epoch)/1000;
+ const playing=document.documentElement.classList.contains('entering');
  p=clamp(scrollY/(unit*1.55));
  const t=quiet?+(p>.5):ease((p-.045)/.91);
  if((p>.12&&previous<=.12)||(p<.88&&previous>=.88))manual=0;
  if((p>=.9)!==(previous>=.9))pass.setAttribute('aria-label','文博文，AI 产品体验设计师，7 Years，'+(p>=.9?'返回封面':'查看个人介绍'));
  previous=p;
- px=quiet?0:mix(px,mx,.1);py=quiet?0:mix(py,my,.1);
+ px=quiet?0:mix(px,mx,.12);py=quiet?0:mix(py,my,.12);
  const q=scrollY/unit,enter=quiet?+(q>3.31):ease((q-2.55)/.48),out=quiet?+(q>5.3):ease((q-4.94)/.84);
  if(q===prevQ&&q>3.45){
    if(q<5.78&&!quiet)ribbon(now,sequence(q,3.15,4.1),out,1,false);
@@ -1174,22 +1269,24 @@ function render(now){
    return
  }
  prevQ=q;
- const a=(1-ease(t/.42))*(quiet?1:ease(age/.48)),b=ease((t-.32)/.34)*(1-ease((enter-.15)/.55));
- book.style.opacity=a;profile.style.opacity=b;profile.inert=b<.32;
+ const a=1-ease(t/.42),b=ease((t-.32)/.34)*(1-ease((enter-.15)/.55));
+ book.style.opacity=a;book.inert=a<.35;profile.style.opacity=b;profile.inert=b<.32;
  book.style.transform='translate3d('+(-t*80)+'px,'+((1-a)*-24)+'px,0)';
  profile.style.transform='translate3d('+((1-b)*55)+'px,0,0)';
- board.style.setProperty('--lit',(Math.round(79-57*t))+'%');
  board.style.setProperty('--turn',(t*132+px*8)+'deg');
- board.style.setProperty('--offset',(Math.round(t*55))+'px');
- if(q<3.46)badge(dt,t,quiet?1:1-Math.exp(-6*age)*Math.cos(8*age),enter);
+ orbit.style.opacity=1-sequence(q,.13,1.5);
+ if(q<1.6)orbit.style.transform='translate3d('+(px*-12+88*t)+'px,'+(py*-9+90*t)+'px,0) rotate('+(px*1.4-16*t)+'deg)';
+ const tug=playing&&!quiet&&p===0&&age<1.38?tugDistance*sequence(age,1.02,1.36):0;
+ if(q<3.46)badge(dt,t,tug,enter);
  progression(q,now,enter,out,quiet);
  const target=q>5.4?'#selected':q>3.35?'#results':p>.52?'#works':'#profile';
  if(more.hash!==target){more.href=target;more.textContent=q>5.4?'其他作品　↓':q>3.35?'试点结果　↓':p>.52?'作品精选　↓':'向下探索　↓'}
- const settled=age>2&&!drag&&Math.abs(vx)+Math.abs(vy)+Math.abs(vel)+Math.abs(db)<.08&&Math.abs(px-mx)+Math.abs(py-my)<.002;
- if(q<5.78&&(!settled||q>3.035&&!quiet))requestAnimationFrame(render);else last=0
+ const settled=age>1.65&&!drag&&Math.abs(vx)+Math.abs(vy)+Math.abs(vel)+Math.abs(db)<.08&&(quiet||Math.abs(px-mx)+Math.abs(py-my)<.002);
+ if(q<5.78&&((!quiet&&!settled)||q>3.035&&!quiet))requestAnimationFrame(render);else last=0
 }
 function resume(){if(!last){last=performance.now();requestAnimationFrame(render)}}
 resize();measure();epoch=performance.now();resume();
+reduced.addEventListener('change',()=>{prevQ=-1;resume()});
 addEventListener('resize',()=>{prevQ=-1;resize();measure();resume()});addEventListener('scroll',resume,{passive:true});
 
 
