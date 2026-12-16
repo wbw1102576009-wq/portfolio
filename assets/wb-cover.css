@@ -21,7 +21,7 @@ header nav a{transition:color .2s}
 header nav a:hover .arrow{transform:translate(2px,-2px)}
 #opening{height:calc(max(540px,100svh - var(--bar)) + var(--unit)*6.25)}
 #works{top:calc(4.14 * var(--unit))}
-#results{top:calc(5.8 * var(--unit))}
+#unfold,#results{position:absolute;top:calc(5.8 * var(--unit));width:1px;height:1px}
 #board{background:#f6f7f9;overflow:clip;color:var(--wb-ink)}
 .draft{background:radial-gradient(ellipse at 76% 50%,#d2dcedb0,transparent 48%)}
 .draft:after{display:none}

@@ -1,92 +1,50 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChatU · 从定制客服到自助搭建平台｜文博文</title><link rel="stylesheet" href="case.css">
-<style>article img{height:auto}article strong{font-size:clamp(16px,1.45vw,21px)}figure+figure{margin-top:22px}.compare figure+figure{margin-top:0}
-body{background:#f7f8fc}article.wide{grid-template-columns:40% 56%;gap:4%}h1{font-size:clamp(48px,6vw,88px)}h2{max-width:26em}h3{font-size:21px;margin:0 0 12px}article figure button{box-shadow:0 14px 48px #283a7415}p{max-width:43em}section p{margin-bottom:22px}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;border:1px solid #99a8c3;border-radius:7px;padding:13px 18px;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{content:"＋"}details[open]>summary:after{content:"−"}summary:hover{border-color:#1b4dff;color:#1b4dff}details{margin:28px 0 0}.split,.compare{display:grid;gap:4%;grid-template-columns:34% 62%;margin-top:42px;align-items:start}.compare{grid-template-columns:48% 48%}section figure{margin:0}figcaption{padding:12px 0 0;letter-spacing:0}details figure{margin:18px auto}aside{margin:40px 0 0;padding:20px 26px;border-left:2px solid #181b28;background:#ecf0fa;font-size:18px}.compare figure button{background:#fff}.compare img{object-fit:contain;aspect-ratio:1.36}.compare.maps img{aspect-ratio:1.56;background:#171d29}section>figure{margin-top:26px}.demo{margin-top:28px}.demo div{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#e7ebf3;border-radius:10px;margin-bottom:14px;width:fit-content}.demo div button{padding:10px 16px;border:none;cursor:pointer;color:#414d68;background:transparent;font:inherit;border-radius:6px}.demo div button[aria-pressed=true]{color:white;background:#1b4dff}.demo div button:hover{outline:1px solid #1b4dff}.demo figure[hidden]{display:none}#guide details figure{max-width:880px}#guide .split figure{max-width:100%}#ops .split{margin:52px 0}#ops h3{padding-top:14px;border-top:1px solid}#ops .split img{max-height:430px;object-fit:contain;background:white}.note{color:#53617a;font-size:14px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #5579ff;outline-offset:3px}
-@media(max-width:780px){.split,.compare{display:block;margin-top:24px}.compare figure+figure{margin-top:24px}.demo div button{font-size:14px;padding:8px 12px}aside{padding:14px;font-size:16px}summary{font-size:15px}dialog{padding:8px}}
-</style><link rel="stylesheet" href="assets/case-links.css"><script src="assets/case-links.js" defer></script></head>
-<body id="top">
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChatU 智能客服搭建平台 · 文博文</title>
+  <link rel="stylesheet" href="case.css?v=original">
+  <link rel="stylesheet" href="assets/case-links.css">
+  <script src="assets/case-links.js" defer></script>
+</head>
+<body id="top" class="board-case">
 <header class="collection-bar">
   <a class="to-home" href="index.html#chatu">← 返回作品集</a>
   <b>02　/　ChatU 智能客服搭建平台</b>
   <div class="case-actions"><details class="collection-menu"><summary>全部作品 <span aria-hidden="true">⌄</span></summary><div><a href="oppo-ai-workflow.html"><i>01</i>OPPO AI 设计研发工作流</a><a href="chatu.html" aria-current="page"><i>02</i>ChatU 智能客服搭建平台</a><a href="retail.html"><i>03</i>OPPO 全球零售平台</a><a href="school.html"><i>04</i>高校招生小程序</a><a href="agency.html"><i>05</i>优代理 2.0</a></div></details></div>
 </header>
-<main>
-<article class="wide"><div><small>2024　 /　 AI 客服搭建平台　 /　 0 → 1</small>
-<h1>ChatU</h1><h2>第一次搭建 AI 客服，<br>能不能先试着问一句？</h2>
-<p>为同济、复旦招生办定制机器人后，团队决定把这项服务做成独立平台。原来由开发人员完成的配置，现在得让熟悉招生业务的老师自己完成。</p>
-<footer><strong>独立负责体验、交互、视觉与动效</strong>设计周期 3 周　·　2024 年度创新项目奖</footer></div>
-<figure><button aria-label="放大查看搭建工作台 · 左侧调整配置，右侧直接试问"><img width="1290" height="724" loading="eager" src="chatu/chatu-builder.png" alt="搭建工作台 · 左侧调整配置，右侧直接试问"></button><figcaption>搭建工作台 · 左侧调整配置，右侧直接试问</figcaption></figure>
-</article>
-<nav aria-label="章节"><a href="#users">01 使用场景 ↓</a><a href="#build">02 创建路径 ↓</a><a href="#preview">03 试问与配置 ↓</a><a href="#guide">04 新手引导 ↓</a><a href="#ops">05 发布与维护 ↓</a></nav>
-<section id="users"><small>01　 /　 从定制到自助　 ·　 原稿 05–11</small>
-<h2>同一个机器人，三种人关心三件事</h2>
-<p>招生老师想少回答重复问题，宣传老师需要及时更新学校资料，负责分发的服务商还要把同一个机器人接入多个网站。这三件事发生在不同时间，第一屏该先让谁完成什么？</p>
-<figure><button aria-label="放大查看按岗位梳理需求 · 创建、维护与分发"><img width="1728" height="1190" loading="lazy" src="chatu/chat11.jpg" alt="按岗位梳理需求 · 创建、维护与分发"></button><figcaption>按岗位梳理需求 · 创建、维护与分发</figcaption></figure>
-<aside>把第一次使用的目标定为「创建一个能试问的机器人」。知识维护和站点接入，都有各自更合适的时机。</aside>
-<details><summary>查看项目背景、研究过程与竞品分析</summary>
-<figure><button aria-label="放大查看项目封面"><img width="1728" height="1152" loading="lazy" src="chatu/chat5.jpg" alt="项目封面"></button><figcaption>项目封面</figcaption></figure>
-<figure><button aria-label="放大查看定制服务的产品化与设计职责"><img width="1728" height="1152" loading="lazy" src="chatu/chat6.jpg" alt="定制服务的产品化与设计职责"></button><figcaption>定制服务的产品化与设计职责</figcaption></figure>
-<figure><button aria-label="放大查看从调研到落地的四个阶段"><img width="1728" height="1152" loading="lazy" src="chatu/chat8.jpg" alt="从调研到落地的四个阶段"></button><figcaption>从调研到落地的四个阶段</figcaption></figure>
-<figure><button aria-label="放大查看三款同类产品的操作方式与可借鉴之处"><img width="1728" height="1582" loading="lazy" src="chatu/chat9.jpg" alt="三款同类产品的操作方式与可借鉴之处"></button><figcaption>三款同类产品的操作方式与可借鉴之处</figcaption></figure>
-</details></section>
-<section id="build"><small>02　 /　 信息架构　 ·　 原稿 14</small>
-<h2>为什么把「建知识库」从第一步拿掉？</h2>
-<p>初版要求用户先建知识库，再创建机器人，最后配置应用。对第一次使用的老师来说，还没见过机器人怎么回答，就得先弄懂三个对象之间的关系。</p>
-<div class="compare maps">
-<figure><button aria-label="放大查看初版　知识库、机器人和应用分别管理"><img width="1170" height="755" loading="lazy" src="chatu/old.jpg" alt="初版　知识库、机器人和应用分别管理"></button><figcaption>初版　知识库、机器人和应用分别管理</figcaption></figure>
-<figure><button aria-label="放大查看调整后　从机器人进入，按需补充资料和应用配置"><img width="1185" height="720" loading="lazy" src="chatu/new.jpg" alt="调整后　从机器人进入，按需补充资料和应用配置"></button><figcaption>调整后　从机器人进入，按需补充资料和应用配置</figcaption></figure>
-</div>
-<aside>先试问可以判断语气和回应方式。涉及本校招生政策的回答，还需要补充权威资料并由老师核验。</aside>
-</section>
-<section id="preview"><small>03　 /　 搭建体验　 ·　 原稿 15–16</small>
-<h2>老师改了一项设置，怎么知道它有没有用？</h2>
-<p>早期方案把设置拆成几个弹窗，用户填完才知道效果。改成左右分屏后，老师可以一边修改人设，一边试问同一个问题。改外观时，右侧切换到手机和网页预览。</p>
-<div class="demo"><div role="group" aria-label="比较原型方案">
-<button aria-pressed="false">初版弹窗</button><button aria-pressed="true">分屏试问</button><button aria-pressed="false">多端预览</button></div>
-<figure><button aria-label="放大查看初版 · 分开填写机器人信息和外观设置"><img width="1380" height="663" loading="lazy" src="chatu/early.jpg" alt="初版 · 分开填写机器人信息和外观设置"></button><figcaption>初版 · 分开填写机器人信息和外观设置</figcaption></figure>
-<figure><button aria-label="放大查看调整后 · 保留配置现场，直接试问"><img width="1290" height="724" loading="lazy" src="chatu/chatu-builder.png" alt="调整后 · 保留配置现场，直接试问"></button><figcaption>调整后 · 保留配置现场，直接试问</figcaption></figure>
-<figure><button aria-label="放大查看切到样式配置 · 同时查看手机端与网页端"><img width="1600" height="900" loading="lazy" src="chatu/chatu-style-preview.png" alt="切到样式配置 · 同时查看手机端与网页端"></button><figcaption>切到样式配置 · 同时查看手机端与网页端</figcaption></figure>
-</div>
-<div class="split"><div><h3>连第一句话都不知道怎么写呢？</h3><p>让老师先描述用途，例如「帮考生了解招生专业和报名流程」。平台给出一版可编辑的初始配置，生成过程中逐项显示进度。</p><p>生成完成后仍然进入同一个工作台，方便老师检查、修改和试问。</p></div>
-<div>
-<figure><button aria-label="放大查看用日常语言描述机器人要做的事"><img width="1164" height="912" loading="lazy" src="chatu/chatu-ai-gen.png" alt="用日常语言描述机器人要做的事"></button><figcaption>用日常语言描述机器人要做的事</figcaption></figure>
-<figure><button aria-label="放大查看区分已经完成和仍在生成的配置项"><img width="1200" height="996" loading="lazy" src="chatu/chatu-ai-progress.png" alt="区分已经完成和仍在生成的配置项"></button><figcaption>区分已经完成和仍在生成的配置项</figcaption></figure>
-</div></div>
-<details><summary>查看工作台布局与组件规范</summary>
-<figure><button aria-label="放大查看工作台框架与内容区尺寸"><img width="1728" height="1177" loading="lazy" src="chatu/chat12.jpg" alt="工作台框架与内容区尺寸"></button><figcaption>工作台框架与内容区尺寸</figcaption></figure>
-<figure><button aria-label="放大查看基础组件与交互规范"><img width="1728" height="1152" loading="lazy" src="chatu/chat13.jpg" alt="基础组件与交互规范"></button><figcaption>基础组件与交互规范</figcaption></figure>
-</details></section>
-<section id="guide"><small>04　 /　 新手引导　 ·　 原稿 17</small>
-<h2>有人先建机器人，有人手上已经有资料</h2>
-<p>只高亮一个按钮，用户看不到下一步和其他功能的关系。把所有操作串进弹窗，又会让已经准备好资料的人也得按固定顺序走。</p>
-<div class="split"><div><h3>保留两种起点</h3><p>把机器人助手放回实际页面，在创建、资料管理和试问等位置解释当前能做什么。用户跟着界面认识入口，下次还能在原位置找到它。</p></div>
-<figure><button aria-label="放大查看权衡两种常见方案 · 局部高亮与强制分步"><img width="1460" height="1159" loading="lazy" src="chatu/choices.jpg" alt="权衡两种常见方案 · 局部高亮与强制分步"></button><figcaption>权衡两种常见方案 · 局部高亮与强制分步</figcaption></figure>
-</div>
-<details><summary>查看最终方案 · 机器人在实际界面中怎样引导</summary>
-<figure><button aria-label="放大查看原稿中的连续引导画面"><img width="1415" height="4420" loading="lazy" src="chatu/guide.jpg" alt="原稿中的连续引导画面"></button><figcaption>原稿中的连续引导画面</figcaption></figure>
-</details></section>
-<section id="ops"><small>05　 /　 上线后的工作　 ·　 原稿 18–19</small>
-<h2>招生简章更新后，谁来维护答案？</h2>
-<div class="split"><div><h3>01　资料要跟得上官网</h3><p>招生办可以上传文件，也可以指定网页和更新周期。对经常变化的政策页面，定期获取内容能减少反复搬运文档的工作。</p></div>
-<figure><button aria-label="放大查看选择资料来源和获取频率"><img width="1200" height="888" loading="lazy" src="chatu/chatu-crawl.png" alt="选择资料来源和获取频率"></button><figcaption>选择资料来源和获取频率</figcaption></figure>
-</div>
-<div class="split"><div><h3>02　同一套配置要能分发</h3><p>服务商需要在多个网站部署同一个机器人。将嵌入代码和接入说明放在一起，减少重复创建和维护多份配置的工作。</p></div>
-<figure><button aria-label="放大查看复制嵌入代码，交给站点维护人员接入"><img width="1400" height="1000" loading="lazy" src="chatu/chatu-embed.png" alt="复制嵌入代码，交给站点维护人员接入"></button><figcaption>复制嵌入代码，交给站点维护人员接入</figcaption></figure>
-</div>
-<div class="split"><div><h3>03　反馈要能追到原问题</h3><p>收到差评后，运营人员可以回看具体提问与回答，再判断是资料缺失、信息过期，还是回复方式需要调整。</p></div>
-<figure><button aria-label="放大查看对话记录与反馈 · 界面中的数字仅作示例"><img width="1600" height="900" loading="lazy" src="chatu/chatu-logs.png" alt="对话记录与反馈 · 界面中的数字仅作示例"></button><figcaption>对话记录与反馈 · 界面中的数字仅作示例</figcaption></figure>
-</div>
-<figure><button aria-label="放大查看原稿 · 产品界面总览"><img width="1728" height="1152" loading="lazy" src="chatu/chat19.jpg" alt="原稿 · 产品界面总览"></button><figcaption>原稿 · 产品界面总览</figcaption></figure>
-<aside>这次设计里最重要的取舍，是把不同的判断留在合适的时刻。初次搭建时先看效果，发布前核对资料，上线后再用真实问题检查答案。</aside>
-</section></main><div class="collection-end">
- <div><a href="index.html#chatu">返回作品集首页</a><a href="#top">回到概览 ↑</a></div>
+<main aria-label="ChatU 智能客服搭建平台原稿">
+  <div id="users">
+    <figure id="page5"><button type="button"><img src="chatu/chat5.jpg" width="1728" height="1152" fetchpriority="high" decoding="async" alt="ChatU 智能客服搭建平台封面"></button></figure>
+    <figure id="page6"><button type="button"><img src="chatu/chat6.jpg" width="1728" height="1152" loading="lazy" decoding="async" alt="项目背景与设计职责"></button></figure>
+    <figure id="page7"><button type="button"><img src="chatu/chat7.jpg" width="1728" height="1152" loading="lazy" decoding="async" alt="项目难点"></button></figure>
+    <figure id="page8"><button type="button"><img src="chatu/chat8.jpg" width="1728" height="1152" loading="lazy" decoding="async" alt="设计流程"></button></figure>
+    <figure id="page9"><button type="button"><img src="chatu/chat9.jpg" width="1728" height="1582" loading="lazy" decoding="async" alt="竞品分析"></button></figure>
+    <figure id="page10"><button type="button"><img src="chatu/chat10.jpg" width="1728" height="1236" loading="lazy" decoding="async" alt="用户画像"></button></figure>
+    <figure id="page11"><button type="button"><img src="chatu/chat11.jpg" width="1728" height="1190" loading="lazy" decoding="async" alt="不同角色的工作需求"></button></figure>
+    <figure id="page12"><button type="button"><img src="chatu/chat12.jpg" width="1728" height="1177" loading="lazy" decoding="async" alt="工作台布局规范"></button></figure>
+    <figure id="page13"><button type="button"><img src="chatu/chat13.jpg" width="1728" height="1152" loading="lazy" decoding="async" alt="基础组件与交互规范"></button></figure>
+  </div>
+  <div id="build">
+    <figure id="page14"><button type="button"><img src="chatu/chat14.jpg" width="1728" height="3753" loading="lazy" decoding="async" alt="信息架构与机器人创建流程"></button></figure>
+  </div>
+  <div id="preview">
+    <figure id="page15"><button type="button"><img src="chatu/chat15.jpg" width="1728" height="4994" loading="lazy" decoding="async" alt="智能客服搭建与配置"></button></figure>
+    <figure id="page16"><button type="button"><img src="chatu/chat16.jpg" width="1728" height="4670" loading="lazy" decoding="async" alt="试问与界面预览"></button></figure>
+  </div>
+  <div id="guide">
+    <figure id="page17"><button type="button"><img src="chatu/chat17.jpg" width="1728" height="8678" loading="lazy" decoding="async" alt="新手引导设计"></button></figure>
+  </div>
+  <div id="ops">
+    <figure id="page18"><button type="button"><img src="chatu/chat18.jpg" width="1728" height="5258" loading="lazy" decoding="async" alt="资料同步、发布与对话反馈"></button></figure>
+    <figure id="page19"><button type="button"><img src="chatu/chat19.jpg" width="1728" height="1152" loading="lazy" decoding="async" alt="ChatU 界面总览"></button></figure>
+  </div>
+</main>
+<div class="collection-end">
+ <div><a href="index.html#chatu">返回作品集首页</a><a href="#top">回到顶部 ↑</a></div>
  <div><a href="oppo-ai-workflow.html"><small>← 上一篇　01</small>OPPO AI 设计研发工作流</a><a href="retail.html"><small>下一篇　03 →</small>OPPO 全球零售平台</a></div>
 </div>
 <script src="zoom.js"></script>
-<script>
-const choices=[...document.querySelectorAll('.demo div button')],screens=document.querySelectorAll('.demo figure')
-function choose(i){choices.forEach((el,n)=>{el.setAttribute('aria-pressed',String(n===i));screens[n].hidden=n!==i})}
-choices.forEach((el,n)=>el.onclick=()=>choose(n));choose(1)
-box.addEventListener('close',()=>{const b=buttons[index];if(!b)return;const group=b.closest('details');if(group&&!group.open)group.open=true;const panel=Array.from(screens).indexOf(b.closest('figure'));if(panel>=0)choose(panel)})
-</script></body></html>
+</body>
+</html>

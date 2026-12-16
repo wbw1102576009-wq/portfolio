@@ -11,7 +11,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 </script>
 <meta charset="utf-8"><meta name="format-detection" content="telephone=no,email=no">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="script" href="assets/wb-intro.js">
+<meta name="robots" content="noindex,nofollow">
 <script async src="assets/wb-foil.js"></script>
 <link rel="preload" as="image" href="assets/portrait-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/wb-orbit.webp">
@@ -20,9 +20,9 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 try {
  const replay=new URLSearchParams(location.search).get('intro')==='1';
  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    performance.getEntriesByType('navigation')[0]?.type!=='back_forward' && (replay || !sessionStorage.getItem('wb:intro'))) {
-   document.documentElement.classList.add('entering');
-   sessionStorage.setItem('wb:intro','seen');
+    performance.getEntriesByType('navigation')[0]?.type!=='back_forward' && (replay || !sessionStorage.getItem('wb:studio-intro'))) {
+   document.documentElement.classList.add('tug-once','ink-once');
+   sessionStorage.setItem('wb:studio-intro','seen');
  }
 } catch {}
 </script>
@@ -681,11 +681,12 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 .contactLine output{position:absolute;left:100%;white-space:nowrap;font-size:13px;color:#235348}
 @media(max-width:760px){.contactLine{font-size:clamp(15px,4.55vw,19px);gap:2px}.contactLine output:not(:empty){left:auto;right:0;bottom:95%;padding:4px 10px;background:#172333;color:#fff;border-radius:6px}}
 </style>
-<link rel="stylesheet" href="assets/wb-cover.css">
+<link rel="stylesheet" href="assets/wb-cover.css?v=still">
 <link rel="stylesheet" href="assets/wb-edition.css">
 <link rel="stylesheet" href="assets/collection.css">
+<link rel="stylesheet" href="assets/studio.css?v=pulse">
 </head>
-<body id="cover">
+<body id="cover" class="in-studio">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol></svg>
 <svg class="wb-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -699,40 +700,28 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
    <use href="#wb-beam" transform="rotate(240)"/><use href="#wb-beam" transform="rotate(270)"/><use href="#wb-beam" transform="rotate(300)"/><use href="#wb-beam" transform="rotate(330)"/>
  </g>
 </defs></svg>
-<div id="overture" aria-hidden="true">
- <svg viewBox="0 0 44 30" class="intro-mark"><use href="#wb-mono"/></svg>
-</div>
 <header><div class="wrap flex">
 <a class="brand" href="#cover" aria-label="文博文，返回首页顶部"><svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><use href="#wb-mono"/></svg>WEN BOWEN</a>
 <nav aria-label="首页导航"><a href="#profile">关于我</a><a href="#works">精选作品</a><a href="#experience">工作经历</a><a class="contact" href="#contact">联系我 <svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></nav>
 </div></header>
 <main>
-<section id="opening" aria-label="作品集封面与个人介绍"><div id="profile"></div><div id="works"><span id="flagship"></span></div><div id="results"></div>
+<section id="opening" aria-label="作品集封面与个人介绍"><div id="profile"></div><div id="works"><span id="flagship"></span></div><div id="unfold" aria-hidden="true"></div><div id="results"></div>
 <div id="board">
-<div class="draft"><img class="orbit" width="2000" height="1680" src="assets/wb-orbit.webp" alt="" draggable="false"></div>
+<div class="draft" aria-hidden="true">
+ <img class="orbit" width="2000" height="1680" src="assets/wb-orbit.webp" alt="" draggable="false">
+</div>
 <div class="book">
-<h1 aria-label="作品集 Portfolio">
- <svg class="wb-title" role="img" aria-label="Portfolio" viewBox="0 0 640 302" fill="currentColor">
-   <g class="print-top">
-    <path fill-rule="evenodd" d="M0 3H66C99 3 118 21 118 51S99 99 66 99H33V141H0ZM33 30V72H62C77 72 85 65 85 51S77 30 62 30Z"/>
-    <use href="#wb-o" x="122"/>
-    <path fill-rule="evenodd" d="M273 3H344C375 3 394 21 394 49C394 69 384 84 365 91L399 141H360L330 96H306V141H273ZM306 30V69H341C354 69 361 62 361 49S353 30 340 30Z"/>
-    <path d="M398 3H521V31H476V141H443V31H398Z"/>
-    <g transform="translate(585 68)"><use class="ink-star" href="#wb-star"/></g>
-   </g>
-   <g class="print-bottom" transform="translate(82 155)">
-    <path d="M0 3H107V31H33V61H97V88H33V141H0Z"/>
-    <use href="#wb-o" x="110"/>
-    <path d="M261 3H294V113H365V141H261Z M373 3H406V141H373Z"/>
-    <use href="#wb-o" x="415"/>
-   </g>
- </svg>
-</h1>
-<div class="caption">
- <strong>文博文 <span>高级交互设计师 <i></i> AI 产品体验设计师</span></strong>
- <p>7 年设计经验，在 OPPO 主导设计侧 AI 工作流建设</p>
+ <div class="imprint" lang="en">PORTFOLIO <i></i> 2019 — 2026</div>
+ <h1>文博文<svg class="hero-star" viewBox="-60 -60 120 120" aria-hidden="true"><use class="ink-star" href="#wb-star"/></svg>
+  <svg aria-hidden="true" class="autograph" viewBox="0 0 223 64" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round">
+   <path pathLength="1" d="M8 26C17 17 45 2 63 5 87 9 39 29 26 30 68 24 60 40 24 47 2 52 3 40 29 37 M40 14Q21 31 14 58"/>
+   <path pathLength="1" d="M46 42Q56 39 68 31C55 36 54 49 66 42S72 27 67 33C63 42 80 34 85 31Q73 52 94 34C85 53 113 34 109 31 103 29 103 43 117 38S125 27 118 33 114 50 140 34L137 41Q158 24 153 35C148 46 169 33 179 32"/>
+   <path pathLength="1" stroke-width="1.75" d="M74 55Q132 44 216 45"/>
+  </svg></h1>
+ <div class="caption">
+ <strong>高级交互设计师 <i></i> AI 产品体验设计师</strong>
+ <p>7 年设计经验，在 OPPO <span>主导设计侧 AI 工作流建设</span></p>
  <div class="cover-links">
-  <a href="oppo-ai-workflow.html">查看 AI 工作流<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
   <a href="resume.html">在线简历<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
  </div>
 </div>
@@ -745,9 +734,9 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <div class="actions"><a class="action" href="#works">查看代表作 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
 </div>
 <svg id="lanyard" aria-hidden="true"><defs>
-<pattern id="fabric" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="4" height="4" fill="#103cdd"/><path d="M0 0H4 M0 2H4" stroke="#779aff" stroke-opacity=".48" stroke-width=".85"/><path d="M0 1H4 M0 3H4" stroke="#07187d" stroke-opacity=".56" stroke-width=".9"/></pattern>
+<pattern id="fabric" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="4" height="4" fill="#60789a"/><path d="M0 0H4 M0 2H4" stroke="#b2c5dc" stroke-opacity=".42" stroke-width=".85"/><path d="M0 1H4 M0 3H4" stroke="#324865" stroke-opacity=".52" stroke-width=".9"/></pattern>
 </defs>
-<path id="strap" stroke="url(#fabric)" fill="none"/><path id="stitch" stroke="#123fff" fill="none"/>
+<path id="strap" stroke="url(#fabric)" fill="none"/><path id="stitch" stroke="#587093" fill="none"/>
 <text id="tape" fill="#fff" dominant-baseline="central"><textPath href="#strap" startOffset="37">WEN BOWEN　　 ✳　　 PRODUCT DESIGN　　 /　　 WEN BOWEN　　 ✳</textPath></text></svg>
 <div id="carrier">
 <div class="clip"><i></i></div>
@@ -761,7 +750,11 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <span class="back face"><span class="slot"></span><span class="meta"><b>WB.</b><small>DESIGNER<br>2019 — 26</small></span>
 <svg id="foil" viewBox="0 0 300 240" fill="none" aria-hidden="true"></svg>
 <span class="identity">文博文 <small>WEN BOWEN</small></span><span class="barcode"></span><span class="star">✳</span></span></span></button></div>
-<div class="edge"><span>SELECTED WORKS　　 2019 — 2026</span><a href="#profile" id="more">向下探索　↓</a></div>
+<div class="edge">
+ <a href="#works" class="lead-work"><svg viewBox="0 0 68 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width=".95"><path d="M1 12C14-24 22 49 34 12S55 48 67 12"/><path d="M1 12C14-12 22 37 34 12S55 36 67 12"/><path d="M1 12C14 0 22 24 34 12S55 24 67 12"/><path d="M1 12C14 24 22 0 34 12S55 0 67 12"/><path d="M1 12C14 36 22-12 34 12S55-12 67 12"/></g></svg><span>01</span> OPPO AI 设计研发工作流</a>
+ <span class="folio-year">SELECTED WORKS　/　2019 — 2026</span>
+ <a href="#profile" id="more">向下探索　↓</a>
+</div>
 
 <div class="sky"></div>
 <canvas id="threads" aria-hidden="true"></canvas>
@@ -775,19 +768,15 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <div id="facts" aria-live="polite"></div>
 </div></div>
 <div class="outcome" inert>
-<div class="plateArt" aria-hidden="true">
- <div class="slab lower"><code>&lt;Dashboard /&gt;</code></div>
- <div class="slab amber"><b>UX</b> 交互方案</div>
- <div class="slab display">
-  <div class="panelhead"><i></i>主管工作台 <span>•••</span></div>
-  <div class="panelbody"><b>优先处理</b><span>按逾期时间排序</span></div>
-  <div class="panelrow"><b>逾期</b>订单审核<i></i></div>
-  <div class="panelrow"><b>逾期</b>库存调拨<i></i></div>
-  <div class="panelrow"><b>今日</b>售后跟进<i></i></div>
-  <svg viewBox="0 0 24 26" fill="#111" stroke="white" stroke-width="1.4"><path d="M2 2l19 14-8 1 4 7-4 1-4-8-6 5Z"/></svg>
+<div class="flow-optics" role="group" aria-label="AI 工作流的六个阶段">
+ <div class="optics-body">
+  <img src="assets/ai-flow.webp?v=stages" width="1664" height="1040" alt="" draggable="false" fetchpriority="low">
+  <img class="optics-pulse" src="assets/ai-flow-pulse.webp" width="1280" height="800" alt="" draggable="false" fetchpriority="low">
+  <div class="optics-light" aria-hidden="true"></div>
  </div>
- <span class="plateNote">运维工作台 · 方案示意</span>
+ <div class="optics-steps"></div>
 </div>
+<div class="optics-caption" aria-hidden="true"><b></b><span></span></div>
 <div class="outTop">
 <h2>OPPO AI 工作流 <span>首月试点</span></h2>
 <div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>需求定稿至交付首版可运行的前端代码</p></div>
@@ -873,7 +862,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <button id="menu" aria-controls="sheet" aria-expanded="false">目录</button>
 <aside id="sheet" aria-label="移动端目录"></aside>
 <dialog aria-label="图片预览"><div class="flex"><span id="label"></span><div class="controls"><button aria-label="上一张">←</button><button aria-label="下一张">→</button><button aria-label="关闭">×</button></div></div><img alt=""></dialog>
-<script defer src="assets/wb-intro.js"></script>
+<script src="assets/flow-optics.js?v=replay"></script>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const slim=matchMedia('(max-width:760px)'),quiet=matchMedia('(max-height:560px),(prefers-reduced-motion:reduce)');
@@ -947,14 +936,16 @@ modal.onclick=e=>{if(e.target===modal)modal.close()};
 modal.onkeydown=e=>{if(e.key==='ArrowLeft')renderImage(-1);if(e.key==='ArrowRight')renderImage(1)};
 ;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),ease=x=>(x=clamp(x),x*x*(3-2*x)),mix=(a,b,t)=>a+(b-a)*t;
+const surface=document.body;
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),card=$('#carrier'),pass=$('#pass'),flip=$('.flip');
 let w,h,mob,size,which,section,start,end,epoch,p=0,px=0,py=0,mx=0,my=0,last=0,drag=null,x=0,y=0,vx=0,vy=0,angle=0,vel=0,face=0,manual=0,choice=0,index=0;
 for(let i=0;i<51;i++){
  const t=i/50;$('#foil').insertAdjacentHTML('beforeend','<path d="M'+(-30+t*76)+' '+(5+t*65)+' C 48 -6 28 '+(273-t*125)+' 91 '+(218-t*65)+' S 118 '+(4+t*130)+' 150 '+(24+t*64)+' S 180 '+(265-t*128)+' 213 '+(218-t*66)+' S 250 0 '+(334-t*85)+' '+(5+t*68)+'" stroke="#e1e6ea" stroke-width="1.15" fill="none"/>')
 }
 function resize(){
- w=$('#board').clientWidth;h=$('#board').clientHeight;mob=w<=760;
- size=mob?Math.min(w*.52,h*.235):Math.min(w*.26,h*.426,465);
+ w=$('#board').clientWidth;h=$('#board').clientHeight;mob=w<=760 && !matchMedia('(min-width:540px) and (max-height:610px) and (orientation:landscape)').matches;
+ $('#tape textPath').setAttribute('startOffset',mob?'7%':'37');
+ size=mob?Math.min(w*.512,h*.271):Math.min(w*.25,h*.449,467);
  document.documentElement.style.setProperty('--size',size+'px');
  $('#strap').setAttribute('stroke-width',size*.133);$('#stitch').setAttribute('stroke-width',size*.108);$('#stitch').setAttribute('stroke-opacity','.24')
 }
@@ -967,9 +958,9 @@ function spring(q,v,frequency,decay,dt){
 const resist=(distance,limit)=>distance/Math.hypot(1,distance/limit);
 const cord=$('#strap'),seam=$('#stitch'),clip=$('.clip');
 let bend=0,db=0,grip=0,tugDistance=0;
-const badgeTop=()=>mob?h*.30:h*.454-size*.679;
+const badgeTop=()=>mob?h*.538-size*.667:h*.448-size*.668;
 function badge(dt,t,tug,enter){
- const baseX=w*(mob?mix(.663,.488,t):mix(.758,.26,t)+.24*enter),baseY=badgeTop()+(mob?h*(.23*t-.204*enter):0);
+ const baseX=w*(mob?mix(.546,.489,t):mix(.769,.279,t)+.221*enter),baseY=mob?mix(badgeTop(),h*(.875-.29*enter)-size*1.395,t):badgeTop();
  const quiet=reduced.matches;
  if(!drag){
   if(quiet)x=y=vx=vy=0;
@@ -977,7 +968,7 @@ function badge(dt,t,tug,enter){
    [x,vx]=spring(x,vx,8.4,3.8,dt);
    // A short first-visit pull releases into the same spring as a real drag.
    if(tug>0){y=tug;vy=0}
-   else [y,vy]=spring(y,vy,17.8,4.95,dt)
+   else [y,vy]=spring(y,vy,17.8,6.15,dt)
   }
  }
  const arc=Math.min(size*.19,x*x/(2*(baseY+size*.43)));
@@ -987,7 +978,7 @@ function badge(dt,t,tug,enter){
  const speed=drag?vx*Math.exp(-Math.max(0,performance.now()-drag.at-12)/50):vx;
  const bow=quiet?0:clamp(-speed*.033+slack*size*.19,-size*.22,size*.22)*(1-pull*.86);
  [bend,db]=spring(bend-bow,db,16,7,dt);bend+=bow;
- const rest=mix(8.2,-5,t)*(1-pull)+px*1.7;
+ const rest=mix(8.8,-6.5,t)*(1-pull)+px*1.7;
  const target=quiet?rest:rest+clamp(-x*22/size+speed*3/size+grip,-25,25);
  if(quiet){angle=target;vel=0}
  else{[angle,vel]=spring(angle-target,vel,drag?19:12,drag?16:5.6,dt);angle+=target}
@@ -1000,17 +991,21 @@ function badge(dt,t,tug,enter){
  // Hinge on the actual badge slot. The last part of the strap follows the clip.
  const tiltRad=angle*(1-enter)*Math.PI/180;
  const endY=ay+size*.069*Math.cos(tiltRad),endX=ax-size*.069*Math.sin(tiltRad);
- const pivotX=baseX+(mob?w*.61*(1-t):size*.108*(1-2*t));
+ const pivotX=baseX+(mob?w*.59*(1-t):size*.19*(1-2*t));
  const direction=Math.atan2(pivotX-endX+bend,Math.max(60,endY+34));
- const hinge=clamp(direction*.8,-.82,.82);
+ const hinge=mob?1.02:clamp(direction*.8,-.82,.82);
  const endTieX=endX+size*.099*Math.sin(hinge),endTieY=endY-size*.099*Math.cos(hinge);
  const reach=clamp((endTieY+34)*.36,0,h*.31);
- const path='M'+pivotX+' -34 C'+(pivotX+x*.33+bend)+' '+(endTieY*.36)+' '+(endTieX+reach*Math.tan(hinge))+' '+(endTieY-reach)+' '+endTieX+' '+endTieY;
+ // Read along the strap left-to-right on the horizontal mobile mount.
+ const path=mob
+  ? 'M'+endTieX+' '+endTieY+' C'+(endTieX+size*.22)+' '+(endTieY-size*.13)+' '+(w*.88)+' '+(endTieY-size*.095)+' '+(w*1.12)+' '+(endTieY-size*.065)
+  : 'M'+pivotX+' -34 C'+(pivotX+x*.33+bend)+' '+(endTieY*.36)+' '+(endTieX+reach*Math.tan(hinge))+' '+(endTieY-reach)+' '+endTieX+' '+endTieY;
  if(cord.getAttribute('d')!==path){cord.setAttribute('d',path);seam.setAttribute('d',path)}
  clip.style.transform='rotate('+(hinge-tiltRad)+'rad)';
 
 }
 pass.onpointerdown=e=>{
+ document.documentElement.classList.remove('tug-once');
  if(e.button!==0||drag)return;
  resume();pass.setPointerCapture(e.pointerId);
  const r=pass.getBoundingClientRect();
@@ -1036,11 +1031,11 @@ for(const name of ['wheel','pointerdown','touchstart','keydown'])addEventListene
 function turn(){
  interrupt();
  const dest=p<.9?'#profile':'#cover',from=scrollY,to=dest==='#profile'?unit*1.55:0;
- const startTime=performance.now(),duration=reduced.matches?0:456;
+ const startTime=performance.now(),duration=reduced.matches?0:680;
  history.replaceState(null,'',dest);
  function move(time){
   const u=duration?clamp((time-startTime)/duration):1;
-  scrollTo({top:mix(from,to,u+.25*u*(1-u)),behavior:'instant'});
+  scrollTo({top:mix(from,to,ease(u)),behavior:'instant'});
   if(u<1)glide=requestAnimationFrame(move)
  }
  glide=requestAnimationFrame(move)
@@ -1063,18 +1058,19 @@ const board=$('#board'),book=$('.book'),profile=$('.profile'),more=$('#more');
 const threads=$('#threads'), g=threads.getContext('2d'),foil=$('#foil'),sky=$('.sky'),
  work=$('#workflow'),results=$('.outcome'),footer=$('.edge'),orbit=$('.orbit'),
  draft=$('.draft'),facts=$('#facts'),rope=$('#lanyard');
+// The example and the six lenses use the same order as the project detail.
 const example=[
- ['业务需求','主管想在早会前找出积压风险。','从反馈中提取角色、任务和限制。','主管确认先查逾期，再跟进责任人。'],
- ['产品定义','要看各组风险，不能只看单个分类。','整理统计口径、可见范围与权限。','产品确认跨组汇总，限定管理范围。'],
- ['体验设计','今日新增排在最前，逾期藏在最后。','比较按分类浏览和按风险排序的方案。','设计与业务选定逾期优先，再按人筛选。'],
- ['工程实现','交互方案已定，旧页面仍按分类展示。','复用项目组件，生成跨组总览和筛选逻辑。','研发核对改动范围，审查代码。'],
- ['测试验收','怎样确认新页面保留了设计决定？','检验默认排序、人员筛选和无权限场景。','业务验收早会任务，研发确认发布。'],
- ['上线反馈','一线反馈还需逐个查看负责人。','归纳反馈，关联到原需求与设计决策。','产品判断是否新增按负责人分组的视图。']
+ ['需求确认','主管想在早会前找出各组积压的任务。','梳理使用场景、统计口径和查看权限。','产品确认只看管理范围内的逾期任务。'],
+ ['原型评审','按分类看任务，主管容易漏掉逾期项。','UX Skill 生成按分类和按风险排序的原型。','主管试用后选定逾期优先，再按人筛选。'],
+ ['前端开发','原型已确认，需沿用原工作台的样式。','UI Skill 复用现有组件，生成可运行页面。','设计与研发核对交互和代码改动范围。'],
+ ['测试验收','小屏上也要看清任务和负责人。','自测排序与权限，用 Playwright 检查布局。','设计与研发确认两种屏幕下的验收结果。'],
+ ['发布上线','验收通过，新版能否交给主管使用？','研发审查代码，核对验收报告。','研发确认发布，上线后复查关键操作。'],
+ ['项目复盘','一线反馈还需逐个查看负责人。','归纳反馈，关联到原需求与设计决策。','产品判断是否新增按负责人分组的视图。']
 ];
+const outputs=['跨组逾期任务需求说明','风险优先原型','总览页面代码','验收报告','上线版本','下一轮改进建议'];
 const output=document.createElement('div');
 output.className='handoff';
 $('.wfHead').append(output);
-const outputs=['早会任务清单','跨组统计规则','风险优先原型','总览页面代码','验收报告','下一轮改进建议'];
 for(const button of document.querySelectorAll('[data-copy]')){
  let timer;
  const status=button.nextElementSibling;
@@ -1106,7 +1102,7 @@ function progressLine(){
 let scheduled=false;
 function scheduleLine(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;progressLine()})}}
 addEventListener('scroll',scheduleLine,{passive:true});new ResizeObserver(scheduleLine).observe(timeline);
-let unit=1,ratio=1,selected=2,active=2,anchor=null,cache=null;
+let unit=1,ratio=1,selected=1,active=1,anchor=null,cache=null;
 const buttons=example.map(([name],i)=>{
  const el=document.createElement('button');el.innerHTML='<i></i><span>'+name+'</span>';
  el.setAttribute('aria-controls','facts');
@@ -1118,20 +1114,17 @@ const buttons=example.map(([name],i)=>{
 function choose(i){
  if(i===selected&&facts.childElementCount)return;
  selected=i;
- output.innerHTML='<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="30" cy="30" r="26" stroke-dasharray="1 3"/><circle cx="30" cy="30" r="22" stroke-dasharray="19 7 3 5"/></g><path d="M30 13 Q32 28 47 30 Q32 32 30 47 Q28 32 13 30 Q28 28 30 13" fill="currentColor"/></svg><div>AI 交付物 <b>'+outputs[i]+'</b></div>';
+ output.innerHTML='<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="30" cy="30" r="26" stroke-dasharray="1 3"/><circle cx="30" cy="30" r="22" stroke-dasharray="19 7 3 5"/></g><path d="M30 13 Q32 28 47 30 Q32 32 30 47 Q28 32 13 30 Q28 28 30 13" fill="currentColor"/></svg><div>阶段产出 <b>'+outputs[i]+'</b></div>';
 
  buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
  $('#countStep').textContent='0'+(i+1)+' / 06';
- facts.innerHTML=['场景输入','AI 执行','人的决策'].map((label,j)=>'<div><small>'+label+'</small><p>'+example[i][j+1]+'</p></div>').join('');
+ facts.innerHTML=['场景输入',i===4?'研发执行':i===3?'自动检查':'AI 执行','人的决策'].map((label,j)=>'<div><small>'+label+'</small><p>'+example[i][j+1]+'</p></div>').join('');
  if(!reduced.matches)Array.from(facts.children).forEach((child,j)=>child.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:270,delay:j*38,fill:'both'}))
 }
-$('#backStep').onclick=()=>choose((selected+5)%6);$('#nextStep').onclick=()=>choose((selected+1)%6);choose(2);
+$('#backStep').onclick=()=>choose((selected+5)%6);$('#nextStep').onclick=()=>choose((selected+1)%6);choose(1);
 function measure(){
  unit=$('#profile').offsetTop/1.55;
- if(document.documentElement.classList.contains('entering')){
-  const limit=(mob?book.querySelector('.caption'):footer).offsetTop;
-  tugDistance=clamp(limit-badgeTop()-card.offsetHeight-size*.07-12,0,size*.22);
- }
+ tugDistance=mob?Math.min(19,h*.028):clamp(size*.095,19,32);
  ratio=Math.min(1.5,devicePixelRatio);threads.width=w*ratio;threads.height=h*ratio;g.setTransform(ratio,0,0,ratio,0,0);
  anchor=null
 }
@@ -1226,28 +1219,28 @@ function ribbon(now,m,fold,fade,quiet){
   g.globalAlpha=1
  }
 }
+const setOpticsVisible=window.initFlowOptics?.($('.flow-optics'),example.map(row=>row[0]),reduced);
 function progression(q,now,enter,out,quiet){
  const u=quiet?+(q>3.31):sequence(q,3.15,4.1);
  const dissolve=quiet?u:sequence(q,3.04,3.44);
- const dark=sequence(out,.08,.87);
- const textIn=sequence(u,.45,.98),textOut=sequence(out,.01,.34);
+ const reveal=sequence(out,.08,.87);
+ const textIn=sequence(u,.41,.94),textOut=sequence(out,.04,.46);
  const visible=textIn*(1-textOut);
  card.inert=enter>.05;
  card.style.opacity=1-dissolve;rope.style.opacity=1-dissolve;
- rope.style.maskImage=mob&&q>.55?"linear-gradient(transparent "+(45*sequence(q,.55,1.2)-20.4*enter)+"%,black "+(49*sequence(q,.55,1.2)-20.4*enter)+"%)":"";
+ rope.style.maskImage='none';
  foil.style.opacity=1-sequence(q,3.035,3.09);
  threads.style.opacity=+(q>3.035&&out<1);
  if(q>3.035&&out<1)ribbon(now,u,out,quiet?u:sequence(q,3.035,3.09),quiet);
  else anchor=null;
- sky.style.opacity=1;sky.style.transform='translateY('+(100-100*dark)+'%)';draft.style.opacity=1-u*.76;
+ sky.style.opacity=1;sky.style.transform='translateY('+(100-100*reveal)+'%)';draft.style.opacity=board.style.getPropertyValue('--studio');
  place(work,visible,0);
  $('.wfHead').style.transform='translateY('+((1-textIn)*32-textOut*48)+'px)';
  $('.readout').style.transform='translateY('+((1-textIn)*65+textOut*37)+'px)';
- place(results,sequence(out,.61,.96),38*(1-out));
-
- footer.style.opacity=1-dark*.17;footer.style.color=dark>.10?'#b6c1d2':'';
- footer.style.borderColor=dark>.10?'#ffffff33':'';
- more.style.color=dark>.10?'white':''
+ place(results,sequence(out,.43,.96),38*(1-out));
+ // Separate entry and exit thresholds so small scroll reversals do not retrigger the light.
+ if(out>.8 && q<6.62) setOpticsVisible?.(true);
+ else if(out<.6 || q>6.82) setOpticsVisible?.(false);
 }
 
 
@@ -1255,7 +1248,7 @@ let previous=0,prevQ=-1;
 function render(now){
  const dt=clamp((now-last)/1000,.001,.09);last=now;
  const quiet=reduced.matches,age=(now-epoch)/1000;
- const playing=document.documentElement.classList.contains('entering');
+ const playing=document.documentElement.classList.contains('tug-once');
  p=clamp(scrollY/(unit*1.55));
  const t=quiet?+(p>.5):ease((p-.045)/.91);
  if((p>.12&&previous<=.12)||(p<.88&&previous>=.88))manual=0;
@@ -1269,14 +1262,25 @@ function render(now){
    return
  }
  prevQ=q;
- const a=1-ease(t/.42),b=ease((t-.32)/.34)*(1-ease((enter-.15)/.55));
+ const a=1-ease(t/.42),b=ease((t-.42)/.39)*(1-ease((enter-.15)/.55));
  book.style.opacity=a;book.inert=a<.35;profile.style.opacity=b;profile.inert=b<.32;
  book.style.transform='translate3d('+(-t*80)+'px,'+((1-a)*-24)+'px,0)';
  profile.style.transform='translate3d('+((1-b)*55)+'px,0,0)';
- board.style.setProperty('--turn',(t*132+px*8)+'deg');
- orbit.style.opacity=1-sequence(q,.13,1.5);
- if(q<1.6)orbit.style.transform='translate3d('+(px*-12+88*t)+'px,'+(py*-9+90*t)+'px,0) rotate('+(px*1.4-16*t)+'deg)';
- const tug=playing&&!quiet&&p===0&&age<1.38?tugDistance*sequence(age,1.02,1.36):0;
+ board.style.setProperty('--turn',(t*94+px*5)+'deg');
+ const studio=quiet?+(q<=3.31):1-sequence(q,3.18,3.73);
+ surface.classList.toggle('in-studio',studio>.48);
+ surface.classList.toggle('on-profile',p>.52);
+ surface.classList.toggle('on-flow',q>3.31);
+ board.style.setProperty('--studio',studio);
+ if(q<3.5){
+  const shift=t*(mob?.044:.513)*w;
+  orbit.style.opacity=1-sequence(q,2.44,3.22);
+  orbit.style.setProperty('--fade',sequence(t,.25,.8));
+  orbit.style.transform='translate3d('+(-shift-px*10)+'px,'+(py*-8+(mob?t*h*.116:0))+'px,0) rotate('+(px*.85-13*t)+'deg)';
+  draft.style.setProperty('--centre',(75-t*49)+'%');
+ }
+ const tug=playing&&!quiet&&p===0&&age<.33?tugDistance*sequence(age,.055,.33):0;
+ if(playing&&(age>=.33||p!==0||drag||quiet))document.documentElement.classList.remove('tug-once');
  if(q<3.46)badge(dt,t,tug,enter);
  progression(q,now,enter,out,quiet);
  const target=q>5.4?'#selected':q>3.35?'#results':p>.52?'#works':'#profile';
@@ -1286,7 +1290,7 @@ function render(now){
 }
 function resume(){if(!last){last=performance.now();requestAnimationFrame(render)}}
 resize();measure();epoch=performance.now();resume();
-reduced.addEventListener('change',()=>{prevQ=-1;resume()});
+reduced.addEventListener('change',()=>{prevQ=-1;measure();resume()});
 addEventListener('resize',()=>{prevQ=-1;resize();measure();resume()});addEventListener('scroll',resume,{passive:true});
 
 
