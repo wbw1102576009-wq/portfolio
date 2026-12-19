@@ -13,6 +13,8 @@ header .wrap{margin-inline:max(var(--folio-edge),(100vw - 1580px)/2)}
 .draft{--centre:75%;isolation:isolate;background:var(--studio-paper);pointer-events:none}
 .draft:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--centre) 50%,#d2dcedb0,transparent 48%)}
 .book{width:min(47vw,790px);top:45.5%;color:var(--studio-ink)}
+/* Allow more inset where the cover headline is limited by height. */
+@media(min-width:761px){.book{left:max(var(--folio-edge),clamp(10.5vw,24vw - 21svh,17vw))}}
 .imprint,.profile .edition{display:flex;align-items:center;gap:15px;font:540 clamp(12px,.96vw,17px)/1.4 var(--grotesk);letter-spacing:.095em;color:var(--steel);font-variant-numeric:tabular-nums}
 .imprint i,.profile .edition i{height:1px;width:3.5em;background:#8991a1}
 .book h1{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:670;position:relative;font-size:clamp(70px,min(9vw,15svh),164px);letter-spacing:-.03em;margin:.235em 0 .24em -.04em;width:fit-content;line-height:1.08;white-space:nowrap;color:var(--studio-ink)}
@@ -44,10 +46,30 @@ header .wrap{margin-inline:max(var(--folio-edge),(100vw - 1580px)/2)}
 #carrier .back #foil path{stroke:#e2eaff}
 #carrier .job{color:#162136}
 #carrier .identity{font-weight:690}
-#carrier .slot{background:linear-gradient(#05060c,#282c36);box-shadow:0 1px 1px #fffc,inset 0 2px 4px #000}
-#carrier .back .slot{box-shadow:0 1px 1px #fff6,inset 0 2px 4px #000}
-#carrier .clip:after{background:repeating-linear-gradient(65deg,#4b617f 0px,#8297b3 1.5px,#536a8a 2.3px);border-color:#415775;box-shadow:inset 0 -2px 2px #fff3,0 1px 2px #263d5a88}
-#lanyard{filter:drop-shadow(2px 3px 4px #22384e2e)}
+/* The card hinge stays at 5% of its height, aligned with the slot centre. */
+#carrier .slot{top:3.96%;width:18%;left:41%;height:2.08%;background:linear-gradient(#060811,#2d3442);box-shadow:0 1px 1px #fffc,inset 0 1px 2px #000}
+#carrier .back .slot{box-shadow:0 1px 1px #fff6,inset 0 1px 2px #000}
+#carrier .clip{
+ width:8.2%;left:45.9%;top:-3.9%;height:8.9%;
+ border:0;border-radius:.7cqw .7cqw 2.1cqw 2.1cqw;
+ background:linear-gradient(104deg,#42516a,#e6eef9 13%,#7890ae 31%,#fbfdff 57%,#8c9eb5 79%,#dae5f5 92%,#424f63);
+ box-shadow:inset 0 0 0 .25cqw #22354eab,inset 0 -.55cqw .3cqw #ffffffb3,0 .3cqw .3cqw #0d2038ad,.4cqw .85cqw .9cqw #18294440
+}
+#carrier .clip:after{
+ inset:0 3% 36%;border-radius:0 0 1cqw 1cqw;border:0;
+ background:linear-gradient(90deg,#243f62,#728cad 8%,#435877 14%,#364f70 84%,#728cad 92%,#243f62);
+ box-shadow:inset 0 -.28cqw .2cqw #0d2332a6,0 .37cqw .26cqw #1d284a77
+}
+#carrier .clip i{
+ top:17%;left:28%;width:44%;border:0;
+ background:linear-gradient(151deg,#a7bcd7 6%,#fff 31%,#7a91ab 73%,#e1eaf8);
+ box-shadow:inset 0 0 0 .25cqw #f0f6ffbc,0 .2cqw .35cqw .23cqw #0b223d99
+}
+#lanyard{filter:drop-shadow(1px 3px 2px #1b325520)}
+#lanyard #strap{stroke:#334863;stroke-width:calc(var(--size)*.076)}
+#selvedge{stroke:#a5bad6;stroke-width:calc(var(--size)*.071)}
+#stitch{stroke:url(#fabric);stroke-width:calc(var(--size)*.066)}
+#tape{font:600 calc(var(--size)*.029) Arial,sans-serif;letter-spacing:.12em}
 /* Wayfinding changes only after the badge has opened into the 6 stations. */
 .edge{color:#606878;transition:color .25s,border-color .25s;padding-top:clamp(12px,2.3svh,27px)}
 .in-studio #opening .edge{color:var(--steel);border-color:#25374c40}
@@ -61,7 +83,7 @@ header .wrap{margin-inline:max(var(--folio-edge),(100vw - 1580px)/2)}
 .folio-year,.on-flow .edge .lead-work{display:none}
 .on-flow #opening .edge .folio-year{display:inline}
 @media(max-width:1060px) and (min-width:761px){
- .book{left:6%;width:48%}.book .caption strong{font-size:2.1vw;gap:.59em}.book .caption p{font-size:clamp(13px,1.46vw,15px)}
+ .book{width:48%}.book .caption strong{font-size:2.1vw;gap:.59em}.book .caption p{font-size:clamp(13px,1.46vw,15px)}
  .profile{left:48%;width:47%}.profile p{font-size:14px}
  .cover-links a,.profile .actions a{padding:.85em 1.1em;gap:.95em}
 }
@@ -111,6 +133,47 @@ header{height:var(--bar)}
  .orbit{mask-image:linear-gradient(to bottom,transparent calc(9% + var(--fade)*5%),black calc(27% + var(--fade)*15%))}
 }
 
+/* A chapter label shares the title's entry and exit. */
+.wfTitle{
+ position:relative;display:grid;grid-template-columns:max-content 1fr;
+ align-items:center;column-gap:clamp(18px,2vw,36px);
+}
+.wfTitle h2{margin:0}
+.wfTitle .action:focus-visible{outline:3px solid #153baa;outline-offset:4px}
+.wfTitle p{grid-column:1/-1;margin-top:1.8svh}
+.wfTitle .action{
+ gap:16px;white-space:nowrap;min-height:46px;padding:12px 21px;
+ border-radius:7px;background:#214cf1;color:white;
+}
+.wfTitle .action:hover{background:#113ab3}
+@media(max-width:1100px){
+ .wfTitle .action{font-size:14px;gap:10px;min-height:42px;padding:10px 15px}
+ .wfTitle .arrow{width:15px;height:15px}
+}
+.project-label,.project-label span{display:flex;align-items:center;gap:12px}
+.project-label{
+ position:absolute;bottom:calc(100% + clamp(9px,1.5svh,18px));
+ color:#204ee0;font-size:clamp(13px,1vw,16px);line-height:1.4;
+ font-weight:600;letter-spacing:.06em;white-space:nowrap;
+}
+.project-label span:after{content:"";width:2.6em;height:1px;background:currentColor;opacity:.55}
+@media(max-width:1050px){
+ .wfHead{top:max(43px,7%)}
+ .project-label{bottom:calc(100% + 8px)}
+}
+@media(max-width:760px){
+ .wfHead{top:clamp(10px,1.8svh,24px)}
+ .wfTitle{grid-template-columns:1fr auto}
+ .wfTitle h2{grid-column:1/-1;grid-row:2;margin:1.35svh 0 0}
+ .wfTitle .action{grid-column:2;grid-row:1;min-height:40px;padding:9px 14px}
+ .wfTitle p{margin-top:1.25svh}
+ .project-label{position:static}
+ .project-label,.project-label span{gap:8px}
+}
+@media(max-width:350px){
+ .on-flow #opening .edge .folio-year{display:none}
+ .on-flow #opening .edge{justify-content:flex-end}
+}
 /* The six optical gates echo the six stages of the workflow. */
 .sky{background:#eef2f8}
 .outcome,.outcome .impact b{color:#0e1622}
@@ -214,8 +277,13 @@ header{height:var(--bar)}
  .cover-links a{min-width:0}
  #opening .edge{bottom:2%;padding-top:1.3svh}
  #opening .edge a{font-size:12px}
- .wfHead{top:4%}.wfHead h2{font-size:clamp(20px,5.4svh,30px);margin:0 0 1svh}
- .wfHead p{font-size:12px;max-width:none;line-height:1.35}
+ .wfTitle{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px}
+ .wfTitle .action{min-height:36px;padding:7px 12px;font-size:13px;margin-left:auto}
+ .project-label{position:static;font-size:12px}
+ .project-label span{display:none}
+ .wfHead p{flex-basis:100%}
+ .wfHead{top:4%}.wfHead h2{font-size:clamp(20px,5.4svh,30px);margin:0}
+ .wfHead p{font-size:12px;max-width:none;line-height:1.35;margin-top:1svh}
  .wfHead .handoff{display:none}
  #stages button{height:36px;min-width:64px}
  #stages button span{font-size:12px;top:-15px;padding:2px 6px}
@@ -260,3 +328,48 @@ header{height:var(--bar)}
 #systems .decisions>div:after{background:#22294033}
 #systems .chapterLink{border-color:#45506c}
 #systems .chapterLink:hover{background:#253fca;border-color:#253fca;color:white}
+
+/* The second row of the original 1920 × 2986 board contains the dashboard.
+   Keep the (1067,792) 516 × 355 viewport clear of the contact sheet edges. */
+#systems .archiveArt{aspect-ratio:1.28;display:grid;align-items:center}
+#systems .archiveArt button,.viewer-frame.dashboard-crop{
+ position:relative;overflow:hidden;aspect-ratio:516/355;
+}
+#systems .archiveArt button{
+ width:97%;rotate:5deg;translate:0 calc(var(--lift)*44px);border-radius:clamp(6px,.65vw,10px);
+ background:#fff;box-shadow:0 0 0 1px #465d8d1a,0 5px 10px #283d6a12,0 22px 42px -15px #24396650;
+}
+#systems .dashboard-crop img,.viewer-frame.dashboard-crop img{
+ position:absolute;max-width:none;max-height:none;height:auto;width:calc(100% * 1920 / 516);
+ left:calc(-100% * 1067 / 516);top:calc(-100% * 792 / 355);
+ scale:1;filter:brightness(1.085);
+}
+.viewer-frame.dashboard-crop{width:min(92vw,700px,110svh);margin:auto}
+@media(max-width:760px){
+ #systems .archiveArt{width:min(94%,465px);margin:24px auto 10px}
+ #systems .archiveArt button{width:100%;rotate:4deg}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ #systems .archiveArt button{transition:rotate .35s,scale .35s}
+ #systems .archiveArt button:is(:hover,:focus-visible){rotate:1deg;scale:1.025}
+}
+
+/* On short phones, put the current stage output beside the project link. */
+@media(max-width:760px) and (max-height:760px) and (orientation:portrait),
+       (max-width:539px) and (max-height:760px) {
+ .wfHead .project-label{display:none}
+ .wfHead .handoff{
+  position:absolute;display:flex;left:0;top:0;right:auto;height:40px;gap:6px;margin:0;
+  max-width:calc(100% - 142px);line-height:1.25;
+ }
+ .wfHead .handoff svg{width:20px;flex:none}
+ .wfHead .handoff b{display:block;margin:0;line-height:1.4;white-space:nowrap}
+ .wfHead .handoff div{font-size:11px;line-height:1.3}
+ .wfTitle h2{margin-top:9px}
+ .wfTitle p{margin-top:6px;font-size:13px;line-height:1.55}
+}
+@media(min-width:540px) and (max-height:610px) and (orientation:landscape){
+ .wfTitle .project-label{display:none}
+ .wfTitle h2{font-size:clamp(18px,min(5.4svh,5vw),30px)}
+ .wfTitle .action{margin-left:0}
+}

@@ -340,7 +340,7 @@ header{border-color:#10285013;background:#fcfdffed}
 .sky{background:radial-gradient(ellipse at 72% 12%,#202a37,#080b11 68%)}
 #threads{z-index:4}
 #workflow,.outcome{z-index:5}
-#workflow:not([inert]) button,.outcome:not([inert]) a{pointer-events:auto}
+#workflow:not([inert]) :is(button,a),.outcome:not([inert]) a{pointer-events:auto}
 .wfHead,.outTop,.outBottom,.readout{position:absolute;left:9%;right:9%}
 .wfHead,.outTop{top:8%}
 .wfHead h2,.outTop h2{font-size:clamp(32px,min(4.1vw,6.6svh),74px);margin:2svh 0 1.6svh;line-height:1.18}
@@ -684,7 +684,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <link rel="stylesheet" href="assets/wb-cover.css?v=still">
 <link rel="stylesheet" href="assets/wb-edition.css">
 <link rel="stylesheet" href="assets/collection.css">
-<link rel="stylesheet" href="assets/studio.css?v=pulse">
+<link rel="stylesheet" href="assets/studio.css?v=1219-entry">
 </head>
 <body id="cover" class="in-studio">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol></svg>
@@ -734,10 +734,14 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <div class="actions"><a class="action" href="#works">查看代表作 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
 </div>
 <svg id="lanyard" aria-hidden="true"><defs>
-<pattern id="fabric" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="4" height="4" fill="#60789a"/><path d="M0 0H4 M0 2H4" stroke="#b2c5dc" stroke-opacity=".42" stroke-width=".85"/><path d="M0 1H4 M0 3H4" stroke="#324865" stroke-opacity=".52" stroke-width=".9"/></pattern>
+<pattern id="fabric" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+ <rect width="3" height="3" fill="#415979"/>
+ <path d="M0 .5H3 M0 2H3" stroke="#dae7ff" stroke-opacity=".24" stroke-width=".5"/>
+ <path d="M.5 0V3 M2 0V3" stroke="#1e3151" stroke-opacity=".22" stroke-width=".6"/>
+</pattern>
 </defs>
-<path id="strap" stroke="url(#fabric)" fill="none"/><path id="stitch" stroke="#587093" fill="none"/>
-<text id="tape" fill="#fff" dominant-baseline="central"><textPath href="#strap" startOffset="37">WEN BOWEN　　 ✳　　 PRODUCT DESIGN　　 /　　 WEN BOWEN　　 ✳</textPath></text></svg>
+<g fill="none"><path id="strap"/><path id="selvedge"/><path id="stitch"/></g>
+<text id="tape" fill="#fff" dominant-baseline="central" text-anchor="middle"><textPath href="#strap" startOffset="60%">WEN BOWEN</textPath></text></svg>
 <div id="carrier">
 <div class="clip"><i></i></div>
 <button id="pass" aria-label="文博文，AI 产品体验设计师，7 Years，查看个人介绍">
@@ -760,7 +764,9 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <canvas id="threads" aria-hidden="true"></canvas>
 <div id="workflow" inert>
 <div class="wfHead"><div class="wfTitle">
+<div class="project-label"><span>01</span>核心项目</div>
 <h2><span>OPPO</span> AI 设计研发工作流</h2>
+<a href="oppo-ai-workflow.html" class="action">查看完整项目 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
 <p>产品、设计和研发共享业务规则。AI 执行各阶段任务，由人确认目标、方案和发布时机。</p></div></div>
 <div id="stages" role="group" aria-label="选择工作流阶段"></div>
 <div class="readout">
@@ -835,8 +841,11 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <article class="spread" id="systems"><div class="folioPage archive">
 <div class="archiveHead"><h2>优代理 2.0</h2><span>企业业务平台</span></div>
 <div class="archiveArt gallery">
- <button class="journey" data-zoom><img src="assets/youdaili-journey.png" width="1600" height="1240" loading="lazy" alt="优代理 · 发卡业务流程"></button>
- <button class="orders" data-zoom><img src="assets/youdaili-after.png" width="1600" height="898" loading="lazy" alt="优代理 · 订单与发卡管理"></button>
+ <button type="button" class="dashboard-crop" data-zoom aria-haspopup="dialog" aria-label="放大优代理工作台，查看发卡流程和订单界面"><img src="boards/art40.jpg" width="1920" height="2986" alt="优代理 · 工作台" loading="lazy" decoding="async"></button>
+ <div hidden>
+  <img src="assets/youdaili-journey.png" width="1600" height="1240" loading="lazy" alt="优代理 · 发卡业务流程">
+  <img src="assets/youdaili-after.png" width="1600" height="898" loading="lazy" alt="优代理 · 订单与发卡管理">
+ </div>
 </div>
 <div class="decisions">
 <div><em>01</em><h3>从订单直接发卡</h3><b>流程重构</b><p>商务人员不用再跨菜单核对订单、制卡和发货，主流程从 6 步缩至 2 步。</p></div>
@@ -861,7 +870,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <aside class="rail" id="slimRail" aria-label="阅读进度"></aside>
 <button id="menu" aria-controls="sheet" aria-expanded="false">目录</button>
 <aside id="sheet" aria-label="移动端目录"></aside>
-<dialog aria-label="图片预览"><div class="flex"><span id="label"></span><div class="controls"><button aria-label="上一张">←</button><button aria-label="下一张">→</button><button aria-label="关闭">×</button></div></div><img alt=""></dialog>
+<dialog aria-label="图片预览"><div class="flex"><span id="label"></span><div class="controls"><button aria-label="上一张">←</button><button aria-label="下一张">→</button><button aria-label="关闭">×</button></div></div><div class="viewer-frame"><img alt=""></div></dialog>
 <script src="assets/flow-optics.js?v=replay"></script>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
@@ -923,6 +932,7 @@ const modal=$('dialog'),preview=$('dialog img'),[prev,next,closeBtn]=all('dialog
 let images=[],pos=0;
 function renderImage(delta=0){
   pos=(pos+delta+images.length)%images.length;
+  preview.parentElement.classList.toggle('dashboard-crop',!!images[pos].closest('.dashboard-crop'));
   preview.src=images[pos].src;preview.alt=images[pos].alt;
   $('#label').textContent=preview.alt;prev.hidden=next.hidden=images.length<2
 }
@@ -944,10 +954,9 @@ for(let i=0;i<51;i++){
 }
 function resize(){
  w=$('#board').clientWidth;h=$('#board').clientHeight;mob=w<=760 && !matchMedia('(min-width:540px) and (max-height:610px) and (orientation:landscape)').matches;
- $('#tape textPath').setAttribute('startOffset',mob?'7%':'37');
+ $('#tape textPath').setAttribute('startOffset',mob?'39%':'60%');
  size=mob?Math.min(w*.512,h*.271):Math.min(w*.25,h*.449,467);
  document.documentElement.style.setProperty('--size',size+'px');
- $('#strap').setAttribute('stroke-width',size*.133);$('#stitch').setAttribute('stroke-width',size*.108);$('#stitch').setAttribute('stroke-opacity','.24')
 }
 // Damped motion solved in seconds so the release feels consistent at 60 and 120 Hz.
 function spring(q,v,frequency,decay,dt){
@@ -956,7 +965,7 @@ function spring(q,v,frequency,decay,dt){
  return [a*(q*c+(v+decay*q)*s),a*(v*c-(decay*v+(frequency**2+decay**2)*q)*s)]
 }
 const resist=(distance,limit)=>distance/Math.hypot(1,distance/limit);
-const cord=$('#strap'),seam=$('#stitch'),clip=$('.clip');
+const cord=$('#strap'),edge=$('#selvedge'),seam=$('#stitch'),clip=$('.clip');
 let bend=0,db=0,grip=0,tugDistance=0;
 const badgeTop=()=>mob?h*.538-size*.667:h*.448-size*.668;
 function badge(dt,t,tug,enter){
@@ -1000,7 +1009,7 @@ function badge(dt,t,tug,enter){
  const path=mob
   ? 'M'+endTieX+' '+endTieY+' C'+(endTieX+size*.22)+' '+(endTieY-size*.13)+' '+(w*.88)+' '+(endTieY-size*.095)+' '+(w*1.12)+' '+(endTieY-size*.065)
   : 'M'+pivotX+' -34 C'+(pivotX+x*.33+bend)+' '+(endTieY*.36)+' '+(endTieX+reach*Math.tan(hinge))+' '+(endTieY-reach)+' '+endTieX+' '+endTieY;
- if(cord.getAttribute('d')!==path){cord.setAttribute('d',path);seam.setAttribute('d',path)}
+ if(cord.getAttribute('d')!==path){cord.setAttribute('d',path);edge.setAttribute('d',path);seam.setAttribute('d',path)}
  clip.style.transform='rotate('+(hinge-tiltRad)+'rad)';
 
 }
