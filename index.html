@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>
 if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
  history.scrollRestoration='manual';
@@ -8,8 +9,52 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
  scrollTo(0,0);
  addEventListener('pageshow',e=>{if(e.persisted)return;const reset=()=>scrollTo({top:0,behavior:'instant'});reset();requestAnimationFrame(()=>requestAnimationFrame(reset))},{once:true})
 }
+// The workflow and its results both open the OPPO case. Remember the actual entrance.
+(() => {
+ const key='wb:portfolio-entry';
+ const starts=new Map([
+  ['oppo-ai-workflow-v2.html','results'],['chatu.html','chatu'],
+  ['retail.html','retail'],['school.html','school'],['agency.html','systems']
+ ]);
+ const sections=new Set(['works','cover','profile','experience','contact', ...starts.values()]);
+ document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest('a[href]');
+  const project=starts.get(link?.getAttribute('href'));
+  const id=link?.getAttribute('href')==='resume.html'
+   ? (link.closest('#contact,#experience')?.id || (link.closest('.profile')?'profile':'cover'))
+   : project==='results' && link.closest('#workflow') ? 'works' : project;
+  if(!id)return;
+  history.scrollRestoration='auto';
+  const at=document.getElementById(id).getBoundingClientRect().top;
+  try{sessionStorage.setItem(key,JSON.stringify({id,at,w:innerWidth,h:innerHeight,x:link.closest('.work-track')?.scrollLeft}))}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  let entry;
+  try{
+   entry=JSON.parse(sessionStorage.getItem(key));
+   sessionStorage.removeItem(key);
+  }catch{return}
+  if(!entry||!sections.has(entry.id)||!Number.isFinite(entry.at)||!entry.h)return;
+  // Leave native Back/Forward intact, and never override a normal home visit.
+  if(event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+  if(!sections.has(location.hash.slice(1)))return;
+  if(location.hash!=='#'+entry.id){
+   try{history.replaceState(history.state,'','#'+entry.id)}catch{}
+  }
+  const start=document.getElementById(entry.id);
+  const track=start.closest('.work-track');
+  if(track && entry.w===innerWidth && Number.isFinite(entry.x)){
+   track.scrollTo({left:entry.x,behavior:'instant'});
+   track.dataset.restored='true';
+  }
+  const offset=entry.w===innerWidth&&entry.h===innerHeight ? entry.at
+    : document.querySelector('header').offsetHeight + (track ? start.getBoundingClientRect().top - track.parentElement.getBoundingClientRect().top : 0);
+  scrollTo({top:scrollY+start.getBoundingClientRect().top-offset,behavior:'instant'});
+ });
+})();
 </script>
-<meta charset="utf-8"><meta name="format-detection" content="telephone=no,email=no">
+<meta name="format-detection" content="telephone=no,email=no">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <script async src="assets/wb-foil.js"></script>
@@ -130,14 +175,6 @@ h3{font-size:clamp(25px,2.3vw,34px);font-weight:650;margin:14px 0 16px}
 .data-map{flex-direction:column;gap:7px}
 .data-map div{background:#fff;border:1px solid #c5ccd6;padding:6px;text-align:center;font-size:14px}
 .data-map div:nth-child(1){width:96%}.data-map div:nth-child(2){width:80%}.data-map div:nth-child(3){width:64%}.data-map div:nth-child(4){width:48%;background:var(--ink);color:white}
-footer{background:var(--wash);padding:58px 0 30px}
-footer h2{margin-bottom:22px}
-footer a{font-size:clamp(18px,2vw,27px);display:block;line-height:1.6;letter-spacing:-.02em}
-footer a:hover{color:var(--blue)}
-footer figure{font-size:13px;text-align:center}
-footer img{width:132px;margin-bottom:4px}
-footer .end{border-top:1px solid #c7cdd6;margin-top:38px;padding-top:21px}
-footer .end a{font-size:14px}
 dialog{border:0;padding:0;max-width:94vw;background:transparent;color:white;overflow:visible}
 dialog::backdrop{background:#07090ff2}
 dialog img{max-height:78vh;margin:auto;object-fit:contain}
@@ -199,8 +236,6 @@ summary .plus{grid-column:2;grid-row:1/4}.bio{margin:0 0 18px;padding:12px 14px;
 .systems{padding-top:34px}.row{padding:12px 0}.row strong{font-size:15px}
 .systems .jump{margin-top:10px}.panel p{font-size:14px}
 .data-map{aspect-ratio:auto;padding:16px}.data-map div{font-size:13px}
-footer{padding:36px 0 70px}footer .flex{align-items:flex-start;flex-direction:column;gap:20px}
-footer h2{font-size:26px;margin-bottom:14px}footer img{width:105px}footer .end{margin-top:24px;gap:8px}
 #menu.show{display:block;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:14px;background:var(--ink);color:white;border:1px solid #ffffff44;border-radius:30px;box-shadow:0 4px 20px #0002;padding:8px 16px;font-size:13px;z-index:9}
 #sheet.open{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));left:14px;padding:10px 18px;width:182px;box-shadow:0 4px 28px #0002;background:white;border-radius:10px;display:grid;z-index:9}
 #sheet a{padding:8px 0;font-size:14px}#sheet a[aria-current]{color:var(--blue)}
@@ -502,23 +537,6 @@ header{border-color:#10285013;background:#fcfdffed}
 .journey span{left:auto;right:0}
 #retail{padding-block:8%}
 .career{padding-bottom:9%}
-.timeline{position:relative;padding-left:36px;margin-top:52px}
-.timeline:before,.timeline:after{content:'';position:absolute;top:0;bottom:0;left:6px;width:1px;background:#dae1ea}
-.timeline:after{background:#42506c;transform-origin:top;transform:scaleY(var(--passed,0))}
-.timeline details{position:relative;border:0;border-top:1px solid #dce1e9}
-.timeline details:before{content:'';position:absolute;left:-35px;top:44px;width:9px;height:9px;border:1px solid #98a6b9;background:white;border-radius:50%;z-index:2;transition:.45s;box-shadow:0 0 0 6px white}
-.timeline .passed:before{background:#202938;border-color:#202938;box-shadow:0 0 0 5px white,0 0 0 6px #ced7e3}
-.timeline summary{padding-block:31px}
-.timeline details[open] .bio{animation:revealBio .4s ease-out}
-@keyframes revealBio{from{opacity:0;transform:translateY(-8px)}}
-#contact{padding:clamp(64px,8vw,150px) 0 36px;background:radial-gradient(ellipse at 75% 90%,#cbd9ef,transparent 58%),linear-gradient(115deg,#f9fafc,#e8eff9);position:relative;isolation:isolate}
-#contact:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#53678612 1px,transparent 1px),linear-gradient(90deg,#53678612 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(120deg,transparent,#000)}
-#contact h2{font-size:clamp(62px,8vw,126px);line-height:1.14;letter-spacing:-.055em;margin:24px 0 36px}
-#contact h2 span{font:400 .52em Arial;vertical-align:top;margin-left:.28em;display:inline-block;color:#fc602a;transition:transform .7s}
-#contact h2:hover span{transform:rotate(90deg)}
-#contact figure{margin-right:5%;color:#4c596e}
-#contact img{width:clamp(130px,13vw,195px);border-radius:12px;box-shadow:0 12px 32px #19315214;margin-bottom:12px}
-#contact .end{margin-top:8%;padding-top:24px;border-color:#9cabc3}
 @media(max-width:760px){
 #facts>div:nth-child(2) small:after{display:none}
 .outcome .stats .tasks dt{font-size:11px}
@@ -528,15 +546,8 @@ header{border-color:#10285013;background:#fcfdffed}
 .evidence{font-size:13px;margin-bottom:18px}
 .mobileUI img,.pc img{border-width:3px}
 .duo span{top:calc(100% + 6px);font-size:9px}
-.career .linehead span{display:none}.timeline{margin-top:30px;padding-left:26px}.timeline details:before{left:-25px;top:27px}
-.timeline summary{padding-block:21px}
-#contact{padding-bottom:82px}
-#contact figure{margin-top:16px}
-#contact h2{margin:20px 0}
-#contact img{width:108px}
-#contact .end{gap:10px}#contact .end .micro{font-size:9px;letter-spacing:0}
 }
-@media(prefers-reduced-motion:reduce){#facts small:after,.timeline details[open] .bio{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#facts small:after{animation:none!important}}
 .skills{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 23px;align-items:center}
 .skills span{display:inline-flex;align-items:center;font:500 12px/1.5 system-ui;letter-spacing:.02em;border:1px solid #d2dae4;color:#49566b;border-radius:20px;padding:3px 10px}
 .skills span:first-child{background:#e9eef5;color:#25374f;border-color:transparent}
@@ -548,41 +559,19 @@ header{border-color:#10285013;background:#fcfdffed}
 dialog .controls button:focus{outline:none;box-shadow:none}
 dialog .controls button:focus-visible{border-radius:50%;background:#ffffff1a}
 dialog .controls button:hover{background:#ffffff24;border-radius:50%}
-.timeline summary{position:relative;display:flex;flex-direction:column;align-items:start;gap:0;padding:20px 0 28px}
-.timeline summary strong{font-size:clamp(19px,1.6vw,25px);margin:6px 0 10px;line-height:1.4}
-.timeline summary .sub{border:1px solid #d2d9e3;border-radius:30px;padding:2px 10px;font-size:12px;color:#34435b}
-.timeline .brief{margin-top:16px;line-height:1.8;font-size:14px;color:#4f5c70;text-wrap:pretty}
-.timeline summary .plus{position:absolute;top:45px;right:0;width:24px;height:24px}
-.timeline .bio{padding:0;margin:0 0 28px;border:none;background:none;line-height:1.8;font-size:14px}
-.timeline details[open] .brief{display:none}
-@media(max-width:760px){.timeline details:last-child:before{background:#ff6635;border-color:white;box-shadow:0 0 0 4px #ffebe3,0 0 16px #ff733eab;animation:beacon 3s ease-in-out infinite}}
-@keyframes beacon{50%{box-shadow:0 0 0 6px #ffede5,0 0 22px 3px #ff833c80}}
-@media(min-width:761px){
-.timeline{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin-top:70px}
-.timeline:before,.timeline:after{left:0;right:0;width:100%;height:1px;transform-origin:left}
-.timeline:after{transform:scaleX(var(--passed,0));background:linear-gradient(90deg,#ff8968,#97a9ba 40%,#d7e0eb)}
-.timeline details{border:none}
-.timeline details:before{top:-5px;left:0}
-.timeline summary{padding:30px 0 24px}
-.timeline summary .plus{top:29px}
-.timeline summary strong{margin:14px 0 12px}
-.timeline .brief{max-width:23em}
-}
 @media(max-width:760px){
 .wfHead .skills{gap:3px;margin-left:4px}
 .wfHead .skills span{font-size:12px;padding:1px 5px}
 .wfHead .micro{display:flex;align-items:center;gap:4px}
 .wfHead .handoff{position:static;margin:6px 0 0;display:flex}
 .wfHead .handoff div{font-size:12px}
-.timeline summary .plus{top:46px}
 .skills{margin-bottom:16px}
 }
 @media(max-width:760px) and (max-height:795px){.wfHead .handoff{display:none}.wfHead h2{margin:8px 0}}
-@media(prefers-reduced-motion:reduce){.timeline details:last-child:before{animation:none}}
 
 #selected{padding:0;overflow:clip;overflow-clip-margin:0}
 #selected .spread{position:relative;isolation:isolate;padding:0;overflow:clip;--lift:0;--drift:0;--open:1}
-.folioPage,.career.wrap,#contact .wrap{width:min(82%,1440px);margin:auto}
+.folioPage,.career.wrap{width:min(82%,1440px);margin:auto}
 .folioPage{padding:clamp(44px,7svh,92px) 0 clamp(64px,9svh,120px)}
 .folioKey{display:flex;align-items:center;gap:18px;font:500 12px var(--mono);letter-spacing:.09em;color:#475366}
 .folioKey b{font:500 22px/1 var(--mono);letter-spacing:-.06em;color:var(--ink)}
@@ -637,13 +626,13 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 .decisions p{grid-column:2/-1}
 .career.wrap{border:0;padding-top:60px}
 @media(max-width:1050px){
-.folioPage,.career.wrap,#contact .wrap{width:85%}
+.folioPage,.career.wrap{width:85%}
 .pitch h2{font-size:4.85vw}
 .spread button span{font-size:10px}
 .screenPC img,.screenMini img{border-width:3px}
 }
 @media(max-width:760px){
-.folioPage,.career.wrap,#contact .wrap{width:87%}
+.folioPage,.career.wrap{width:87%}
 .folioPage{padding:40px 0 54px}
 .folioKey{gap:10px;font-size:10px;letter-spacing:.03em}.folioKey b{font-size:17px}.folioKey span{display:none}
 .composition,.systemGrid{display:flex;flex-direction:column;align-items:stretch;margin:32px 0 0;gap:32px}
@@ -666,25 +655,13 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 .career.wrap{border-top:1px solid #d9dfe7;padding-top:34px}
 }
 
-@media(min-width:761px){
-.timeline details:last-child:before{background:#ff6635;border-color:white;box-shadow:0 0 0 4px #ffebe3,0 0 16px #ff733eab;animation:beacon 3s ease-in-out infinite}
-.timeline:after{background:linear-gradient(90deg,#d7e0eb,#97a9ba 36%,#ff8968 70%,#f3ded5)}
-}
-@media(prefers-reduced-motion:reduce){.timeline details:last-child:before{animation:none}}
-.contactLine{position:relative;display:flex;align-items:center;gap:8px;width:max-content;font-size:clamp(18px,2vw,27px);line-height:1.6;letter-spacing:-.02em}
-.contactLine>span{cursor:text;user-select:text}
-.contactLine button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#506078;transition:background .2s}
-.contactLine button:hover{background:#fff9;color:var(--blue)}
-.contactLine svg{width:19px;height:19px}
-.contactLine button.copied{color:#166a58}
-.contactLine button:not(.copied) path,.contactLine button.copied rect{display:none}
-.contactLine output{position:absolute;left:100%;white-space:nowrap;font-size:13px;color:#235348}
-@media(max-width:760px){.contactLine{font-size:clamp(15px,4.55vw,19px);gap:2px}.contactLine output:not(:empty){left:auto;right:0;bottom:95%;padding:4px 10px;background:#172333;color:#fff;border-radius:6px}}
 </style>
 <link rel="stylesheet" href="assets/wb-cover.css?v=still">
-<link rel="stylesheet" href="assets/wb-edition.css">
+<link rel="stylesheet" href="assets/wb-edition.css?v=3">
 <link rel="stylesheet" href="assets/collection.css">
-<link rel="stylesheet" href="assets/studio.css?v=1219-entry">
+<link rel="stylesheet" href="assets/studio.css?v=1219d">
+<link rel="stylesheet" href="assets/wb-gallery.css?v=1219d">
+<script defer src="assets/wb-gallery.js?v=2"></script>
 </head>
 <body id="cover" class="in-studio">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol></svg>
@@ -731,7 +708,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <h2>从交互设计，<br>到 <em>AI</em> 工作流。</h2>
 <p>过去 7 年，我设计过金融运维人员的故障排查流程、高校老师的招生助手，也到门店看导购怎么查货。</p>
 <p>现在，我在 OPPO 集团 IT 部门主导设计侧 AI 工作流建设，把设计师判断业务需求、选择方案和检验界面的方法，做成团队可以复用的工具。</p>
-<div class="actions"><a class="action" href="#works">查看代表作 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
+<div class="actions"><a class="action" href="#works">查看核心项目 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
 </div>
 <svg id="lanyard" aria-hidden="true"><defs>
 <pattern id="fabric" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
@@ -766,7 +743,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <div class="wfHead"><div class="wfTitle">
 <div class="project-label"><span>01</span>核心项目</div>
 <h2><span>OPPO</span> AI 设计研发工作流</h2>
-<a href="oppo-ai-workflow.html" class="action">查看完整项目 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+<a href="oppo-ai-workflow-v2.html" class="action">查看完整项目 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
 <p>产品、设计和研发共享业务规则。AI 执行各阶段任务，由人确认目标、方案和发布时机。</p></div></div>
 <div id="stages" role="group" aria-label="选择工作流阶段"></div>
 <div class="readout">
@@ -785,114 +762,125 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <div class="optics-caption" aria-hidden="true"><b></b><span></span></div>
 <div class="outTop">
 <h2>OPPO AI 工作流 <span>首月试点</span></h2>
-<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>需求定稿至交付首版可运行的前端代码</p></div>
+<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>需求从提出到完成，含测试与上线</p></div>
 </div><div class="outBottom"><dl class="stats"><div><dt>试点部门</dt><dd>8</dd></div><div><dt>业务战队 <small>（150+ 产研）</small></dt><dd>30+</dd></div><div><dt>完整需求</dt><dd>200+</dd></div><div class="tasks"><dt>AI 拆解子任务</dt><dd>3,000+</dd></div></dl>
-<div class="end"><p>从试点到跨团队复用，设计师如何把交互判断和验收规则写进工作流？</p><a href="oppo-ai-workflow.html" class="action">查看完整项目 <svg class="arrow"><use href="#arr"/></svg></a></div></div></div>
+<div class="end"><p>从试点到跨团队复用，设计师如何把交互判断和验收规则写进工作流？</p><a href="oppo-ai-workflow-v2.html" class="action">查看完整项目 <svg class="arrow"><use href="#arr"/></svg></a></div></div></div>
 </div></section>
 
-<section id="selected" aria-label="更多精选作品">
-<article class="spread" id="chatu">
-<div class="folioPage campus">
- <div class="campusCopy">
- <div class="campusName"><h2>ChatU</h2><img class="mascot" alt="" src="assets/icon-3d-chatu.png" width="512" height="512" loading="lazy"></div>
- <div class="campusText">
-  <h3>智能客服搭建平台</h3>
-  <p>第一次搭建 AI 客服，能不能先试着问一句？招生老师在左侧调整配置，右侧立刻试问，看到效果后再补充知识。</p>
-  <a class="chapterLink" href="chatu.html">查看 ChatU 项目 <span>↗</span></a>
- </div>
- </div>
- <div class="campusStudio gallery">
-  <button class="teacher" data-zoom><img src="assets/chatu-builder.png" width="1290" height="724" loading="lazy" alt="教师端 · 智能体搭建与对话调试"></button>
-  <button class="assistantPreview" data-zoom><img src="assets/chatu-ai-gen.png" width="1164" height="912" loading="lazy" alt="用一句话生成机器人初始配置"></button>
- </div>
- <div class="campusFoot"><span>2024 <i></i> 设计周期 <strong>3 周</strong>　·　年度创新项目奖</span><span>从单校定制到自助搭建</span></div>
-</div></article>
-<article class="spread" id="retail">
-<div class="field folioPage">
- <div class="fieldHeading"><h2>OPPO 全球零售 App</h2><span>门店体验研究 <i></i> FIELD STUDY</span></div>
- <div class="fieldPhotos">
-  <button class="fieldMain" data-zoom><img src="assets/ouyeyun-boxes-real.jpg" width="406" height="542" loading="lazy" alt="门店现场 · 导购与业务员的操作"></button>
-  <button class="fieldPrint" data-zoom><img src="assets/ouyeyun-interview-4grid.jpg" width="902" height="1024" loading="lazy" alt="跟岗访谈与操作观察"><span>现场记录<small>　/　</small>跟岗访谈</span></button>
- </div>
- <div class="fieldNotes">
-  <h3>顾客一来，<br>导购手上的事<span>怎么办？</span></h3>
-  <p>培训课可以先放一放，顾客问有没有现货，却得马上回答。同一款工作 App，怎样跟上门店的节奏？</p>
-  <p>走访 <strong>12 家门店</strong>，访谈 <strong>18 位一线员工</strong>。从查库存和小欧课堂，看导购怎样利用零碎的时间。</p>
-  <a class="chapterLink" href="retail.html">查看门店调研 <span>↗</span></a>
- </div>
- <button class="fieldMap" data-zoom><img src="assets/ouyeyun-journey-multi.jpg" width="3200" height="825" loading="lazy" alt="综合卖场的导购体验地图"><span>综合卖场导购体验地图</span></button>
-</div></article>
-<article class="spread" id="school">
- <div class="folioPage admission">
-  <div class="admissionCopy">
-   <div class="schoolKey">教育服务　 /　 小程序与配置后台</div>
-   <h2>高校招生小程序</h2>
-   <h3>考生想快速查到分数线，<br>学校想展示自己的特色。</h3>
-   <p>把查专业、查分数和录取查询做成通用组件。各校招生办可以按自己的需要编排首页，展示校园、课程和特色专业。</p>
-   <a class="chapterLink" href="school.html">查看招生小程序 <span>↗</span></a>
+<section id="selected" aria-labelledby="work-heading" aria-roledescription="横向作品画廊">
+ <div class="work-head">
+  <h2 id="work-heading">其他作品</h2>
+  <div class="work-nav">
+   <button type="button" aria-label="向左浏览作品" aria-controls="work-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+   <button type="button" aria-label="向右浏览作品" aria-controls="work-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
   </div>
-  <div class="schoolScreens gallery">
-   <button class="config" data-zoom><img src="assets/zhaosheng-saas.png" width="1290" height="726" alt="招生办使用的小程序配置后台" loading="lazy"></button>
-   <button class="phoneScreen" data-zoom><img src="assets/zhaosheng-mini.png" width="506" height="1120" alt="考生看到的招生小程序首页" loading="lazy"></button>
-  </div>
-  <div class="schoolFoot"><span><strong>25 所</strong> 高校上线</span><span>单校交付周期由 <strong>2 个月</strong> 缩至 <strong>3 周</strong></span></div>
  </div>
-</article>
-<article class="spread" id="systems"><div class="folioPage archive">
-<div class="archiveHead"><h2>优代理 2.0</h2><span>企业业务平台</span></div>
-<div class="archiveArt gallery">
- <button type="button" class="dashboard-crop" data-zoom aria-haspopup="dialog" aria-label="放大优代理工作台，查看发卡流程和订单界面"><img src="boards/art40.jpg" width="1920" height="2986" alt="优代理 · 工作台" loading="lazy" decoding="async"></button>
- <div hidden>
-  <img src="assets/youdaili-journey.png" width="1600" height="1240" loading="lazy" alt="优代理 · 发卡业务流程">
-  <img src="assets/youdaili-after.png" width="1600" height="898" loading="lazy" alt="优代理 · 订单与发卡管理">
+ <div class="work-track" id="work-track">
+  <a class="work-card" id="chatu" href="chatu.html" draggable="false" aria-labelledby="chatu-name" aria-describedby="chatu-note">
+   <span class="work-name" id="chatu-name"><span aria-hidden="true">02</span>ChatU 智能客服</span>
+   <span class="work-print">
+    <span class="work-art" aria-hidden="true">
+     <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
+     <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
+     <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
+    </span>
+    <span class="work-note" id="chatu-note"><strong>AI 交互设计</strong><span>让没有技术背景的人也能理解和调整 AI 的行为。</span></span>
+   </span>
+  </a>
+  <a class="work-card" id="retail" href="retail.html" draggable="false" aria-labelledby="retail-name" aria-describedby="retail-note">
+   <span class="work-name" id="retail-name"><span aria-hidden="true">03</span>OPPO 全球零售 App</span>
+   <span class="work-print">
+    <span class="work-art" aria-hidden="true">
+     <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
+     <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
+     <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
+    </span>
+    <span class="work-note" id="retail-note"><strong>用户研究与体验策略</strong><span>从零散反馈中识别共性，判断哪些差异值得单独设计。</span></span>
+   </span>
+  </a>
+  <a class="work-card" id="school" href="school.html" draggable="false" aria-labelledby="school-name" aria-describedby="school-note">
+   <span class="work-name" id="school-name"><span aria-hidden="true">04</span>高校招生小程序</span>
+   <span class="work-print">
+    <span class="work-art" aria-hidden="true">
+     <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
+     <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
+     <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
+    </span>
+    <span class="work-note" id="school-note"><strong>产品架构设计</strong><span>分清哪些功能适合统一，哪些应留给客户自主配置。</span></span>
+   </span>
+  </a>
+  <a class="work-card" id="systems" href="agency.html" draggable="false" aria-labelledby="systems-name" aria-describedby="systems-note">
+   <span class="work-name" id="systems-name"><span aria-hidden="true">05</span>优代理 2.0</span>
+   <span class="work-print">
+    <span class="work-art" aria-hidden="true">
+     <span class="agency-display">
+      <span class="display-foot"></span>
+      <span class="display-post"></span>
+      <span class="display-frame"><span class="display-view">
+       <img src="boards/art40.jpg" width="1920" height="2986" loading="lazy" decoding="async" draggable="false" alt="">
+      </span></span>
+     </span>
+     <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
+     <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
+    </span>
+    <span class="work-note" id="systems-note"><strong>复杂流程设计</strong><span>权衡效率与风险，判断哪一步能省、哪一步必须确认。</span></span>
+   </span>
+  </a>
  </div>
-</div>
-<div class="decisions">
-<div><em>01</em><h3>从订单直接发卡</h3><b>流程重构</b><p>商务人员不用再跨菜单核对订单、制卡和发货，主流程从 6 步缩至 2 步。</p></div>
-<div><em>02</em><h3>保留最后一次确认</h3><b>防止错发</b><p>系统用订单信息代填，发货前由人核对。减少重复操作，同时保留关键决定。</p></div>
-<div><em>03</em><h3>查卡时也能查到订单</h3><b>售后查询</b><p>同一手机号可能对应多张卡。售后人员从卡片追溯到订单，核对这次要处理的记录。</p></div>
-</div><a class="chapterLink" href="agency.html">查看发卡流程重构 <span>↗</span></a></div></article>
 </section>
-<section class="wrap career" id="experience">
-<div class="linehead"><h2>工作经历</h2><a class="chapterLink" href="resume.html">在线简历 <span>↗</span></a></div><div class="timeline">
-<details><summary><span class="date">2019.03 — 2022.04</span><strong>上海擎创信息技术</strong><span class="sub">交互设计师</span><span class="brief">设计金融运维监控与故障诊断流程，帮助值班人员定位异常。</span><i class="plus"></i></summary>
-<div class="bio"><b>帮助运维人员从大量告警中找到故障源头</b>参与企业智能运维平台设计。根据值班人员的排查顺序，组织全局监控、告警分级、调用关系和异常诊断信息。</div></details>
-<details><summary><span class="date">2022.04 — 2025.08</span><strong>上海亿阁科技</strong><span class="sub">用户体验设计师</span><span class="brief">从 0 到 1 设计高校招生智能体平台，让老师自主配置咨询服务。</span><i class="plus"></i></summary>
-<div class="bio"><b>把单校定制变成可复用的招生产品</b>从 0 到 1 设计 ChatU 智能体搭建平台与招生小程序配置后台，让高校老师自己维护知识库和咨询服务。参与优代理 2.0 重构及覆盖 30 多个省份的高考 SaaS 设计。<br>2024 年度创新项目奖</div></details>
-<details><summary><span class="date">2025.08 — 至今</span><strong>OPPO 集团 IT 部门</strong><span class="sub">高级交互设计师</span><span class="brief">主导设计侧 AI 工作流建设，推动设计方案接入研发流程。</span><i class="plus"></i></summary>
-<div class="bio"><b>从一个设计工具，到跨部门协作</b>独立搭建首版 UI Skill，带领 3 位同事分工维护不同业务的知识库。在真实需求评审中发现交互问题后，继续搭建 UX Skill，推动设计方案接入研发流程。参与搭建 CCA 团队协作助手，目前正与 ColorOS 团队开展试点。<br>OPPO「闪光之星」 · 2026 半年度绩效 A</div></details></div>
+<section id="experience" aria-labelledby="career-heading">
+ <div class="career-head">
+  <h2 id="career-heading">工作经历</h2>
+  <a href="resume.html">在线简历<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#arr"/></svg></a>
+ </div>
+ <div class="timeline">
+  <details>
+   <summary>
+    <span class="period"><time datetime="2019-03">2019.03</time> — <time datetime="2022-04">2022.04</time></span>
+    <strong>上海擎创信息技术</strong>
+    <span class="job-role">交互设计师</span>
+    <span class="job-focus">用数据可视化辅助故障诊断</span>
+    <i class="job-toggle" aria-hidden="true"></i>
+   </summary>
+   <p class="job-more">参与金融行业智能运维平台设计。按值班人员的排查顺序组织监控数据、告警级别和系统调用关系。</p>
+  </details>
+  <details>
+   <summary>
+    <span class="period"><time datetime="2022-04">2022.04</time> — <time datetime="2025-08">2025.08</time></span>
+    <strong>上海亿阁科技</strong>
+    <span class="job-role">用户体验设计师</span>
+    <span class="job-focus">从 0 到 1 独立负责 AI 体验设计</span>
+    <i class="job-toggle" aria-hidden="true"></i>
+   </summary>
+   <p class="job-more">设计 ChatU 智能客服平台和招生小程序配置后台，把单校定制需求转化为多校共用的功能。参与优代理 2.0 重构及覆盖 30 多个省份的高考 SaaS 设计。<b>2024 年度创新项目奖</b></p>
+  </details>
+  <details class="current-job">
+   <summary>
+    <span class="period"><time datetime="2025-08">2025.08</time> — 至今</span>
+    <strong>OPPO 集团 IT 部门</strong>
+    <span class="job-role">高级交互设计师</span>
+    <span class="job-focus">主导 AI 设计工作流，推动跨部门协作</span>
+    <i class="job-toggle" aria-hidden="true"></i>
+   </summary>
+   <p class="job-more">独立搭建首版 UI Skill，带领 3 位同事维护业务知识库。搭建 UX Skill，推动设计方案接入研发流程。参与搭建 CCA 协作助手，目前正与 ColorOS 团队试点。<b>OPPO「闪光之星」 · 2026 半年度绩效 A</b></p>
+  </details>
+ </div>
 </section>
 </main>
-<footer id="contact"><div class="wrap"><div class="flex"><div><div class="micro">CONTACT　/　文博文</div><h2>保持联系<span aria-hidden="true">✳</span></h2><div class="contactLine"><span>wenbowen_ux@foxmail.com</span><button type="button" data-copy="wenbowen_ux@foxmail.com" aria-label="复制邮箱"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div><div class="contactLine"><span>152 4388 5800</span><button type="button" data-copy="15243885800" aria-label="复制电话"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div></div>
-<img class="closeRing" src="assets/wb-orbit.webp" alt="" loading="lazy">
-<figure><button data-zoom aria-label="放大微信二维码"><img loading="lazy" src="assets/wechat-qr.jpg" alt="文博文微信二维码"></button><figcaption>扫码添加微信</figcaption></figure></div>
-<div class="end"><span class="micro">© 2026 WEN BOWEN</span><a href="resume.html">在线简历 ↗</a><a href="#cover">回到顶部 ↑</a></div></div></footer>
+<footer id="contact" aria-labelledby="contact-heading"><div class="wrap"><div class="flex"><div><div class="micro">CONTACT　/　文博文</div><h2 id="contact-heading"><span>如果你想找可以定义</span><span>企业AI工作流的人</span></h2>
+<div class="contactLine"><span>wenbowen_ux@foxmail.com</span><button type="button" data-copy="wenbowen_ux@foxmail.com" aria-label="复制邮箱"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div>
+<div class="contactLine"><span>152 4388 5800</span><button type="button" data-copy="15243885800" aria-label="复制电话"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div></div>
+<img class="closeRing" width="2000" height="1680" src="assets/wb-orbit.webp" alt="" loading="lazy">
+<figure><button class="wechat-link" type="button" data-zoom aria-label="放大微信二维码"><img loading="lazy" width="136" height="136" src="assets/wechat-qr.jpg" alt="文博文微信二维码"></button><figcaption>扫码添加微信</figcaption></figure></div>
+<div class="end"><span class="micro">© 2026 WEN BOWEN</span><a href="resume.html">在线简历 ↗</a><a class="to-top" href="#cover">回到顶部 ↑</a></div></div></footer>
 <aside class="rail" id="slimRail" aria-label="阅读进度"></aside>
 <button id="menu" aria-controls="sheet" aria-expanded="false">目录</button>
 <aside id="sheet" aria-label="移动端目录"></aside>
-<dialog aria-label="图片预览"><div class="flex"><span id="label"></span><div class="controls"><button aria-label="上一张">←</button><button aria-label="下一张">→</button><button aria-label="关闭">×</button></div></div><div class="viewer-frame"><img alt=""></div></dialog>
+<dialog aria-label="图片预览"><div class="flex"><span id="label"></span><div class="controls"><button aria-label="上一张">←</button><button aria-label="下一张">→</button><button aria-label="关闭">×</button></div></div><img alt=""></dialog>
 <script src="assets/flow-optics.js?v=replay"></script>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-const slim=matchMedia('(max-width:760px)'),quiet=matchMedia('(max-height:560px),(prefers-reduced-motion:reduce)');
-const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x));
-const spreads=all('.spread'),rows=all('.decisions>div');
-function paint(){
- const flat=quiet.matches,H=innerHeight;
- const bounds=spreads.map(el=>el.getBoundingClientRect()),rowY=rows.map(el=>el.getBoundingClientRect().top);
- spreads.forEach((el,i)=>{
-  const {top,bottom,height}=bounds[i];
-  if(bottom<-H*.3||top>H*1.4)return;
-  const pct=flat?1:ease((H-top)/(.79*H));
-  el.style.setProperty('--lift',(1-pct).toFixed(4));
-  el.style.setProperty('--drift',(flat?0:Math.max(-1,Math.min(1,(top+height*.5-H/2)/H))).toFixed(4));
-  el.style.setProperty('--open',flat?1:ease((H-top)/(.54*H)))
- });
- rows.forEach((el,i)=>el.style.setProperty('--row',flat?1:ease((H-rowY[i])/(H*.4))))
-}
-quiet.addEventListener('change',()=>queueSync());
-
-const sections=[['profile','关于我'],['works','OPPO 工作流'],['chatu','ChatU'],['retail','OPPO 全球零售 App'],['school','高校招生小程序'],['systems','优代理 2.0'],['experience','工作经历'],['contact','联系方式']];
+const sections=[['profile','关于我'],['works','OPPO 工作流'],['selected','其他作品'],['experience','工作经历'],['contact','联系方式']];
 const rail=$('#slimRail'),menu=$('#menu'),sheet=$('#sheet');
 for(const [id,title] of sections){
   const link=document.createElement('a');link.href='#'+id;link.setAttribute('aria-label',title);
@@ -908,13 +896,19 @@ let frame;
 function sync(){
   frame=0;
   const step=targets[0].offsetTop/1.55;
-  if(scrollY>step*5)paint();
   const max=document.documentElement.scrollHeight-innerHeight;
   const n=Math.max(0,Math.min(100,Math.round(100*scrollY/Math.max(1,max))));
   const shown=scrollY>step*2.7;
   rail.classList.toggle('show',shown);menu.classList.toggle('show',shown);
   if(!shown)toggleMenu(false);
-  const index=scrollY>step*3.36&&scrollY<targets[1].offsetTop?1:scrollY>=max-2?targets.length-1:Math.max(0,targets.findLastIndex(el=>el.getBoundingClientRect().top<=Math.min(180,innerHeight*.27)));
+  let index;
+  if(scrollY>step*3.36&&scrollY<targets[1].offsetTop)index=1;
+  else if(scrollY>=max-2){
+    // Compact sections can share the bottom scroll position. Keep the requested anchor active.
+    const destination=document.getElementById(location.hash.slice(1))?.closest('#selected,#experience');
+    const visible=destination && destination.getBoundingClientRect().top>=document.querySelector('header').offsetHeight-2;
+    index=visible ? targets.indexOf(destination) : targets.length-1;
+  }else index=Math.max(0,targets.findLastIndex(el=>el.getBoundingClientRect().top<=Math.min(180,innerHeight*.27)));
   links.forEach(link=>{
     let id=targets[index].id;
     if(link.closest('nav')&&index>=1&&index<targets.length-2)id='works';
@@ -923,16 +917,12 @@ function sync(){
   pct.textContent=n+'%';menu.textContent=n+'%  目录'
 }
 function queueSync(){if(!frame)frame=requestAnimationFrame(sync)}
-addEventListener('scroll',queueSync,{passive:true});addEventListener('resize',queueSync);
+addEventListener('scroll',queueSync,{passive:true});addEventListener('resize',queueSync);addEventListener('hashchange',queueSync);
 new ResizeObserver(queueSync).observe(document.body);sync();
-all('.row').forEach(row=>row.onclick=()=>{
-  all('.row').forEach(item=>{item.setAttribute('aria-pressed',String(item===row));document.getElementById(item.getAttribute('aria-controls')).hidden=item!==row})
-});
 const modal=$('dialog'),preview=$('dialog img'),[prev,next,closeBtn]=all('dialog button');
 let images=[],pos=0;
 function renderImage(delta=0){
   pos=(pos+delta+images.length)%images.length;
-  preview.parentElement.classList.toggle('dashboard-crop',!!images[pos].closest('.dashboard-crop'));
   preview.src=images[pos].src;preview.alt=images[pos].alt;
   $('#label').textContent=preview.alt;prev.hidden=next.hidden=images.length<2
 }
@@ -1101,17 +1091,8 @@ for(const button of document.querySelectorAll('[data-copy]')){
  })
 }
 
-const timeline=$('.timeline');
-function progressLine(){
- const box=timeline.getBoundingClientRect();
- const t=clamp((innerHeight*.84-box.top)/(innerWidth>760?innerHeight*.36:box.height));
- timeline.style.setProperty('--passed',reduced.matches?1:t);
- timeline.querySelectorAll('details').forEach((d,i)=>d.classList.toggle('passed',reduced.matches||(innerWidth>760?t>=i/3:d.getBoundingClientRect().top<innerHeight*.8)))
-}
-let scheduled=false;
-function scheduleLine(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;progressLine()})}}
-addEventListener('scroll',scheduleLine,{passive:true});new ResizeObserver(scheduleLine).observe(timeline);
 let unit=1,ratio=1,selected=1,active=1,anchor=null,cache=null;
+let workflowStart=0,workflowOverflow=0;
 const buttons=example.map(([name],i)=>{
  const el=document.createElement('button');el.innerHTML='<i></i><span>'+name+'</span>';
  el.setAttribute('aria-controls','facts');
@@ -1133,6 +1114,9 @@ function choose(i){
 $('#backStep').onclick=()=>choose((selected+5)%6);$('#nextStep').onclick=()=>choose((selected+1)%6);choose(1);
 function measure(){
  unit=$('#profile').offsetTop/1.55;
+ workflowStart=$('#works').offsetTop;
+ workflowOverflow=mob?Math.max(0,h+$('header').offsetHeight-innerHeight):0;
+ if(!workflowOverflow)board.style.removeProperty('translate');
  tugDistance=mob?Math.min(19,h*.028):clamp(size*.095,19,32);
  ratio=Math.min(1.5,devicePixelRatio);threads.width=w*ratio;threads.height=h*ratio;g.setTransform(ratio,0,0,ratio,0,0);
  anchor=null
@@ -1158,7 +1142,8 @@ const tau=Math.PI*2;
 function ribbon(now,m,fold,fade,quiet){
  if(!cache)cache=traces();
  const clock=quiet?0:now*.00065;
- const middle=h*(mob?.386:.444),line=h*(mob?.48:.56),padding=mob?.092:.115;
+ const middle=mob?Math.max(252,h*.386):h*.444;
+ const line=h*(mob?.48:.56),padding=mob?.092:.115;
  const peak=(mob?.033:.045)*h;
  const yAt=z=>middle-peak*Math.cos(z*Math.PI);
  active=mix(active,selected,quiet?1:.16);
@@ -1271,6 +1256,11 @@ function render(now){
    return
  }
  prevQ=q;
+ // On short phones, scroll the full example into view before the next scene.
+ if(workflowOverflow){
+   const offset=Math.min(workflowOverflow,Math.max(0,scrollY-workflowStart));
+   board.style.translate=offset && out<1?'0 '+(-offset*(1-out))+'px':'';
+ }
  const a=1-ease(t/.42),b=ease((t-.42)/.39)*(1-ease((enter-.15)/.55));
  book.style.opacity=a;book.inert=a<.35;profile.style.opacity=b;profile.inert=b<.32;
  book.style.transform='translate3d('+(-t*80)+'px,'+((1-a)*-24)+'px,0)';

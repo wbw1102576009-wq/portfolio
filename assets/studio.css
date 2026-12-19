@@ -1,5 +1,5 @@
 /* A studio-light study for the front and reverse of the same pass. */
-:root{--studio-paper:#f7f8fa;--steel:#4a5567;--studio-ink:#0c1018}
+:root{--studio-paper:#f7f8fa;--studio-sky:#eef2f8;--steel:#4a5567;--studio-ink:#0c1018}
 #opening{--folio-edge:max(7.5vw,(100vw - 1580px)/2)}
 #board{background:var(--paper)}
 header{transition:background-color .28s,color .25s}
@@ -139,13 +139,13 @@ header{height:var(--bar)}
  align-items:center;column-gap:clamp(18px,2vw,36px);
 }
 .wfTitle h2{margin:0}
-.wfTitle .action:focus-visible{outline:3px solid #153baa;outline-offset:4px}
 .wfTitle p{grid-column:1/-1;margin-top:1.8svh}
 .wfTitle .action{
  gap:16px;white-space:nowrap;min-height:46px;padding:12px 21px;
  border-radius:7px;background:#214cf1;color:white;
 }
 .wfTitle .action:hover{background:#113ab3}
+.wfTitle .action:focus-visible{outline:3px solid #153baa;outline-offset:4px}
 @media(max-width:1100px){
  .wfTitle .action{font-size:14px;gap:10px;min-height:42px;padding:10px 15px}
  .wfTitle .arrow{width:15px;height:15px}
@@ -175,7 +175,7 @@ header{height:var(--bar)}
  .on-flow #opening .edge{justify-content:flex-end}
 }
 /* The six optical gates echo the six stages of the workflow. */
-.sky{background:#eef2f8}
+.sky{background:var(--studio-sky)}
 .outcome,.outcome .impact b{color:#0e1622}
 .outcome .outTop h2 span{border-color:#323f546b;color:#334862}
 .outcome .impact p,.outcome .end p,.outcome .stats dt,.outcome .stats .tasks dt,.outcome .stats dt small{color:#435167}
@@ -328,31 +328,6 @@ header{height:var(--bar)}
 #systems .decisions>div:after{background:#22294033}
 #systems .chapterLink{border-color:#45506c}
 #systems .chapterLink:hover{background:#253fca;border-color:#253fca;color:white}
-
-/* The second row of the original 1920 × 2986 board contains the dashboard.
-   Keep the (1067,792) 516 × 355 viewport clear of the contact sheet edges. */
-#systems .archiveArt{aspect-ratio:1.28;display:grid;align-items:center}
-#systems .archiveArt button,.viewer-frame.dashboard-crop{
- position:relative;overflow:hidden;aspect-ratio:516/355;
-}
-#systems .archiveArt button{
- width:97%;rotate:5deg;translate:0 calc(var(--lift)*44px);border-radius:clamp(6px,.65vw,10px);
- background:#fff;box-shadow:0 0 0 1px #465d8d1a,0 5px 10px #283d6a12,0 22px 42px -15px #24396650;
-}
-#systems .dashboard-crop img,.viewer-frame.dashboard-crop img{
- position:absolute;max-width:none;max-height:none;height:auto;width:calc(100% * 1920 / 516);
- left:calc(-100% * 1067 / 516);top:calc(-100% * 792 / 355);
- scale:1;filter:brightness(1.085);
-}
-.viewer-frame.dashboard-crop{width:min(92vw,700px,110svh);margin:auto}
-@media(max-width:760px){
- #systems .archiveArt{width:min(94%,465px);margin:24px auto 10px}
- #systems .archiveArt button{width:100%;rotate:4deg}
-}
-@media(prefers-reduced-motion:no-preference) and (hover:hover){
- #systems .archiveArt button{transition:rotate .35s,scale .35s}
- #systems .archiveArt button:is(:hover,:focus-visible){rotate:1deg;scale:1.025}
-}
 
 /* On short phones, put the current stage output beside the project link. */
 @media(max-width:760px) and (max-height:760px) and (orientation:portrait),

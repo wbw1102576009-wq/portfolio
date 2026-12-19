@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 56" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="pulse">
+      <stop stop-color="#84b6ff"/>
+      <stop offset=".13" stop-color="#3976df"/>
+      <stop offset=".33" stop-color="#bddbff"/>
+      <stop offset=".46" stop-color="#437eff"/>
+      <stop offset=".66" stop-color="#d5f6ff"/>
+      <stop offset=".74" stop-color="#619dff"/>
+      <stop offset=".89" stop-color="#436aff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#2d5dfd" stop-opacity="0"/>
+    </linearGradient>
+    <path id="strand" d="M0 28 C133 -15 248 70 400 28 S655 72 800 28 S1046 72 1200 28"/>
+  </defs>
+  <path d="M0 28H1200" stroke="url(#pulse)" opacity=".42" stroke-dasharray="2 5"/>
+  <g stroke="url(#pulse)" stroke-width=".95" opacity=".68">
+    <use href="#strand"/>
+    <path d="M0 28 C120 -11 253 66 400 28 S645 69 800 28 S1054 67 1200 28"/>
+    <path d="M0 28 C110 -6 258 63 400 28 S635 65 800 28 S1060 63 1200 28"/>
+    <path d="M0 28 C101 1 261 59 400 28 S628 59 800 28 S1066 58 1200 28"/>
+    <path d="M0 28 C98 9 264 54 400 28 S621 51 800 28 S1071 53 1200 28"/>
+    <path d="M0 28 C97 16 264 50 400 28 S620 43 800 28 S1073 47 1200 28"/>
+    <path d="M0 28 C99 27 262 43 400 28 S621 34 800 28 S1075 40 1200 28"/>
+    <path d="M0 28 C103 36 257 35 400 28 S626 24 800 28 S1073 31 1200 28"/>
+    <path d="M0 28 C111 44 248 25 400 28 S635 15 800 28 S1069 23 1200 28"/>
+    <path d="M0 28 C121 50 237 16 400 28 S650 6 800 28 S1064 12 1200 28"/>
+    <path d="M0 28 C134 55 220 9 400 28 S665 1 800 28 S1056 4 1200 28"/>
+    <path d="M0 28 C153 60 205 4 400 28 S688 -1 800 28 S1048 -3 1200 28"/>
+    <path d="M0 28 C168 63 186 1 400 28 S706 -2 800 28 S1035 -10 1200 28"/>
+  </g>
+</svg>

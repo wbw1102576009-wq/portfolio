@@ -1,0 +1,519 @@
+/* Gallery and timeline share the same margins and baseline. */
+#selected, #experience {
+  --edge: max(var(--folio-edge), (100vw - 1580px) / 2);
+  --section-pad: clamp(60px, 5.35vw, 94px);
+  --rule: #ccd4e0;
+  --accent: #204ee0;
+  --secondary: #526075;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  --lead: min(15.5vw, 270px);
+  --heading: clamp(24px, 2vw, 32px);
+}
+#selected h2, #experience h2 {
+  font-size: var(--heading);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-weight: 620;
+}
+#selected {
+  --poster: min(17.65vw, 312px);
+  --space: min(4.25vw, 76px);
+  --pad: var(--section-pad);
+  --head: 0px;
+  --gap: 6px;
+  --gutter: clamp(28px, 2.4vw, 44px);
+  display: grid;
+  grid-template-columns: calc(var(--edge) + var(--lead) - var(--gutter)) minmax(0,1fr);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--pad) 0;
+  /* The preceding workflow ends on the same blue-grey canvas. */
+  background: linear-gradient(var(--studio-sky), var(--studio-paper) 32%, #fff);
+}
+.work-head {
+  margin: var(--gap) 0 0 var(--edge);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+}
+#selected.all-visible .work-nav { display: none }
+.work-nav { display: flex; gap: 10px }
+.work-nav button {
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #8b98ac;
+  display: grid;
+  place-items: center;
+  transition: color .2s, border-color .2s, background .2s, opacity .2s;
+}
+.work-nav button:disabled { opacity: .32; cursor: default }
+.work-nav svg { width: 52%; fill: none; stroke: currentColor; stroke-width: 1.4 }
+.work-track {
+  position: relative;
+  display: flex;
+  gap: var(--space);
+  padding: var(--gap) var(--edge) 6px var(--gutter);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter) var(--edge);
+  scrollbar-width: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.work-track::-webkit-scrollbar { display: none }
+#selected .work-card {
+  flex: 0 0 var(--poster);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  scroll-snap-align: start;
+  scroll-margin-top: calc(var(--pad) + var(--head) + var(--gap));
+  -webkit-user-drag: none;
+}
+#selected :focus-visible { outline-color: var(--accent) }
+.work-track.is-dragging { scroll-snap-type: none }
+.work-track.is-dragging, .work-track.is-dragging .work-card { cursor: grabbing }
+.work-name {
+  display: flex;
+  gap: .72em;
+  align-items: baseline;
+  margin-bottom: 18px;
+  font-size: clamp(15px, 1.18vw, 19px);
+  line-height: 1.5;
+  font-weight: 600;
+  transition: color .2s;
+}
+.work-name span {
+  font-size: .82em;
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: .04em;
+}
+.work-print { position: relative; display: block; --radius: 8px }
+.work-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 2/3;
+  background: #e5eaf6;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: #182033;
+  isolation: isolate;
+}
+/* Illustrations and plinths share one image. */
+.work-art img {
+  position: absolute;
+  width: 200%;
+  max-width: none;
+  height: 200%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transform-origin: 25% 25%;
+  transition: transform .6s cubic-bezier(.2,.7,.28,1);
+}
+#retail .work-art img { left: -97.3%; transform-origin: 75% 25% }
+#school .work-art img { top: -95.45%; transform-origin: 25% 75% }
+/* Show the actual dashboard from the agency board on the same plinth as ChatU. */
+#systems .work-art {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 53% 41%,#f7f8ff 4%,#e7ebfa 56%,#dce2f6 100%);
+}
+#systems .work-art::before {
+  content: ""; position: absolute; inset: 0;
+  background: url(wb-projects.png) 0 0 / 200% 200% no-repeat;
+  mask-image: linear-gradient(transparent 81.4%,black 82.1%,black 95%,transparent 100%);
+}
+.agency-display {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  transition: transform .6s cubic-bezier(.2,.7,.28,1);
+}
+.agency-display > span { position: absolute; display: block }
+.display-foot {
+  width: 34%; height: 3.3%; left: 33%; bottom: 15.8%;
+  border-radius: 55% 52% 30% 36%;
+  background: linear-gradient(100deg,#737aa3,#fbfcff 13%,#8d94b6 41%,#f2f4ff 80%,#6a729c);
+  box-shadow: inset 0 -.5cqw .25cqw #686e8d,0 1cqw 1cqw #27398475;
+}
+.display-post {
+  left: 39%; bottom: 17.2%; height: 24%; width: 21%;
+  background: linear-gradient(#353d64 12%,#626e9e99 44%,transparent 94%),
+    linear-gradient(96deg,#5e6689,#f3f5ff 8%,#a7adcc 45%,#e9edff 86%,#7c86ad);
+  clip-path: polygon(10% 0,84% 0,88% 84%,92% 91%,100% 100%,0 100%,7% 90%,10% 79%);
+}
+.display-frame {
+  inset: 19% auto auto 4%; width: 92%;
+  padding: 2.05% 2.1% 3.5%;
+  border-radius: 4cqw; transform: perspective(220cqw) rotateY(-13deg) rotateX(5deg) rotateZ(6deg);
+  background: linear-gradient(120deg,#fcfdff 1%,#8894b9 23%,#f7f8ff 46%,#838cae 78%,#fcfdff);
+  box-shadow: inset 0 0 0 .25cqw #ffffffc9,-.45cqw .35cqw 0 #687197,-1.15cqw .65cqw 0 #333f74,
+    -1.95cqw .95cqw 0 #4a6ae3,-2.45cqw 1.15cqw 0 #a5b1d2,-3cqw 1.45cqw 0 #747fa8,
+    -3cqw 6cqw 6cqw -2cqw #243c8b50;
+}
+.display-frame::after {
+  position: absolute; content: ""; bottom: 1.8%; left: 48%; width: 5%; height: .85%;
+  background: #3159fe; box-shadow: 0 0 1cqw #426cff; border-radius: 6px;
+}
+.display-view {
+  display: block; overflow: hidden; position: relative; aspect-ratio: 516/355;
+  background: white; border-radius: 2cqw; box-shadow: 0 0 0 .68cqw #1f2b51;
+}
+/* Board 40, row two, third screen. Keep a 1px inset around the screenshot. */
+#systems .display-view img {
+  width: calc(100% * 1920 / 516); height: auto; max-width: none;
+  left: calc(-100% * 1067 / 516); top: calc(-100% * 792 / 355);
+  filter: brightness(1.075); transform: none;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .work-track:not(.is-dragging) #systems:is(:hover,:focus-visible) .agency-display {
+    transform: translateY(-2%) scale(1.032);
+  }
+}
+
+.work-art svg { position: absolute; top: 4% }
+.work-monogram { left: 5.7%; width: 8.3%; fill: currentColor }
+.work-launch { right: 5.7%; width: 6.5%; stroke: currentColor; stroke-width: 1.65; fill: none; transition: transform .25s }
+.work-note {
+  display: block;
+  padding-top: 12px;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--secondary);
+}
+.work-note strong { display: block; color: var(--ink); margin-bottom: .3em; font-size: 1.13em; line-height: 1.45 }
+@media (hover: hover) and (pointer: fine) {
+  .work-nav button:enabled:hover { color: #fff; border-color: var(--accent); background: var(--accent) }
+  .work-note {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    padding: clamp(13px, 1.14vw, 19px);
+    border-radius: 0 0 var(--radius) var(--radius);
+    color: #334057;
+    background: rgb(255 255 255 / 82%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(6px);
+    visibility: hidden;
+    transition: transform .28s, opacity .22s, visibility .28s;
+  }
+  .work-track:not(.is-dragging) .work-card:is(:hover,:focus-visible) .work-note {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .work-track:not(.is-dragging) .work-card:is(:hover,:focus-visible) .work-art img { transform: scale(1.036) }
+  .work-card:is(:hover,:focus-visible) .work-name { color: var(--accent) }
+  .work-card:is(:hover,:focus-visible) .work-launch { transform: translate(12%, -12%) }
+}
+
+/* Let the previous print fade as it passes the fixed title. */
+.work-track.has-previous {
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--gutter));
+  mask-image: linear-gradient(to right, transparent, black var(--gutter));
+}
+
+/* The line passes through all three dates and extends beyond the current job. */
+#experience {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+  display: grid;
+  grid-template-columns: var(--lead) minmax(0,1fr);
+  padding-inline: var(--edge);
+}
+#experience::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: var(--edge);
+  height: 1px;
+  background: var(--rule);
+  pointer-events: none;
+}
+#experience { padding-block: var(--section-pad) }
+.career-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.5;
+  color: var(--accent);
+}
+.career-head svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.7 }
+.career-head a:hover { color: #1036a9; text-decoration: underline; text-underline-offset: 4px }
+.timeline {
+  --rail-y: 56px;
+  --inset: clamp(18px, 2.5vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: var(--rail-y);
+  left: 6px;
+  width: calc(100% - 6px);
+  height: 36px;
+  transform: translateY(-50%);
+  background: url(wb-trajectory.svg) center/100% 100% no-repeat;
+  opacity: .82;
+  pointer-events: none;
+}
+.timeline details {
+  position: relative;
+  min-width: 0;
+  border: 0;
+  padding-inline-end: var(--inset);
+}
+.timeline details:last-child { padding-inline-end: 0 }
+.timeline summary {
+  position: relative;
+  display: block;
+  padding: 0;
+  color: var(--ink);
+}
+.timeline summary::before {
+  content: '';
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  top: calc(var(--rail-y) - 6px);
+  left: 0;
+  border: 2px solid #8496b1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 4px #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.timeline .period {
+  display: block;
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--secondary);
+  white-space: nowrap;
+  margin-bottom: 60px;
+}
+.timeline .current-job .period, .timeline summary:is(:hover,:focus-visible) strong { color: var(--accent) }
+.timeline .current-job summary::before, .timeline [open] summary::before {
+  background: var(--blue);
+  border-color: #fff;
+  box-shadow: 0 0 0 1px var(--blue), 0 0 0 6px #1b4dff14;
+}
+.timeline summary strong {
+  display: block;
+  font-size: clamp(17px,1.35vw,21px);
+  font-weight: 610;
+  line-height: 1.45;
+}
+.job-role, .job-focus, .job-more { display: block; font-size: clamp(14px,1.05vw,16px); line-height: 1.7; text-wrap: pretty }
+.job-role { color: var(--secondary); margin-top: 5px }
+.job-focus { margin-top: 14px; color: #30405a }
+.job-toggle {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #b2bdce;
+  border-radius: 50%;
+  color: var(--secondary);
+  transition: color .2s, background .2s, border-color .2s;
+}
+.job-toggle::before, .job-toggle::after { content: ''; grid-area: 1 / 1; width: 10px; height: 1.3px; background: currentColor }
+.job-toggle::after { transform: rotate(90deg) }
+[open] .job-toggle::after { display: none }
+.timeline summary:is(:hover,:focus-visible) .job-toggle, .timeline [open] .job-toggle {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.job-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--secondary) }
+.job-more b { display: block; margin-top: 7px; color: var(--accent); font-weight: 550 }
+
+#experience :focus-visible { outline-color: var(--accent) }
+
+@media (max-width: 1050px) {
+  #selected, #experience { display: block }
+  #selected, #experience { --heading: 24px; --section-pad: 52px }
+  #selected {
+    --poster: 24.5vw;
+    --space: 5vw;
+    --gutter: var(--edge);
+    --gap: 30px;
+    --head: 38px;
+  }
+  .work-head, .career-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between }
+  .work-head { margin: 0 var(--edge); height: var(--head) }
+  .work-nav button { width: 38px }
+  .work-track.has-previous {
+    -webkit-mask-image: linear-gradient(to right, transparent 4vw, black var(--edge));
+    mask-image: linear-gradient(to right, transparent 4vw, black var(--edge));
+  }
+  .career-head { margin-bottom: 32px }
+  .career-head a { margin-top: 0 }
+}
+@media (max-width: 760px) {
+  #selected, #experience { --section-pad: 42px; --heading: 22px }
+  #selected { --poster: 34vw; --space: 6vw; --gap: 24px }
+  .work-name { margin-bottom: 13px }
+  .work-track.has-previous { -webkit-mask-image: none; mask-image: none }
+  .timeline { --rail-y: 13px; display: block }
+  .timeline details { padding: 0 0 34px 27px }
+  .timeline details:last-child { padding-bottom: 0 }
+  .timeline::before { display: none }
+  .timeline details:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: var(--rail-y);
+    left: 5.5px;
+    width: 1px;
+    height: 100%;
+    background: #bdcbe3;
+  }
+  .timeline summary::before { left: -27px }
+  .timeline .period { margin-bottom: 9px }
+  .timeline summary strong, .job-role { display: inline-block; vertical-align: baseline }
+  .job-role { margin: 0 0 0 7px }
+  .job-focus { margin-top: 7px }
+}
+@media (max-width: 550px) {
+  #selected { --poster: clamp(178px, 54vw, 236px); --space: 8vw }
+  .work-nav { gap: 8px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #selected *, .job-toggle, .timeline summary::before { transition: none }
+  .work-track:not(.is-dragging) .work-card:is(:hover,:focus-visible) .work-art img { transform: none }
+}
+
+/* Closing spread reuses the orbit on the cover. */
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper);
+  padding: clamp(85px,10vw,178px) 0 calc(32px + env(safe-area-inset-bottom));
+}
+#contact .wrap { width: var(--editorial) }
+#contact .micro { font-size: 12px }
+#contact h2 { font-size: clamp(30px,4vw,62px); line-height: 1.28; letter-spacing: -.035em; margin: 20px 0 2.2vw }
+#contact-heading span { display: block }
+#contact .closeRing {
+  position: absolute;
+  z-index: -1;
+  top: 46%;
+  right: -8%;
+  width: 73%;
+  height: auto;
+  transform: translateY(-50%) rotate(-40deg);
+  filter: saturate(1.45);
+  mask-image: linear-gradient(40deg, transparent 17%, black 37%);
+  pointer-events: none;
+}
+#contact figure { text-align: center; margin: 0 9% 0 0; font-size: 14px }
+#contact figure button { position: relative; cursor: zoom-in }
+#contact figure img {
+  width: clamp(136px,13vw,218px);
+  height: auto;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1vw 3vw #13295626;
+}
+#contact [data-zoom]::after {
+  content: '⤢';
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: -11px;
+  right: -11px;
+  width: 34px;
+  aspect-ratio: 1;
+  font: 19px/1 var(--grotesk);
+  border: 1px solid #0b0f1930;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 3px 6px #1820351b;
+}
+#contact [data-zoom]:is(:hover,:focus-visible)::after { background: var(--blue); color: white }
+.contactLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: clamp(21px,2vw,34px);
+  line-height: 1.6;
+  letter-spacing: -.02em;
+}
+.contactLine > span { cursor: text; user-select: text }
+.contactLine button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #95a1b4;
+  border-radius: 50%;
+  color: #506078;
+  transition: background .2s;
+}
+.contactLine button:hover { background: #fff9; color: var(--blue) }
+.contactLine svg { width: 19px; height: 19px }
+.contactLine button.copied { color: #166a58 }
+.contactLine button:not(.copied) path, .contactLine button.copied rect { display: none }
+.contactLine output:not(:empty) {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #172333;
+  color: #fff;
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+#contact .end {
+  margin-top: 9vw;
+  padding-top: 24px;
+  border-top: 1px solid #12172666;
+  justify-content: start;
+  gap: 45px;
+}
+#contact .end .micro { margin-right: auto; font-size: 12px }
+#contact .end a { font-size: 15px; line-height: 1.6; letter-spacing: -.02em }
+@media (max-width: 760px) {
+  #contact { padding: 60px 0 calc(36px + env(safe-area-inset-bottom)) }
+  #contact .wrap > .flex { flex-direction: column; align-items: flex-start }
+  #contact h2 { font-size: clamp(25px,8.4vw,48px); margin: 22px 0 25px }
+  .contactLine { font-size: clamp(16px,4.86vw,24px); gap: 8px; margin-top: 6px }
+  #contact .closeRing { width: 100%; right: -18%; top: 60%; transform: translateY(-50%) rotate(-35deg) }
+  #contact figure { margin: 13vw 8vw 13vw auto; font-size: 13px }
+  #contact figure img { width: clamp(122px,35vw,200px); padding: 6px; margin-bottom: 4px }
+  #contact [data-zoom]::after { width: 27px; font-size: 16px; top: -8px; right: -8px }
+  #contact .end { margin: 20px 0 0; gap: 15px; flex-wrap: wrap }
+  #contact .end .micro { width: 100% }
+  #contact .end a { font-size: 14px }
+}

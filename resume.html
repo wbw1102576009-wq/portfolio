@@ -55,6 +55,8 @@
     gap: 12px;
   }
   .tb-left { justify-self: start; display: flex; align-items: center; gap: 10px; }
+  .resume-back { color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 36px; gap: 7px }
+  .resume-back:hover,.resume-back:focus-visible {color:var(--cobalt)}
   .tb-brand { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: 0.02em; white-space: nowrap; }
   .tb-brand small { font-weight: 500; color: var(--ink-3); font-size: 11.5px; margin-left: 7px; }
   .tb-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
@@ -118,7 +120,7 @@
     .mode-tab { font-size: 11.8px; padding: 5px 10px; }
     .tb-btn { font-size: 11.8px; padding: 5.5px 10px; }
   }
-  @media (max-width: 520px) {
+  @media (max-width: 590px) {
     .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 8px 12px; gap: 8px; }
     .mode-tabs { order: 3; width: 100%; justify-content: center; }
     .mode-tab { flex: 1; text-align: center; }
@@ -1453,11 +1455,18 @@
   .view-classic .wf-node:not(:last-child)::after { display: none; }
 }
 </style>
+<style>
+@media screen and (max-width:380px){
+  .view-classic .p1-name-row,.view-new .ed-name-line{flex-direction:column;align-items:flex-start;gap:8px}
+  .p1-name-row h1,.ed-name-line h1{white-space:nowrap}
+}
+</style>
 </head>
 <body data-tab="new">
 
 <header class="top-bar">
-  <div class="tb-left" aria-hidden="true"></div>
+  <a class="tb-left resume-back" href="index.html#cover">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品集</a>
   <div class="mode-tabs" role="tablist" aria-label="简历版本切换">
     <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-tab="new">在线阅读版</button>
     <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="classic">A4 三页投递版（PDF）</button>
@@ -1466,6 +1475,14 @@
     <button type="button" class="tb-btn primary" id="printBtn" onclick="window.print()">打印 / 导出 PDF</button>
   </div>
 </header>
+<script>
+  try {
+    const source = JSON.parse(sessionStorage.getItem('wb:portfolio-entry'));
+    if (['cover', 'profile', 'experience', 'contact'].includes(source?.id)) {
+      document.querySelector('.resume-back').hash = source.id;
+    }
+  } catch {}
+</script>
 
 <div class="tab-pane view-new active" id="paneNew" role="tabpanel">
 <main class="ed-sheet">
@@ -1512,7 +1529,7 @@
         <div class="ed-kpi">
           <div class="ed-kpi-val">72%</div>
           <div class="ed-kpi-lbl">首月平均耗时缩短</div>
-          <div class="ed-kpi-sub">需求定稿至首版可运行页面</div>
+          <div class="ed-kpi-sub">需求提出至完成，含测试与上线</div>
         </div>
       </div>
     </section>
@@ -1600,7 +1617,7 @@
     <!-- 04. FLAGSHIP PRACTICE (THE SINGLE ELEVATED ARCHITECTURAL FOCAL BAND) -->
     <section class="ed-sec">
       <div class="ed-sec-head">
-        <h2><a class="work-link" href="https://bowen-ai.cn/oppo-ai-workflow.html" target="_blank" rel="noopener noreferrer">代表项目 · OPPO 企业级 AI 设计研发工作流</a></h2>
+        <h2><a class="work-link" href="https://bowen-ai.cn/oppo-ai-workflow-v2.html" target="_blank" rel="noopener noreferrer">代表项目 · OPPO 企业级 AI 设计研发工作流</a></h2>
         <small>FLAGSHIP PRACTICE</small>
       </div>
       <p class="ed-flag-lead">主导从需求确认到上线复盘的 AI 工作流设计，与产品、研发团队将原有 13 个环节整合为 6 个阶段。明确 AI 在每一步能做什么、由谁确认，以及下一位同事如何接手。</p>
@@ -1827,7 +1844,7 @@
         <div class="k-card">
           <div class="k-val">72%</div>
           <div class="k-lbl">首月平均耗时缩短</div>
-          <div class="k-sub">需求定稿至首版可运行页面</div>
+          <div class="k-sub">需求提出至完成，含测试与上线</div>
         </div>
       </section>
 
@@ -1930,7 +1947,7 @@
       <header class="flag-banner">
         <div>
           <div class="fb-kicker">CASE 01 · 代表项目 · AI WORKFLOW</div>
-          <h2><a class="work-link" href="https://bowen-ai.cn/oppo-ai-workflow.html" target="_blank" rel="noopener noreferrer">OPPO 企业级 AI 设计研发工作流</a></h2>
+          <h2><a class="work-link" href="https://bowen-ai.cn/oppo-ai-workflow-v2.html" target="_blank" rel="noopener noreferrer">OPPO 企业级 AI 设计研发工作流</a></h2>
           <p>主导 AI 工作流整体设计，与产品、研发团队将 13 个环节整合为 6 个阶段。</p>
         </div>
         <div class="fb-badge">
@@ -2031,7 +2048,7 @@
             </div>
             <div class="bk-row-r">
               <h4>让产品与研发围绕可运行的页面确认方案</h4>
-              <p>首月试点中，从需求定稿到生成首版可运行前端代码的平均耗时缩短 <b>72%</b>，不含联调、测试和上线。读取现有项目代码后，约 <b>4–5 分钟</b>生成可运行页面，<b>3 轮对话内</b>确认基础交互后提交研发评审。</p>
+              <p>首月试点中，需求从提出到完成的平均耗时缩短 <b>72%</b>，含联调、测试和上线。读取现有项目代码后，约 <b>4–5 分钟</b>生成可运行页面，<b>3 轮对话内</b>确认基础交互后提交研发评审。</p>
             </div>
           </div>
 

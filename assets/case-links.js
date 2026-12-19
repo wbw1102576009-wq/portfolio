@@ -15,7 +15,8 @@
  if(!chapters.length) return;
  let current, threshold;
  function mark(){
-  const active=chapters.filter(item=>item.section.getBoundingClientRect().top<=threshold).pop();
+  const lastVisible=rail.hasAttribute("data-mark-end") && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const active=lastVisible ? chapters[chapters.length-1] : chapters.filter(item=>item.section.getBoundingClientRect().top<=threshold).pop();
   if(active===current) return;
   current?.link.removeAttribute('aria-current');
   current=active;
