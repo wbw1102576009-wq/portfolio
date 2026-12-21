@@ -1,10 +1,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f6f7fa;color:#101c32;font:16px/1.8 system-ui}
 body>main,body>.collection-end{
-  /* Fit a 3:2 page below the fixed header. Long pages keep the same scale. */
-  --reading-width:clamp(620px,calc((100svh - var(--case-bar-height) - 12px) * 1.5),900px);
-  width:min(94%,var(--reading-width));margin-inline:auto
+  width:min(90%,1160px);margin-inline:auto
 }
+/* Grow the side gutters from zero until the page meets the navigation. */
+body>main{min-width:min(100%,780px)}
 main [id]{scroll-margin-top:var(--case-bar-height)}
 figure{margin:0}
 figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -24,8 +24,6 @@ dialog div{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 dialog img{height:100%;object-fit:contain;object-position:top center;cursor:zoom-in}
 dialog .zoom{height:auto;width:var(--native);min-width:100%;cursor:zoom-out}
 @media(max-width:780px){
-  body>main{width:100%}
-  body>.collection-end{width:90%}
   dialog button{font-size:13px;padding:6px 9px}
   dialog span{font-size:12px}
   dialog form{gap:4px}

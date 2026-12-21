@@ -18,7 +18,7 @@
 }
 #selected {
   --poster: min(17.65vw, 312px);
-  --space: min(4.25vw, 76px);
+  --space: clamp(20px, 6vw - 44px, 76px);
   --pad: var(--section-pad);
   --head: 0px;
   --gap: 6px;
@@ -86,7 +86,7 @@
   display: flex;
   gap: .72em;
   align-items: baseline;
-  margin-bottom: 18px;
+  margin-bottom: 8px;
   font-size: clamp(15px, 1.18vw, 19px);
   line-height: 1.5;
   font-weight: 600;
@@ -98,6 +98,25 @@
   color: var(--secondary);
   letter-spacing: .04em;
 }
+/* Always show the product type and the design focus, including on touchscreens. */
+.work-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin-bottom: 16px;
+  font-size: clamp(12px, .94vw, 14px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+.work-tags > span {
+  padding: .2em .48em;
+  border-radius: 4px;
+  white-space: nowrap;
+  background: #e9eef5;
+  color: #35465e;
+}
+.work-tags > span + span { color: #224daf; background: #e5ecff }
 .work-print { position: relative; display: block; --radius: 8px }
 .work-art {
   position: relative;
@@ -319,7 +338,7 @@
 @media (max-width: 760px) {
   #selected, #experience { --section-pad: 42px; --heading: 22px }
   #selected { --poster: 34vw; --space: 6vw; --gap: 24px }
-  .work-name { margin-bottom: 13px }
+  .work-tags { margin-bottom: 13px }
   .work-track.has-previous { -webkit-mask-image: none; mask-image: none }
   .timeline { --rail-y: 13px; display: block }
   .timeline details { padding: 0 0 34px 27px }
