@@ -109,7 +109,7 @@
   color: #182033;
   isolation: isolate;
 }
-/* Illustrations and plinths share one image. */
+/* Four product models share one image. Offset the lower pair to align the plinths. */
 .work-art img {
   position: absolute;
   width: 200%;
@@ -123,26 +123,7 @@
 }
 #retail .work-art img { left: -97.3%; transform-origin: 75% 25% }
 #school .work-art img { top: -95.45%; transform-origin: 25% 75% }
-/* Page 21 — isolate the original workbench and retain its tilt. */
-#systems .work-art {
-  background: linear-gradient(155deg, #e5e9fa, #d5ddf6 68%, #edf0fc);
-}
-.agency-dashboard {
-  position: absolute;
-  inset: 0;
-  filter: drop-shadow(2px 12px 11px rgb(43 66 131 / 22%));
-  pointer-events: none;
-}
-#systems .agency-dashboard img {
-  /* Centre the dashboard at (1427,543) in a 606×909 crop. */
-  width: calc(100% * 1920 / 606);
-  height: auto;
-  left: calc(-100% * 1124 / 606);
-  top: calc(46% - 100% * 543 / 909);
-  clip-path: polygon(62.87% 24.97%, 89.28% 32.53%, 85.78% 59.78%, 59.40% 52.21%);
-  transform-origin: 74.32% 42.42%;
-}
-
+#systems .work-art img { left: -100%; top: -95.45%; transform-origin: 75% 75% }
 .work-art svg { position: absolute; top: 4% }
 .work-monogram { left: 5.7%; width: 8.3%; fill: currentColor }
 .work-launch { right: 5.7%; width: 6.5%; stroke: currentColor; stroke-width: 1.65; fill: none; transition: transform .25s }
