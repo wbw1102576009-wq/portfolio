@@ -1,0 +1,186 @@
+/* Shared navigation for all five case studies. Keep editorial styles local to each story. */
+:root { --case-bar-height:64px; }
+.folio-bar,.folio-end {
+  --folio-ink:#101624; --folio-slate:#50607a; --folio-blue:#1b4dff;
+  --folio-rule:rgba(38,59,94,.18); --folio-paper:#f7f9fc;
+  --folio-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --folio-ease:240ms cubic-bezier(.2,.67,.26,1);
+  text-size-adjust:100%; -webkit-text-size-adjust:100%;
+  margin:0; padding:0; width:100%; color:var(--folio-ink);
+  font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0; text-align:left; -webkit-font-smoothing:antialiased;
+}
+:is(.folio-bar,.folio-end) * {box-sizing:border-box}
+:is(.folio-bar,.folio-end) :is(a,summary) {
+  color:inherit; font:inherit; letter-spacing:0; text-decoration:none; border:0;
+  cursor:pointer; touch-action:manipulation; transition:color var(--folio-ease),background var(--folio-ease);
+}
+:is(.folio-bar,.folio-end) :is(a,summary):focus-visible {outline:2px solid var(--folio-blue);outline-offset:2px;border-radius:5px}
+:is(.folio-bar,.folio-end) :is(a:hover,a:focus-visible) {color:var(--folio-blue)}
+.folio-inner {width:min(90%,1160px); margin:auto}
+.folio-bar {
+  position:sticky; top:0; z-index:65; height:var(--case-bar-height);
+  background:rgb(249 250 252 / .94); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  box-shadow:inset 0 -1px var(--folio-rule);
+}
+.folio-bar .folio-inner,.folio-base {
+  height:100%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px;
+}
+.folio-progress {position:absolute; bottom:0; inset-inline:0; height:2px; transform:scaleX(0); transform-origin:left; background:var(--folio-blue); pointer-events:none}
+.folio-back,.folio-top,.folio-demo,.folio-title,.folio-actions,.folio-menu summary {
+  display:inline-flex; align-items:center; gap:10px; white-space:nowrap; min-height:42px;
+}
+.folio-back {justify-self:start}
+.folio-top,.folio-actions {justify-self:end}
+.folio-actions {gap:24px}
+.folio-title {font-size:15px; font-weight:650; gap:14px}
+.folio-no {font:600 13px/1 var(--folio-mono); color:var(--folio-blue); letter-spacing:.03em}
+.folio-title .folio-no {display:inline-flex; align-items:center; gap:14px}
+.folio-title .folio-no::after {content:""; width:27px; height:1px; background:#9eabc0}
+.folio-short {display:none}
+.folio-arrow {flex:none; width:20px; height:20px; transition:translate var(--folio-ease)}
+.folio-arrow.left {transform:rotate(180deg)}
+.folio-arrow.out {transform:rotate(-45deg)}
+.folio-arrow.up {transform:rotate(-90deg)}
+.folio-bar .folio-demo {font-size:13px; color:#1746df; gap:3px}
+.folio-demo .folio-arrow {width:18px; height:18px}
+.folio-grid {width:15px;height:15px;flex:none}
+.folio-menu {position:relative;margin:0;padding:0;background:none;border:none}
+.folio-bar .folio-menu summary {
+  list-style:none; border:1px solid #a5b0c2; padding:0 14px; min-height:36px; border-radius:7px;
+  gap:9px; font-size:13px; font-weight:600;
+}
+.folio-menu summary::-webkit-details-marker {display:none}
+.folio-bar .folio-menu[open] summary,.folio-bar .folio-menu summary:hover {color:var(--folio-blue);background:#eef3ff;border-color:#849ffa}
+.folio-menu nav {
+  position:absolute; top:calc(100% + 9px); right:0; width:min(360px,92vw);
+  max-height:calc(100vh - var(--case-bar-height) - 16px); max-height:calc(100dvh - var(--case-bar-height) - 16px);
+  overflow:auto; overscroll-behavior:contain;
+  padding:7px; border-radius:14px; background:white; border:1px solid var(--folio-rule);
+  box-shadow:0 18px 56px #1b31511e,0 2px 8px #1b315109;
+}
+/* A tap outside the directory dismisses it without zooming a board underneath. */
+.folio-bar:has(.folio-menu[open])::after {
+  content:"";position:absolute;z-index:-1;inset:100% 0 auto;height:calc(100vh - var(--case-bar-height));
+}
+.folio-menu[open] nav {animation:folio-reveal .18s ease-out}
+@keyframes folio-reveal {from {opacity:0;transform:translateY(-5px)}}
+.folio-menu nav > :is(a,span) {
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px;
+  padding:13px 14px; border-radius:8px; min-height:68px;
+}
+.folio-menu nav .folio-no {color:var(--folio-slate);font-size:12px}
+.folio-menu .folio-choice {display:grid;gap:4px}
+.folio-choice b {font-size:14px;font-weight:650;line-height:1.45}
+.folio-choice small {font-size:12px;font-weight:400;color:var(--folio-slate);line-height:1.5}
+.folio-menu nav a:hover {background:#f6f8fc}
+.folio-menu nav [aria-current] {color:var(--folio-blue); background:#edf2ff}
+.folio-menu nav [aria-current] .folio-no {color:inherit}
+.folio-menu nav .folio-arrow {width:17px;height:17px;color:#7c8aa2}
+.folio-menu nav a:hover .folio-arrow {color:inherit}
+.folio-here {font-size:12px; font-weight:550}
+#srMobileBtn.folio-away {visibility:hidden;pointer-events:none}
+
+/* Each spread previews its neighbours with the same artwork as the home page. */
+.folio-end {background:var(--folio-paper);border-top:1px solid var(--folio-rule)}
+.folio-adjacent {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:42px 0;position:relative}
+.folio-adjacent::before {content:"";position:absolute;inset:25% auto 25% 50%;width:1px;background:var(--folio-rule)}
+.folio-end .folio-step {display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;min-height:112px}
+.folio-left {padding-right:clamp(18px,4vw,65px)}
+.folio-right {flex-direction:row-reverse;text-align:right;padding-left:clamp(18px,4vw,65px)}
+.folio-step-label {display:flex;flex-direction:column;gap:13px}
+.folio-step-label small {
+  font:500 13px/1.45 var(--folio-mono);color:var(--folio-blue);letter-spacing:.04em;
+  display:inline-flex;align-items:center;gap:12px;
+}
+.folio-right small {flex-direction:row-reverse}
+.folio-step-label b {font-size:clamp(19px,1.8vw,26px);line-height:1.4;font-weight:630;letter-spacing:-.022em;text-wrap:balance}
+.folio-thumb {
+  position:relative; flex:none; overflow:hidden; width:clamp(72px,6.8vw,90px);aspect-ratio:3/4;
+  border-radius:16px; background:#e9eefc;
+}
+.folio-thumb::before {
+  content:""; position:absolute; width:100%; height:112.5%; top:-6.25%; left:0;
+  background:url("wb-projects.png") no-repeat 0 0 / 200% 200%;
+  transition:scale .4s cubic-bezier(.2,.67,.26,1);
+}
+.folio-art-2::before,.folio-art-3::before {top:-9%}
+.folio-art-3::before {background-position:100% 0}
+.folio-art-4::before {background-position:0 100%}
+.folio-art-5::before {background-position:100% 100%}
+.folio-art-1::before {background:url("ai-flow.webp") center / 126% auto no-repeat}
+.folio-art-0::before,.folio-art-6::before {background:url("wb-orbit.webp") center / 135% auto no-repeat}
+.folio-art-6::before {transform:rotate(-35deg)}
+.folio-base {height:auto;min-height:90px;border-top:1px solid var(--folio-rule);padding:16px 0 max(20px,env(safe-area-inset-bottom))}
+.folio-base .folio-back,.folio-base .folio-top {font-size:14px}
+.folio-monogram {width:27px;height:20px}
+.folio-index {display:flex;align-items:center;gap:4px}
+.folio-base .folio-index > * {
+  position:relative;display:grid;place-items:center;min-width:42px;min-height:42px;
+  color:var(--folio-slate);font:550 13px/1 var(--folio-mono);border-radius:6px;
+}
+.folio-base .folio-index a:hover {color:var(--folio-blue);background:#edf2ff}
+.folio-base .folio-index [aria-current] {color:var(--folio-blue)}
+.folio-index [aria-current]::after {content:"";position:absolute;bottom:5px;width:17px;height:2px;background:currentColor}
+@media (hover:hover) {
+  .folio-step:hover .folio-thumb::before {scale:1.08}
+  .folio-back:hover .folio-arrow,.folio-left:hover .folio-arrow {translate:-4px}
+  .folio-right:hover .folio-arrow,.folio-menu a:hover .folio-arrow {translate:3px}
+  .folio-top:hover .folio-arrow {translate:0 -3px}
+  .folio-demo:hover .folio-arrow {translate:2px -2px}
+}
+@media(max-width:880px) {
+  :root {--case-bar-height:56px}
+  .folio-inner {width:calc(100% - 48px)}
+  .folio-actions {gap:14px}
+  .folio-adjacent {padding-block:30px}
+  .folio-step-label b {font-size:18px}
+  .folio-bar .folio-menu summary {padding-inline:11px}
+}
+@media(max-width:760px) {
+  .folio-inner {width:calc(100% - 36px)}
+  .folio-bar .folio-inner {gap:8px}
+  .folio-bar .folio-long {display:none}
+  .folio-title .folio-short {display:inline}
+  .folio-title,.folio-title .folio-no {gap:9px}
+  .folio-title .folio-no::after {width:14px}
+  .folio-back,.folio-top {gap:6px}
+  .folio-bar .folio-menu summary {min-height:40px}
+  .folio-menu nav {right:0;width:min(360px,100vw - 36px)}
+  .folio-adjacent {grid-template-columns:1fr;padding:6px 0}
+  .folio-adjacent::before {display:none}
+  .folio-end .folio-step {min-height:105px;padding:16px 0;gap:18px}
+  .folio-end .folio-right {border-top:1px solid var(--folio-rule)}
+  .folio-thumb {width:60px;border-radius:11px}
+  .folio-step-label {gap:8px}
+  .folio-step-label small {font-size:12px;gap:8px}
+  .folio-base {grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}
+  .folio-index {grid-row:1;grid-column:1/-1;justify-content:center;gap:clamp(6px,4vw,22px)}
+  .folio-base .folio-back,.folio-base .folio-top {font-size:13px}
+}
+@media(max-width:600px) {
+  .folio-bar {font-size:13px}
+  .folio-bar .folio-menu summary {width:40px;min-height:40px;padding:0;justify-content:center}
+  .folio-menu summary span {display:none}
+  .folio-actions {gap:12px}
+  .folio-title {font-size:14px}
+  .folio-bar .folio-demo {font-size:12px;gap:0}
+  .folio-bar .folio-demo .folio-arrow {width:15px;height:15px}
+  .folio-bar[data-project="01"] .folio-inner {grid-template-columns:auto 1fr auto}
+  .folio-bar[data-project="01"] .folio-title {justify-self:center}
+  .folio-menu nav > :is(a,span) {gap:12px;padding:12px}
+}
+@media(max-width:380px) {
+  .folio-inner {width:calc(100% - 24px)}
+  .folio-menu nav {width:calc(100vw - 24px)}
+  .folio-bar .folio-inner,.folio-actions,.folio-title,.folio-title .folio-no {gap:6px}
+  .folio-title .folio-no::after {width:9px}
+  .folio-bar .folio-demo .folio-arrow {display:none}
+  .folio-title {font-size:13px}
+  .folio-menu nav > :is(a,span) {gap:9px;padding:10px}
+  .folio-menu .folio-choice b {font-size:13px}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.folio-bar,.folio-end) *,:is(.folio-bar,.folio-end) *::before {animation:none!important;transition:none!important}
+}
+@media print { .folio-bar,.folio-end {display:none} }
