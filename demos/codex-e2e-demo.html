@@ -1868,7 +1868,7 @@
 .ms-sep,.ms-idx{display:none}
 .chat-feed{padding:24px var(--margin);scroll-behavior:auto}
 .chat-feed>*{flex-shrink:0}
-.ai-md,.m-ububble,.dock-input-box textarea{font-size:clamp(14px,1.1vw,17px);line-height:1.72}
+
 .md-tbl,.think-btn{font-size:13px}
 .demo-dock{padding:12px var(--margin) 18px}
 .dock-input-box{align-items:center;padding:10px 12px 10px 18px;border-radius:14px}
@@ -1883,7 +1883,7 @@
 .summary-heading{padding:0 18px;background:#edf3ff}
 #logicState{font:550 11px var(--mono);color:#385ba4}
 #logicSummary{flex:1;min-height:0;overflow:auto;padding:clamp(16px,1.7vw,30px);display:flex;flex-direction:column}
-.logic-start,.logic-block{margin:auto 0}
+.logic-start{margin:auto 0}
 .logic-start button{display:grid;grid-template-columns:54px 1fr auto;align-items:center;background:#fff;color:var(--ink);font:500 14px/1.4 var(--sans);padding:clamp(10px,2vh,22px) 14px;border:1px solid #d6e1fb;border-radius:10px;position:relative;cursor:pointer;text-align:left;gap:8px;width:100%}
 .logic-start button+button{margin-top:14px}
 .logic-start button+button:before{content:'';position:absolute;height:14px;bottom:100%;left:32px;border-left:1px solid #88aaf6}
@@ -1891,16 +1891,8 @@
 .logic-start button span{color:#214de3;font:600 12px var(--mono)}
 .logic-start button small{color:#536691;font:500 12px var(--mono)}
 .logic-start button:last-child :is(span,b){color:var(--ok)}
-.logic-block h2{font-size:clamp(19px,1.5vw,25px);line-height:1.4;letter-spacing:-.02em;margin:0}
-.logic-block ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:clamp(14px,3vh,36px) 0}
-.logic-block li{display:grid;justify-items:center;gap:8px;color:#234785;font-weight:600;position:relative;font-size:clamp(12px,.96vw,16px)}
-.logic-block i{background:white;display:grid;place-items:center;width:34px;height:34px;border:1px solid #b9ccfb;border-radius:50%;font:650 15px var(--mono);z-index:1}
-.logic-block .done i{background:#214fff;color:white;border-color:transparent}
-.logic-block .busy i{box-shadow:0 0 0 5px #2555ff25}
-.logic-block li+li:before{content:"";height:1px;background:#8fafef;width:100%;top:17px;right:50%;position:absolute}
-.logic-block p{margin:0 0 20px;min-height:3.4em;font-size:14px;color:#415476;line-height:1.7}
-#openLogic,#closeLogic{background:#1b4dff;color:#fff;cursor:pointer;border:none;font:600 14px/1.5 var(--sans);border-radius:8px;padding:10px 18px}
-#openLogic:hover,#closeLogic:hover{background:#123abe}
+#closeLogic{background:#1b4dff;color:#fff;cursor:pointer;border:none;font:600 14px/1.5 var(--sans);border-radius:8px;padding:10px 18px}
+#closeLogic:hover{background:#123abe}
 #logicDialog{width:min(1060px,96vw);height:92dvh;max-height:96dvh;max-width:96vw;background:#eff3fa;padding:0;border:none;border-radius:16px;color:inherit}
 #logicDialog[open]{display:flex;flex-direction:column}
 #logicDialog::backdrop{background:#0818388a;backdrop-filter:blur(4px)}
@@ -1979,6 +1971,161 @@
   #engConsole .eng-head{padding:0 10px}
   #engConsole .ph-left{font-size:12px}
   .dock-input-box textarea{height:3.4em}
+}
+
+/* Keep conversation and monospace sizes independent of window width. */
+.chat-pane .ai-md,.chat-pane .m-ububble,.chat-pane .dock-input-box textarea,.intro-card p {font-size:14px;line-height:1.62}
+.chat-pane .ai-md code,.chat-pane .at-mention,#engConsole .eng-body,#engConsole .eng-pre {font-size:13px}
+.chat-pane .ai-md strong{font-weight:650}
+.think-btn,.think-btn .t-lbl{font-size:12px;line-height:1.5;font-weight:500}
+.chat-pane .m-file{font-size:11px}
+.chat-feed{gap:20px}
+.dock-send{font-size:14px}
+.intro-card h4{font-size:clamp(20px,1.8vw,28px)}
+#logicSummary{container:panel / size;min-width:0;min-height:0;padding:0;--blue:#204eda;--faint:#dfE7f6;--calm:#445a7b}
+.logic-start{margin:auto 0;padding:20px}
+.pr-work{--gap:clamp(10px,4.5cqh,26px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);flex:none;width:100%;max-width:590px;margin:auto;padding:clamp(13px,5cqh,30px) clamp(14px,4.9cqw,29px);font:450 13px/1.5 var(--sans);color:var(--ink)}
+.pr-title{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pr-title h2{margin:0;font-size:clamp(16px,4.3cqw,19px);font-weight:675;line-height:1.35;letter-spacing:-.015em}
+.pr-title code{font:500 11px/1.4 var(--mono);color:#4d6487;text-align:right;letter-spacing:-.025em}
+.pr-track{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);isolation:isolate}
+.pr-track li{--d:clamp(23px,7.6cqh,30px);display:grid;gap:6px;justify-items:center;position:relative;font-size:13px;font-weight:580;color:#294674;line-height:1.45}
+.pr-track i{box-sizing:border-box;display:grid;place-items:center;width:var(--d);height:var(--d);font:550 12px var(--mono);color:#5b7195;background:white;border:1px solid #aabcdd;border-radius:50%}
+.pr-track svg{width:65%;height:65%;stroke:currentColor;stroke-width:1.95;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pr-track li+li::before{content:'';position:absolute;right:calc(50% + var(--d) / 2 + 5px);width:calc(100% - var(--d) - 10px);top:calc(var(--d) / 2);border-top:1px solid #7ea1f7;z-index:-1}
+.pr-track li.future::before{border-top:1px dashed #b4bfd3}
+.pr-track li.future{color:#61708a}
+.pr-track .complete i{color:#fff;background:var(--cobalt);border-color:var(--cobalt)}
+.pr-track .wait i{color:#b56009;background:#fff6e1;border-color:#eeae52}
+.pr-track .bad i{color:var(--err);background:#fff1ed;border-color:#efaa95}
+.pr-track .busy i{color:var(--blue);box-shadow:0 0 0 4px #1b4dff18}
+.pr-track .busy svg{animation:prRotate .6s linear infinite}
+@keyframes prRotate{to{transform:rotate(360deg)}}
+.pr-evidence{background:rgba(255,255,255,.95);border-radius:12px;border:1px solid #d6e1f5;box-shadow:0 3px 10px #264b9f08;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(10px,3.6cqw,19px);min-width:0;min-height:clamp(112px,34cqh,166px);--py:clamp(7px,2.45cqh,14px)}
+.pr-evidence>*{padding:var(--py) 0;flex-grow:1;min-width:0}
+.pr-evidence>*+*{border-top:1px solid var(--faint)}
+.pr-evidence .pass {color:#00735f}
+.pr-evidence .hold {color:#955003}
+.pr-evidence .fail {color:#b6341c}
+.pr-line,.pr-select{display:flex;align-items:center;gap:12px}
+.pr-line>span{color:#5a6d8c;flex:none;font-size:12px}
+.pr-line strong{font-weight:530;color:#1a2d4a;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere}
+.pr-line strong svg{flex:none}
+.pr-line .mono{font:520 12px/1.55 var(--mono);letter-spacing:-.025em}
+.pr-line strong:last-child{margin-left:auto;text-align:right}
+.pr-select b{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ecf2ff;color:var(--blue);font:600 13px var(--mono)}
+.pr-select em{font:450 12px/1.5 var(--sans);margin-left:auto;color:var(--calm)}
+.pr-select span{color:#1c304f;font-weight:550}
+.pr-select.pass b{background:#e1f6f0;color:var(--ok)}
+.pr-select.wait b{background:#fff3da;color:#9d5200}
+.pr-reading{display:grid;align-content:center;gap:8px;font-size:12px;color:var(--calm);overflow-wrap:anywhere}
+.pr-reading b{font-weight:530;color:var(--blue)}
+.pr-reading i{width:6px;height:6px;background:currentColor;display:inline-block;border-radius:50%;margin-right:6px}
+.pr-merge,.pr-locks,.pr-bound,.pr-compare,.pr-theme,.pr-patch,.pr-branch,.pr-roles,.pr-funnel{display:flex;justify-content:space-around;align-items:center;color:#506d9d;text-align:center}
+.pr-merge{padding-inline:4%}
+.pr-merge div{display:grid;gap:5px;width:42%}
+.pr-merge b,.pr-locks span{border-radius:6px;background:#f1f5ff;color:#24427a;font-size:12px;font-weight:520;padding:5px}
+.pr-merge div:last-child b{background:#e8efff;color:#1743c6;padding-block:9px}
+.pr-merge small{display:block;margin-top:4px;font:11px var(--mono)}
+.pr-merge svg{width:16%;height:51px;stroke:#6c96fb;color:#7199f8}
+.pr-meter{display:grid;align-content:center;gap:6px}
+.pr-meter div{font-size:12px;color:var(--calm);display:flex;gap:4px;align-items:baseline}
+.pr-meter b{font:620 18px var(--mono);color:var(--blue)}
+.pr-meter span{margin-left:auto}
+.pr-meter div:last-child{background:#e7edfb;height:6px;border-radius:3px;overflow:hidden;position:relative}
+.pr-meter div:last-child:before{content:"";height:100%;background:var(--cobalt);width:69.3%}
+.pr-meter i{position:absolute;left:50%;height:6px;width:2px;background:white}
+.pr-locks{gap:4px}
+.pr-locks span{display:flex;align-items:center;gap:5px;justify-content:center;flex:auto}
+.pr-bound{gap:6px;align-items:stretch;padding-inline:4%}
+.pr-bound>div{border-radius:6px;background:#f2f5fa;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:12px;width:27%;color:#5a6d8c}
+.pr-bound>div+div{width:73%;display:grid;grid-template-columns:repeat(4,1fr);border:1px dashed #4874ea;background:#ecf2ff;padding:9px;color:#143ebb}
+.pr-bound>div+div span{grid-column:1/-1}
+.pr-bound i{background:#c8d9ff;height:13px;border-radius:3px}
+.pr-compare{gap:10px}
+.pr-compare>div,.pr-roles span{flex:1;min-width:0;background:#f3f6fb;border-radius:7px;padding:7px 4px;font:500 12px/1.45 var(--sans);color:#455c7c;border:1px solid transparent}
+.pr-evidence .chosen{color:var(--blue);border-color:#a8c1ff;background:#f0f5ff}
+.pr-wire{display:grid;gap:3px;margin:6px auto 2px;width:80%}
+.pr-wire i{background:currentColor;opacity:.2;border-radius:2px;height:5px}
+.pr-wire.w0 i:nth-child(n+2){margin-left:12%}
+.pr-wire.w0 i:first-child{opacity:.56}
+.pr-wire.w1 i:nth-child(-n+2){opacity:.62;border-left:6px solid #e18a3c}
+.pr-theme>span{background:var(--sample);border-radius:var(--corner);padding:6px 13px;color:white;font-weight:540}
+.pr-theme small,.pr-theme b,.pr-roles small{display:block;font:500 11px/1.4 var(--mono)}
+.pr-theme b{font-size:13px;margin-top:3px;color:#1a345c}
+.pr-patch>div{display:flex;align-items:center;justify-content:center;gap:9px;color:#9e3a28;font:520 12px var(--sans)}
+.pr-patch i{border-radius:4px;display:grid;width:clamp(35px,12cqw,64px);gap:0;outline:1px solid #c6d6f6;overflow:hidden}
+.pr-patch i:before,.pr-patch i:after{content:"";height:12px;background:#d4e2ff}
+.pr-patch i:after{height:17px;background:#edf3ff}
+.pr-patch .before i:before{border-bottom:2px solid #d94f38}
+.pr-patch .after,.pr-patch .needed{color:#006e59}
+.pr-patch .after i,.pr-patch .needed i{gap:7px;background:#6bd3b0}
+.pr-branch{gap:8px;font-size:12px;color:#425576}
+.pr-branch>span{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;min-height:34px;border-radius:6px;background:#eef3fd}
+.pr-branch b{font:600 13px var(--mono)}
+.pr-branch .hold{background:#fff3dd}.pr-branch .pass{background:#e4f7f1}.pr-branch .fail{background:#ffece6}
+.pr-roles{gap:5px}
+.pr-roles small{font-size:10px;margin-top:3px}
+.pr-funnel div{font-size:12px;color:var(--calm)}
+.pr-funnel b{display:block;color:#193b83;font:600 18px/1.3 var(--mono)}
+#openLogic,#smallLogic:not([hidden]){display:inline-flex;align-items:center;justify-content:center;justify-self:center;align-self:center;gap:6px;margin:0 auto;min-height:32px;padding:6px 13px;font:550 12px/1.4 var(--sans);color:#214590;background:rgba(255,255,255,.87);border:1px solid #b3c6ec;box-shadow:0 1px 2px #18325708;border-radius:8px;cursor:pointer}
+#openLogic:hover,#smallLogic:hover{border-color:#638ce9;color:#143fd7;background:#fff}
+#openLogic:disabled{cursor:progress;opacity:.7}
+@container panel (max-width:398px){
+ .pr-title h2{font-size:15px}.pr-title code{font-size:10px}
+ .pr-line strong,.pr-select span,.pr-track li{font-size:12px}
+ .pr-line,.pr-select,.pr-branch{gap:6px}.pr-line .mono,.pr-branch b,.pr-locks span,.pr-select em{font-size:11px}
+ .pr-locks span{flex-direction:column;gap:2px}
+}
+@container panel (max-height:315px){
+ .pr-work{padding-block:9px;--gap:9px}
+ .pr-track li{gap:4px;--d:22px;font-size:12px}
+ .pr-evidence{--py:6px}
+ .pr-title h2{font-size:16px}
+}
+@media(min-width:961px){#smallLogic:not([hidden]){display:none}}
+@media(max-width:960px){#smallLogic:not([hidden]){display:flex;width:fit-content;margin:0 auto 6px}}
+@media(prefers-reduced-motion:reduce){.pr-track .busy svg{animation:none}}
+
+
+@container panel (max-height:289px){
+ .pr-work{padding-block:6px;--gap:6px}
+ .pr-evidence{min-height:96px;--py:4px}
+ .pr-roles span,.pr-compare>div{padding-block:4px}
+ .pr-title h2{font-size:15px}
+ .pr-track li{gap:3px;--d:20px}
+ .pr-track li i{font-size:11px}
+ #openLogic{min-height:29px;padding-block:4px}
+ .pr-merge b,.pr-locks span{padding-block:3px}
+ .pr-locks span{gap:2px}
+ .pr-line{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .pr-work.reveal .pr-evidence{animation:prShow .22s ease-out}
+ @keyframes prShow{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+
+.m-ai .turn-files {
+  display:flex;align-items:center;gap:15px;align-self:flex-start;max-width:100%;margin-top:3px;
+  padding:10px 16px 10px 12px;border-radius:10px;background:#f5f7fa;color:#1d293b;
+  font:500 13px/1.42 var(--sans);cursor:default;
+}
+.turn-files .turn-file-label {
+  flex:none;padding-right:13px;border-right:1px solid #d9e0ea;
+  font-size:11.5px;font-weight:600;color:#48596e;
+}
+.turn-files ul {display:flex;flex-wrap:wrap;gap:10px 24px;margin:0;padding:0;list-style:none;min-width:0}
+.turn-files li {display:flex;align-items:center;gap:8px;min-width:0}
+.turn-files svg {flex:none;color:#5072ad}
+.turn-files li div {min-width:0;overflow-wrap:anywhere}
+.turn-files b {font-weight:570}
+.turn-files small,.turn-files .turn-file-label span {display:block;color:#5c6c81;font:440 11.5px/1.45 var(--sans);margin-top:1px}
+@media(max-width:600px) {
+  .m-ai .turn-files {display:block;padding:9px 12px 11px}
+  .turn-files .turn-file-label {display:flex;align-items:center;gap:7px;padding:0;border:none;margin-bottom:7px}
+  .turn-files .turn-file-label span {margin:0}
+  .turn-files .turn-file-label span::before {content:"·";margin-right:7px}
+  .turn-files ul {flex-direction:column}
 }
 
 </style>
@@ -2705,7 +2852,7 @@ function syncAll(opts = {}) {
   const nextIdx = curRound + 1;
   if (nextIdx < ROUNDS.length) {
     const nxt = ROUNDS[nextIdx];
-    dockTag.innerHTML = `<i></i><span>下一轮 · ${summaryData()[nextIdx][0]}${nextIdx===9?"　进入 CCA 协作试点":""}</span>`;
+    dockTag.innerHTML = `<i></i><span>下一轮 · ${processView(nextIdx).data[0]}${nextIdx===9?"　进入 CCA 协作试点":""}</span>`;
     dockBox.innerHTML = `
       <textarea id="dockTextarea" rows="2" readonly aria-label="预设下一轮输入"></textarea>
       <button type="button" class="dock-send" id="dockSendBtn">${streaming ? '分析推演中...' : `发送第 ${nxt.roundNo} 轮${nextIdx===9?" · CCA 试点":""} ↑`}</button>
@@ -2759,6 +2906,44 @@ function prependIntroCard() {
   document.getElementById('dismissIntroBtn').onclick = () => card.remove();
 }
 
+// Only the simulated artifacts produced or updated during the turn, never input attachments.
+const turnArtifacts = [
+  [['events.jsonl', '建立私有会话记录', 'log']],
+  [['events.jsonl', '追加口述分析与待核实问题', 'log']],
+  [['events.jsonl', '记录三种方案与待验证假设', 'log']],
+  [['events.jsonl', '归档三条约束与待确认权限', 'log']],
+  [['改动范围记录', '本周计划 · 两项待确认', 'note']],
+  [['ux-contract.json', '交互约束', 'code'], ['iso9241-checklist.md', '交互原则核查', 'note']],
+  [['tl-ux-demo.html', '方案 A / B 评审原型', 'screen'], ['design-rationale.md', '关键交互的设计依据', 'note']],
+  [['WeeklyPlan.tsx', '本周计划页面源码', 'code'], ['design-tokens.json', '项目样式变量', 'code']],
+  [['WeeklyPlan.tsx', '修复卡片间距', 'code'], ['布局复验报告', '双视口 · 74 项通过', 'check']],
+  [['CCA-096 审核卡', '仅限本周计划 · 提交待审', 'check'], ['cca-runtime.log', '版本差异与送审记录', 'log']],
+  [['TASK-301 至 303', '研发、产品与交互任务单', 'note'], ['cca-runtime.log', '角色分工与交接记录', 'log']],
+  [['daily.md', '每日摘要草稿 · 一处归属待核实', 'note']]
+];
+
+function renderTurnFiles(index) {
+  const files = turnArtifacts[index];
+  if (!files) return '';
+  const marks = {
+    log: 'M8 11h4m-4 3h8m-8 3h6',
+    note: 'M8 11h8m-8 3h8m-8 3h5',
+    code: 'M10 11.5 7.5 14l2.5 2.5m4-5 2.5 2.5-2.5 2.5',
+    screen: 'M8 11h8v6H8zM8 13h8',
+    check: 'm8.5 14 2.3 2.3 4.8-5'
+  };
+  return `<div class="turn-files" role="group" aria-label="第 ${index+1} 轮输出，模拟数据">
+    <div class="turn-file-label">本轮输出<span>模拟数据</span></div>
+    <ul>${files.map(([name,description,type])=>`<li>
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13.5 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6.5-6.5Z M13.5 2.5V7a2 2 0 0 0 2 2H20"/>
+        <path d="${marks[type]}"/>
+      </svg>
+      <div><b>${name}</b><small>${description}</small></div>
+    </li>`).join('')}</ul>
+  </div>`;
+}
+
 function appendTurn(rd, instant) {
   if (rd.id === 0) prependIntroCard();
   if (rd.divider) {
@@ -2800,6 +2985,7 @@ function appendTurn(rd, instant) {
   if (instant) {
     logEl.innerHTML = rd.thinkSteps.map(lineHtml).join('');
     mdEl.innerHTML = rd.aiHtml;
+    a.insertAdjacentHTML('beforeend', renderTurnFiles(rd.id));
     chatFeed.scrollTop = chatFeed.scrollHeight;
     return Promise.resolve();
   }
@@ -2866,6 +3052,7 @@ function appendTurn(rd, instant) {
       renderRightCanvas({ scrollToFresh: rd.id > stageStart, scrollToTop: rd.id === stageStart });
       flashEngBar();
       streamMd(mdEl, rd.aiHtml, () => {
+        a.insertAdjacentHTML('beforeend', renderTurnFiles(rd.id));
         streaming = false;
         justRevealedRound = -1;
         syncAll({ preserveScroll: true });
@@ -4113,47 +4300,110 @@ const logicDialog=document.getElementById('logicDialog');
 const closeLogic=document.getElementById('closeLogic');
 closeLogic.onclick=()=>logicDialog.close();
 logicDialog.addEventListener('click',e=>{if(e.target===logicDialog)logicDialog.close()});
-function summaryData(){
-return [
-['建立需求记录','读取原型|提取目标|记录约束','主管晨会前需要快速定位逾期任务与负责人。'],
-['拆分事实与假设','口述转写|字数校验|标记缺口','保留可验证的描述，追问主管在晨会前最担心的问题。'],
-['比较三条设计路径','角色代入|定位风险|生成方案','比较逐层下钻、需关注优先、异常推送三种方案。'],
-['锁定 3 条交互约束','保留导航|平铺分类|先联系再转派','将已确认的规则传给 UX Skill，跨组转派权限留待核实。'],
-['确认本次改动边界','读取路由|比对约束|限定范围','只调整本周计划工作区，沿用项目导航。'],
-['校验交互一致性','视图切换|检查联动|标记待核项','转派后同步更新任务数量和成员列表。'],
-['用同一组任务比较原型','载入工单|切换 A / B|核对依据','当前方案 '+uxScheme+' · '+(uxScheme==='A'?'按小组逐层查看':'需关注对象优先'),'体验双方案原型'],
-['按项目规范生成代码','检索组件|映射 Token|生成页面','当前规范 · '+(uiSquad==='emerald'?'零售项目 / 圆角 8px':'研发项目 / 圆角 4px'),'切换项目规范'],
-['双视口布局验收','定位 0px|修复间距|复测 74 项',gateFixed?'间距恢复至 16px，74 项检查通过。':'间距为 0px，已拦截本次提交。','复现错误与修复'],
-['核对版本与审批范围','比对版本|提交审核|更新主线','原型、设计依据、代码关联送审，批准后再生效。','体验逐项审核'],
-['按角色分派工作','核对权限|拆解任务|跟踪回执','切换角色查看分工，模拟发送任务提醒。','切换角色与派单'],
-['提炼会议与项目群信息','筛除闲聊|提炼决议|人工复核','说话人不确定时，先核实身份再派单。','审核摘要与分工']
-]}
+// Summaries read the same prototype, validation and approval state as the detailed views.
+function processView(i) {
+ const scope=ccaCards[0].state, approved=scope==='main';
+ const label={main:'已批准',pending:'等待审核',deferred:'已暂缓',returned:'退回补证'}[scope];
+ const role={dev:'研发',pm:'产品',ux:'设计',lead:'负责人'}[ccaRole];
+ const roleTask=ccaSubtasks[{dev:0,pm:1,ux:2}[ccaRole]];
+ const retail=uiSquad==='emerald';
+ const col=retail?'#0E7C66':'#1B4DFF';
+ const icon=(path,w=17)=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="${w}" height="${w}" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+ const fork=icon('M6 3v13 M6 16q0-4 6-4t6-5 M3 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M15 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0');
+ const lock=icon('M6 10h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2 M8 10V7a4 4 0 0 1 8 0v3 M12 14v2',14);
+ const arrow=icon('M3 12h17m-6-6 6 6-6 6');
+ const line=(a,b,c='')=>`<div class="pr-line"><span>${a}</span><strong class="${c}">${b}</strong></div>`;
+ const three=(a,b,c,d='')=>`<div class="pr-select ${d}"><b>${a}</b><span>${b}</span><em>${c}</em></div>`;
+ const data=[
+  ['建立需求记录','events.jsonl','读取材料|提取目标|会话建档',
+   `<div class="pr-merge"><div><b>原型截图</b><b>评审记录</b></div><svg viewBox="0 0 60 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13h10c18 0 12 17 28 17h20M0 47h10c18 0 12-17 28-17M52 25l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div><b>本周计划<small>seq 01 · init</small></b></div></div>`+
+   line('接下来核实','谁在晨会前做判断，出错的代价是什么？'),'查看需求记录'],
+  ['区分事实与推测','count_transcript.py','解析口述|校验字数|标注缺口',
+   `<div class="pr-meter"><div><b>1,386</b> 有效字<span>目标 2,000 字</span></div><div><i></i></div></div>`+
+   line('评审事实','美化后的原型仍被否决')+line('待验证','增加总览图表，能否减少漏看逾期任务？','hold'),'查看口述分析'],
+  ['比较三条设计路径','DeepDesign','代入主管|识别风险|提出方案',
+    three('A','按小组逐层查看','保留团队上下文','pick')+
+    three('B','优先显示需关注的人','更快发现积压')+
+    three('C','主动推送异常','需确认推送权限'),'查看方案推导'],
+  ['确定交互约束','checkpoint','选择主方案|保留对照|交接给 UX',
+    line('方案取舍','A 为主方案，B 用于评审对照')+
+    `<div class="pr-locks">${['保留三级导航','平铺六类任务','先核实再转派'].map(x=>'<span>'+lock+x+'</span>').join('')}</div>`+
+    line('待业务确认','跨组转派后的权限和工时归属','hold'),'查看交接依据'],
+  ['限定页面改动范围','weekly-plan/','读取路由|识别组件|列出待确认项',
+    `<div class="pr-bound"><div>${lock}<span>三级导航</span></div><div><span>本周计划 · 主工作区</span><i></i><i></i><i></i><i></i></div></div>`+
+    line('等待确认','默认视图、转派后的数据联动','hold'),'查看页面约束'],
+  ['检查交互规则','ISO 9241','核对任务|检查容错|写入约束',
+    three('✓','任务适配','待处理排在首位','pass')+
+    three('✓','防止误操作','先联系，再转派','pass')+
+    three('…','口径待核实','超期 40 天、跨组权限','wait'),'查看核查明细'],
+  ['对照两套评审原型','22 条工单','复用工单|生成双方案|关联设计依据',
+    `<div class="pr-compare">${['A','B'].map((v,j)=>`<div class="${uxScheme===v?'chosen':''}"><strong>${v} · ${j?'需关注优先':'逐层查看'}</strong><div class="pr-wire w${j}"><i></i><i></i><i></i></div></div>`).join('')}</div>`+
+    line('当前原型',tlReassigned?'已核实并转派 1 项，林晨剩 5 项待处理':'方案 '+uxScheme+' · '+(uxScheme==='A'?'从小组展开到成员':'先定位超期或积压的成员')),'体验双方案原型'],
+  ['按项目规范生成页面','WeeklyPlan.tsx','匹配组件|读取样式|生成代码',
+    `<div class="pr-theme" style="--sample:${col};--corner:${retail?8:4}px"><span>查询</span><div><small>colorPrimary</small><b>${col}</b></div><div><small>borderRadius</small><b>${retail?8:4}px</b></div></div>`+
+    line('项目',retail?'零售运营台':'研发协同台')+line('复用组件','BizGroupTable · BizIssueDrawer','mono'),'切换项目规范'],
+  ['双视口布局验收','Playwright','测量间距|修复样式|回归测试',
+    `<div class="pr-patch"><div class="before"><i></i>实测 0px</div>${arrow}<div class="${gateFixed?'after':'needed'}"><i></i>${gateFixed?'修复后 ':'要求 ≥ '}16px</div></div>`+
+    line('检测视口','1440 × 900　/　1280 × 800','mono')+
+    line('检查结果',gateFixed?'74 / 74 项通过':'间距不足，已拦截提交',gateFixed?'pass':'fail'),gateFixed?'复现错误与修复':'查看并修复间距'],
+  ['核对版本与审批范围','#CCA-096','比对版本|负责人审核|更新主线',
+    `<div class="pr-branch"><span>${fork} <b>v1.2</b> ${approved?'已归档':'生效中'}</span>${arrow}<span class="${approved?'pass':scope==='returned'?'fail':'hold'}"><b>v1.3</b> ${label}</span></div>`+
+    line('送审材料','方案 A、设计依据、74 项验收记录')+
+    line('适用范围',lock+' 仅限研发协同台 · 本周计划'),'体验逐项审核'],
+  ['按角色分派工作',approved?'Main v1.3':'Main v1.2','核对版本|分派任务|跟踪回执',
+    `<div class="pr-roles">${['研发','产品','设计','负责人'].map((t,j)=>`<span class="${t===role?'chosen':''}">${t}<small>${['TASK-301','TASK-302','TASK-303','审批'][j]}</small></span>`).join('')}</div>`+
+    line(role+'视角',({dev:'页面合入与筛选联调',pm:'补充跨组转派权限',ux:'补充弱网和空状态',lead:'核对版本差异与生效范围'})[ccaRole])+
+    line(roleTask?'任务提醒':'待处理',roleTask?(roleTask.pinged?'已发送提醒，等待复验':'可发送任务提醒'):ccaCards.filter(c=>c.state==='pending').length+' 张待审卡片'),'切换角色与派单'],
+  ['汇总群聊与会议决议','17:30 · daily.md','筛除闲聊|提取变更|核实归属',
+    `<div class="pr-funnel"><div><b>251</b>群消息</div>${arrow}<div><b>14</b>变更事实</div>${arrow}<div><b>2</b>待审线索</div></div>`+
+    line('会议转写',speakerVerified?'已补全 5 位发言人':'5 位发言人中 4 位已识别')+
+    line('排期归属',speakerVerified?'已人工校正，转入待审区':'待人工复核，暂不派单',speakerVerified?'pass':'hold'),'审核摘要与分工']
+ ];
+ const waitAt={7:-1,8:gateFixed?-1:1,9:approved?-1:1,10:2,11:speakerVerified?-1:2}[i]??-1;
+ return {data:data[i],waitAt,blocked:(i===8&&!gateFixed)||(i===9&&scope==='returned')};
+}
+
 function drawSummary(){
-const zone=document.getElementById('logicSummary');
-const r=curRound, loading=!!canvasLoading;
-document.getElementById('logicState').textContent=r<0?'4 阶段 · 12 轮':loading?'处理中…':('R'+String(r+1).padStart(2,'0')+' · '+(r<9?'已落地流程':'CCA 试点'));
-const small=document.getElementById('smallLogic');
-small.hidden=r<0||loading;
-if(!small.hidden){
- small.textContent=(summaryData()[r][3]||'查看后台逻辑')+' ↗';
- small.onclick=()=>document.getElementById('openLogic').click();
+ const zone=document.getElementById('logicSummary');
+ const r=curRound, loading=!!canvasLoading, small=document.getElementById('smallLogic');
+ const stage=r<9?'已落地流程':'CCA 试点';
+ document.getElementById('logicState').textContent=r<0?'4 阶段 · 12 轮':'R'+String(r+1).padStart(2,'0')+' · '+stage;
+ small.hidden=r<0||loading;
+ if (r<0){
+  zone.innerHTML='<div class="logic-start">'+[['deepdesign','需求分析','DeepDesign','01–04'],['ux','原型比选','UX Skill','05–07'],['ui','代码与验收','UI Skill','08–09'],['cca','协作试点','CCA','10–12']].map(([id,t,s,n])=>`<button data-sb-stage="${id}"><span>${n}</span><b>${t}</b><small>${s}　↗</small></button>`).join('')+'</div>';
+  zone.querySelectorAll('button').forEach(b=>b.onclick=()=>jumpToRound(STAGE_BOUNDS[b.dataset.sbStage][0],true));
+  return;
+ }
+ const {data:[title,tag,nodes,info,action],waitAt,blocked}=processView(r);
+ document.getElementById('dialogTitle').textContent=(r<9?'工作流演示':'CCA 试点演示')+' · '+title;
+ const progress=loading?Math.floor(canvasLoading.stepIdx*3/canvasLoading.totalSteps):(waitAt<0?3:waitAt);
+ const steps=nodes.split('|').map((step,j)=>{
+   const phase=j<progress?'complete':j>progress?'future':loading?'busy':blocked?'bad':'wait';
+   const mark={complete:'M3 8l3 3 7-7',bad:'M4 4l8 8M4 12l8-8',wait:'M8 3v5l3 1.5',busy:'M2 8a6 6 0 0 1 10-4'}[phase];
+   const descr={complete:'已完成',bad:'未通过',wait:'待确认',busy:'处理中',future:'未执行'}[phase];
+   const symbol=mark?`<svg aria-hidden="true" viewBox="0 0 16 16"><path d="${mark}"/></svg>`:j+1;
+   return `<li class="${phase}" aria-label="${step}，${descr}"><i>${symbol}</i>${step}</li>`;
+ }).join('');
+ const readout=loading?`<div class="pr-reading"><b><i></i>处理中 · ${canvasLoading.stepIdx+1} / ${canvasLoading.totalSteps}</b><span>${canvasLoading.sub}</span></div>`:info;
+ const btnText=loading?'推演中…':action;
+ const reveal=!loading && (zone.dataset.phase==='loading'||zone.dataset.step!==String(r));
+ zone.dataset.phase=loading?'loading':'done';
+ zone.innerHTML=`<div class="pr-work ${reveal?'reveal':''}"><div class="pr-title"><h2>${title}</h2><code>${tag}</code></div>
+   <ol class="pr-track">${steps}</ol>
+   <div class="pr-evidence">${readout}</div>
+   <button id="openLogic" type="button" aria-haspopup="dialog" ${loading?'disabled':''}>${btnText}<svg width="13" height="13" aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 13 13 3M4 3h9v9"/></svg></button></div>`;
+ const button=zone.querySelector('#openLogic');
+ small.innerHTML=button.innerHTML;
+ small.onclick=()=>button.click();
+ button.onclick=()=>{
+   logicDialog.showModal();
+   const node=visualZone.querySelector('.is-latest')||visualZone.querySelector('.prog-layer:last-child');
+   visualZone.scrollTo({top:node?node.getBoundingClientRect().top-visualZone.getBoundingClientRect().top+visualZone.scrollTop-12:0,behavior:'instant'});
+ };
+ if(zone.dataset.step!==String(r))zone.scrollTop=0;
+ zone.dataset.step=String(r);
 }
-if(r<0){
- zone.innerHTML='<div class="logic-start">'+[['deepdesign','需求分析','DeepDesign','01–04'],['ux','原型比选','UX Skill','05–07'],['ui','代码与验收','UI Skill','08–09'],['cca','协作试点','CCA','10–12']].map(([id,t,s,n])=>`<button data-sb-stage="${id}"><span>${n}</span><b>${t}</b><small>${s}　↗</small></button>`).join('')+'</div>';
- zone.querySelectorAll('button').forEach(b=>b.onclick=()=>jumpToRound(STAGE_BOUNDS[b.dataset.sbStage][0],true));
- return;
-}
-const [title,nodes,copy,action]=summaryData()[r];
-document.getElementById('dialogTitle').textContent=(r<9?'工作流演示':'CCA 试点演示')+' · '+title;
-const progress=loading?Math.floor(canvasLoading.stepIdx*3/canvasLoading.totalSteps):3;
-zone.innerHTML=`<div class="logic-block"><h2>${title}</h2><ol>${nodes.split('|').map((n,i)=>`<li class="${i<progress?'done':i===progress?'busy':''}"><i>${i<progress?'✓':i+1}</i>${n}</li>`).join('')}</ol>
-<p>${loading?canvasLoading.sub:copy}</p><button id="openLogic" ${loading?'disabled':''}>${loading?'推演中…':action||'查看完整推演'}　↗</button></div>`;
-document.getElementById('openLogic').onclick=()=>{
- logicDialog.showModal();
- const node=visualZone.querySelector('.is-latest')||visualZone.querySelector('.prog-layer:last-child');
- visualZone.scrollTo({top:node?node.getBoundingClientRect().top-visualZone.getBoundingClientRect().top+visualZone.scrollTop-12:0,behavior:'instant'});
-};
-}
+
 function colorCode(tab){
  const labels={events:'预设日志',scripts:'脚本输出示例',contract:'交互约束',iso:'检查记录',tokens:'样式配置',tsx:'代码转写',playwright:'测试代码转写',runtime:'模拟日志',daily:'汇总示例',standby:'演示配置'};
  document.getElementById('sourceKind').textContent=labels[tab];
