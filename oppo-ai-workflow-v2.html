@@ -14748,26 +14748,64 @@ tr[data-state="进行中"] .ts-tag:before{background:#0b9a83}
 }
 </style>
 <style data-source="workflow-portfolio-edits">
-/* The cover links to the build decisions. Only the six blue steps describe a delivery. */
-.case-hero .hero-inner #path-map {display:grid;align-content:center;align-self:stretch;margin:0;padding:16px clamp(16px,2vw,26px);color:#0b1c38;background:white;box-shadow:0 6px 22px #14367906}
-#path-map .path-tag,.case-hero #path-map a {display:flex;align-items:center;gap:12px;font:650 16px/1.5 var(--sans)}
-#path-map .path-tag {padding:2px 0 10px}
-#path-map .path-tag small {margin-left:auto;font-size:13px;font-weight:500;color:#506585}
-.case-hero #path-map a {padding:11px 0;text-decoration:none;border-top:1px solid #e1e8f5;color:inherit}
-.case-hero #path-map a i {font:620 14px var(--mono);color:#1649f0}
-.case-hero #path-map a b {font:inherit;min-width:6.3em}
-.case-hero #path-map a span {font:480 14px/1.5 var(--sans);color:#465976}
-.case-hero #path-map a svg {margin-left:auto;width:14px;flex:none;stroke:#174aff;stroke-width:1.65;fill:none}
-.case-hero #path-map a:is(:hover,:focus-visible) :is(b,span){color:#1644e5}
+/* Static key to the six plates in the cover illustration. */
+.case-hero .hero-inner #path-map {
+  align-self:start; margin:0; padding:18px clamp(16px,1.8vw,24px) 10px;
+  background:#fff; color:#0b1c38; box-shadow:0 6px 22px #14367906;
+}
+.case-hero #path-map #delivery-key {padding:0 0 12px;font:660 16px/1.5 var(--sans);letter-spacing:0;color:inherit}
+.case-hero #path-map ol li {
+  position:relative; display:grid; grid-template-columns:24px 4.6em 5.2em minmax(0,1fr);
+  gap:9px; margin:0; padding:10px 0; align-items:baseline; border-top:1px solid #e4ebf7;
+  font:500 15px/1.55 var(--sans);
+}
+.case-hero #path-map ol li:before {font:580 13px/1.5 var(--mono);color:#1649ed;letter-spacing:.015em}
+.case-hero #path-map ol li b{white-space:nowrap;font:630 15px/1.55 var(--sans);color:inherit}
+.case-hero #path-map ol li small {font:530 11px/1.5 var(--mono);color:#526989;letter-spacing:.025em;white-space:nowrap}
+.case-hero #path-map ol li span {grid-column:auto;font:450 14px/1.55 var(--sans);color:#445773;text-wrap:pretty}
+@media(max-width:1130px) and (min-width:961px), (max-width:584px) {
+  .case-hero #path-map ol li{grid-template-columns:23px minmax(0,1fr) auto;gap:2px 8px}
+  .case-hero #path-map ol li span{grid-column:2/-1}
+}
+@media(min-width:720px) and (max-width:960px){
+ .case-hero #path-map ol li{grid-template-columns:32px 6em 7em minmax(0,1fr);gap:12px}
+ .case-hero #path-map ol li span{font-size:15px}
+ .case-hero #path-map ol li small{font-size:12px}
+ .case-hero .hero-inner .hm-item.full span{max-width:43em}
+}
 /* Intro – the handoff chain precedes the build timeline. */
 .story-col > #workflow-intro {margin:0;width:100%;padding:clamp(32px,4vw,52px) 0 clamp(38px,4.2vw,56px);text-align:left;background:none;scroll-margin-top:80px}
 #workflow-intro :is(#sec-bg,#sec-flow){margin:0;padding:0;border:none;scroll-margin-top:84px}
-#workflow-intro #intro-question{margin:0;font:700 clamp(22px,2.55vw,34px)/1.35 var(--sans);color:#0a162d;letter-spacing:-.03em}
-#workflow-intro #sec-bg p{max-width:48em;margin:12px 0 0;font:460 var(--body-copy)/1.8 var(--sans);color:#344666;text-wrap:pretty}
-#workflow-intro #sec-bg strong{color:var(--reading-blue);font-weight:640}
-#workflow-intro #sec-flow{margin-top:var(--example-space)}
-@media(max-width:510px){
- #workflow-intro #intro-question span{display:block}
+#workflow-intro .intro-label{display:flex;gap:10px;align-items:center;margin-bottom:10px;color:#1949ea;font:600 14px/1.6 var(--sans);letter-spacing:.04em}
+#workflow-intro .intro-label:before{content:"";width:26px;height:3px;background:currentColor;transform:skewX(-25deg)}
+#workflow-intro :is(#intro-question,#delivery-title){margin:0;font:700 clamp(22px,2.55vw,34px)/1.35 var(--sans);color:#0a162d;letter-spacing:-.03em}
+#workflow-intro :is(#sec-bg,#sec-flow)>p{max-width:48em;margin:12px 0 0;font:460 var(--body-copy)/1.8 var(--sans);color:#344666;text-wrap:pretty}
+#workflow-intro :is(#sec-bg,#sec-flow)>p strong{color:var(--reading-blue);font-weight:640}
+#workflow-intro #sec-flow{margin-top:clamp(40px,5.8vw,76px)}
+#workflow-intro #flowEvoStage,#workflow-intro #psDeckWrap{margin-top:var(--example-space)}
+#workflow-intro #handoff-compare figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;line-height:1.55}
+#workflow-intro #handoff-compare figcaption small{font:480 13px/1.6 var(--sans);color:#536788}
+#workflow-intro #psDeck {border-radius:14px;overflow:hidden;background:white;gap:1px}
+#workflow-intro #psDeck .ep-item{padding:18px 16px 46px;gap:12px;box-shadow:0 0 0 1px #e1e8f5}
+#workflow-intro #psDeck .ep-pain{font-size:clamp(15px,1.2vw,18px)!important;line-height:1.6;text-wrap:pretty}
+#workflow-intro #psDeck .ep-plus {right:15px;bottom:12px;width:24px;height:24px}
+#workflow-intro #psDeck .ep-item:focus-visible{outline:2px solid #2855f5;outline-offset:-3px}
+@media(min-width:961px) and (max-width:1060px) {
+ #workflow-intro #psDeck .ep-item{padding-inline:12px}
+}
+@media(max-width:720px) {
+ #workflow-intro #psDeck{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #workflow-intro #psDeck .ep-item{padding:14px 12px 40px;gap:9px}
+ #workflow-intro #psDeck .ep-pain{font-size:14px!important}
+ #workflow-intro #psDeck .ep-pain br{display:none}
+ #workflow-intro #psDeck .ep-plus{bottom:9px;right:12px}
+ #workflow-intro #psDeck .ep-tag{font-size:12px;gap:5px}
+}
+@media(max-width:380px) {
+ #workflow-intro #psDeck{grid-template-columns:minmax(0,1fr)}
+ #workflow-intro #psDeck .ep-item{padding:12px 44px 12px 12px;gap:4px}
+ #workflow-intro #psDeck .ep-plus{bottom:calc(50% - 12px)}
+ #workflow-intro #psDeck .ep-tag i{margin-left:6px}
 }
 @media(min-width:715px) and (max-width:820px){
  #workflow-story #etNodes{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -14800,11 +14838,6 @@ tr[data-state="进行中"] .ts-tag:before{background:#0b9a83}
 .story-col #sec-act1 .extra-reference+div {margin-top:calc(14px - var(--topic-space))}
 .story-col #sec-act1 .extra-reference #ui-lab {margin-top:22px}
 #sec-act1,#sec-act4 {scroll-margin-top:40px}
-@media(max-width:1060px) and (min-width:901px), (max-width:520px) {
- .case-hero #path-map a {display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px}
- .case-hero #path-map a span {grid-column:2}
- .case-hero #path-map a svg {grid-area:1/3/3/4}
-}
 
 
 /* Task comparison. The feedback path stays visible without stepping through the timeline. */
@@ -15451,7 +15484,7 @@ html:has(#atlas-zoom[open]){overflow:hidden}
         <div class="hero-ed-kicker">01 / FLAGSHIP CASE · OPPO · 2025.08 – 至今</div>
         <h1><span class="wb-brand">OPPO 企业级</span> <span class="wb-native">AI-Native</span><br><span class="wb-case">设计研发工作流</span></h1>
         <p class="hero-lead">
-          没有设计师常驻的团队，也能用<strong>可操作的原型</strong>和业务方敲定方案。研发直接在<strong>项目源码</strong>上接手，省去重写页面的工作。
+          将 <strong>13 个交付环节整合为 6 个阶段</strong>。业务方用原型验证需求，AI 按项目规范生成代码并<strong>自动验收</strong>，团队根据上线反馈更新设计规则。
         </p>
 
       </div>
@@ -15480,18 +15513,22 @@ html:has(#atlas-zoom[open]){overflow:hidden}
           </div>
           <div class="hm-item full">
             <small>OWNERSHIP · 个人职责</small>
-            <span>主导 UI Skill 和 UX Skill 设计，联合研发建立自动验收机制。提出用战队的真实需求做现场演示，主持每周复盘，发起并负责 CCA 产品设计。</span>
+            <span>主导设计侧 AI 能力接入 OPPO 产研工作流，负责 UX Skill、UI Skill 的设计与迭代，联合研发建立自动验收机制。带领 3 位设计师将工作流从 3 个试点战队推广到 8 个部门。发起 CCA 协作助手，主导产品设计与试点。</span>
           </div>
         </div>
       </div>
 
-      <nav id="path-map" aria-label="按建设顺序跳转到四个项目案例">
-        <div class="path-tag">项目历程<small>跳转到案例</small></div>
-          <a href="#sec-act1"><i>01</i><b>UI Skill</b><span>让生成的页面沿用项目规范</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
-          <a href="#ux-workbench"><i>02</i><b>UX Skill</b><span>为主管晨会重排待办</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
-          <a href="#roll-strategy"><i>03</i><b>跨部门推广</b><span>让战队从抵触到主动试用</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
-          <a href="#sec-act4"><i>04</i><b>CCA 协作助手</b><span>让研发知道哪项改动获批</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
-      </nav>
+      <figure id="path-map" aria-labelledby="delivery-key">
+        <figcaption id="delivery-key">AI 工作流全览</figcaption>
+        <ol>
+          <li><b>需求确认</b><small>BRIEF</small><span>AI 梳理场景，产品确认需求范围</span></li>
+          <li><b>原型评审</b><small>UX SKILL</small><span>业务方用同一项任务对比原型</span></li>
+          <li><b>前端开发</b><small>UI SKILL</small><span>复用项目组件，在源码中生成页面</span></li>
+          <li><b>测试验收</b><small>TEST</small><span>Playwright 自动检查 74 项布局规则</span></li>
+          <li><b>发布上线</b><small>RELEASE</small><span>研发审核代码，联调后发布并复验</span></li>
+          <li><b>项目复盘</b><small>FEEDBACK</small><span>将共性问题写入 Skill，供战队复用</span></li>
+        </ol>
+      </figure>
     </div>
 
     <!-- Bottom Open Architectural Metric Strip (Exact Alignment with Homepage Results) -->
@@ -15561,11 +15598,71 @@ html:has(#atlas-zoom[open]){overflow:hidden}
 
     <div id="workflow-intro" class="brief-story">
       <section id="sec-bg" aria-labelledby="intro-question">
-        <h2 id="intro-question">用 AI 做原型更快了，<span>为什么交付还要返工？</span></h2>
-        <p>OPPO 内部系统多，设计师很难常驻每个项目。过去，产研按设计团队提供的规范自己搭页面。用上 AI 后，连业务方也能带着原型来评审。</p>
-        <p>几套方案摆在一起，很难看出哪套更好用。即使选定了原型，研发还得用项目组件重写一遍。我和团队把这两次交接连起来，<strong>业务方先试用原型选方案，研发再接手按项目规范生成的代码。</strong></p>
+        <div class="intro-label">项目背景</div>
+        <h2 id="intro-question">为什么要做这套 AI 工作流？</h2>
+        <p>OPPO 希望用 AI 缩短从需求提出到上线的时间。由于内部系统多，设计师很难常驻每个项目。过去，设计团队提供规范，产品和研发自己搭页面。</p>
+        <p>用上 AI 后，业务、产品和研发都能很快做出原型。几套方案摆到一起，却很难判断哪套更好用。即使选定了方案，研发还得重写页面。<strong>个人省下的时间，又花在了评审和交接上。</strong></p>
+
+      <div class="bubble-deck" id="psDeckWrap">
+        <div class="ed-pain-grid" id="psDeck">
+          <button type="button" class="ep-item" aria-expanded="false" aria-controls="psDrawer">
+            <span class="ep-tag"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M8.5 3a1.72 1.72 0 0 1 3 0l7 12a1.7 1.7 0 0 1-1.5 2.5H3A1.7 1.7 0 0 1 1.5 15Z" fill="#e65232"/><path d="M10 7v4m0 3v.1" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg><i>01</i>方案难定</span>
+            <span class="ep-pain">业务也做了个 Demo，<br><em>为什么要用你的？</em></span>
+            <span class="ep-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="ep-item" aria-expanded="false" aria-controls="psDrawer">
+            <span class="ep-tag"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M8.5 3a1.72 1.72 0 0 1 3 0l7 12a1.7 1.7 0 0 1-1.5 2.5H3A1.7 1.7 0 0 1 1.5 15Z" fill="#e65232"/><path d="M10 7v4m0 3v.1" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg><i>02</i>规范不一</span>
+            <span class="ep-pain">每次只改一点，<br>一个月后<em>像换了系统</em></span>
+            <span class="ep-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="ep-item" aria-expanded="false" aria-controls="psDrawer">
+            <span class="ep-tag"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M8.5 3a1.72 1.72 0 0 1 3 0l7 12a1.7 1.7 0 0 1-1.5 2.5H3A1.7 1.7 0 0 1 1.5 15Z" fill="#e65232"/><path d="M10 7v4m0 3v.1" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg><i>03</i>操作不顺</span>
+            <span class="ep-pain">单页都能用，<br><em>办完一件事</em>却很难</span>
+            <span class="ep-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="ep-item" aria-expanded="false" aria-controls="psDrawer">
+            <span class="ep-tag"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M8.5 3a1.72 1.72 0 0 1 3 0l7 12a1.7 1.7 0 0 1-1.5 2.5H3A1.7 1.7 0 0 1 1.5 15Z" fill="#e65232"/><path d="M10 7v4m0 3v.1" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg><i>04</i>交接返工</span>
+            <span class="ep-pain">每个人都提速了，<br>接手的人却要<em>重做</em></span>
+            <span class="ep-plus" aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div class="bubble-drawer" id="psDrawer" aria-hidden="true">
+          <div class="bubble-drawer-inner">
+            <div id="psReadout" aria-live="polite">
+              <div><b>痛点现场</b><span></span></div>
+              <div><b>对项目的影响</b><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure id="handoff-compare" aria-label="原流程三次从头开始，AI 工作流在一份交付物上接续">
+        <figcaption>同一条需求，交接时能复用多少成果？<small>工作量示意</small></figcaption>
+        <div class="hc-row hc-before">
+          <div class="hc-label"><b>原流程</b><small>每次交接，从零开始</small></div>
+          <div class="hc-tracks">
+            <div><b>产品定需求</b><i style="--reach:50%"></i><span>0 → 0.5</span></div>
+            <div><b>设计出方案</b><i style="--reach:70%"></i><span>0 → 0.7</span></div>
+            <div><b>研发做实现</b><i style="--reach:100%"></i><span>0 → 1</span></div>
+          </div>
+          <div class="hc-sum"><small>0.5 + 0.7 + 1 =</small><strong>2.2</strong></div>
+        </div>
+        <div class="hc-row hc-after">
+          <div class="hc-label"><b>AI 工作流</b><small>沿用上一阶段的成果</small></div>
+          <div class="hc-joined">
+            <div><b>产品定需求</b><b>设计出方案</b><b>研发做实现</b></div>
+            <i aria-hidden="true"></i>
+            <div class="hc-values"><span>0</span><span>0.5</span><span>0.7</span><span>1</span></div>
+          </div>
+          <div class="hc-sum"><small>0.5 + 0.2 + 0.3 =</small><strong>1.0</strong></div>
+        </div>
+        <div class="hc-note">以完成一份交付物的工作量为 1，图中数值仅示意重复投入，不代表实测工时。</div>
+      </figure>
       </section>
-      <section id="sec-flow" aria-label="从原有的 13 个交付环节到 AI 工作流的 6 个阶段">
+      <section id="sec-flow" aria-labelledby="delivery-title">
+        <div class="intro-label">新旧流程对比</div>
+        <h2 id="delivery-title">从 13 个交付环节到 6 个阶段</h2>
+        <p>我们把设计师评审方案和验收页面的标准写进产研工具。业务方用<strong>同一项真实任务</strong>对比原型，选出更顺手的方案。AI 复用项目组件生成页面，自动检查功能和布局，再把结果同步到需求平台，<strong>省去页面重写和手动回填</strong>。</p>
       <div class="flow-evo-stage" id="flowEvoStage">
         <!-- AGO: LEGACY 13-STAGE WATERFALL -->
         <div class="evo-ago-canvas">
@@ -18186,6 +18283,79 @@ html:has(#atlas-zoom[open]){overflow:hidden}
 
   /* ==================== 4. USER EXPANSION ("DOSSIER FLIP") ==================== */
   function initExpansionDossiers() {
+    const psData = [
+      [
+            "业务和产品都能做出像样的页面，几位使用者又各有习惯。光说哪一版更好看，谁也说服不了谁。",
+            "产品经理需要讲清楚，方案优先解决谁的任务，省下哪几步，又让谁多做了一步。"
+      ],
+      [
+            "老项目每次生成都有细微差别。新项目有人觉得公共规范太旧，直接拿其他产品的截图让 AI 照着做。",
+            "同一业务线，布局、筛选和保存方式各不相同。用户换个系统，就得重新学一遍。"
+      ],
+      [
+            "按功能清单生成页面，每个入口都能点。可主管晨会前要找出今天该催谁，还得挨个翻缺陷、需求和任务。",
+            "单独看每页都合理，连起来才发现，整合信息、判断优先级的工作全留给了用户。"
+      ],
+      [
+            "原型和业务规则一起交给研发，独立 HTML 却没用项目组件，也没有接入真实接口。",
+            "研发得在原工程里重写页面、联调接口，还要手动上传产物、更新需求状态。"
+      ]
+];
+    const painButtons = document.querySelectorAll('#psDeck .ep-item');
+    const painDrawer = document.getElementById('psDrawer');
+    const painFields = document.querySelectorAll('#psReadout span');
+    painButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        const expand = button.getAttribute('aria-expanded') !== 'true';
+        painButtons.forEach(item => item.setAttribute('aria-expanded', String(expand && item === button)));
+        if (expand) painFields.forEach((field, i) => field.textContent = psData[index][i]);
+        painDrawer.setAttribute('aria-hidden', String(!expand));
+        painDrawer.classList.toggle('open', expand);
+      });
+    });
+
+    /* Section 01: #psDeck -> #psReadout bookmark pointer & flip */
+    const psDeck = document.getElementById('psDeck');
+    const psReadout = document.getElementById('psReadout');
+    if (psDeck && psReadout) {
+      const painBtns = Array.from(psDeck.querySelectorAll('.ep-item'));
+      const syncBookmark = btn => {
+        if (!btn || btn.getAttribute('aria-expanded') !== 'true') return;
+        const deckRect = psDeck.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        if (deckRect.width > 0) {
+          const centerPct = ((btnRect.left - deckRect.left + btnRect.width / 2) / deckRect.width) * 100;
+          psReadout.style.setProperty('--pointer-x', Math.max(8, Math.min(92, centerPct)).toFixed(2) + '%');
+        }
+      };
+
+      painBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          requestAnimationFrame(() => {
+            if (btn.getAttribute('aria-expanded') === 'true') {
+              syncBookmark(btn);
+              replayAnim(psReadout, 'wb-flip');
+            }
+          });
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        const openBtn = painBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+        if (openBtn) syncBookmark(openBtn);
+      }, { passive: true });
+    }
+
+  const compare = document.getElementById('handoff-compare');
+  if ('IntersectionObserver' in window) {
+  const draw = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      compare.classList.add('in-frame'); draw.disconnect();
+    }
+  },{threshold:.12});
+  draw.observe(compare);
+  }
+
     /* Native <details> dossier unfold feedback */
     document.querySelectorAll('.pilot-source, .act-archive-toggle, .ux-versions').forEach(det => {
       det.addEventListener('toggle', () => {
