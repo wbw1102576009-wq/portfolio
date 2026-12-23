@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Skill 全景工作流演示 · Codex 企业级实景工作台</title>
+<title>AI 工作流全景模拟沙盘 · OPPO</title>
 <style>
   :root {
     --bg: #F6F7F9;
@@ -1842,6 +1842,145 @@
     .tl-row { grid-template-columns: 1fr 34px 34px 58px; padding-inline: 6px; }
     .tl-row.sub { padding-left: 12px; }
   }
+/* Conversation, live stage summary and code inspection */
+:root{--margin:clamp(16px,2.1vw,38px)}
+.studio{grid-template-columns:minmax(0,2fr) minmax(338px,1fr)}
+.chat-pane,.canvas-pane{min-width:0}
+.status-key,.status-key span{display:flex;align-items:center;gap:14px;font:550 12px var(--sans);color:#687897}
+.status-key span{gap:6px}
+.status-key span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cobalt)}
+.status-key span+span:before{background:var(--ok)}
+.status-key b{font:600 12px var(--mono)}
+.tb-title{display:block;font-size:14px}
+.pane-head,.summary-heading{border:0;padding:0 var(--margin);height:48px;flex:none}
+.ph-left{font:660 14px var(--sans)}
+.pane-num{font-size:11px}
+.pinned-rail{padding:0 var(--margin) 12px;position:relative;border-bottom:1px solid var(--line);flex:none}
+.tb-right{justify-content:space-between}
+.master-stepper{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:8px}
+.ms-stage{justify-content:space-between;border:0;background:#f5f7fb;padding:7px 11px;border-radius:8px}
+.ms-stage.active{box-shadow:none;background:#edf3ff}
+.ms-stage[data-stage="cca"]{color:#047056;background:#eaf9f4}
+.ms-stage[data-stage="cca"].active,.trial #runtimePill{background:#d8f7ec;color:#04694e}
+.ms-dot{height:21px;width:14px;border:solid transparent;border-width:7px 3px;background-clip:content-box!important}
+.ms-dot.cur{box-shadow:none;transform:scale(1.25)}
+.ms-dots{gap:0}
+.ms-sep,.ms-idx{display:none}
+.chat-feed{padding:24px var(--margin);scroll-behavior:auto}
+.chat-feed>*{flex-shrink:0}
+.ai-md,.m-ububble,.dock-input-box textarea{font-size:clamp(14px,1.1vw,17px);line-height:1.72}
+.md-tbl,.think-btn{font-size:13px}
+.demo-dock{padding:12px var(--margin) 18px}
+.dock-input-box{align-items:center;padding:10px 12px 10px 18px;border-radius:14px}
+.dock-send{min-height:46px;justify-content:center;font-size:15px;padding:10px 24px;border-radius:10px}
+.intro-card{border:0;background:transparent;padding:0;max-width:580px;margin:auto auto 0;gap:18px;width:100%}
+.intro-card h4{font-size:clamp(23px,2.1vw,36px);line-height:1.37;letter-spacing:-.025em}
+.intro-card p{font-size:15px;color:#53627c;line-height:1.8}
+.standby-cue{max-width:580px;width:100%;margin:0 auto auto;border:0;padding:0;background:none;color:#204fdc;font-size:13px}
+#introCard:not(:has(+ .standby-cue)){display:none}
+.canvas-pane{background:#f3f6ff radial-gradient(#bdcdec88 .9px,transparent 1px) 0 0 / 17px 17px}
+.summary-heading,.dialog-top{display:flex;align-items:center;justify-content:space-between}
+.summary-heading{padding:0 18px;background:#edf3ff}
+#logicState{font:550 11px var(--mono);color:#385ba4}
+#logicSummary{flex:1;min-height:0;overflow:auto;padding:clamp(16px,1.7vw,30px);display:flex;flex-direction:column}
+.logic-start,.logic-block{margin:auto 0}
+.logic-start button{display:grid;grid-template-columns:54px 1fr auto;align-items:center;background:#fff;color:var(--ink);font:500 14px/1.4 var(--sans);padding:clamp(10px,2vh,22px) 14px;border:1px solid #d6e1fb;border-radius:10px;position:relative;cursor:pointer;text-align:left;gap:8px;width:100%}
+.logic-start button+button{margin-top:14px}
+.logic-start button+button:before{content:'';position:absolute;height:14px;bottom:100%;left:32px;border-left:1px solid #88aaf6}
+.logic-start button:hover{border-color:#2154fb}
+.logic-start button span{color:#214de3;font:600 12px var(--mono)}
+.logic-start button small{color:#536691;font:500 12px var(--mono)}
+.logic-start button:last-child :is(span,b){color:var(--ok)}
+.logic-block h2{font-size:clamp(19px,1.5vw,25px);line-height:1.4;letter-spacing:-.02em;margin:0}
+.logic-block ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:clamp(14px,3vh,36px) 0}
+.logic-block li{display:grid;justify-items:center;gap:8px;color:#234785;font-weight:600;position:relative;font-size:clamp(12px,.96vw,16px)}
+.logic-block i{background:white;display:grid;place-items:center;width:34px;height:34px;border:1px solid #b9ccfb;border-radius:50%;font:650 15px var(--mono);z-index:1}
+.logic-block .done i{background:#214fff;color:white;border-color:transparent}
+.logic-block .busy i{box-shadow:0 0 0 5px #2555ff25}
+.logic-block li+li:before{content:"";height:1px;background:#8fafef;width:100%;top:17px;right:50%;position:absolute}
+.logic-block p{margin:0 0 20px;min-height:3.4em;font-size:14px;color:#415476;line-height:1.7}
+#openLogic,#closeLogic{background:#1b4dff;color:#fff;cursor:pointer;border:none;font:600 14px/1.5 var(--sans);border-radius:8px;padding:10px 18px}
+#openLogic:hover,#closeLogic:hover{background:#123abe}
+#logicDialog{width:min(1060px,96vw);height:92dvh;max-height:96dvh;max-width:96vw;background:#eff3fa;padding:0;border:none;border-radius:16px;color:inherit}
+#logicDialog[open]{display:flex;flex-direction:column}
+#logicDialog::backdrop{background:#0818388a;backdrop-filter:blur(4px)}
+.dialog-top{padding:10px 16px;background:#fff;font-size:15px}
+#closeLogic{padding:7px 12px;font-size:13px;white-space:nowrap}
+#logicDialog .visual-zone>*{flex-shrink:0}
+#logicDialog .canvas-subbar{flex-wrap:wrap;height:auto;padding-block:6px}
+#engConsole,#engConsole .eng-head,#engConsole .eng-body{background:#0e182b;color:#e1ebff;border-color:#27344b}
+#engConsole .eng-head{background:#162339;gap:5px}
+#engConsole .ph-left{color:#fff;font-size:13px}
+#engConsole .pane-num{color:#93baff;background:#283e63}
+#engConsole .eng-toggle-btn{color:#d5e1ff;background:none;border:none}
+#engConsole :is(.eng-cap,.eng-drag-hint,.eng-ticker){display:none}
+#sourceKind{font-size:11px;color:#92e4d5;margin-right:auto}
+#engConsole .eng-tabs{padding:4px 8px;flex-shrink:0;border-bottom:1px solid #25344d}
+#engConsole .eng-tab{background:none;color:#a1b3d4;border:0;border-radius:4px;font:500 11.5px var(--mono);padding:5px 7px}
+#engConsole .eng-tab.on{color:#cfdeff;background:#273d64}
+#engConsole .eng-body{padding:10px 0;font-size:12px}
+.eng-pre{font-family:var(--mono);counter-reset:cl}
+.cl{display:grid;grid-template-columns:35px 1fr;padding:0 9px 0 0;display:block;position:relative;padding-left:41px;min-height:1.62em}
+.cl:before{counter-increment:cl;content:counter(cl);color:#7a92ba;position:absolute;left:0;width:28px;text-align:right}
+.c-key,.c-hi{color:#91c7ff}.c-str,.c-add{color:#91e6c9}.c-num{color:#ffc890}.c-del{color:#ffada0}.c-dim{color:#93a8cd}
+.c-hi,.c-add,.c-del{background:#233855}
+.c-add{background:#103e39}.c-del{background:#402636}
+@media(max-width:1220px){.ms-stage{flex-direction:column;gap:0;padding:4px}.pinned-rail{padding-inline:12px}.tb-right{gap:5px}.ms-dot{width:20px;border-inline-width:6px}}
+@media(max-width:960px){
+ .topbar{flex-direction:row;align-items:center}
+ .app{height:auto}
+ .round-chip{position:static}
+ .studio{display:grid;grid-template-columns:minmax(0,1fr)}
+ .chat-pane{max-height:none;height:calc(96svh - 50px);min-height:425px}
+ .canvas-pane{height:85svh;min-height:595px}
+ .topbar .status-key{display:none}
+ .tb-title span{display:none}
+ .master-stepper{gap:5px}
+ .pinned-rail{padding:0 12px 7px}
+ .ms-stage{min-width:0}
+ .about-pop{left:10px;right:10px;width:auto}
+ #logicDialog .visual-zone{overflow:auto}
+ .intro-card{gap:8px}
+ .intro-card p{font-size:13px}
+}
+@media(max-width:540px){
+ .topbar{gap:4px}.tb-title{font-size:12px}.tb-left{width:100%;justify-content:space-between;gap:3px}
+ .tb-back,.tb-about-pill{font-size:11px;padding:4px 6px}
+ .ph-left{font-size:13px}
+ .pane-head{padding:6px 12px}
+ .round-chip{position:absolute;right:12px;top:-33px;background:none;padding:4px;border:none;font-size:10px}
+ #runtimePill{margin-right:55px;padding:3px 5px;font-size:10px}
+ .ms-stage{font-size:11px}
+ .ms-dot{width:16px;border-inline-width:5px}
+ .dock-input-box{padding:8px}
+ .demo-dock{padding:6px 12px 10px}
+ .dock-send{min-height:40px;padding:7px 14px}
+ .chat-feed{padding:15px;gap:14px}
+ .chat-feed table{display:block;overflow:auto}
+ .intro-card h4{font-size:20px}
+ #logicDialog .canvas-subbar,#logicDialog .sp-top,#logicDialog .sp-track{display:none}
+ #logicDialog .stage-prog-wrap{padding:6px}
+ .dialog-top{font-size:13px;padding:8px}
+ .about-pop .ap-steps{grid-template-columns:1fr}
+}
+@media(max-width:360px){#runtimePill i,.ms-idx{display:none}.ms-dot{width:14px;border-inline-width:4px}.ph-left{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.done i{animation:fadeUp .25s ease both}.done:nth-child(2) i{animation-delay:.1s}.done:nth-child(3) i{animation-delay:.2s}}
+
+#smallLogic{display:none}
+#logicDialog{margin:auto}
+@media(max-width:960px){
+  #smallLogic:not([hidden]){display:block;border:0;background:none;color:#1b4dff;padding:4px 0;font:600 13px var(--sans);cursor:pointer;margin-bottom:6px;text-align:right}
+  .demo-dock:has(#smallLogic:not([hidden])) .dock-bar{display:none}
+  .dock-input-box textarea{width:100%}
+  .dock-input-box{align-items:stretch}
+}
+@media(max-width:540px){
+  #sourceKind{font-size:10px}
+  #engConsole .eng-head{padding:0 10px}
+  #engConsole .ph-left{font-size:12px}
+  .dock-input-box textarea{height:3.4em}
+}
+
 </style>
 </head>
 <body>
@@ -1850,15 +1989,44 @@
   <header class="topbar">
     <div class="tb-left">
       <div class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <a class="tb-back" href="../oppo-ai-workflow-v2.html">← 返回案例</a>
-      <span class="tb-title"><strong>OPPO AI 需求流转演示</strong> · TL 桌面</span>
+      <a class="tb-back" href="../oppo-ai-workflow-v2.html?v=story12#sec-demo">← 返回案例</a>
+      <span class="tb-title"><strong>AI 工作流全景模拟沙盘</strong> <span> / 主管工作台</span></span>
       <button type="button" class="tb-about-pill" id="aboutBtn" title="查看本演示台背景与操作说明">? 说明</button>
     </div>
 
-    <div class="tb-right">
+    <div class="status-key"><span>已落地流程 <b>01–09</b></span><span>CCA 试点 <b>10–12</b></span></div>
+  </header>
+
+  <!-- Anytime Popover: What This Demo Shows -->
+  <div class="about-pop" id="aboutPop" role="dialog" aria-label="演示说明">
+    <div class="ic-top">
+      <span class="ic-kicker">OPPO AI-NATIVE WORKFLOW · 演示说明</span>
+      <button type="button" class="ic-close" id="closeAboutBtn" aria-label="关闭说明">✕</button>
+    </div>
+    <h4>一条晨会需求的 12 轮模拟交付</h4>
+    <p>根据脱敏项目还原 Codex 对话。审批、消息和测试都在本地模拟，不会向真实系统提交数据。右下方展示按项目代码转写的关键片段和预设的执行记录。</p>
+    <div class="ap-steps">
+      <div class="ap-step"><b>01–04 需求分析</b><span>用 DeepDesign 梳理任务，确认哪些内容必须保留。</span></div>
+      <div class="ap-step"><b>05–07 UX 原型</b><span>比较两套原型，核对设计依据。</span></div>
+      <div class="ap-step"><b>08–09 UI 验收</b><span>生成页面代码，复现、修复并验证布局问题。</span></div>
+      <div class="ap-step"><b>10–12 CCA 试点</b><span>体验逐项审核、按角色派单与会议摘要确认。</span></div>
+    </div>
+    <div class="ic-how">点击发送逐轮体验，或点对话区上方的圆点跳转。打开后台逻辑区的详情，可操作原型和审核卡。代码区支持拖动顶边调节高度。</div>
+  </div>
+
+  <!-- ==================== 2-COLUMN SPLIT STUDIO ==================== -->
+  <main class="studio">
+    <!-- LEFT: PURE AUTHENTIC CODEX CONVERSATION -->
+    <section class="chat-pane" aria-label="01 · Codex 对话演示">
+      <div class="pane-head">
+        <div class="ph-left"><span class="pane-num left">01</span><span>Codex 对话演示</span></div>
+        <span class="runtime-pill idle" id="runtimePill"><i></i><span id="runtimeText">已落地工作流 · 模拟演示</span></span>
+      </div>
+
+      <div class="pinned-rail">    <div class="tb-right">
       <nav class="master-stepper" aria-label="4 阶段 12 轮统一总控导航">
         <div class="ms-stage" data-stage="deepdesign">
-          <button type="button" class="ms-lbl" data-jump-stage="deepdesign"><span class="ms-idx">1</span>@DeepDesign</button>
+          <button type="button" class="ms-lbl" data-jump-stage="deepdesign"><span class="ms-idx">1</span>需求分析</button>
           <div class="ms-dots">
             <button type="button" class="ms-dot" data-jump-round="0" title="第 1 轮：立规与建账"></button>
             <button type="button" class="ms-dot" data-jump-round="1" title="第 2 轮：字数闸门与尖锐挑刺"></button>
@@ -1868,7 +2036,7 @@
         </div>
         <span class="ms-sep">→</span>
         <div class="ms-stage" data-stage="ux">
-          <button type="button" class="ms-lbl" data-jump-stage="ux"><span class="ms-idx">2</span>ux-skill</button>
+          <button type="button" class="ms-lbl" data-jump-stage="ux"><span class="ms-idx">2</span>UX 原型</button>
           <div class="ms-dots">
             <button type="button" class="ms-dot" data-jump-round="4" title="第 5 轮：望闻读仓与轻量追问"></button>
             <button type="button" class="ms-dot" data-jump-round="5" title="第 6 轮：ISO 9241 约束核查"></button>
@@ -1877,7 +2045,7 @@
         </div>
         <span class="ms-sep">→</span>
         <div class="ms-stage" data-stage="ui">
-          <button type="button" class="ms-lbl" data-jump-stage="ui"><span class="ms-idx">3</span>ui-skill &amp; 门禁</button>
+          <button type="button" class="ms-lbl" data-jump-stage="ui"><span class="ms-idx">3</span>UI 验收</button>
           <div class="ms-dots">
             <button type="button" class="ms-dot" data-jump-round="7" title="第 8 轮：首次沉淀专属 Token 与 AntD v5 出码"></button>
             <button type="button" class="ms-dot" data-jump-round="8" title="第 9 轮：Playwright 门禁拦截与自愈"></button>
@@ -1885,7 +2053,7 @@
         </div>
         <span class="ms-sep">→</span>
         <div class="ms-stage" data-stage="cca">
-          <button type="button" class="ms-lbl" data-jump-stage="cca"><span class="ms-idx">4</span>@CCA 中枢</button>
+          <button type="button" class="ms-lbl" data-jump-stage="cca"><span class="ms-idx">4</span>CCA 试点</button>
           <div class="ms-dots">
             <button type="button" class="ms-dot" data-jump-round="9" title="第 10 轮：入仓比对与 L3 审核卡"></button>
             <button type="button" class="ms-dot" data-jump-round="10" title="第 11 轮：4 角色查进度与自动派单"></button>
@@ -1897,34 +2065,7 @@
     </div>
 
     <div class="top-progress-track"><div class="top-progress-fill" id="topProgressFill"></div></div>
-  </header>
-
-  <!-- Anytime Popover: What This Demo Shows -->
-  <div class="about-pop" id="aboutPop" role="dialog" aria-label="演示说明">
-    <div class="ic-top">
-      <span class="ic-kicker">OPPO AI-NATIVE WORKFLOW · 演示说明</span>
-      <button type="button" class="ic-close" id="closeAboutBtn" aria-label="关闭说明">✕</button>
-    </div>
-    <h4>本沙盒演示：OPPO 企业级 AI 完整需求流转工作流</h4>
-    <p>基于桌面端 Codex 实景还原，用 <strong>1 条脱敏真实需求（TL 桌面 · 本周计划）</strong> 完整串联 4 套核心 Skill，展示设计如何在 AI-Native 时代层层递进主导上下游一致交付：</p>
-    <div class="ap-steps">
-      <div class="ap-step"><b>① @DeepDesign（显式）</b><span>字数闸门 + 角色代入，拒绝 AI 代写，锁死硬约束</span></div>
-      <div class="ap-step"><b>② ux-skill（后台默认）</b><span>承接上游 3 条锁 + ISO 9241 门禁，出双方案真原型</span></div>
-      <div class="ap-step"><b>③ ui-skill &amp; 门禁（后台）</b><span>承接方案 A 首次沉淀专属 Token 出码 + 74/74 门禁自愈</span></div>
-      <div class="ap-step"><b>④ @CCA 中枢（显式）</b><span>承接过检源码入审核队列、4 角色派单与 17:30 群聊推审批</span></div>
-    </div>
-    <div class="ic-how"><b>怎么操作：</b>点击左下角「▶ 开始演示 / 发送下一步」逐步推演 12 轮，右侧将随轮次逐层加载新分析模块；也可点右上角 4 阶段圆点直接跳到目标环节。</div>
-  </div>
-
-  <!-- ==================== 2-COLUMN SPLIT STUDIO ==================== -->
-  <main class="studio">
-    <!-- LEFT: PURE AUTHENTIC CODEX CONVERSATION -->
-    <section class="chat-pane" aria-label="01 · Codex 真实对话窗口">
-      <div class="pane-head">
-        <div class="ph-left"><span class="pane-num left">01</span><span>CODEX 对话窗口</span></div>
-        <span class="runtime-pill idle" id="runtimePill"><i></i><span id="runtimeText">待机就绪 · 等待启动</span></span>
       </div>
-
       <div class="chat-feed" id="chatFeed"></div>
 
       <!-- Clearly separated Out-Of-Character Demo Controller -->
@@ -1932,19 +2073,24 @@
         <div class="dock-bar">
           <span class="dock-tag" id="dockTag"><i></i><span>待机就绪 · 第 1 轮指令已预置</span></span>
         </div>
+        <button type="button" id="smallLogic" hidden></button>
         <div class="dock-input-box" id="dockInputBox">
           <textarea id="dockTextarea" rows="2" readonly aria-label="预设下一轮输入"></textarea>
-          <button type="button" class="dock-send ready-cta" id="dockSendBtn">▶ 开始演示 · 发送第 1 轮</button>
+          <button type="button" class="dock-send ready-cta" id="dockSendBtn">开始演示 ↗</button>
         </div>
       </div>
     </section>
 
     <!-- RIGHT: PROGRESSIVE LAYERED CANVAS + COLLAPSIBLE RESIZABLE LIGHT-IDE CONSOLE -->
-    <section class="canvas-pane" aria-label="02 · 实时可视化画布">
+    <section class="canvas-pane" aria-label="后台逻辑可视化与代码演示">
+      <div class="summary-heading"><span class="ph-left"><span class="pane-num right">02</span>后台逻辑可视化</span><span id="logicState"></span></div>
+      <div id="logicSummary"></div>
+      <dialog id="logicDialog" aria-label="本阶段完整推演">
+        <div class="dialog-top"><strong id="dialogTitle"></strong><button id="closeLogic" type="button">返回沙盘 ×</button></div>
       <div class="canvas-subbar">
         <div class="canvas-sub-left">
           <span class="pane-num right">02</span>
-          <span class="pane-role-lbl">实时可视化画布</span>
+          <span class="pane-role-lbl">完整推演</span>
           <span class="pane-div" id="canvasSubDiv" aria-hidden="true"></span>
           <span class="canvas-stage-pill" id="canvasStagePill"><i></i><span id="canvasStageTxt">4 阶段总览</span></span>
         </div>
@@ -1956,6 +2102,7 @@
       <!-- Upper 70%: Spacious Progressive Layered Visual / Interactive Canvas -->
       <div class="visual-zone" id="visualZone"></div>
 
+      </dialog>
       <!-- Lower Collapsible & Vertically Resizable Light-IDE Engineering Drawer -->
       <div class="eng-console" id="engConsole">
         <div class="eng-resizer" id="engResizer" title="按住上下拖拽自由调节源码区高度"><i></i></div>
@@ -1965,12 +2112,13 @@
             <span class="eng-pulse-dot" aria-hidden="true"></span>
             <span class="eng-ticker-txt" id="engTickerTxt">后台工程实况 · events.jsonl</span>
           </div>
-          <div class="eng-tabs" id="engTabs"></div>
+          <div class="ph-left"><span class="pane-num">03</span>真实代码转写与模拟记录</div><span id="sourceKind"></span>
           <div class="eng-right">
             <span class="eng-drag-hint">↕ 拖拽顶边可调高度</span>
-            <button type="button" class="eng-toggle-btn" id="engToggleBtn">⌃ 展开源码</button>
+            <button type="button" class="eng-toggle-btn" id="engToggleBtn">展开 ⌃</button>
           </div>
         </div>
+          <div class="eng-tabs" id="engTabs"></div>
         <div class="eng-cap" id="engCap"></div>
         <div class="eng-body" id="engBody"></div>
       </div>
@@ -2314,7 +2462,7 @@ const ROUNDS = [
   // ==================== STAGE 4: @CCA Organization Hub (R10-R12) ====================
   {
     id: 9, roundNo: 10, stage: 'cca',
-    divider: 'STAGE 4 · @CCA 组织级上下文协作中枢（显式调用 · 3 轮）',
+    divider: 'STAGE 4 · CCA 协作试点演示（第 10–12 轮）',
     runtimeText: '显式触发 · @CCA', runtimeAuto: false,
     files: ['ux-contract.json', 'WeeklyPlan.tsx (74/74)', 'design-tokens.json'],
     preset: '@CCA 把刚才过检的 TL 桌面方案 A、设计依据和专属沉淀 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
@@ -2485,7 +2633,7 @@ function enterStandby() {
   const cue = document.createElement('div');
   cue.className = 'standby-cue';
   cue.id = 'standbyCue';
-  cue.innerHTML = `<span>👇 第 1 轮指令已在下方预置完成，点击「开始演示」即可开启流式实景推演；也可随时点击右上角 4 阶段圆点直接跳步。</span>`;
+  cue.innerHTML = `<span>从下方发送第 1 轮指令，或点上方圆点直接进入任意一轮。</span>`;
   chatFeed.appendChild(cue);
 
   syncAll();
@@ -2508,13 +2656,13 @@ function syncAll(opts = {}) {
     });
     rp.classList.remove('auto');
     rp.classList.add('idle');
-    document.getElementById('runtimeText').textContent = '待机就绪 · 等待启动';
+    document.getElementById('runtimeText').textContent = '已落地工作流 · 模拟演示';
 
     const first = ROUNDS[0];
-    dockTag.innerHTML = `<i></i><span>待机就绪 · 第 1 轮指令已预置（${first.runtimeText}）</span>`;
+    dockTag.innerHTML = `<i></i><span>第 1 轮 · 提交需求与原型</span>`;
     dockBox.innerHTML = `
       <textarea id="dockTextarea" rows="2" readonly aria-label="预设第 1 轮输入"></textarea>
-      <button type="button" class="dock-send ready-cta" id="dockSendBtn">▶ 开始演示 · 发送第 1 轮</button>
+      <button type="button" class="dock-send ready-cta" id="dockSendBtn">开始演示 ↗</button>
     `;
     document.getElementById('dockTextarea').value = first.preset;
     document.getElementById('dockSendBtn').onclick = () => {
@@ -2551,28 +2699,28 @@ function syncAll(opts = {}) {
   // Left chat runtime pill
   rp.classList.remove('idle');
   rp.classList.toggle('auto', !!rd.runtimeAuto);
-  document.getElementById('runtimeText').textContent = rd.runtimeText;
+  document.body.classList.toggle('trial',r>=9); document.getElementById('runtimeText').textContent = r>=9?'CCA 试点 · 模拟演示':'已落地工作流 · 模拟演示';
 
   // Bottom Demo Dock
   const nextIdx = curRound + 1;
   if (nextIdx < ROUNDS.length) {
     const nxt = ROUNDS[nextIdx];
-    dockTag.innerHTML = `<i></i><span>下一轮 R${nxt.roundNo}/12 · ${nxt.runtimeText}</span>`;
+    dockTag.innerHTML = `<i></i><span>下一轮 · ${summaryData()[nextIdx][0]}${nextIdx===9?"　进入 CCA 协作试点":""}</span>`;
     dockBox.innerHTML = `
       <textarea id="dockTextarea" rows="2" readonly aria-label="预设下一轮输入"></textarea>
-      <button type="button" class="dock-send" id="dockSendBtn">${streaming ? '分析推演中...' : `▶ 发送第 ${nxt.roundNo} 轮`}</button>
+      <button type="button" class="dock-send" id="dockSendBtn">${streaming ? '分析推演中...' : `发送第 ${nxt.roundNo} 轮${nextIdx===9?" · CCA 试点":""} ↑`}</button>
     `;
     document.getElementById('dockTextarea').value = nxt.preset;
     const btn = document.getElementById('dockSendBtn');
     btn.disabled = streaming;
     btn.onclick = () => playRound(nextIdx);
   } else {
-    dockTag.innerHTML = `<i style="background:var(--ok);"></i><span>全流程 12 轮已闭环 · 右侧可继续自由交互体验</span>`;
+    dockTag.innerHTML = `<i style="background:var(--ok);"></i><span>12 轮演示完成 · 可继续体验 CCA 试点</span>`;
     dockBox.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;">
         <button type="button" class="dock-send" id="dockReplayBtn">↺ 从第 1 轮重播</button>
         <a class="dock-sec" href="tl-ux-demo.html?rev=1217d" target="_blank" rel="noopener">打开全屏完整 TL 真原型 ↗</a>
-        <a class="dock-sec" href="../oppo-ai-workflow-v2.html">← 返回案例全文</a>
+        <a class="dock-sec" href="../oppo-ai-workflow-v2.html?v=story12#sec-demo">← 返回案例全文</a>
       </div>
     `;
     document.getElementById('dockReplayBtn').onclick = () => resetDemo(true);
@@ -2582,96 +2730,15 @@ function syncAll(opts = {}) {
 }
 
 function renderStandbyCanvas() {
-  const subDiv = document.getElementById('canvasSubDiv');
-  const stagePill = document.getElementById('canvasStagePill');
-  const stageTxt = document.getElementById('canvasStageTxt');
-  const subRight = document.getElementById('canvasSubRight');
-  if (subDiv) subDiv.style.display = '';
-  if (stagePill) stagePill.classList.remove('loading');
-  if (stageTxt) stageTxt.textContent = '待机总览 · 4 阶段 12 轮';
-  subRight.innerHTML = `<span class="vs-badge">READY · 0 / 12</span>`;
-
-  document.getElementById('stageProgBar').innerHTML = `
-    <div class="sp-top">
-      <div class="sp-summary"><strong>层层递进实景预览：</strong>左侧运行真实 Codex 会话，右侧按轮次逐层加载分析结果，完整呈现上下游承接关系。</div>
-      <span class="sp-counter">待机 0 / 12</span>
-    </div>
-    <div class="sp-track"><div class="sp-fill" style="width:0%"></div></div>
-  `;
-
-  visualZone.innerHTML = `
-    <div class="standby-hero">
-      <div class="sh-head">
-        <div>
-          <div class="sh-kicker">OPPO AI-NATIVE DESIGN-TO-CODE WORKFLOW · 实景工作台</div>
-          <h3>用 1 条真实需求，跑通 4 套核心 Skill 递进闭环</h3>
-          <p>本沙盒还原 OPPO 集团 IT 设计中枢基于桌面端 Codex 的完整需求流转（脱敏案例：<strong>研发协同台 · TL 桌面本周计划</strong>）。每推进一轮，右侧会在上游资产基础上逐层加载新模块，也可点击下方阶段直接切入：</p>
-        </div>
-      </div>
-
-      <div class="sh-grid">
-        <button type="button" class="sh-card" data-sb-stage="deepdesign">
-          <div class="sh-c-top"><span class="sh-step">STAGE 01 · 显式触发</span><span class="sh-rounds">4 轮递进</span></div>
-          <strong>@DeepDesign 深度共创</strong>
-          <span>字数闸门 + 角色代入 + 3 方向共创，为下游锁死 3 条不可漂移的体验硬约束。</span>
-        </button>
-        <button type="button" class="sh-card" data-sb-stage="ux">
-          <div class="sh-c-top"><span class="sh-step">STAGE 02 · 承接 Stage 1</span><span class="sh-rounds">3 轮递进</span></div>
-          <strong>ux-skill 交互与双方案真原型</strong>
-          <span>承接上游 3 条硬约束，做 2 项轻量确认 + ISO 9241 门禁，输出可交互双方案原型。</span>
-        </button>
-        <button type="button" class="sh-card" data-sb-stage="ui">
-          <div class="sh-c-top"><span class="sh-step">STAGE 03 · 承接 Stage 2</span><span class="sh-rounds">2 轮递进</span></div>
-          <strong>ui-skill 专属 Token 出码 &amp; 门禁</strong>
-          <span>承接方案 A 与交互契约，首次沉淀专属 AntD v5 Token 出码，Playwright 拦截自愈。</span>
-        </button>
-        <button type="button" class="sh-card" data-sb-stage="cca">
-          <div class="sh-c-top"><span class="sh-step">STAGE 04 · 承接 Stage 3</span><span class="sh-rounds">3 轮递进</span></div>
-          <strong>@CCA 团队上下文协作中枢</strong>
-          <span>承接 74/74 过检源码入 Pending 审核卡、4 角色按权限派单与 17:30 群聊入 5 区池。</span>
-        </button>
-      </div>
-
-      <div class="sh-split-guide">
-        <div class="sh-guide-box"><b>01 · 左侧纯白区：Codex 对话窗口</b>按真实工作顺序触发显式 Skill 与后台默认托管，完整展示思考工具链与对话交互。</div>
-        <div class="sh-guide-box"><b>02 · 右侧淡蓝区：层层递进画布 + 源码抽屉</b>每轮逐步思考并向下追加新分析层，清晰展示上下游承接关系与底栏真实工程代码。</div>
-      </div>
-
-      <div class="sh-cta-row">
-        <span>准备好了吗？建议从第 1 轮开始体验完整上下游递进链路</span>
-        <button type="button" class="dock-send ready-cta" id="standbyStartBtn">▶ 开始第 1 轮演示</button>
-      </div>
-    </div>
-  `;
-
-  document.getElementById('standbyStartBtn').onclick = () => {
-    const cue = document.getElementById('standbyCue');
-    if (cue) cue.remove();
-    playRound(0);
-  };
-  visualZone.querySelectorAll('[data-sb-stage]').forEach(btn => {
-    btn.onclick = () => {
-      const s = btn.dataset.sbStage;
-      const [startR] = STAGE_BOUNDS[s];
-      jumpToRound(startR, true);
-    };
-  });
-
-  // Standby state for collapsed bottom engineering drawer
-  document.getElementById('engTabs').innerHTML = `<button type="button" class="eng-tab on">workflow-artifacts.manifest</button>`;
-  document.getElementById('engCap').innerHTML = `<span><b>待机清单 · workflow-artifacts.manifest</b> — 启动后随对话轮次实时写入各阶段真实工程文件</span><span>IDLE · 0 / 12</span>`;
-  document.getElementById('engTickerTxt').innerHTML = `<b>等待启动</b> · 启动后实时同步 events.jsonl / ux-contract.json / AntD v5 Token / SQLite 日志`;
-  engBody.innerHTML = `<pre class="eng-pre"><span class="c-dim">// 启动演示后，底栏将实时流式写入各阶段对应的真实工程产物（可点击展开或拖拽调高）</span>
-{
-  <span class="c-key">"status"</span>: <span class="c-str">"standby_ready"</span>,
-  <span class="c-key">"workflow"</span>: <span class="c-str">"OPPO Enterprise AI-Native Design-to-Code"</span>,
-  <span class="c-key">"stages"</span>: [
-    <span class="c-str">"01 @DeepDesign  -> events.jsonl (0o600) + count_transcript.py + POST /v1/review"</span>,
-    <span class="c-str">"02 ux-skill     -> ux-contract.json + ISO 9241 checklist + Dual-Scheme Prototype"</span>,
-    <span class="c-str">"03 ui-skill     -> AntD v5 design-tokens.json + WeeklyPlan.tsx + Playwright 74/74 Gate"</span>,
-    <span class="c-str">"04 @CCA         -> Git versioned docs + SQLite 5-node receipt + Codex MCP + 17:30 Cron"</span>
-  ]
+  document.getElementById('engTabs').innerHTML='<span class="eng-tab on">workflow.json</span>';
+  engBody.innerHTML = `<pre class="eng-pre">{
+  <span class="c-key">"project"</span>: <span class="c-str">"主管工作台 · 本周计划"</span>,
+  <span class="c-key">"workflow"</span>: [<span class="c-str">"DeepDesign", "UX Skill", "UI Skill"</span>],
+  <span class="c-key">"checks"</span>: [<span class="c-str">"1440×900", "1280×800"</span>],
+  <span class="c-key">"pilot"</span>: <span class="c-str">"CCA"</span>
 }</pre>`;
+  drawSummary();
+  colorCode('standby');
 }
 
 /* ==================== STREAMING ENGINE ==================== */
@@ -2682,11 +2749,11 @@ function prependIntroCard() {
   card.id = 'introCard';
   card.innerHTML = `
     <div class="ic-top">
-      <span class="ic-kicker">OPPO AI-NATIVE WORKFLOW · 端到端实景演示（脱敏仿真）</span>
+      <span class="ic-kicker">主管工作台　/　本周计划</span>
       <button type="button" class="ic-close" id="dismissIntroBtn" title="收起此说明">收起 ×</button>
     </div>
-    <h4>一条真实需求，在 OPPO 如何层层递进走完 4 套 Skill？</h4>
-    <p>本工作台以「TL 桌面 · 本周计划」为例，串演 <strong>① @DeepDesign</strong>（深度共创锁约束）→ <strong>② ux-skill</strong>（承接约束出双方案）→ <strong>③ ui-skill &amp; 门禁</strong>（承接方案 A 沉淀专属 Token 出码 + 74/74 自愈）→ <strong>④ @CCA</strong>（承接源码入审核、多角色派单与 17:30 群聊日报）。</p>
+    <h4>晨会前，主管怎么快速找到<br>今天最该跟进的任务？</h4>
+    <p>从一条脱敏需求出发，比较两套原型，亲手复现布局错误。前 9 轮还原已落地的工作流，最后 3 轮可体验 CCA 协作试点。</p>
   `;
   chatFeed.prepend(card);
   document.getElementById('dismissIntroBtn').onclick = () => card.remove();
@@ -2814,6 +2881,7 @@ function appendTurn(rd, instant) {
 
 function updateLoadingCardInPlace() {
   if (!canvasLoading) return;
+  drawSummary();
   const card = document.getElementById('layerLoadingCard');
   if (!card) return;
   card.classList.toggle('alert', !!canvasLoading.alert);
@@ -2979,7 +3047,7 @@ function renderRightCanvas(opts = {}) {
   const nextStageBtn = visualZone.querySelector('[data-next-stage-round]');
   if (nextStageBtn) {
     nextStageBtn.disabled = streaming;
-    nextStageBtn.onclick = () => playRound(Number(nextStageBtn.dataset.nextStageRound));
+    nextStageBtn.onclick = () => { logicDialog.close(); playRound(Number(nextStageBtn.dataset.nextStageRound)); };
   }
 
   // Smooth & Jitter-Free Scroll Choreography
@@ -3010,6 +3078,8 @@ function renderRightCanvas(opts = {}) {
   });
   renderEngConsole(activeStage, curEng, completedRound);
   updateEngTicker(activeStage, completedRound);
+  drawSummary();
+  colorCode(curEng);
 }
 
 function buildHandoffBanner(stage) {
@@ -4039,6 +4109,66 @@ speaker_attribution: <span class="c-num">4/5 matched</span>  <span class="c-dim"
   }
 }
 
+const logicDialog=document.getElementById('logicDialog');
+const closeLogic=document.getElementById('closeLogic');
+closeLogic.onclick=()=>logicDialog.close();
+logicDialog.addEventListener('click',e=>{if(e.target===logicDialog)logicDialog.close()});
+function summaryData(){
+return [
+['建立需求记录','读取原型|提取目标|记录约束','主管晨会前需要快速定位逾期任务与负责人。'],
+['拆分事实与假设','口述转写|字数校验|标记缺口','保留可验证的描述，追问主管在晨会前最担心的问题。'],
+['比较三条设计路径','角色代入|定位风险|生成方案','比较逐层下钻、需关注优先、异常推送三种方案。'],
+['锁定 3 条交互约束','保留导航|平铺分类|先联系再转派','将已确认的规则传给 UX Skill，跨组转派权限留待核实。'],
+['确认本次改动边界','读取路由|比对约束|限定范围','只调整本周计划工作区，沿用项目导航。'],
+['校验交互一致性','视图切换|检查联动|标记待核项','转派后同步更新任务数量和成员列表。'],
+['用同一组任务比较原型','载入工单|切换 A / B|核对依据','当前方案 '+uxScheme+' · '+(uxScheme==='A'?'按小组逐层查看':'需关注对象优先'),'体验双方案原型'],
+['按项目规范生成代码','检索组件|映射 Token|生成页面','当前规范 · '+(uiSquad==='emerald'?'零售项目 / 圆角 8px':'研发项目 / 圆角 4px'),'切换项目规范'],
+['双视口布局验收','定位 0px|修复间距|复测 74 项',gateFixed?'间距恢复至 16px，74 项检查通过。':'间距为 0px，已拦截本次提交。','复现错误与修复'],
+['核对版本与审批范围','比对版本|提交审核|更新主线','原型、设计依据、代码关联送审，批准后再生效。','体验逐项审核'],
+['按角色分派工作','核对权限|拆解任务|跟踪回执','切换角色查看分工，模拟发送任务提醒。','切换角色与派单'],
+['提炼会议与项目群信息','筛除闲聊|提炼决议|人工复核','说话人不确定时，先核实身份再派单。','审核摘要与分工']
+]}
+function drawSummary(){
+const zone=document.getElementById('logicSummary');
+const r=curRound, loading=!!canvasLoading;
+document.getElementById('logicState').textContent=r<0?'4 阶段 · 12 轮':loading?'处理中…':('R'+String(r+1).padStart(2,'0')+' · '+(r<9?'已落地流程':'CCA 试点'));
+const small=document.getElementById('smallLogic');
+small.hidden=r<0||loading;
+if(!small.hidden){
+ small.textContent=(summaryData()[r][3]||'查看后台逻辑')+' ↗';
+ small.onclick=()=>document.getElementById('openLogic').click();
+}
+if(r<0){
+ zone.innerHTML='<div class="logic-start">'+[['deepdesign','需求分析','DeepDesign','01–04'],['ux','原型比选','UX Skill','05–07'],['ui','代码与验收','UI Skill','08–09'],['cca','协作试点','CCA','10–12']].map(([id,t,s,n])=>`<button data-sb-stage="${id}"><span>${n}</span><b>${t}</b><small>${s}　↗</small></button>`).join('')+'</div>';
+ zone.querySelectorAll('button').forEach(b=>b.onclick=()=>jumpToRound(STAGE_BOUNDS[b.dataset.sbStage][0],true));
+ return;
+}
+const [title,nodes,copy,action]=summaryData()[r];
+document.getElementById('dialogTitle').textContent=(r<9?'工作流演示':'CCA 试点演示')+' · '+title;
+const progress=loading?Math.floor(canvasLoading.stepIdx*3/canvasLoading.totalSteps):3;
+zone.innerHTML=`<div class="logic-block"><h2>${title}</h2><ol>${nodes.split('|').map((n,i)=>`<li class="${i<progress?'done':i===progress?'busy':''}"><i>${i<progress?'✓':i+1}</i>${n}</li>`).join('')}</ol>
+<p>${loading?canvasLoading.sub:copy}</p><button id="openLogic" ${loading?'disabled':''}>${loading?'推演中…':action||'查看完整推演'}　↗</button></div>`;
+document.getElementById('openLogic').onclick=()=>{
+ logicDialog.showModal();
+ const node=visualZone.querySelector('.is-latest')||visualZone.querySelector('.prog-layer:last-child');
+ visualZone.scrollTo({top:node?node.getBoundingClientRect().top-visualZone.getBoundingClientRect().top+visualZone.scrollTop-12:0,behavior:'instant'});
+};
+}
+function colorCode(tab){
+ const labels={events:'预设日志',scripts:'脚本输出示例',contract:'交互约束',iso:'检查记录',tokens:'样式配置',tsx:'代码转写',playwright:'测试代码转写',runtime:'模拟日志',daily:'汇总示例',standby:'演示配置'};
+ document.getElementById('sourceKind').textContent=labels[tab];
+ const pre=engBody.querySelector('pre');
+ if(!pre)return;
+ const html=pre.innerHTML;
+ pre.innerHTML=html.split('\n').map(line=>'<div class="cl">'+line+'</div>').join('');
+ const last=pre.querySelector('.c-hi,.c-add');
+ engBody.scrollTop=last?Math.max(0,last.getBoundingClientRect().top-engBody.getBoundingClientRect().top-42):0;
+ document.querySelectorAll('.eng-tab').forEach(b=>{
+  if(b.dataset.etab)b.textContent={events:'events.jsonl',scripts:'count_transcript.py',contract:'ux-contract.json',iso:'iso9241.md',tokens:'tokens.json',tsx:'WeeklyPlan.tsx',playwright:'layout-gate.spec.ts',runtime:'cca-runtime.log',daily:'daily.md'}[b.dataset.etab];
+ });
+}
+
+
 /* ==================== GLOBAL CONTROLS ==================== */
 document.querySelectorAll('[data-jump-stage]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -4093,10 +4223,10 @@ function applyEngDrawer(open, customPx) {
     const h = Math.max(148, Math.min(maxH, engHeightPx));
     engHeightPx = h;
     engConsoleEl.style.height = `${h}px`;
-    engToggleBtn.textContent = '⌄ 收起源码';
+    engToggleBtn.textContent = '收起 ⌄';
   } else {
     engConsoleEl.style.height = '42px';
-    engToggleBtn.textContent = '⌃ 展开源码';
+    engToggleBtn.textContent = '展开 ⌃';
   }
 }
 
@@ -4132,13 +4262,13 @@ window.addEventListener('pointermove', (e) => {
   if (rawH < 88) {
     engConsoleEl.classList.remove('open');
     engConsoleEl.style.height = '42px';
-    engToggleBtn.textContent = '⌃ 展开源码';
+    engToggleBtn.textContent = '展开 ⌃';
     engOpen = false;
   } else {
     const clamped = Math.max(132, Math.min(maxH, Math.round(rawH)));
     engConsoleEl.classList.add('open');
     engConsoleEl.style.height = `${clamped}px`;
-    engToggleBtn.textContent = '⌄ 收起源码';
+    engToggleBtn.textContent = '收起 ⌄';
     engOpen = true;
     engHeightPx = clamped;
   }
@@ -4153,7 +4283,7 @@ window.addEventListener('pointerup', () => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !e.shiftKey && !streaming && curRound + 1 < ROUNDS.length) {
+  if (!logicDialog.open && e.key === 'Enter' && !e.shiftKey && !streaming && curRound + 1 < ROUNDS.length) {
     if (document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'A') {
       e.preventDefault();
       playRound(curRound + 1);
@@ -4163,6 +4293,7 @@ document.addEventListener('keydown', (e) => {
 
 /* ==================== DEEP-LINK ?stage= BOOTSTRAP ==================== */
 (function init() {
+  applyEngDrawer(true,Math.min(360,Math.max(180,Math.round(canvasPaneEl.clientHeight*.38))));
   const params = new URLSearchParams(window.location.search);
   const stage = (params.get('stage') || '').toLowerCase();
   if (stage === 'ux') jumpToRound(4, false);
