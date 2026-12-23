@@ -14766,143 +14766,6 @@ tr[data-state="进行中"] .ts-tag:before{background:#0b9a83}
 #workflow-intro #sec-bg p{max-width:48em;margin:12px 0 0;font:460 var(--body-copy)/1.8 var(--sans);color:#344666;text-wrap:pretty}
 #workflow-intro #sec-bg strong{color:var(--reading-blue);font-weight:640}
 #workflow-intro #sec-flow{margin-top:var(--example-space)}
-#workflow-intro .ev-board{
- --ev-pad:clamp(18px,2.25vw,32px);--ev-body:clamp(13px,1.12vw,15px);--ev-s:clamp(12px,1vw,14px);--ev-gap:clamp(22px,2.85vw,42px);
- position:relative;isolation:isolate;border-radius:18px;overflow:hidden;
- background:radial-gradient(ellipse 75% 60% at 48% 91%,#103c92a1,transparent),linear-gradient(150deg,#102856,#061832 60%,#0c2147);
- border:1px solid #203c68;box-shadow:0 12px 30px -17px #06296354,inset 0 1px #ffffff17;
- padding:var(--ev-pad) var(--ev-pad) 0;margin:0;font:500 var(--ev-body)/1.55 var(--sans);color:#e9f3ff;text-align:left;letter-spacing:0
-}
-#flowEvoStage [hidden]{display:none!important}
-#flowEvoStage:before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(circle,#6ca6f62b .8px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(150deg,#000 5%,#0004 55%,#000a)}
-#flowEvoStage button{cursor:pointer;font:inherit;background:none;border:0;color:inherit;letter-spacing:0;padding:0}
-#flowEvoStage button:focus-visible{outline:2px solid #a6e9ff;outline-offset:4px}
-#flowEvoStage .ev-heading,#flowEvoStage .ev-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#flowEvoStage .ev-heading h3{display:flex;gap:.7em;align-items:center;text-wrap:wrap;margin:0;color:#fff;font:650 clamp(17px,1.45vw,21px)/1.4 var(--sans);letter-spacing:0}
-#flowEvoStage .ev-heading h3 span{color:#a1c6ff;font-size:.75em;padding-left:.85em;border-left:1px solid #6488c4;line-height:1.08;font-weight:500}
-#flowEvoStage .ev-handoff{color:#adc5e6;font-size:var(--ev-s);display:flex;align-items:center;gap:.65em}
-#flowEvoStage .ev-handoff:before{content:"";width:22px;height:8px;transform:skewX(-30deg);background:repeating-linear-gradient(to right,#7eabef 0 4px,transparent 4px 8px);mask-image:linear-gradient(90deg,#0004,#000)}
-#flowEvoStage .ev-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;column-gap:var(--ev-gap);align-items:start;padding-top:clamp(17px,1.8vw,24px);margin-top:16px;border-top:1px solid #89aff438}
-#flowEvoStage .ev-lane:nth-child(-n+2){grid-row:1/3}
-#flowEvoStage .ev-phase{display:flex;align-items:center;gap:.54em;white-space:nowrap;font-weight:650;font-size:clamp(14px,1.18vw,17px);color:#f5faff}
-#flowEvoStage .ev-icon{width:1.4em;height:1.4em;color:#86beff;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-#flowEvoStage .ev-phase i{flex:1;height:1px;position:relative;background:linear-gradient(90deg,#84b4ff26,#7bacfa);margin:0 calc(7px - var(--ev-gap)) 0 2px}
-#flowEvoStage .ev-phase i:after{content:"";position:absolute;top:-2.5px;right:0;width:6px;height:6px;transform:rotate(45deg);border:solid #7bacfa;border-width:1px 1px 0 0}
-#flowEvoStage .ev-lane:last-of-type .ev-phase i,#flowEvoStage .ev-lane:nth-child(4) i{display:none}
-#flowEvoStage .ev-lane ol{list-style:none;display:grid;gap:clamp(7px,.68vw,11px);margin:14px 0 0;padding:0}
-#flowEvoStage .ev-lane li{display:flex;align-items:baseline;gap:.65em;line-height:1.5;padding:0;margin:0;white-space:nowrap}
-#flowEvoStage .ev-lane li span{color:#7d9dc9;font:520 .89em/1 var(--mono)}
-#flowEvoStage .ev-lane li b{color:#e3eeff;font-weight:500}
-#flowEvoStage .ev-lane small{margin-left:auto;font-size:var(--ev-s);color:#9ab3d8}
-#flowEvoStage .ev-gap{grid-column:3/5;display:flex;align-items:center;align-self:stretch;gap:12px;background:#8eaff80e;border-radius:8px;border:1px dashed #739cd76b;padding:8px clamp(9px,1.2vw,16px);margin:13px 0 0}
-#flowEvoStage .ev-gap svg{width:38%;max-width:145px;flex-shrink:0;overflow:visible}
-#flowEvoStage .ev-gap b{display:block;color:#ffc299;font-weight:610}
-#flowEvoStage .ev-gap span{display:block;color:#d2dff7;font-size:var(--ev-s);margin-top:3px;text-wrap:pretty}
-#flowEvoStage .ev-switch{isolation:isolate;display:flex;align-items:center;justify-content:center;position:relative;margin:clamp(17px,1.6vw,24px) calc(-1 * var(--ev-pad)) clamp(14px,1.55vw,20px);min-height:clamp(65px,6vw,82px);scroll-margin-top:80px}
-#flowEvoStage .ev-switch:before{content:"";position:absolute;inset:-25px 0;z-index:-1;background:radial-gradient(ellipse 43% 43% at 50% 50%,#0760ff8c,transparent),radial-gradient(ellipse 80% 48% at 50% 50%,#1050dd50,transparent)}
-#flowEvoStage .ev-trace{position:absolute;left:0;top:0;height:100%;width:calc(50% - 44px);pointer-events:none;fill:none;stroke:#518afd;stroke-width:1;mask-image:linear-gradient(90deg,#0003,#000 40%)}
-#flowEvoStage .ev-trace:last-child{left:auto;right:0;transform:scaleX(-1)}
-#flowEvoStage .ev-trace use{stroke:#518afd}
-#flowEvoStage .ev-trace circle{fill:#c8efff;stroke:#5fa1ff}
-#flowEvoStage .ev-signal{stroke:#a3e2ff;stroke-width:1.5;stroke-dasharray:9 101;stroke-dashoffset:12}
-#flowEvoStage #flowUpgradeBtn{
- position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;min-width:166px;min-height:46px;padding:10px 17px;overflow:hidden;
- color:#fff;font:660 clamp(16px,1.23vw,18px)/1.35 var(--sans);border:1px solid #a9d7ff;border-radius:13px;
- background:linear-gradient(118deg,#3669ff,#134bff 58%,#2052f8);
- box-shadow:0 0 0 4px #195bff52,inset 0 0 12px #a8e5ff6e,0 0 22px #2873f9b5;
- transition:box-shadow .2s,transform .2s
-}
-#flowEvoStage #flowUpgradeBtn:before{content:"";position:absolute;left:-70%;width:52%;height:200%;background:linear-gradient(90deg,transparent,#dcf9ff66,transparent);transform:skew(-20deg);pointer-events:none}
-#flowEvoStage #flowUpgradeBtn svg{width:22px;height:22px}
-#flowEvoStage #flowUpgradeBtn .ev-arr{width:18px;height:18px;transition:transform .28s}
-#flowEvoStage #flowUpgradeBtn[aria-expanded=true] .ev-arr{transform:rotate(180deg)}
-#flowEvoStage #flowUpgradeBtn[aria-expanded=true]{background:#113575;box-shadow:0 0 15px #1a60f15c;border-color:#719def;font-size:15px}
-#flowEvoStage .ev-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:14px;padding:0 0 4px}
-#flowEvoStage .ev-samples>div{display:flex;align-items:center;gap:clamp(8px,1vw,14px)}
-#flowEvoStage .ev-samples svg{width:clamp(41px,4.6vw,62px);height:auto;flex:none;filter:drop-shadow(0 2px 9px #004aff3b)}
-#flowEvoStage .ev-samples>div>span{font-size:var(--ev-s);color:#c4d9f8;white-space:nowrap}
-#flowEvoStage .ev-samples b{display:block;color:white;font-size:clamp(15px,1.2vw,17px);font-weight:635;line-height:1.6}
-#flowEvoStage .ev-foot{font-size:var(--ev-s);border-top:1px solid #a0baff40;margin-top:clamp(16px,1.65vw,24px);padding:12px 0;color:#b0c7e9}
-#flowEvoStage #openFlowDetailBtn{font-size:1.06em;display:flex;align-items:center;gap:7px;min-height:33px;font-weight:600;color:#9bd7ff;white-space:nowrap}
-#flowEvoStage #openFlowDetailBtn span{font-size:1.3em}
-#flowEvoStage .ev-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
-#flowEvoStage .ev-steps button{background:linear-gradient(115deg,#458bff2e,#4277d418);border:1px solid #8ebeff42;border-radius:11px;display:flex;flex-direction:column;text-align:left;padding:clamp(13px,1.2vw,18px);gap:9px;transition:background-color .2s,border-color .2s}
-#flowEvoStage .ev-title{display:flex;align-items:center;width:100%;gap:8px;color:#fff;font-size:clamp(15px,1.2vw,17px);font-weight:620}
-#flowEvoStage .ev-title i{font:560 .86em/1 var(--mono);color:#91c7ff}
-#flowEvoStage .ev-title .ev-icon{width:1em;height:1em;margin-left:auto}
-#flowEvoStage .ev-desc{color:#d5e4fd;line-height:1.65;flex:1}
-#flowEvoStage .ev-out{display:flex;gap:6px;align-items:center;font-size:var(--ev-s);color:#91e9ff}
-#flowEvoStage .ev-out svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(hover:hover){
- #flowEvoStage .ev-steps button:hover{background-color:#1b438d;border-color:#76b7ff}
- #flowEvoStage #flowUpgradeBtn:hover{transform:translateY(-2px);box-shadow:0 0 0 4px #195bff66,inset 0 0 14px #a8e5ff7a,0 0 34px #2873f9de}
- #flowEvoStage #openFlowDetailBtn:hover{color:white}
-}
-@keyframes evPulse{from{stroke-dashoffset:12}to{stroke-dashoffset:-101}}
-@keyframes evGleam{to{left:140%}}
-@keyframes evAppear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes evSpark{to{transform:rotate(180deg) scale(.85)}}
-@media(prefers-reduced-motion:no-preference){
- #flowEvoStage.is-loading .ev-signal{animation:evPulse .42s cubic-bezier(.36,.12,.58,1) var(--ev-delay) both}
- #flowEvoStage.is-loading #flowUpgradeBtn:before,#flowEvoStage #flowUpgradeBtn:hover:before{animation:evGleam .55s ease-out both}
- #flowEvoStage.is-loading #flowUpgradeBtn svg:first-child{animation:evSpark .58s ease-in-out both}
- #flowEvoStage .ev-steps button{animation:evAppear .34s cubic-bezier(.22,.7,.26,1) calc(46ms * var(--ev-i)) backwards}
- #flowEvoStage.is-closing .ev-samples{animation:evAppear .26s ease-out}
-}
-@media(max-width:800px){
- #workflow-intro .ev-board{--ev-gap:20px}
- #flowEvoStage .ev-lane li{gap:6px}
- #flowEvoStage .ev-gap{gap:7px}
- #flowEvoStage .ev-samples{gap:8px}
- #flowEvoStage .ev-samples>div{gap:6px}
-}
-@media(max-width:714px){
- #workflow-intro .ev-board{--ev-gap:24px}
- #flowEvoStage .ev-groups{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
- #flowEvoStage .ev-lane:nth-child(-n+2){grid-row:auto}
- #flowEvoStage .ev-lane:nth-child(2) i{display:none}
- #flowEvoStage .ev-gap{grid-column:1/-1;margin:0;gap:14px}
- #flowEvoStage .ev-gap svg{max-width:110px}
- #flowEvoStage .ev-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
- #flowEvoStage .ev-samples>div{flex-direction:column;text-align:center}
- #flowEvoStage .ev-samples>div>span{white-space:normal;text-wrap:balance}
- #flowEvoStage .ev-foot{flex-wrap:wrap;gap:4px}
-}
-@media(max-width:495px){
- #workflow-intro .ev-board{--ev-gap:20px;--ev-pad:15px;border-radius:13px}
- #flowEvoStage .ev-heading{gap:6px}
- #flowEvoStage .ev-handoff:before{display:none}
- #flowEvoStage .ev-heading h3{font-size:15px;gap:7px}
- #flowEvoStage .ev-heading h3 span{font-size:12px;padding-left:7px}
- #flowEvoStage .ev-phase{font-size:13px}
- #flowEvoStage .ev-gap svg{max-width:97px}
- #flowEvoStage .ev-steps{grid-template-columns:1fr;gap:8px}
- #flowEvoStage .ev-steps button{display:grid;grid-template-columns:1fr auto;grid-template-areas:"title result" "desc desc";gap:5px 9px;width:100%;padding:12px}
- #flowEvoStage .ev-steps .ev-out{grid-area:result}
- #flowEvoStage .ev-steps .ev-desc{grid-area:desc}
- #flowEvoStage .ev-steps .ev-title .ev-icon{margin:0}
- #flowEvoStage .ev-samples b{font-size:14px}
- #flowEvoStage .ev-foot{justify-content:center}
- #flowEvoStage .ev-foot>span{display:none}
- #flowEvoStage .ev-switch{min-height:54px}
- #flowEvoStage #flowUpgradeBtn{min-width:135px;min-height:44px}
- #flowEvoStage .ev-trace{width:calc(50% - 25px)}
-}
-@media(max-width:375px){
- #workflow-intro .ev-board{--ev-gap:15px;--ev-pad:12px}
- #flowEvoStage .ev-lane li{gap:4px;font-size:12px}
- #flowEvoStage .ev-lane small{font-size:11px}
- #flowEvoStage .ev-phase{gap:4px}
- #flowEvoStage .ev-samples b{font-size:13px}
- #flowEvoStage .ev-samples>div>span{font-size:11.5px}
- #flowEvoStage .ev-gap{gap:6px}
- #flowEvoStage .ev-gap svg{width:32%}
- #flowEvoStage .ev-heading h3{font-size:14px}
-}
-@media(prefers-reduced-motion:reduce){
- #flowEvoStage *{animation:none!important;transition:none!important}
-}
-
 @media(max-width:510px){
  #workflow-intro #intro-question span{display:block}
 }
@@ -14917,7 +14780,6 @@ tr[data-state="进行中"] .ts-tag:before{background:#0b9a83}
 #workflow-story #etNodes .et-btn:focus-visible{outline:2px solid #2855f5;outline-offset:2px}
 
 
-#flowEvoStage .ev-qty{white-space:nowrap}
 #workflow-story .et-btn small i{font-style:normal}
 #workflow-story #etHudCopy{align-items:baseline}
 #workflow-story #etHudCopy a{width:fit-content;color:var(--reading-blue);text-decoration:none;font-weight:610;white-space:nowrap}
@@ -15704,132 +15566,115 @@ html:has(#atlas-zoom[open]){overflow:hidden}
         <p>几套方案摆在一起，很难看出哪套更好用。即使选定了原型，研发还得用项目组件重写一遍。我和团队把这两次交接连起来，<strong>业务方先试用原型选方案，研发再接手按项目规范生成的代码。</strong></p>
       </section>
       <section id="sec-flow" aria-label="从原有的 13 个交付环节到 AI 工作流的 6 个阶段">
-        <div id="flowEvoStage" class="ev-board">
-          <div class="ev-heading">
-            <h3>原流程 <span>13 个环节</span></h3>
-            <span class="ev-handoff">按岗位交接</span>
+      <div class="flow-evo-stage" id="flowEvoStage">
+        <!-- AGO: LEGACY 13-STAGE WATERFALL -->
+        <div class="evo-ago-canvas">
+          <div class="ea-top">
+            <span class="ea-pill">AGO · 过去</span>
+            <span class="ea-sub">标准流程按岗位交接，缺少设计师的项目由产品和研发兼顾界面与验收</span>
           </div>
-          <div class="ev-groups">
-<div class="ev-lane"><div class="ev-phase"><svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h4"/></svg>需求阶段<i aria-hidden="true"></i></div><ol start="1"><li><span>01</span><b>需求分析</b><small>PO/BA</small></li><li><span>02</span><b>概要设计</b><small>架构师</small></li><li><span>03</span><b>原型设计</b><small>PO/BA</small></li><li><span>04</span><b>界面设计</b><small>设计</small></li><li><span>05</span><b>需求澄清</b><small>全员</small></li></ol></div>
-<div class="ev-lane"><div class="ev-phase"><svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>开发阶段<i aria-hidden="true"></i></div><ol start="6"><li><span>06</span><b>计划</b><small>TL</small></li><li><span>07</span><b>详设</b><small>开发</small></li><li><span>08</span><b>用例</b><small>QA</small></li><li><span>09</span><b>开发</b><small>开发</small></li></ol></div>
-<div class="ev-lane"><div class="ev-phase"><svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M12 2 3.5 5v6Q4 18 12 22q8-4 8.5-11V5ZM8 12l3 3 5-6"/></svg>测试验收<i aria-hidden="true"></i></div><ol start="10"><li><span>10</span><b>测试</b><small>QA</small></li><li><span>11</span><b>验收</b><small>PO/设计</small></li></ol></div>
-<div class="ev-lane"><div class="ev-phase"><svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="m2 10 19-7-7 19-3-9-9-3ZM11 13 21 3"/></svg>发布运营<i aria-hidden="true"></i></div><ol start="12"><li><span>12</span><b>发布</b><small>TL</small></li><li><span>13</span><b>运营</b><small>运维</small></li></ol></div>
-
-            <div class="ev-gap">
-              <svg aria-hidden="true" viewBox="0 0 158 75" fill="none" stroke-linejoin="round" stroke-linecap="round">
-                <g transform="translate(3 12)" stroke="#85aafe" stroke-width="1.4">
-                  <rect x="0" y="0" width="51" height="40" rx="4" fill="#173570" opacity=".55"/>
-                  <rect x="6" y="6" width="51" height="40" rx="4" fill="#133779"/>
-                  <rect x="12" y="12" width="51" height="40" rx="4" fill="#193b7a" stroke="#afcaff"/>
-                  <path d="M12 21H63M27 21V52M17 16.5H20M33 29H52M33 34H42"/>
-                  <path d="M17 28H22M17 33H22M17 38H22"/><rect x="33" y="39" width="22" height="6" rx="1" fill="#6898ff" stroke="none"/>
-                </g>
-                <path d="M71 42H98" stroke="#f7b982" stroke-width="1.6" stroke-dasharray="2.3 4"/>
-                <path d="M86 28 80 41H88L82 55" stroke="#ffc29b" stroke-width="2.7" fill="#263857"/>
-                <g transform="translate(102 15)" stroke="#a7c5fc" stroke-width="1.5">
-                 <rect y="3" width="51" height="46" rx="4" fill="#162f5a"/>
-                 <path d="M0 13H51M6 8H7M11 8H12M16 8H17" stroke="#81acfc"/>
-                 <path d="M18 24 11 31 18 38M33 24 40 31 33 38M28 22 23 40" stroke-width="2.2"/>
-                </g>
-              </svg>
-              <div><b>交接时的重复劳动</b><span>原型评审通过，研发仍要照着稿子再写一遍。</span></div>
+          <div class="legacy-full-bar" style="margin:0;border:0;padding:0;background:transparent;">
+            <div class="lf-groups">
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">需求阶段（5 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">01 需求分析<small>PO/BA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">02 概要设计<small>架构师</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">03 原型设计<small>PO/BA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step ued">04 界面设计<small>设计</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">05 需求澄清<small>全员</small></div>
+                </div>
+              </div>
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">开发阶段（4 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">06 计划<small>TL</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">07 详设<small>开发</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">08 用例<small>QA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">09 开发<small>开发</small></div>
+                </div>
+              </div>
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">测试验收（2 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">10 测试<small>QA</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step ued">11 验收<small>PO/设计</small></div>
+                </div>
+              </div>
+              <div class="lf-grp">
+                <div class="lf-grp-lbl">发布运营（2 环节）</div>
+                <div class="lf-chain">
+                  <div class="lf-step">12 发布<small>TL</small></div><span class="lf-sep">→</span>
+                  <div class="lf-step">13 运营<small>运维</small></div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="ev-switch">
-            <svg aria-hidden="true" class="ev-trace" viewBox="0 0 320 76" preserveAspectRatio="none"><g id="ev-pattern"><path d="M0 5 H66 C135 5 149 26 208 26 H320" opacity="0.42"/><path class="ev-signal" pathLength="100" style="--ev-delay:0ms" d="M0 5 H66 C135 5 149 26 208 26 H320"/><path d="M0 16 H72 C138 16 153 30 211 30 H320" opacity="0.48"/><path class="ev-signal" pathLength="100" style="--ev-delay:32ms" d="M0 16 H72 C138 16 153 30 211 30 H320"/><path d="M0 27 H78 C141 27 157 34 214 34 H320" opacity="0.54"/><path class="ev-signal" pathLength="100" style="--ev-delay:64ms" d="M0 27 H78 C141 27 157 34 214 34 H320"/><path d="M0 38 H84 C144 38 161 38 217 38 H320" opacity="0.60"/><path class="ev-signal" pathLength="100" style="--ev-delay:96ms" d="M0 38 H84 C144 38 161 38 217 38 H320"/><path d="M0 49 H90 C147 49 165 42 220 42 H320" opacity="0.66"/><path class="ev-signal" pathLength="100" style="--ev-delay:128ms" d="M0 49 H90 C147 49 165 42 220 42 H320"/><path d="M0 60 H96 C150 60 169 46 223 46 H320" opacity="0.72"/><path class="ev-signal" pathLength="100" style="--ev-delay:160ms" d="M0 60 H96 C150 60 169 46 223 46 H320"/><path d="M0 71 H102 C153 71 173 50 226 50 H320" opacity="0.78"/><path class="ev-signal" pathLength="100" style="--ev-delay:192ms" d="M0 71 H102 C153 71 173 50 226 50 H320"/><circle cx="36" cy="16" r="2.1"/><circle cx="124" cy="38" r="2.7"/><circle cx="78" cy="60" r="2"/></g></svg>
-            <button type="button" class="ev-upgrade" id="flowUpgradeBtn" aria-controls="evoNowReveal" aria-expanded="false">
-              <svg aria-hidden="true" viewBox="0 0 28 28" fill="currentColor"><path d="M11.7 3.4C13.4 11.4 14.6 12.7 22.6 14.3Q13.5 16.1 11.7 25.2C10.1 17.3 8.9 16 1 14.3Q10.1 12.4 11.7 3.4ZM21.8 0Q22.5 5.2 27.5 5.9Q22.5 6.6 21.8 11.7Q21.1 6.6 16 5.9Q21.1 5.2 21.8 0ZM22 18Q22.5 21.4 26 22Q22.5 22.5 22 26Q21.4 22.5 18 22Q21.4 21.4 22 18Z"/></svg><span id="flowUpgradeLabel">AI 进化</span>
-              <svg aria-hidden="true" viewBox="0 0 20 20" class="ev-arr"><path d="m4.5 7 5.5 5.5L15.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <svg aria-hidden="true" class="ev-trace" viewBox="0 0 320 76" preserveAspectRatio="none"><use href="#ev-pattern"/></svg>
-          </div>
-          <div class="ev-samples" id="evSamples">
-            <div>
-              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ev-glass" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#c0e7ff"/><stop offset=".34" stop-color="#699bff"/><stop offset="1" stop-color="#2453fe"/></linearGradient>
-                  <linearGradient id="ev-back" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#3473ed"/><stop offset="1" stop-color="#152f8b"/></linearGradient>
-                </defs>
-                <g stroke-linejoin="round" stroke-width="1.35">
-                  <path d="M4 38 31 24 59 38 32 53Z" fill="#112f8d" stroke="#4783ec"/>
-                  <path d="M4 30 31 16 59 30 32 45Z" fill="url(#ev-back)" stroke="#7abfff"/>
-                  <path d="M4 22 31 8 59 22 32 37Z" fill="url(#ev-glass)" stroke="#cceeff"/>
-                  <path d="M12 18 40 33M22 23 37 15M30 27 39 22" stroke="white" stroke-linecap="round"/>
-                  <path d="m44 32 17 10-8 1-3 8Z" fill="#ecfcff" stroke="#b9e5ff"/>
-                </g>
-              </svg>
-              <span><b>UX Skill</b>生成原型对比方案</span>
-            </div>
-            <div>
-              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <g stroke-width="1.4" stroke-linejoin="round">
-                  <path d="M4 18 41 8 52 14 52 43 14 54 4 48Z" fill="url(#ev-back)" stroke="#6095ff"/>
-                  <path d="M14 24 52 14V43L14 54Z" fill="#17469b" stroke="#74aeff"/>
-                  <path d="M20 27 59 16V47L20 58Z" fill="url(#ev-glass)" stroke="#b9edff"/>
-                  <path d="M20 34 59 23M24 29.5l2-.5m2.5-.7 2-.5" stroke="#e3fbff"/>
-                  <path d="m33 39-5 6 5 3m14-13 5 3-5 6M42 33l-4 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-                </g>
-              </svg>
-              <span><b>UI Skill</b>复用组件改源码</span>
-            </div>
-            <div>
-              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <g stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
-                  <rect x="5" y="11" width="45" height="34" rx="4" stroke="#78aaff" fill="url(#ev-back)"/>
-                  <rect x="11" y="17" width="45" height="34" rx="4" stroke="#c5ecff" fill="url(#ev-glass)"/>
-                  <path d="M11 25H56M17 21H20M17 31H27V43H17zM32 31H48M32 37H40" stroke="#e2f4ff"/>
-                  <path d="M7 38H60" stroke="#8cfff3" stroke-width="2"/>
-                  <circle cx="49" cy="46" r="12" fill="#0f4b91" stroke="#9bffff"/>
-                  <path d="m43 46 4 4 8-8" stroke="#affffb" stroke-width="2.6"/>
-                </g>
-              </svg>
-              <span><b>Playwright</b>自动检查 <span class="ev-qty">74 项</span>布局规则</span>
-            </div>
-          </div>
-          <div id="evoNowReveal" hidden>
-            <div class="ev-heading">
-              <h3>AI 工作流 <span>6 个阶段</span></h3>
-              <span class="ev-handoff">同一条需求贯穿交付</span>
-            </div>
-            <div class="ev-steps" role="group" aria-label="查看各阶段的分工与交付物">
-<button type="button" aria-haspopup="dialog" data-open-stage="0" style="--ev-i:0">
- <span class="ev-title"><i>01</i>确认需求<svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M5 19 18 6M6 6h12v12"/></svg></span>
- <span class="ev-desc">AI 整理工单和用户场景，产品圈定本次范围。</span>
- <span class="ev-out"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9zM8 11h8M8 15h5"/></svg>需求说明</span>
-</button>
-<button type="button" aria-haspopup="dialog" data-open-stage="1" style="--ev-i:1">
- <span class="ev-title"><i>02</i>评审原型<svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M5 19 18 6M6 6h12v12"/></svg></span>
- <span class="ev-desc">UX Skill 给出不同路径，业务方试走后选定方案。</span>
- <span class="ev-out"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11M13 13h5M13 16h3"/></svg>可操作原型</span>
-</button>
-<button type="button" aria-haspopup="dialog" data-open-stage="2" style="--ev-i:2">
- <span class="ev-title"><i>03</i>生成页面<svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M5 19 18 6M6 6h12v12"/></svg></span>
- <span class="ev-desc">UI Skill 读取项目规范，复用组件修改源码。</span>
- <span class="ev-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>前端代码</span>
-</button>
-<button type="button" aria-haspopup="dialog" data-open-stage="3" style="--ev-i:3">
- <span class="ev-title"><i>04</i>自动验收<svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M5 19 18 6M6 6h12v12"/></svg></span>
- <span class="ev-desc">AI 自测功能，Playwright 检查布局并回传报告。</span>
- <span class="ev-out"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="m8 10 3 3 5-6M12 18v3M8 21h8"/></svg>验收记录</span>
-</button>
-<button type="button" aria-haspopup="dialog" data-open-stage="4" style="--ev-i:4">
- <span class="ev-title"><i>05</i>审核上线<svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M5 19 18 6M6 6h12v12"/></svg></span>
- <span class="ev-desc">研发评审代码、联调测试，发布后验证关键操作。</span>
- <span class="ev-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15H3v5h18v-5h-2M12 15V3m-5 5 5-5 5 5"/></svg>上线版本</span>
-</button>
-<button type="button" aria-haspopup="dialog" data-open-stage="5" style="--ev-i:5">
- <span class="ev-title"><i>06</i>项目复盘<svg aria-hidden="true" viewBox="0 0 24 24" class="ev-icon"><path d="M5 19 18 6M6 6h12v12"/></svg></span>
- <span class="ev-desc">AI 汇总反馈，团队复验后把共性问题写入规则。</span>
- <span class="ev-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9a9 9 0 0 0-16-3L3 9m0-6v6h6M3 15a9 9 0 0 0 16 3l2-3m0 6v-6h-6"/></svg>公共规则</span>
-</button>
-
-            </div>
-          </div>
-          <div class="ev-foot">
-            <span>原型、源码和验收结果关联到同一条需求</span>
-            <button type="button" id="openFlowDetailBtn" aria-haspopup="dialog">查看 6 个阶段的分工与交付物 <span aria-hidden="true">↗</span></button>
           </div>
         </div>
+
+        <!-- INTERACTIVE AI-UPGRADE BUTTON -->
+        <div class="evo-trigger-bridge">
+          <div class="etb-line" aria-hidden="true"></div>
+          <button type="button" class="evo-upgrade-btn" id="flowUpgradeBtn" aria-expanded="false" aria-controls="evoNowReveal">
+            <span class="eub-spark" aria-hidden="true">✦</span>
+            <span id="flowUpgradeLabel">展开 AI 工作流的 6 个阶段</span>
+            <span class="eub-arr" aria-hidden="true">↓</span>
+          </button>
+          <div class="etb-line-bottom" aria-hidden="true"></div>
+        </div>
+
+        <!-- NOW: CLEAN 6-STAGE AI-NATIVE WORKFLOW (REVEALED ON CLICK) -->
+        <div class="evo-now-reveal" id="evoNowReveal" inert>
+          <div class="evo-now-inner">
+            <div class="evo-now-canvas">
+              <div class="ea-top" style="margin-bottom:0;">
+                <span class="ea-pill now">NOW · AI-Native 升级后</span>
+                <span class="ea-sub">沿用已确认的设计和项目代码，产物与处理状态自动同步到需求平台</span>
+              </div>
+
+              <div class="now-clean-grid">
+                <div class="nc-stage">
+                  <div class="nc-top"><span class="nc-num">01</span><span class="nc-flag">产品确认</span></div>
+                  <h4>确认需求</h4>
+                  <p>AI 梳理需求，产品确认谁在用、要完成什么任务。</p>
+                </div>
+                <div class="nc-stage is-hub">
+                  <div class="nc-top"><span class="nc-num">02</span><span class="nc-flag">设计主导</span></div>
+                  <h4>评审交互原型</h4>
+                  <p>UX Skill 分析用户需求、梳理页面流程，业务方试用原型后选定方案。</p>
+                </div>
+                <div class="nc-stage is-hub">
+                  <div class="nc-top"><span class="nc-num">03</span><span class="nc-flag">规范复用</span></div>
+                  <h4>生成前端代码</h4>
+                  <p>UI Skill 复用现有组件，按项目规范生成可运行页面。</p>
+                </div>
+                <div class="nc-stage is-hub">
+                  <div class="nc-top"><span class="nc-num">04</span><span class="nc-flag">设计工程</span></div>
+                  <h4>检查功能与布局</h4>
+                  <p>检查功能和两种屏幕下的布局，验收后自动回传产物、更新需求状态。</p>
+                </div>
+                <div class="nc-stage">
+                  <div class="nc-top"><span class="nc-num">05</span><span class="nc-flag">发布把关</span></div>
+                  <h4>审核与上线</h4>
+                  <p>研发评审代码，合入生产仓，发布后验证关键操作。</p>
+                </div>
+                <div class="nc-stage is-hub">
+                  <div class="nc-top"><span class="nc-num">06</span><span class="nc-flag">团队共用</span></div>
+                  <h4>复盘与复用</h4>
+                  <p>团队把评审结论和线上反馈整理成规则，供后续需求复用。</p>
+                </div>
+              </div>
+
+              <div class="evo-now-footer">
+                <button type="button" class="enf-detail-btn" id="openFlowDetailBtn">
+                  <span>查看每一步由谁确认、交付什么</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       </section>
     </div>
 
@@ -17963,15 +17808,21 @@ html:has(#atlas-zoom[open]){overflow:hidden}
 
   /* ==================== RESTRAINED WEB MICRO-INTERACTIONS ==================== */
 
-  document.querySelectorAll('[data-open-stage]').forEach(button => {
-    button.addEventListener('click', () => {
-      flowTrigger = button;
-      setFlowModal(true);
-      const step = flowModal.querySelector('[data-fm-jump="' + button.dataset.openStage + '"]');
-      step.click();
-      step.focus({preventScroll:true});
+  /* 1. Overview 02: Click-to-Upgrade Kinetic Evolution (AGO 13 -> NOW 6) */
+  (function initFlowUpgrade() {
+    const stage = document.getElementById('flowEvoStage');
+    const btn = document.getElementById('flowUpgradeBtn');
+    const lbl = document.getElementById('flowUpgradeLabel');
+    if (!stage || !btn || !lbl) return;
+    btn.addEventListener('click', () => {
+      const upgraded = stage.classList.toggle('upgraded');
+      document.getElementById('evoNowReveal').inert = !upgraded;
+      btn.setAttribute('aria-expanded', upgraded ? 'true' : 'false');
+      lbl.textContent = upgraded
+        ? '收起 AI 工作流的 6 个阶段'
+        : '展开 AI 工作流的 6 个阶段';
     });
-  });
+  })();
 
   document.querySelectorAll('.cap-tree').forEach(tree => {
     const buttons = tree.querySelectorAll('button[data-example]');
@@ -18880,43 +18731,6 @@ function initFlowOptics(model, stages, reduced) {
   bindDecisions(document.getElementById('etStage'));
 
   bindWorkflow(document.getElementById('flowDetailModal'));
-  // Keep the original handoffs visible while opening the six-stage workflow.
-  const board = document.getElementById('flowEvoStage');
-  const toggleFlow = board.querySelector('#flowUpgradeBtn');
-  const label = board.querySelector('#flowUpgradeLabel');
-  const upgraded = board.querySelector('#evoNowReveal');
-  const samples = board.querySelector('#evSamples');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let pending = 0;
-  function changeFlow(open) {
-    pending = 0;
-    samples.hidden = open;
-    upgraded.hidden = !open;
-    board.classList.remove('is-loading');
-    board.classList.toggle('is-closing', !open);
-    toggleFlow.setAttribute('aria-expanded', String(open));
-    toggleFlow.removeAttribute('aria-busy');
-    label.textContent = open ? '收起新流程' : 'AI 进化';
-    if (open) {
-      const trigger = toggleFlow.getBoundingClientRect();
-      if (trigger.bottom > 0 && trigger.top < innerHeight && upgraded.getBoundingClientRect().bottom > innerHeight - 28)
-        toggleFlow.parentElement.scrollIntoView({block:'start',behavior:calm.matches ? 'instant' : 'smooth'});
-    }
-  }
-  toggleFlow.addEventListener('click', () => {
-    if (pending) {
-      clearTimeout(pending);
-      changeFlow(true);
-    } else if (!upgraded.hidden) changeFlow(false);
-    else if (calm.matches) changeFlow(true);
-    else {
-      board.classList.remove('is-closing');
-      board.classList.add('is-loading');
-      label.textContent = '进化中…';
-      toggleFlow.setAttribute('aria-busy','true');
-      pending = setTimeout(() => changeFlow(true), 570);
-    }
-  });
 
 })();
 
