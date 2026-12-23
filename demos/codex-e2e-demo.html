@@ -2128,6 +2128,163 @@
   .turn-files ul {flex-direction:column}
 }
 
+
+.cca-chat:not([data-round="10"]) {
+&{
+ color-scheme:light;--ink:#132521;--muted:#54645f;--line:#dfe7e3;--bg:#f3f6f5;--paper:white;
+ --accent:#2058a0;--accent-fill:#e7efff;--green:#00694e;--tint:#e4f5ed;--orange:#a44a16;--peach:#fff0e4;
+ --purple:#634396;--lavender:#f0edfb;--text:#2c413a;--strong:#153c31;--shadow:0 2px 4px #203c3404,0 10px 30px -15px #102d2220;
+ font:17px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)
+}
+*{box-sizing:border-box}
+h1,h2,h3,p{margin:0}
+main{overflow-wrap:anywhere;max-width:990px;margin:auto;padding:clamp(12px,4vw,36px);padding-bottom:max(36px,env(safe-area-inset-bottom))}
+.eyebrow,.meta,details,.empty,.review-entry,main>header p{color:var(--muted)}
+.eyebrow,.meta,.review-entry{font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(28px,3.2vw,36px);line-height:1.4;letter-spacing:-.035em;margin:6px 0}
+h2{margin:28px 0 12px;font-size:21px}
+h2 span,summary:hover{color:var(--accent)}
+h3{font-size:clamp(22px,2vw,27px);line-height:1.44;letter-spacing:-.018em;font-weight:730;text-wrap:pretty;margin-top:14px}
+.seq{color:#78958b;margin-right:.35em;font-variant-numeric:tabular-nums}
+.task,.empty{border-radius:20px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);margin-top:18px}
+.task{container-type:inline-size;padding:clamp(18px,2.3vw,34px)}
+.stampline,.stamps,.kind{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.stampline{justify-content:space-between;row-gap:10px}
+.kind,.minor{font-size:15px;line-height:1.4;font-weight:650}
+.kind{flex-wrap:nowrap;gap:6px;border-radius:8px;padding:5px 10px;background:var(--tint);color:var(--green)}
+.kind svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.kind.review{background:var(--accent-fill);color:var(--accent)}
+.kind.review-waiting{background:var(--lavender);color:var(--purple)}
+.minor{color:var(--orange)}
+.preview{border-radius:10px;background:var(--peach);color:var(--orange);padding:10px 14px;margin-bottom:14px;font-size:15px}
+.body{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin-top:18px}
+.pair{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:17px;font-size:17px;line-height:1.7;color:var(--text)}
+.pair>b{font-size:16px;font-weight:540;color:var(--muted);white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.pair>span,details p{min-width:0;white-space:pre-line}
+.pair.advice,.pair.advice>b{color:var(--orange)}
+.route{padding-top:15px;border-top:1px solid var(--line);color:var(--strong)}
+.route>b,.route strong{color:var(--green);font-weight:700}
+summary{cursor:pointer;width:fit-content;color:var(--green);font-weight:600}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty{padding:24px 18px;text-align:center}
+.review-entry{margin-top:18px}
+}
+.cca-chat[data-round="10"] {color-scheme:light;
+&{--green:light-dark(#00694e,#86dfc0);--forest:light-dark(#004936,#b3efda);--ink:light-dark(#132521,#ecf4f0);--muted:light-dark(#54645f,#bdcfc6);--soft:light-dark(#f4f7f6,#25322d);--bg:light-dark(#f3f6f5,#151c19);--line:light-dark(#dfe7e3,#3b4b44);--paper:light-dark(#fff,#202925);--accent:light-dark(#225b9d,#adceff);--accent-fill:light-dark(#e9f1fc,#273850);--tint:light-dark(#e4f5ed,#203d34);--shadow:0 2px 4px #203c3404,0 10px 30px -15px #173c3021;--orange:light-dark(#a44a16,#ffc08e);--peach:light-dark(#fff1e5,#452f21);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+.task,.empty{padding:clamp(18px,4vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);margin:14px 0 0;container-type:inline-size}
+.cardhead{display:block}
+.stampline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kind,.stampline .kind{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14px;line-height:1.45;border-radius:8px;padding:5px 10px;background:var(--tint);color:var(--green)}
+.kind svg,.empty svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.stampline .review,.kind.review{color:var(--accent);background:var(--accent-fill)}
+.stampline .review-waiting{color:light-dark(#634396,#dcc7ff);background:light-dark(#f0edfb,#392d51)}
+.stampline .returned,.issue{background:var(--peach);color:var(--orange)}
+.cardhead :is(h2,h3){margin:13px 0 0;line-height:1.44;font-size:clamp(20px,3.3vw,27px);font-weight:730;letter-spacing:-.018em;color:var(--ink);text-wrap:pretty}
+.cardhead .stampline .meta{font-size:14px;line-height:1.6;text-align:left;max-width:100%;margin:0;color:var(--muted)}
+.task .pair{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:15px;align-items:baseline;margin:14px 0 0;font-size:clamp(15px,2.2vw,17px);line-height:1.7;white-space:pre-line;color:var(--ink)}
+.pair>:is(b,strong){color:var(--muted);white-space:nowrap;font-size:.95em;font-weight:560}
+.task .route{border-top:1px solid var(--line);padding-top:14px;color:var(--forest)}
+.route>strong{font-weight:700;color:var(--green)}
+.task .advice,.advice>strong{color:var(--orange)}
+.empty{text-align:center;padding:clamp(28px,6vw,52px) 14px}
+.empty .disc{width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--tint);color:var(--green)}
+.empty.review .disc{color:var(--accent);background:var(--accent-fill)}
+.empty.issue .disc{color:var(--orange);background:var(--peach)}
+.empty h2{font-size:20px;margin:12px 0 4px;color:var(--ink);font-weight:700}
+.empty p{font-size:14px;color:var(--muted);margin:0}
+.empty.issue p{color:var(--orange)}
+@container(max-width:340px){.task .pair{grid-template-columns:1fr;gap:3px}.cardhead :is(h2,h3){font-size:19px}}
+
+&{color-scheme:light dark;background:transparent}
+main{padding:clamp(8px,2vw,18px);max-width:840px}
+.filter{background:var(--soft);border:0;border-radius:12px}
+.filter .filt[aria-pressed=true]{background:var(--paper);color:var(--forest)}
+.sendrow{flex-wrap:wrap;position:static}
+.sendrow .primary{background:var(--green);color:var(--paper)}
+.task .pair .usertext{min-width:0;white-space:pre-line}
+.task .pair strong{color:var(--muted)}
+.task .cardhead .stampline .review-meta{margin:0}
+@media(max-width:500px){.pickrow{flex-wrap:wrap}.pickrow label{min-height:44px}}
+.task .scope-name{display:block;line-height:1.5;overflow-wrap:anywhere;color:var(--accent);font-size:14px;margin-top:10px}
+.task .source h4{color:var(--muted);font-size:14px;margin-top:6px}
+.task .source .reference-tag{color:var(--muted);font-size:12px;line-height:1.35}
+.task .source .quoted{padding:10px 14px;background:var(--soft);border-radius:8px;font-size:16px}
+.task .pair.custom>b{white-space:normal;overflow-wrap:anywhere;max-width:10em}
+.task-details{color:var(--muted);font-size:13px}
+.task-details summary{cursor:pointer}
+.task .source section{overflow-wrap:anywhere}
+}
+
+/* Inline CCA presentation in the Codex chat. Keep the offline templates scoped to these messages. */
+.chat-feed .cca-chat{
+ --green:#00694e;--forest:#004936;--tint:#e4f5ed;--line:#dfe7e3;--ink:#132521;--text:#2c413a;--muted:#53675f;
+ background:transparent;color-scheme:light;font:450 14px/1.52 var(--sans);color:var(--ink);
+ width:min(100%,640px);align-self:flex-start;min-width:0;overflow-wrap:anywhere;container:ccamessage / inline-size;
+}
+.cca-chat .chatByline,.cca-chat .chatByline b,.cca-chat .chatFoot,.cca-chat .people,.cca-chat button,.cca-chat .noteRow{display:flex;align-items:center}
+.cca-chat .chatByline{gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.cca-chat .chatByline b{font-size:14px;font-weight:660;gap:8px;color:#123e32;letter-spacing:-.01em}
+.cca-chat .chatByline i{width:17px;height:17px;border-radius:5px;background:linear-gradient(145deg,#00694e 0 30%,#fff 31% 38%,#00694e 39% 60%,#fff 61% 68%,#00694e 69%)}
+.cca-chat .chatByline b span{font-size:12px;color:#9ab1a9;font-weight:450}
+.cca-chat .chatByline small{font:460 11.5px/1.5 var(--sans);color:#65756f}
+.chat-feed .cca-chat article.task{margin:0;padding:16px 18px;background:white;border:1px solid #d5e4dd;border-radius:15px;box-shadow:0 3px 11px #16332708;color:var(--ink)}
+.chat-feed .cca-chat .task :is(.kind,.meta){font-size:12px;line-height:1.45;margin:0}
+.chat-feed .cca-chat .task .kind{min-height:24px;padding:4px 9px;gap:5px;border-radius:7px}
+.chat-feed .cca-chat .kind svg{height:15px;width:15px}
+.chat-feed .cca-chat .task .scope-name{display:block;margin-top:9px;color:#20589b;font-size:12px;line-height:1.5;font-weight:580}
+.chat-feed .cca-chat .task :is(h2,h3){display:block;font:670 17px/1.48 var(--sans);margin:9px 0 0;letter-spacing:-.015em;color:var(--ink)}
+.chat-feed .cca-chat .task h2{margin-top:4px}
+.chat-feed .cca-chat .task .body{margin-top:11px;gap:8px}
+.chat-feed .cca-chat .task .pair,.chat-feed .cca-chat .task .noteRow{margin:0;gap:13px;line-height:1.6;font-size:13.5px;align-items:baseline}
+.chat-feed .cca-chat .task .cardhead+.pair,.cca-chat .task .pair+.pair{margin-top:9px}
+.chat-feed .cca-chat .task .pair>b,.chat-feed .cca-chat .noteRow>span{white-space:nowrap;font:550 12.5px/1.6 var(--sans);color:var(--muted)}
+.chat-feed .cca-chat .task .route{padding-top:9px}
+.chat-feed .cca-chat .task .route>b,.chat-feed .cca-chat .task .route strong{color:var(--green);font-weight:620}
+.cca-chat .sourceDocs{display:flex;flex-wrap:wrap;gap:5px 12px;background:#f3f7f5;border-radius:7px;padding:8px 12px;font-size:12.5px;margin:10px 0;color:#2d4a40;align-items:baseline}
+.cca-chat .sourceDocs span{position:relative;padding-left:12px}
+.cca-chat .sourceDocs span::before{content:"";position:absolute;left:0;top:4px;height:11px;border-left:1px solid #b9ccc5}
+.cca-chat .usertext{white-space:pre-wrap;overflow-wrap:anywhere}
+.cca-chat .noteRow textarea{display:block;flex:1;resize:vertical;min-width:0;padding:6px 10px;min-height:34px;max-height:100px;border-radius:7px;border:1px solid #d4e0da;font:440 13px/1.55 var(--sans);color:var(--ink);background:white}
+.cca-chat .noteRow textarea::placeholder{color:#74817c}
+.cca-chat #reviewHint{margin:6px 0 0;color:#a4431e;font-size:12px}
+.cca-chat [hidden]{display:none!important}
+.cca-chat textarea[aria-invalid=true]{border-color:#c35727}
+.chat-feed .cca-chat button{align-items:center;justify-content:center;padding:6px 12px;min-height:32px;background:#f2f6f4;color:#244339;border:1px solid transparent;font:560 13px/1.4 var(--sans);border-radius:8px;cursor:pointer;transition:background-color .15s}
+.chat-feed .cca-chat button:hover:not(:disabled){background:#e4f1ea;color:#00593e}
+.chat-feed .cca-chat button.primary{background:var(--green);color:white}
+.chat-feed .cca-chat button.primary:hover:not(:disabled){background:#004a39;color:white}
+.chat-feed .cca-chat button.quiet{border-color:#c7ded3;background:#f4fbf7;color:#00664b}
+.chat-feed .cca-chat button:disabled{cursor:default;background:#edf5f1;color:#49645a;opacity:1;border-color:transparent}
+.chat-feed .cca-chat :is(button,textarea):focus-visible{outline:2px solid #168364;outline-offset:2px}
+.chat-feed .cca-chat .pickrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.cca-chat .people{padding:3px;background:#f0f5f3;border-radius:10px;gap:4px;margin-bottom:8px}
+.chat-feed .cca-chat .people button{flex:1;padding:4px 2px;font-size:13px;min-height:29px;border-radius:7px;background:transparent;white-space:nowrap;font-weight:500}
+.chat-feed .cca-chat .people button[aria-pressed=true]{color:#006044;box-shadow:0 1px 3px #113a2b14;background:white;border-color:#d6e7df;font-weight:650}
+.cca-chat .chatFoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-size:12px;color:#53675f;margin-top:12px}
+.cca-chat .chatFoot button{margin-left:auto;flex:none}
+.chat-feed .cca-chat button.inlineAction{font-size:12.5px;display:inline-flex;color:#00694e;padding:0 2px;margin-left:6px;min-height:0;font-weight:600;line-height:1.5;background:none;border-bottom:1px solid #b6d1c6;border-radius:0}
+@container ccamessage (max-width:475px){
+ .chat-feed .cca-chat .task:is(article){padding:13px}
+ .chat-feed .cca-chat .task :is(.kind,.meta){font-size:11px}
+ .chat-feed .cca-chat .task .kind{padding:3px 6px}
+ .chat-feed .cca-chat .task .stampline{gap:5px}
+ .chat-feed .cca-chat .task :is(h2,h3){font-size:15px}
+ .chat-feed .cca-chat .task .pair,.chat-feed .cca-chat .task .noteRow{gap:9px;font-size:13px}
+ .chat-feed .cca-chat .task .pair>b,.chat-feed .cca-chat .noteRow>span{font-size:12px}
+ .chat-feed .cca-chat .sourceDocs{font-size:11.5px;gap:4px 7px;padding:7px}
+ .chat-feed .cca-chat .sourceDocs span{padding-left:7px}
+ .chat-feed .cca-chat button{font-size:12px;padding:6px;min-height:34px}
+ .chat-feed .cca-chat .chatFoot{font-size:11.5px}
+ .chat-feed .cca-chat .chatByline b{font-size:13px;gap:5px}
+ .chat-feed .cca-chat .people button{font-size:12px}
+}
+@container ccamessage (max-width:335px){
+ .chat-feed .cca-chat .task .meta{letter-spacing:-.03em}
+ .chat-feed .cca-chat .task .pickrow button{padding:5px 1px}
+ .chat-feed .cca-chat .task .noteRow textarea{font-size:12px;padding:7px}
+}
+
+
 </style>
 </head>
 <body>
@@ -2620,10 +2777,7 @@ const ROUNDS = [
       { cmd: 'git push origin codex/proposal-cca-096 && sqlite3 cca.db "INSERT review_cards..."', sub: '正文存 Git 审阅分支，状态机与回执写 SQLite（线上 Main 仍锁定 v1.2）', ms: '420ms' },
       { cmd: 'im_notify --card CCA-096 --level L3 --scope "研发协同台·本周计划"', sub: '向团队负责人发送带版本差异与防误泛化范围锁的审核提醒', ms: '380ms' }
     ],
-    aiHtml: `
-      <p>方案 A 产物、推理依据与 74/74 门禁记录已写入企业共享仓<strong>待审区（Pending）</strong>，未覆盖线上正在生效的 <code>v1.2</code>。</p>
-      <p>已向团队负责人生成 <strong>L3 级结构化审核卡（<code>#CCA-096</code>）</strong>，附带现行版本差异、证据来源以及<strong>「仅限研发协同台 · 本周计划生效」适用范围锁</strong>，防止后续个人 AI 误泛化到全公司其他业务线。待负责人签署批准后，才会升入 <code>Main v1.3</code> 并将 <code>v1.2</code> 归档至 <code>Archive</code>。</p>
-    `,
+    aiHtml: `<p>方案 A、设计依据和验收记录已关联到同一张审核卡。请确认是否启用新版。</p>`,
     subTab: 'queue', engTab: 'runtime'
   },
   {
@@ -2638,14 +2792,7 @@ const ROUNDS = [
       { cmd: 'sqlite3 cca.db "SELECT * FROM delivery_receipts WHERE card_id=\'CCA-096\'"', sub: '核验 5 节点证据链：IM通知 → 本人已读 → 个人AI拉取 → 执行中 → 复验', ms: '390ms' },
       { cmd: 'dispatch_subtasks(TASK-301[研发], TASK-302[产品], TASK-303[交互])', sub: '拆解子任务并关联同一事项编号，通过企业 IM 精准提醒（0 重复外发）', ms: '460ms' }
     ],
-    aiHtml: `
-      <p>已为 4 类角色完成同源上下文分发与任务拆解：</p>
-      <ul>
-        <li><strong>按角色过滤噪音：</strong>研发只看生效版本与组件契约、产品看未清边界与退回理由、负责人只看需拍板的 L3 决策项——但四方永远锚定同一份生效版本号；</li>
-        <li><strong>五节点交接证据：</strong>不再把“文档上传完毕”当成“交接完成”，而是逐节点追踪「IM 通知 → 本人收到 → 个人 Codex 实际读取 → 开始处理 → 提交复验」；</li>
-        <li><strong>自动派单：</strong>已基于缺口与交付物自动拆解出 <code>TASK-301</code>（前端联调）、<code>TASK-302</code>（产品补清跨组权限）与 <code>TASK-303</code>（交互补充弱网异常态）三条关联子任务。</li>
-      </ul>
-    `,
+    aiHtml: `<p>我把这条需求拆成了 3 项任务。切换角色，查看每个人要交付什么。</p>`,
     subTab: 'dispatch', engTab: 'runtime'
   },
   {
@@ -2660,14 +2807,7 @@ const ROUNDS = [
       { cmd: 'speaker_attribution_guard(matched=4, total=5)', sub: '1 处发言归属置信度不足 → 显式标为待核对缺口，禁止自动派单', ms: '340ms' },
       { cmd: 'git commit review-drafts/2026-12-04/daily.md && notify_reviewers()', sub: '分流至 Candidate / Exploration / Pending / Main / Archive 5 区', ms: '620ms' }
     ],
-    aiHtml: `
-      <p>每日 17:30 定时巡检已完成，结果已写入共享仓审阅分支 <code>review-drafts/2026-12-04/daily.md</code>：</p>
-      <ul>
-        <li><strong>降噪提炼：</strong>从 251 条原始去重群消息与跨部门会议记录中剔除 94% 闲聊，提取 14 条高信号变更事实与 2 条新待审线索；</li>
-        <li><strong>诚实缺口守卫：</strong>上午会议录音 5 位发言人中稳定识别 4 位，第 5 位涉及排期的发言已显式标记为<strong>「说话人归属待核对」</strong>，不凭猜测派发任务；</li>
-        <li><strong>五区秩序治理：</strong>所有条目已按证据成熟度分流至 <code>Candidate / Exploration / Pending / Main / Archive</code>，避免新会议随意覆盖旧正式决议。</li>
-      </ul>
-    `,
+    aiHtml: `<p>我从 251 条群消息和会议记录里提取了 14 条变更，整理出 3 件需要跟进的事。</p>`,
     subTab: 'digest', engTab: 'daily'
   }
 ];
@@ -2741,7 +2881,7 @@ let ccaCards = [
 ];
 let ccaSubtasks = [
   { id: 'TASK-301', owner: '研发同学', title: '合入 WeeklyPlan.tsx 并联调 BizGroupTable 过滤', status: '执行中 · 已核验远端版本', pinged: false },
-  { id: 'TASK-302', owner: '产品同学', title: '补清跨组转派权限口径并推进 #CCA-097', status: '待补证 · 已发企业 IM 提醒', pinged: false },
+  { id: 'TASK-302', owner: '产品同学', title: '补清跨组转派权限口径并推进 #CCA-097', status: '待补证 · 等待产品确认', pinged: false },
   { id: 'TASK-303', owner: '交互设计师', title: '补充弱网/空态下 6 分类 Tab 骨架屏异常态', status: '排队中 · 关联同一事项编号', pinged: false }
 ];
 let ccaRuntimeLogs = [
@@ -2917,12 +3057,137 @@ const turnArtifacts = [
   [['tl-ux-demo.html', '方案 A / B 评审原型', 'screen'], ['design-rationale.md', '关键交互的设计依据', 'note']],
   [['WeeklyPlan.tsx', '本周计划页面源码', 'code'], ['design-tokens.json', '项目样式变量', 'code']],
   [['WeeklyPlan.tsx', '修复卡片间距', 'code'], ['布局复验报告', '双视口 · 74 项通过', 'check']],
-  [['CCA-096 审核卡', '仅限本周计划 · 提交待审', 'check'], ['cca-runtime.log', '版本差异与送审记录', 'log']],
-  [['TASK-301 至 303', '研发、产品与交互任务单', 'note'], ['cca-runtime.log', '角色分工与交接记录', 'log']],
-  [['daily.md', '每日摘要草稿 · 一处归属待核实', 'note']]
+
 ];
 
+// Each CCA message uses the same local state as the detailed simulation.
+let reviewDraft='', submittedNote='', reviewing=false;
+const ccaSymbols={"review": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "work": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"m7.5 12 3 3 6-6\"/>", "review-waiting": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>"};
+function ccaIcon(name) {
+  return '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">'+ccaSymbols[name]+'</svg>';
+}
+function ccaText(value){
+ const node=document.createElement('span');
+ node.textContent=value;
+ return node.innerHTML;
+}
+function ccaTop(kind) {
+ return '<div class="chatByline"><b><i aria-hidden="true"></i>CCA<span> / </span>'+kind+'</b><small>CCA 试点 · 模拟数据</small></div>';
+}
+function pendingReviews(){
+ return ccaCards.filter((c,i)=>c.state==='pending'&&(i!==2||speakerVerified)).length;
+}
+function cardResult(i){
+ return {pending:'待审核',main:'已通过',returned:'已驳回',deferred:'延后再审'}[ccaCards[i].state];
+}
+function decisionCard(){
+ const state=ccaCards[0].state, editing=state==='pending'||reviewing;
+ const accepted=state==='main';
+ const label=cardResult(0);
+ const status=editing?'review':accepted?'work':'returned';
+ const scope='研发协同台 · 本周计划';
+ const title=editing?'是否将方案 A 更新为团队使用的版本？':accepted?'方案 A 已生效，研发可按 v1.3 接手':state==='returned'?'已退回修改，继续使用 v1.2':'本轮暂缓更新，继续使用 v1.2';
+ const fields=editing? 
+    '<div class="pair"><b>版本变化</b><span>v1.2 → v1.3　待处理置顶，六类任务平铺，转派前先联系处理人。</span></div>'+
+    '<div class="sourceDocs">方案 A 原型<span>设计依据</span><span>布局验收 74 / 74</span></div>'+
+    '<label class="noteRow"><span>审核意见</span><textarea maxlength="240" rows="1" placeholder="驳回时请填写修改建议" aria-describedby="reviewHint">'+ccaText(reviewDraft)+'</textarea></label>'+
+    '<div id="reviewHint" role="alert" hidden>请写下修改建议，再驳回给提交人。</div>'+
+    '<div class="pickrow"><button type="button" data-review="deferred">延后再审</button><button type="button" data-review="returned">带建议驳回</button><button type="button" class="primary" data-review="main">通过</button></div>'
+    : '<div class="pair"><b>审核结果</b><span>'+(accepted?'旧版 v1.2 已归档。新规则仅适用于本周计划。':state==='returned'?'提交人补充材料后再送审，v1.3 暂不生效。':'保留送审记录，等待下一轮审核。')+'</span></div>'+
+      (submittedNote?'<div class="pair"><b>审核意见</b><span class="usertext">'+ccaText(submittedNote)+'</span></div>':'')+
+      '<div class="chatFoot"><span role="status">已更新项目记录</span><button type="button" class="quiet" data-retry>重新体验审核</button></div>';
+ return ccaTop('待我审核')+
+  '<article class="task"><header class="cardhead"><div class="stampline"><span class="kind '+status+'">'+ccaIcon(editing?'review':'work')+(editing?'请你确认':label)+'</span><p class="meta review-meta">设计师提交 · #CCA-096 · '+(reviewing?'重新审核':label)+'</p></div>'+
+  '<b class="scope-name">本次只审 · '+scope+'</b><h2>'+title+'</h2></header>'+fields+'</article>';
+}
+function personalCard(){
+ const old=ccaCards[0].state!=='main', current=old?'v1.2':'v1.3';
+ const person=ccaRole, idx={dev:0,pm:1,ux:2}[person], task=ccaSubtasks[idx];
+ const names={dev:'研发',pm:'产品',ux:'交互设计',lead:'负责人'};
+ const choices=Object.entries(names).map(([id,text])=>'<button type="button" data-person="'+id+'" aria-pressed="'+(person===id)+'">'+text+'</button>').join('');
+ const tabs='<div class="people" role="group" aria-label="切换角色查看待办">'+choices+'</div>';
+ const pending=pendingReviews();
+ const jobs={
+   dev:[old?'核对本周计划的接口与筛选条件':'合入方案 A，联调任务筛选',old?'v1.3 尚未生效，请先按 v1.2 核对现行接口。':'方案 A 已获批，使用通过验收的 WeeklyPlan.tsx。',old?'六类任务的字段对照表和待确认项。':'页面代码、筛选联调结果和回归记录。',old?'将字段差异交给产品核对，暂不合入新版。':'提交至研发协同台代码仓，请研发负责人复核。'],
+   pm:['补齐跨组转派的权限与工时规则','跨组转派后，谁能接收任务、工时归到哪一组还需要确认。','接收组确认流程、工时归属和异常处理规则。','关联 #CCA-097，提交给业务负责人核对。'],
+   ux:['补充任务分类的弱网和空状态','网络延迟或没有任务时，用户需要分辨加载中和暂无数据。','六个分类的加载、空状态和重试交互。','将原型和设计说明交给研发，附上验收条件。'],
+   lead:[pending?'核对待审改动和适用范围':'本轮审核已完成','团队当前使用 '+current+'，共有 '+pending+' 项待确认。','逐项核实版本、来源和生效范围。','回到审核队列，按事项确认或退回。']
+ };
+ const [subject,context,delivery,route]=jobs[person];
+ const marker=task?task.id:'审核队列';
+ const kind=task?'待办':'待我审核';
+ const meta=marker+' · 本周计划 '+current;
+ const footer=task?'<div class="chatFoot"><span role="status">'+(task.pinged?'已模拟送达，等待本人处理':'执行人 · '+task.owner)+'</span><button type="button" class="quiet" data-remind="'+idx+'" '+(task.pinged?'disabled':'')+'>'+(task.pinged?'已提醒':'模拟发送提醒')+'</button></div>':
+  '<div class="chatFoot"><span>共 '+pending+' 项待审核</span><button type="button" class="quiet" data-queue>查看审核队列 ↗</button></div>';
+ const article=`<article class="task"><header class="taskhead"><div class="stampline"><div class="stamps"><span class="kind work">${ccaIcon(task?'work':'review')}${kind}</span></div><p class="meta">${meta}</p></div><h3>${subject}</h3></header><div class="body"><div class="pair "><b>任务背景</b><span>${context}</span></div><div class="pair "><b>交付内容</b><span>${delivery}</span></div><div class="pair route"><b>交付方式</b><span>${route}</span></div></div>${footer}</article>`;
+ return ccaTop('我的待办')+tabs+article;
+}
+function digestCard(){
+ const state=ccaCards[0].state;
+ const version={pending:'v1.3 等待负责人审核，当前沿用 v1.2。',main:'v1.3 已生效，v1.2 已归档。',deferred:'v1.3 延后再审，当前沿用 v1.2。',returned:'v1.3 已退回修改，当前沿用 v1.2。'}[state];
+ return ccaTop('项目汇总')+
+  '<article class="task"><header class="taskhead"><div class="stampline"><span class="kind work">'+ccaIcon('review-waiting')+'17:30 汇总</span><p class="meta">2 个项目群 · 1 场会议</p></div><h3>本周计划与试点进展</h3></header>'+
+  '<div class="body"><div class="pair"><b>项目进展</b><span>方案 A 通过 74 项布局检查。'+version+'</span></div>'+
+  '<div class="pair"><b>体验风险</b><span>移动端和网页端的缺陷状态颜色不一致。'+
+    (digestConverted?'<strong> 已生成 #CCA-099，'+cardResult(3)+'。</strong>':'<button class="inlineAction" type="button" data-convert>转为待办</button>')+'</span></div>'+
+  '<div class="pair route"><b>'+(speakerVerified?'已核实':'待确认')+'</b><span>'+(speakerVerified?'低保真插件试点排期由 ColorOS 设计接口人提出。#CCA-098 '+cardResult(2)+'。':'09:41 提到试点排期的发言人尚未确认，先暂停派单。')+'</span></div></div>'+
+  '<div class="chatFoot"><span role="status">'+(speakerVerified?'5 位发言人均已核实':'候选人 · ColorOS 设计接口人')+'</span><button type="button" class="primary" data-verify '+(speakerVerified?'disabled':'')+'>'+(speakerVerified?'已确认归属':'确认发言人')+'</button></div></article>';
+}
+function cardBody(round) {
+ return [decisionCard,personalCard,digestCard][round-10]();
+}
+function chatCard(round) {
+ const labels=['负责人审核卡','角色待办卡','项目汇总卡'];
+ return '<section class="cca-chat" data-round="'+round+'" aria-label="'+labels[round-10]+'，模拟数据">'+cardBody(round)+'</section>';
+}
+function refreshChatCards(){
+ const feedBottom=chatFeed.scrollHeight-chatFeed.scrollTop-chatFeed.clientHeight<6;
+ chatFeed.querySelectorAll('.cca-chat').forEach(card=>{
+   const n=Number(card.dataset.round);
+   const key=n===10?[ccaCards[0].state,submittedNote,reviewing]:n===11?[ccaRole,ccaCards.map(c=>c.state),ccaSubtasks.map(t=>t.pinged)]:[speakerVerified,digestConverted,ccaCards.map(c=>c.state)];
+   if(card.dataset.state===JSON.stringify(key))return;
+   card.dataset.state=JSON.stringify(key);
+   if(card.contains(document.activeElement)&&document.activeElement.matches('textarea') && reviewing===false && ccaCards[0].state==='pending')return;
+   card.innerHTML=cardBody(n);
+ });
+ if(feedBottom)chatFeed.scrollTop=chatFeed.scrollHeight;
+}
+chatFeed.addEventListener('input',e=>{
+ if(!e.target.matches('.cca-chat textarea'))return;
+ reviewDraft=e.target.value;
+ e.target.setAttribute('aria-invalid','false');
+ e.target.closest('.task').querySelector('#reviewHint').hidden=true;
+});
+chatFeed.addEventListener('click',e=>{
+ const button=e.target.closest('.cca-chat button');
+ if(!button||button.disabled)return;
+ const card=button.closest('.cca-chat');
+ const ctl=button.dataset;
+ if(ctl.review){
+   const note=card.querySelector('textarea');
+   if(ctl.review==='returned'&&!note.value.trim()){
+     card.querySelector('#reviewHint').hidden=false;
+     note.setAttribute('aria-invalid','true');note.focus();return;
+   }
+   reviewDecision(0,ctl.review,note.value.trim());
+   card.querySelector('[data-retry]')?.focus({preventScroll:true});
+ }else if('retry' in ctl){
+   reviewing=true;reviewDraft=submittedNote;refreshChatCards();
+   card.querySelector('textarea').focus({preventScroll:true});
+ }else if(ctl.person){
+   selectPersona(ctl.person);
+   card.querySelector('[data-person="'+ctl.person+'"]')?.focus({preventScroll:true});
+ }else if('remind' in ctl)sendReminder(Number(ctl.remind));
+ else if('queue' in ctl){
+   document.getElementById('openLogic').click();
+   visualZone.querySelector('#layer-cca-0')?.scrollIntoView({block:'start',behavior:'instant'});
+ }else if('convert' in ctl)convertDigest();
+ else if('verify' in ctl)verifyAttribution();
+});
+
+
 function renderTurnFiles(index) {
+  if(index>=9)return chatCard(index+1);
   const files = turnArtifacts[index];
   if (!files) return '';
   const marks = {
@@ -3146,6 +3411,7 @@ function resetDemo(autoStartFirst = false) {
   tlLinchen = 6; tlReassigned = false; tlContactOpen = false;
   uiSquad = 'cobalt'; gateFixed = true;
   ccaRole = 'dev'; ccaZone = 'all'; digestConverted = false; speakerVerified = false;
+  reviewDraft=''; submittedNote=''; reviewing=false;
   ccaCards = ccaCards.slice(0, 3);
   ccaCards.forEach(c => { c.state = 'pending'; c.note = ''; });
   ccaSubtasks.forEach(t => { t.pinged = false; });
@@ -3267,6 +3533,7 @@ function renderRightCanvas(opts = {}) {
   updateEngTicker(activeStage, completedRound);
   drawSummary();
   colorCode(curEng);
+  if(activeStage==='cca')refreshChatCards();
 }
 
 function buildHandoffBanner(stage) {
@@ -3768,10 +4035,57 @@ function bindTlWorkbenchEvents() {
 }
 
 /* ---------- VISUAL ZONE: STAGE 4 @CCA (3 PROGRESSIVE STACKED LAYERS) ---------- */
+// All actions update the in-memory demo only. Chat and the expanded view share handlers.
+function logCCA(message){
+ ccaRuntimeLogs.push({ts:tsNow(),msg:message,hi:true});
+ stageEngTab.cca='runtime';
+ flashEngBar();
+ renderRightCanvas({preserveScroll:true});
+}
+function reviewDecision(idx,act,note=''){
+ const item=ccaCards[idx];
+ if(!item || (idx===2 && !speakerVerified) || !['main','returned','deferred'].includes(act))return;
+ if(idx===0){ submittedNote=note;reviewDraft='';reviewing=false; }
+ item.state=act;
+ item.note=act==='main'?(idx===0?'已批准 v1.3，原版 v1.2 已归档。':'本项已批准。'):
+   act==='returned'?'已退回给提交人补充材料。':'已延后审核，保留现有版本。';
+ if(note)item.note+=' 审核意见：'+note;
+ const tag=idx===0&&act==='main'?'git tag main-v1.3 | archive(v1.2) | sync(dev,pm,ux)':('Main v'+(ccaCards[0].state==='main'?'1.3':'1.2')+' unchanged');
+ logCCA(`sqlite3 cca.db -> UPDATE review_cards SET status='${act}' WHERE id='${item.id}' | ${tag}`);
+}
+function selectPersona(role){
+ if(!['dev','pm','ux','lead'].includes(role))return;
+ ccaRole=role;
+ logCCA(`cca_mcp.read_context(role="${role}", head="${ccaCards[0].state==='main'?'v1.3':'v1.2'}") -> 200 OK`);
+}
+function sendReminder(index){
+ const t=ccaSubtasks[index];
+ if(!t||t.pinged)return;
+ t.pinged=true;
+ logCCA(`im_cli.send_dm(task="${t.id}", recipient="${t.owner}") -> receipt_ack=true (simulated)`);
+}
+function verifyAttribution(){
+ if(speakerVerified)return;
+ speakerVerified=true;
+ logCCA('speaker_guard -> VERIFIED speaker_5="ColorOS 设计接口人" | CCA-098 ready for review | auto_dispatch=false');
+}
+function convertDigest(){
+ if(digestConverted)return;
+ digestConverted=true;
+ ccaCards.push({
+        id: 'CCA-099', level: 'L2 日报立项', title: '移动端与 Web 端缺陷状态色统一至专属沉淀 Token',
+        state: 'pending', scope: '研发协同台 · Web 与移动端双端',
+        why: '负责人从 17:30 项目汇总卡转为待办，统一两端缺陷超期/待处理颜色语义。',
+        payloads: [{ tag: '视觉规范', txt: '将两端状态色统一绑定至专属沉淀 Token，消除一线误读' }],
+        from: '17:30 日报审批卡一键立项（#AI 试点群 · 16:08）', note: ''
+      });
+ logCCA('daily_card -> CREATE #CCA-099 (Pending) | pending_review | auto_dispatch=false (simulated)');
+}
+
 function renderVisualCCA(completedRound, isLoading) {
   const r = completedRound;
   const c0 = ccaCards[0].state;
-  const pendingCnt = ccaCards.filter(c => c.state === 'pending').length;
+  const pendingCnt = pendingReviews();
 
   const roleViews = {
     dev: {
@@ -3782,7 +4096,7 @@ function renderVisualCCA(completedRound, isLoading) {
         ? '负责人已签收 Main v1.3 正式生效（旧版 v1.2 已归档），可以直接按新版方案 A 合入代码。'
         : c0 === 'returned'
           ? '新方案 #CCA-096 已被负责人退回补证！线上仍安全锁定 v1.2，请先不要合入草稿，避免返工。'
-          : '新方案 #CCA-096 仍在 Pending 待负责人拍板。个人 AI 已自动为你锁定现行版 v1.2，等签收后自动切换。',
+          : c0==='deferred'?'方案 A 已延后审核，继续按 v1.2 开发。':'方案 A 仍在等待负责人审核，继续按现行版 v1.2 开发。',
       points: c0 === 'main'
         ? ['直接拉取过检源码 WeeklyPlan.tsx（Playwright 双视口 74/74 全绿通过）', '必须保留左侧 3 级原导航与 6 分类水平平铺 Tab，严禁改下拉框']
         : ['已自动屏蔽设计草稿与群聊讨论噪音，当前线上以 v1.2 为准', '在上方 R1 批准 #CCA-096 后，此处研发 AI 会立刻切换为 Main v1.3'],
@@ -3796,7 +4110,7 @@ function renderVisualCCA(completedRound, isLoading) {
       summary: c0 === 'main'
         ? '方案 A 已升入 Main v1.3 可直接同步业务方；但还留有 1 个跨组权限口径待你补齐。'
         : c0 === 'returned'
-          ? '负责人退回了 #CCA-096，明确要求你先补清「跨组转派权限与工时归属」后再生成 v1.3-r2 重审。'
+          ? '负责人退回了 #CCA-096。请按审核意见补充材料后重新提交。'
           : '方案 A 审核卡 #CCA-096 已自动送达负责人（无需在群里追问）；目前只需要你补清跨组转派口径。',
       points: [
         '设计依据与业务理由已完整沉淀，下次跨部门同步可直接引用，不必翻聊天记录',
@@ -3841,7 +4155,7 @@ function renderVisualCCA(completedRound, isLoading) {
     { zone: 'Candidate', id: 'CLUE-104', title: '群聊提及：批量导表导出慢 12s', why: '17:30 群聊巡检刚捞出的原始线索，待筛选查重' }
   ];
   if (digestConverted) {
-    poolItems.unshift({ zone: 'Pending', id: 'CCA-099', title: '【17:30 日报立项】移动端与 Web 端缺陷状态色统一', why: '负责人从 17:30 汇总卡同意立项，待确认生效' });
+    poolItems.unshift({ zone: ccaCards[3].state==='main'?'Main':'Pending', id: 'CCA-099', title: '【17:30 日报立项】移动端与 Web 端缺陷状态色统一', why: '17:30 汇总卡转入待办，'+cardResult(3)+'' });
   }
 
   let layers = '';
@@ -3857,29 +4171,29 @@ function renderVisualCCA(completedRound, isLoading) {
         <div class="cca-pipe">
           <div class="cp-step"><b>① 上游过检产物</b><span>WeeklyPlan.tsx + Token</span></div>
           <span class="cp-arr">→</span>
-          <div class="cp-step hi"><b>② 先落审核卡（当前）</b><span>差异比对 + 适用范围锁</span></div>
+          <div class="cp-step hi"><b>② ${{pending:'提交审核',main:'已通过',returned:'退回补证',deferred:'延后再审'}[c0]}</b><span>差异比对 + 适用范围锁</span></div>
           <span class="cp-arr">→</span>
-          <div class="cp-step"><b>③ 签收升入 Main</b><span>全员个人 AI 自动同步</span></div>
+          <div class="cp-step"><b>${c0==='main'?'③ 已升入 Main v1.3':'③ 批准后升入 Main'}</b><span>${c0==='main'?'已向成员同步':'现行版 v1.2 继续生效'}</span></div>
         </div>
         ${ccaCards.map((c, idx) => `
           <div class="cca-card ${idx===0?'primary':''}">
             <div class="cca-st ${c.state}">
               <span>#${c.id} · ${c.level}</span>
-              <span>${c.state==='pending'?'⏳ Pending 待负责人拍板':c.state==='main'?'✓ 已入 Main 生效（旧版已归档）':'↩ 已退回 / 暂缓（不污染线上）'}</span>
+              <span>${idx===2&&!speakerVerified?'待核实发言人':c.state==='pending'?'⏳ Pending 待负责人拍板':c.state==='main'?'✓ 已入 Main 生效（旧版已归档）':'↩ 已退回 / 暂缓（不污染线上）'}</span>
             </div>
             <div style="font-size:12.8px;font-weight:800;color:var(--ink);">${c.title}</div>
             <div class="kv"><b>为何入库</b><span>${c.why}</span></div>
             <div class="kv"><b>入库内容</b>
               <div class="payload-list">
-                ${c.payloads.map(p => `<div><span class="payload-tag">${p.tag}</span><span>${p.txt}</span></div>`).join('')}
+                ${c.payloads.map(p => `<div><span class="payload-tag">${idx===2&&speakerVerified&&p.tag==='诚实缺口'?'发言归属':p.tag}</span><span>${idx===2&&speakerVerified&&p.tag==='诚实缺口'?'已确认 ColorOS 设计接口人，试用人选待落实':p.txt}</span></div>`).join('')}
               </div>
             </div>
             <div class="kv"><b>适用范围</b><span style="color:var(--warn);font-weight:700;">🔒 ${c.scope}</span></div>
-            ${c.note ? `<div style="padding:7px 10px;border-radius:6px;background:var(--ok-soft);border:1px solid var(--ok-border);font-size:11.6px;color:#065F46;"><strong>处理回执：</strong>${c.note}</div>` : ''}
+            ${c.note ? `<div style="padding:7px 10px;border-radius:6px;background:var(--ok-soft);border:1px solid var(--ok-border);font-size:11.6px;color:#065F46;"><strong>处理回执：</strong>${ccaText(c.note)}</div>` : ''}
             <div class="btn-row">
-              <button type="button" class="act-btn ok" data-cact="main" data-cid="${idx}">✓ 批准升入 Main</button>
+              ${idx===2&&!speakerVerified?'<small>请先在第 12 轮的项目汇总中确认发言人。</small>':`<button type="button" class="act-btn ok" data-cact="main" data-cid="${idx}">✓ 批准升入 Main</button>
               <button type="button" class="act-btn err" data-cact="returned" data-cid="${idx}">↩ 退回补证</button>
-              <button type="button" class="act-btn" data-cact="deferred" data-cid="${idx}">⏸ 暂缓并留意见</button>
+              <button type="button" class="act-btn" data-cact="deferred" data-cid="${idx}">⏸ 暂缓并留意见</button>`}
             </div>
           </div>
         `).join('')}
@@ -3890,6 +4204,7 @@ function renderVisualCCA(completedRound, isLoading) {
   // Layer 2 (R11): 4-Role Context Q&A + 5-Node Receipts + Auto Subtasks
   if (r >= 10) {
     const rv = roleViews[ccaRole];
+    const jobTitle = t => t.id==='TASK-301' && c0!=='main'?'核对现行接口与筛选条件，暂不合入新版':t.title;
     const myTask = rv.taskIdx >= 0 ? ccaSubtasks[rv.taskIdx] : null;
     layers += `
       <div class="${layerCls(10, r)}" id="layer-cca-1" data-step="2">
@@ -3919,7 +4234,7 @@ function renderVisualCCA(completedRound, isLoading) {
             </ul>
             ${myTask ? `
               <div class="qa-a-task">
-                <div><strong>📌 给 ${rv.name} 的自动派单：</strong>${myTask.id} · ${myTask.title}</div>
+                <div><strong>📌 给 ${rv.name} 的自动派单：</strong>${myTask.id} · ${jobTitle(myTask)}</div>
                 <button type="button" class="act-btn ${myTask.pinged?'ok':''}" data-ping="${rv.taskIdx}">${myTask.pinged?'✓ IM 已送达回执':'📤 发企业 IM 提醒'}</button>
               </div>
             ` : `
@@ -3940,7 +4255,7 @@ function renderVisualCCA(completedRound, isLoading) {
         <div style="display:flex;flex-direction:column;gap:6px;">
           ${ccaSubtasks.map((t,i) => `
             <div class="list-item">
-              <div><b>${t.id} · ${t.owner}：${t.title}</b><small>${t.status}</small></div>
+              <div><b>${t.id} · ${t.owner}：${jobTitle(t)}</b><small>${t.pinged?"已模拟送达提醒 · 还需本人处理":t.status}</small></div>
               <button type="button" class="act-btn ${t.pinged?'ok':''}" data-ping="${i}">${t.pinged?'✓ IM 已送达回执':'发送企业 IM 提醒'}</button>
             </div>
           `).join('')}
@@ -3991,22 +4306,22 @@ function renderVisualCCA(completedRound, isLoading) {
             </div>
             <div class="ac-list">
               <div class="ac-item">
-                <div class="ac-item-hd"><b>① [决议入库] TL 桌面方案 A 评审通过</b><span class="chip ${c0==='main'?'ok':'warn'}">${c0==='main'?'已批准生效':'待你审批'}</span></div>
+                <div class="ac-item-hd"><b>① [决议入库] TL 桌面方案 A 通过布局验收</b><span class="chip ${c0==='main'?'ok':'warn'}">${c0==='main'?'已批准生效':'待你审批'}</span></div>
                 <p>来源：#核心研发群 14:22 · 自动关联 #CCA-096。</p>
                 <div class="btn-row">
                   <button type="button" class="act-btn ok" id="digApprove096">${c0==='main'?'✓ 已批准升入 Main v1.3':'✓ 批准入库 Main v1.3'}</button>
                 </div>
               </div>
               <div class="ac-item">
-                <div class="ac-item-hd"><b>② [新增待办] 移动端与 Web 端缺陷状态色统一</b><span class="chip ${digestConverted?'ok':'co'}">${digestConverted?'已立项派单':'待确认立项'}</span></div>
-                <p>来源：#AI 试点群 16:08 · 通过后生成 #CCA-099 并派给 UI / 前端。</p>
+                <div class="ac-item-hd"><b>② [新增待办] 移动端与 Web 端缺陷状态色统一</b><span class="chip ${digestConverted?'ok':'co'}">${digestConverted?cardResult(3):'待确认立项'}</span></div>
+                <p>来源：#AI 试点群 16:08 · 转成待办后，由负责人审核。</p>
                 <div class="btn-row">
-                  <button type="button" class="act-btn ${digestConverted?'ok':''}" id="convDigestBtn">${digestConverted?'✓ 已同意立项并生成 #CCA-099':'✓ 同意立项并派单'}</button>
+                  <button type="button" class="act-btn ${digestConverted?'ok':''}" id="convDigestBtn">${digestConverted?'✓ 已生成 #CCA-099':'转为待办'}</button>
                 </div>
               </div>
               <div class="ac-item ${speakerVerified?'':'gap'}">
-                <div class="ac-item-hd"><b>③ [${speakerVerified?'已校正归属':'⚠ 说话人待核对'}] 低保真插件试点排期</b><span class="chip ${speakerVerified?'ok':'warn'}">${speakerVerified?'已实名入待审':'禁止自动派单'}</span></div>
-                <p>${speakerVerified ? '已校正发言人为「ColorOS 设计接口人」，转入 Pending 待审队列。' : '来源：上午会议 09:41 · 未稳定识别发言人，CCA 拒绝乱猜派单。'}</p>
+                <div class="ac-item-hd"><b>③ [${speakerVerified?'已校正归属':'⚠ 说话人待核对'}] 低保真插件试点排期</b><span class="chip ${speakerVerified?'ok':'warn'}">${speakerVerified?cardResult(2):'禁止自动派单'}</span></div>
+                <p>${speakerVerified ? '已校正发言人为「ColorOS 设计接口人」，已关联 #CCA-098。' : '来源：上午会议 09:41 · 未稳定识别发言人，CCA 拒绝乱猜派单。'}</p>
                 <div class="btn-row">
                   <button type="button" class="act-btn ${speakerVerified?'ok':''}" id="verifySpeakerBtn">${speakerVerified?'✓ 已补全：ColorOS 接口人':'✎ 补全发言人并入待审'}</button>
                 </div>
@@ -4046,45 +4361,9 @@ function renderVisualCCA(completedRound, isLoading) {
   `;
 
   // Bind all live CCA interactions (preserveScroll: true so canvas never jumps!)
-  visualZone.querySelectorAll('[data-cact]').forEach(b => {
-    b.onclick = () => {
-      const idx = Number(b.dataset.cid);
-      const act = b.dataset.cact;
-      const card = ccaCards[idx];
-      card.state = act;
-      card.note = act === 'main'
-        ? '已升入 Main 生效，旧版自动转入 Archive；下方 R2 角色问答与 R3 5 区池已实时切换至 Main v1.3！'
-        : act === 'returned'
-          ? '已退回补证（附理由），线上安全锁定旧生效版 v1.2，研发不会误用草稿。'
-          : '已暂缓推进，保留推理记录于 Exploration，本迭代不扩大范围。';
-      ccaRuntimeLogs.push({
-        ts: tsNow(),
-        msg: act === 'main'
-          ? `sqlite3 cca.db -> UPDATE review_cards SET status='main' WHERE id='${card.id}' | git tag main-v1.3 | broadcast(dev,pm,ux) ✓`
-          : `sqlite3 cca.db -> UPDATE review_cards SET status='${act}' WHERE id='${card.id}' | online Main locked v1.2 ✓`,
-        hi: true
-      });
-      stageEngTab.cca = 'runtime';
-      flashEngBar();
-      renderRightCanvas({ preserveScroll: true });
-    };
-  });
-
-  visualZone.querySelectorAll('[data-crole]').forEach(b => b.onclick = () => {
-    ccaRole = b.dataset.crole;
-    ccaRuntimeLogs.push({ ts: tsNow(), msg: `cca_mcp.read_context(role="${ccaRole}", head="${c0==='main'?'v1.3':'v1.2'}") -> 200 OK`, hi: true });
-    flashEngBar();
-    renderRightCanvas({ preserveScroll: true });
-  });
-
-  visualZone.querySelectorAll('[data-ping]').forEach(b => b.onclick = () => {
-    const t = ccaSubtasks[Number(b.dataset.ping)];
-    t.pinged = true;
-    ccaRuntimeLogs.push({ ts: tsNow(), msg: `im_cli.send_dm(task="${t.id}", to="${t.owner}") -> receipt_ack=true (0 dup)`, hi: true });
-    stageEngTab.cca = 'runtime';
-    flashEngBar();
-    renderRightCanvas({ preserveScroll: true });
-  });
+  visualZone.querySelectorAll('[data-cact]').forEach(b=>b.onclick=()=>reviewDecision(Number(b.dataset.cid),b.dataset.cact));
+  visualZone.querySelectorAll('[data-crole]').forEach(b=>b.onclick=()=>selectPersona(b.dataset.crole));
+  visualZone.querySelectorAll('[data-ping]').forEach(b=>b.onclick=()=>sendReminder(Number(b.dataset.ping)));
 
   const jq = document.getElementById('jumpToQueueBtn');
   if (jq) jq.onclick = () => {
@@ -4092,46 +4371,12 @@ function renderVisualCCA(completedRound, isLoading) {
     if (l0) l0.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const digBtn = document.getElementById('digApprove096');
-  if (digBtn) digBtn.onclick = () => {
-    if (ccaCards[0].state !== 'main') {
-      ccaCards[0].state = 'main';
-      ccaCards[0].note = '团队负责人从 17:30 日报审批卡一键签署生效：升入 Main v1.3，旧版入 Archive。';
-      ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> APPROVE #CCA-096 -> Main v1.3 | archive(v1.2) | sync(dev,pm,ux) ✓`, hi: true });
-      stageEngTab.cca = 'runtime';
-      flashEngBar();
-      renderRightCanvas({ preserveScroll: true });
-    }
-  };
-
-  const convBtn = document.getElementById('convDigestBtn');
-  if (convBtn) convBtn.onclick = () => {
-    if (!digestConverted) {
-      digestConverted = true;
-      ccaCards.push({
-        id: 'CCA-099', level: 'L2 日报立项', title: '移动端与 Web 端缺陷状态色统一至专属沉淀 Token',
-        state: 'pending', scope: '研发协同台 · Web 与移动端双端',
-        why: '负责人从 17:30 群聊汇总审批卡同意立项，统一两端缺陷超期/待处理颜色语义。',
-        payloads: [{ tag: '视觉规范', txt: '将两端状态色统一绑定至专属沉淀 Token，消除一线误读' }],
-        from: '17:30 日报审批卡一键立项（#AI 试点群 · 16:08）', note: ''
-      });
-      ccaRuntimeLogs.push({ ts: tsNow(), msg: `daily_card -> CREATE #CCA-099 (Pending) & dispatch(ui_owner) ✓`, hi: true });
-      stageEngTab.cca = 'runtime';
-      flashEngBar();
-      renderRightCanvas({ preserveScroll: true });
-    }
-  };
-
-  const spBtn = document.getElementById('verifySpeakerBtn');
-  if (spBtn) spBtn.onclick = () => {
-    if (!speakerVerified) {
-      speakerVerified = true;
-      ccaRuntimeLogs.push({ ts: tsNow(), msg: `speaker_guard -> VERIFIED speaker_5="ColorOS接口人" -> #CCA-098 unlocked for review ✓`, hi: true });
-      stageEngTab.cca = 'daily';
-      flashEngBar();
-      renderRightCanvas({ preserveScroll: true });
-    }
-  };
+  const digBtn=document.getElementById('digApprove096');
+  if(digBtn)digBtn.onclick=()=>{if(ccaCards[0].state!=='main')reviewDecision(0,'main')};
+  const convBtn=document.getElementById('convDigestBtn');
+  if(convBtn)convBtn.onclick=convertDigest;
+  const spBtn=document.getElementById('verifySpeakerBtn');
+  if(spBtn)spBtn.onclick=verifyAttribution;
 
   visualZone.querySelectorAll('[data-cz]').forEach(b => b.onclick = () => {
     ccaZone = b.dataset.cz;
@@ -4285,14 +4530,16 @@ ${gateFixed
 ---
 sources: [authorized_group_A(101), authorized_group_B(150), meeting_1204_transcript]
 noise_filtered_ratio: 0.94
-speaker_attribution: <span class="c-num">4/5 matched</span>  <span class="c-dim"># 1 unverified -&gt; auto-dispatch held</span>
+speaker_attribution: <span class="c-num">${speakerVerified?'5/5 matched':'4/5 matched'}</span> <span class="c-dim">${speakerVerified?'# manual confirmation':'# 1 unverified -&gt; auto-dispatch held'}</span>
 ---
-## [Pending · L3] #CCA-096 TL 桌面本周计划方案 A (v1.3)
+## [${ccaCards[0].state} · L3] #CCA-096 TL 桌面本周计划方案 A (v1.3)
 - scope_lock: 仅限「研发协同台 · 本周计划」，严禁跨业务线误泛化
 - status_in_sqlite: <span class="c-str">${ccaCards[0].state}</span>
 
-## [Exploration · Open Gap] ColorOS 低保真试点排期
-- <span class="c-del">⚠ speaker_unverified: 原始转写 09:41 发言人置信度不足，已拦截自动派单待人工核对</span></pre>`;
+## [${speakerVerified?'Pending':'Exploration · Open Gap'}] ColorOS 低保真试点排期
+- <span class="${speakerVerified?'c-add':'c-del'}">${speakerVerified?'speaker_verified: 09:41 已确认 ColorOS 设计接口人，'+cardResult(2)+'':'speaker_unverified: 09:41 发言人待人工核对，暂停派单'}</span>
+## 移动端与网页端状态色
+- ${digestConverted?'#CCA-099 已转为待办，'+cardResult(3):'待确认是否立项'}</pre>`;
   }
 }
 
@@ -4352,12 +4599,12 @@ function processView(i) {
     line('适用范围',lock+' 仅限研发协同台 · 本周计划'),'体验逐项审核'],
   ['按角色分派工作',approved?'Main v1.3':'Main v1.2','核对版本|分派任务|跟踪回执',
     `<div class="pr-roles">${['研发','产品','设计','负责人'].map((t,j)=>`<span class="${t===role?'chosen':''}">${t}<small>${['TASK-301','TASK-302','TASK-303','审批'][j]}</small></span>`).join('')}</div>`+
-    line(role+'视角',({dev:'页面合入与筛选联调',pm:'补充跨组转派权限',ux:'补充弱网和空状态',lead:'核对版本差异与生效范围'})[ccaRole])+
-    line(roleTask?'任务提醒':'待处理',roleTask?(roleTask.pinged?'已发送提醒，等待复验':'可发送任务提醒'):ccaCards.filter(c=>c.state==='pending').length+' 张待审卡片'),'切换角色与派单'],
+    line(role+'视角',({dev:approved?'页面合入与筛选联调':'核对现行接口，等待新版批准',pm:'补充跨组转派权限',ux:'补充弱网和空状态',lead:'核对版本差异与生效范围'})[ccaRole])+
+    line(roleTask?'任务提醒':'待处理',roleTask?(roleTask.pinged?'已模拟提醒，等待本人处理':'可发送任务提醒'):pendingReviews()+' 张待审卡片'),'切换角色与派单'],
   ['汇总群聊与会议决议','17:30 · daily.md','筛除闲聊|提取变更|核实归属',
-    `<div class="pr-funnel"><div><b>251</b>群消息</div>${arrow}<div><b>14</b>变更事实</div>${arrow}<div><b>2</b>待审线索</div></div>`+
-    line('会议转写',speakerVerified?'已补全 5 位发言人':'5 位发言人中 4 位已识别')+
-    line('排期归属',speakerVerified?'已人工校正，转入待审区':'待人工复核，暂不派单',speakerVerified?'pass':'hold'),'审核摘要与分工']
+    `<div class="pr-funnel"><div><b>251</b>群消息</div>${arrow}<div><b>14</b>变更事实</div>${arrow}<div><b>3</b>跟进事项</div></div>`+
+    line('体验风险',digestConverted?'#CCA-099 · '+cardResult(3):'两端状态色不一致，待确认')+line('会议转写',speakerVerified?'已补全 5 位发言人':'5 位发言人中 4 位已识别')+
+    line('排期归属',speakerVerified?'已人工校正，'+cardResult(2)+'':'待人工复核，暂不派单',speakerVerified?'pass':'hold'),'审核摘要与分工']
  ];
  const waitAt={7:-1,8:gateFixed?-1:1,9:approved?-1:1,10:2,11:speakerVerified?-1:2}[i]??-1;
  return {data:data[i],waitAt,blocked:(i===8&&!gateFixed)||(i===9&&scope==='returned')};
@@ -4533,6 +4780,7 @@ window.addEventListener('pointerup', () => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (e.target.closest?.('.cca-chat')) return;
   if (!logicDialog.open && e.key === 'Enter' && !e.shiftKey && !streaming && curRound + 1 < ROUNDS.length) {
     if (document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'A') {
       e.preventDefault();
