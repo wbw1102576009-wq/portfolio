@@ -1,10 +1,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f6f7fa;color:#101c32;font:16px/1.8 system-ui}
-body>main,body>.collection-end{
+body>.collection-end{
   width:min(90%,1160px);margin-inline:auto
 }
-/* Grow the side gutters from zero until the page meets the navigation. */
-body>main{min-width:min(100%,780px)}
+/* PDF boards keep 90% of the previous reading width at every breakpoint. */
+body>main{width:min(81%,1044px);min-width:min(90%,702px);margin-inline:auto}
 main [id]{scroll-margin-top:var(--case-bar-height)}
 figure{margin:0}
 figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
