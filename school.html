@@ -38,18 +38,18 @@
 <main>
 <section class="cover">
  <div class="spread">
-  <div class="lead"><div class="chapter"><i>上海亿阁科技</i><span>多租户教育 SaaS · GUI 与 AI 分工</span></div>
-    <h1>高校招生小程序<br>从逐校定制到多校共用</h1>
-    <p>一所学校定制要两个月，25 所高校却要在同一个招生季上线。对比 10 多所高校的需求后，<strong>80% 的功能由平台统一提供，20% 留给各校配置或扩展。</strong></p>
-    <dl class="role"><dt>设计职责</dt><dd>主导多校需求分析、多租户信息架构、业务组件与校方配置后台设计。</dd></dl>
+  <div class="lead"><div class="chapter"><i>上海亿阁科技</i><span>多租户教育 SaaS 架构 · GUI 与 AI 边界设计</span></div>
+    <h1>80/20 多租户教育 SaaS：<br>把逐校定制重构为规模交付</h1>
+    <p>单校定制耗时两月，却要支撑 25 校同季上线。我解构 10+ 高校业务，划定 <strong>80% 标准底座 + 20% 可配扩展</strong>边界，并厘清了 GUI 与 AI 的交互分工。</p>
+    <dl class="role"><dt>我的职责</dt><dd>主导 10+ 高校需求抽象、多租户信息架构、业务组件契约与 SaaS 配置后台设计</dd></dl>
   </div>
   <div class="sculpture" aria-hidden="true"><span></span></div>
-  <div class="facts"><div><strong>25<em> 所</em></strong><small>已上线高校</small></div><div><strong>2<em> 个月</em><span>→</span>3<em> 周</em></strong><small>单校交付周期缩短 62%</small></div></div>
+  <div class="facts"><div><strong>25<em> 所</em></strong><small>规模化上线高校</small></div><div><strong>2<em> 个月</em><span>→</span>3<em> 周</em></strong><small>单校交付周期压缩 62%</small></div></div>
  </div>
  <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#scope"><i>01</i>多校调研<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#configure"><i>02</i>组件配置<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#student"><i>03</i>考生咨询<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#report"><i>04</i>报考决策<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
 </section>
 <section class="wrap school-unit" id="scope">
- <div class="case-heading"><div><span class="case-no">01　多校需求分析</span><h2>哪些功能共用，<br>哪些交给学校配置？</h2></div><p>三种首页看起来差别很大，考生却都要查招生计划和历年分数。判断一项需求要不要单独开发，先看<strong>它会不会改变考生办事的步骤</strong>。</p></div>
+ <div class="case-heading"><div><span class="case-no">01　多租户边界定义</span><h2>穿透十余所高校定制诉求<br>划定 80/20 平台底座</h2></div><p>单校外包定制耗时 2 个月，25 校同季上线必然崩盘。我以<strong>“是否改变底层任务流”</strong>为唯一标尺，将复杂诉求分层隔离，单校交付压缩至 3 周。</p></div>
  <div class="sc-grid sc-scope">
   <div>
    <div class="sc-trio sc-early">
@@ -60,18 +60,18 @@
    <p class="sc-caption">早期首页的三种探索，展示重点不同，招生计划和历年录取始终都在。</p>
   </div>
   <div class="scope-map">
-   <div class="proportions"><div><strong>80%</strong>多校共用</div><div><strong>20%</strong>学校配置与扩展</div></div>
+   <div class="proportions"><div><strong>80%</strong>跨校标准底座</div><div><strong>20%</strong>配置与例外扩展</div></div>
    <dl class="boundary">
-    <div><dt>共用功能</dt><dd>查分数、查招生计划的操作相同，各校共用一套界面，数据彼此隔离。</dd></div>
-    <div><dt>零代码配置</dt><dd>招办可以自行调整入口顺序、推荐话题和品牌样式，不必等研发排期。</dd></div>
-    <div><dt>独立扩展</dt><dd>艺考作品提交涉及额外的资格审核，单独做成插件，其他学校无需增加审核步骤。</dd></div>
+    <div><dt>统一底座</dt><dd>查分数、查招生计划底层任务完全同构——数据租户隔离，交互路径全校复用。</dd></div>
+    <div><dt>零代码配置</dt><dd>将服务入口排序、推荐话题与品牌视觉开放给招办自主配置，免去研发排期。</dd></div>
+    <div><dt>例外隔离</dt><dd>艺考作品提交等涉及独立资格审批规则的场景明确隔离为独立插件，防止污染主干架构。</dd></div>
    </dl>
-   <small>十余所高校的需求，按复用方式分为三类。</small>
+   <small>基于十余所头部高校全量需求解构沉淀的多租户架构分层模型。</small>
   </div>
  </div>
 </section>
 <div class="band"><section class="wrap school-unit" id="configure">
- <div class="case-heading"><div><span class="case-no">02　组件与配置</span><h2>把交互规则做进组件库</h2></div><p>输入框看起来一样，切到语音后怎么操作、历史消息怎么查，过去每接一所学校都要重新确认。把这些规则写进组件，招办只需选择开放哪些入口。</p></div>
+ <div class="case-heading"><div><span class="case-no">02　组件与配置</span><h2>把交互规则做进组件库</h2></div><p>只给输入框样式，语音切换与历史消息每次仍要重聊。我把状态流转与交互规则直接写进业务组件，再将可选入口开放给校方后台自助配置。</p></div>
  <div class="sc-grid sc-lab">
   <div class="sc-docs" data-gallery>
    <div class="choices" role="group" aria-label="查看落地材料"><button type="button" data-choice="0" aria-pressed="true">业务组件原稿</button><button type="button" data-choice="1" aria-pressed="false">校方配置后台</button></div>
@@ -141,7 +141,7 @@
  </div>
 </section></div>
 <section class="wrap school-unit" id="student">
- <div class="case-heading"><div><span class="case-no">03　GUI 与 AI 交互边界</span><h2>查分直接点，<br>选专业再聊</h2></div><p>初版只有聊天框。历史咨询记录显示，<strong>超过 50% 的高频问题是查分数、查计划这类有明确答案的查询</strong>。考生本可以点开就看，却得先打字，再等 AI 回答。</p></div>
+ <div class="case-heading"><div><span class="case-no">03　GUI 与 AI 交互边界</span><h2>拒绝“万物皆对话框”<br>划清 GUI 与 AI 的边界</h2></div><p>初版盲目追风对话形态，把所有入口都塞进聊天框。复盘历史咨询日志后我发现，<strong>超 50% 高频诉求是查分、查计划等确定性查询</strong>——逼用户打字等 AI 生成反而是体验倒退。</p></div>
  <div class="sc-grid sc-compare">
   <div class="sc-phones">
    <figure><button class="inspect sc-region" style="--r:344/744;--w:558.13953%;--x:-47.38372%;--y:-92.74194%" type="button" aria-label="放大查看招生助手早期对话原型"><img src="assets/cases/school/art50.jpg" width="1920" height="3816" alt="招生助手早期对话原型" decoding="async" data-region="163,690,344,744"><span aria-hidden="true"></span></button><figcaption>初版 · 纯对话（输入与等待成本高）</figcaption></figure>
@@ -149,14 +149,14 @@
    <figure><button class="inspect" type="button" aria-label="放大查看济小招的查询工具和分类问答"><img src="assets/zhaosheng-mini.png" width="506" height="1120" alt="济小招的查询工具和分类问答" decoding="async"><span aria-hidden="true"></span></button><figcaption>改版 · GUI 直达与 AI 问答并列</figcaption></figure>
   </div>
   <div class="sc-steps">
-   <div><h3>为什么不把「查分数」交给 AI？</h3><p>把「历年分数」「招生计划」放在对话框上方，点选只需 2 秒，省去组织问题和等待回答的时间。</p></div>
-   <div><h3>哪些问题适合对话？</h3><p>“我适合什么专业？”要结合兴趣和选科才能讨论。按招生、规划等主题给出推荐问法，方便考生和 AI 继续聊。</p></div>
-   <div><h3>换一所学校，哪些地方要改？</h3><p>查询工具、推荐问法与院校知识库可以分别配置。学校更换资料或增减服务，考生仍按熟悉的方式查分。</p></div>
+   <div><h3>为什么不把「查分数」交给 AI？</h3><p>结构化数据查询 2 秒点选即可一步直达。将「历年分数」「招生计划」前置到对话框上方，省去描述问题和等待流式输出的无效损耗。</p></div>
+   <div><h3>什么问题才真正留给对话框？</h3><p>“我适合什么专业？”这类无标准答案的开放式决策留给 AI 深度推理，并按招生、规划主题提供引导词，帮考生迈出第一步。</p></div>
+   <div><h3>换一所高校怎么低成本复用？</h3><p>将查询工具栏、推荐问法与院校知识库彻底解耦：招办按需增减工具，考生熟悉的查询心智和底层交互框架保持稳定不变。</p></div>
   </div>
  </div>
 </section>
 <div class="band"><section class="wrap school-unit" id="report">
- <div class="case-heading"><div><span class="case-no">04　决策支持</span><h2>按报考决策的顺序，<br>重排八屏分析报告</h2></div><p>“我这个分能报吗？”考生想先看录取风险，初版却把答案埋在八屏分析里。新版按<strong>等待、判断、比较</strong>的顺序展开，第一屏就能看到风险。</p></div>
+ <div class="case-heading"><div><span class="case-no">04　决策支持</span><h2>按报考决策的顺序，<br>重排八屏分析报告</h2></div><p>考生点进评估最想知道“我这个分能报吗？”。初版把分析铺成八屏，我按<strong>等待、判断、细比</strong>三个时刻重排信息，让录取风险开屏可见。</p></div>
  <div class="sc-grid sc-report">
   <div class="sc-original">
    <figure><button class="inspect sc-region" style="--r:1412/812;--w:135.97734%;--x:-17.35127%;--y:-102.70936%" type="button" aria-label="放大查看初版录取分析报告的连续内容"><img src="assets/cases/school/art56.jpg" width="1920" height="1864" alt="初版录取分析报告的连续内容" decoding="async" data-region="245,834,1412,812"><span aria-hidden="true"></span></button><figcaption>初版原型 · 长报告局部</figcaption></figure>
@@ -173,7 +173,7 @@
   </div>
  </div>
 </section></div>
-<section class="takeaway"><div class="wrap"><div class="chapter"><i>复盘</i><span>多租户 SaaS 与 AI 分工</span></div><div><h2>学校可以各有特色，<br>考生不用重新学一遍</h2><p>25 所高校上线，单校交付周期缩短 62%。各校可以调整服务，<strong>考生仍按相同步骤查分</strong>。设计 AI 产品也有类似的取舍。能点选的直接展示，<strong>需要补充条件、比较选项时再引入对话</strong>。</p></div></div></section>
+<section class="takeaway"><div class="wrap"><div class="chapter"><i>架构沉淀</i><span>多租户 SaaS 与 AI 边界</span></div><div><h2>规模化平台的两条底线：<br>守住配置边界与交互确定性</h2><p>支撑 25 校上线、交付缩减 62%，靠的是两条至今仍在用的原则：<strong>只开放不破坏底层契约的配置项</strong>，防止多租户演进失控；<strong>不迷信单一对话</strong>，确定性操作用 GUI 直达，非标决策交给 AI 推理。</p></div></div></section>
 </main>
 <footer class="folio-end" id="case-closing">
   <div class="folio-inner">

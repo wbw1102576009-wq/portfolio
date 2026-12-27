@@ -9,11 +9,10 @@
 <link rel="stylesheet" href="assets/project-nav.css?v=1221c">
 <script defer src="assets/project-nav.js?v=1221c"></script>
 <link rel="stylesheet" href="assets/cases/trial.css?v=3">
-<script defer src="assets/cases/chatu-studio.js?v=1"></script>
+<script defer src="assets/cases/trial.js?v=4"></script>
 <link rel="stylesheet" href="assets/cases/chatu-review.css?v=6">
 <link rel="stylesheet" href="assets/project-closing.css?v=1">
 <script defer src="assets/project-closing.js?v=1"></script>
-<link rel="stylesheet" href="assets/cases/chatu-studio.css?v=1">
 </head>
 <body id="top" class="case-chatu">
 <header class="folio-bar" data-project="02">
@@ -39,76 +38,47 @@
 <main>
 <section class="cover">
  <div class="spread">
-  <div class="lead">
-    <div class="chapter"><i>上海亿阁科技</i><span>2024</span></div>
-    <h1><span>ChatU</span>智能客服搭建平台</h1>
-    <p class="cu-purpose">让高校自己搭建和维护 AI 招生助手</p>
-    <p>团队曾为同济、复旦定制招生机器人。每新增一所学校，研发都得重新配置。招生政策有变，最先知道的是招办。<strong>能否让招生老师直接建助手、试问、更新资料？</strong></p>
-    <dl class="role"><dt>设计职责</dt><dd>首版唯一设计师，负责信息架构、交互、视觉与动效设计。</dd></dl>
+  <div class="lead"><div class="chapter"><i>上海亿阁科技</i><span>0→1 AI Agent 搭建与可控评测平台</span></div>
+    <h1><span>ChatU</span> 智能客服搭建平台</h1>
+    <p>定制机器人逐校重配，无法规模复制。我把 <strong>NL-to-Config 冷启动、多租户知识库与同屏评测</strong>做成零代码平台，让业务独立搭出可控 AI。</p>
+    <dl class="role"><dt>我的职责</dt><dd>0 → 1 独立主导产品信息架构、Agent 交互范式、视觉体系与动效落地</dd></dl>
   </div>
-  <div class="sculpture" aria-hidden="true"><svg viewBox="0 0 560 390" fill="none" stroke="currentColor" stroke-width=".9"><ellipse cx="280" cy="195" rx="260" ry="75" transform="rotate(-30.0 280 195)"/><ellipse cx="280" cy="195" rx="258" ry="77" transform="rotate(-28.65 280 195)"/><ellipse cx="280" cy="195" rx="256" ry="79" transform="rotate(-27.3 280 195)"/><ellipse cx="280" cy="195" rx="254" ry="81" transform="rotate(-25.95 280 195)"/><ellipse cx="280" cy="195" rx="252" ry="83" transform="rotate(-24.6 280 195)"/><ellipse cx="280" cy="195" rx="250" ry="85" transform="rotate(-23.25 280 195)"/><ellipse cx="280" cy="195" rx="248" ry="87" transform="rotate(-21.9 280 195)"/><ellipse cx="280" cy="195" rx="246" ry="89" transform="rotate(-20.549999999999997 280 195)"/><ellipse cx="280" cy="195" rx="244" ry="91" transform="rotate(-19.2 280 195)"/><ellipse cx="280" cy="195" rx="242" ry="93" transform="rotate(-17.85 280 195)"/><ellipse cx="280" cy="195" rx="240" ry="95" transform="rotate(-16.5 280 195)"/><ellipse cx="280" cy="195" rx="238" ry="97" transform="rotate(-15.149999999999999 280 195)"/><ellipse cx="280" cy="195" rx="236" ry="99" transform="rotate(-13.799999999999997 280 195)"/></svg><span></span></div>
-  <div class="facts"><div><strong>3<em> 周</em></strong><small>完成首版设计交付</small></div><div><strong>年度创新项目奖</strong><small>2024 年 · 公司级奖项</small></div></div>
+  <div class="sculpture" aria-hidden="true"><span></span></div>
+  <div class="facts"><div><strong>3<em> 周</em></strong><small>完成 0→1 首版全套落地</small></div><div><strong>年度创新项目奖</strong><small>2024 年 · 公司级核心创新奖</small></div></div>
  </div>
  <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#architecture"><i>01</i>产品架构<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#builder"><i>02</i>智能搭建<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#try"><i>03</i>对话调试<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#guide"><i>04</i>新手引导<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#operate"><i>05</i>上线维护<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
 </section>
 <section class="wrap cu-chapter" id="architecture">
- <div class="case-heading"><div><span class="case-no">01　产品架构</span><h2>第一次试问前，<br>老师要做多少准备？</h2></div><p>初版规划里，一份资料可以供多个机器人使用，同一个机器人也可以接入多个网站。<strong>这样方便团队复用，却让初次使用的老师也得先理解这三层关系。</strong></p></div>
+ <div class="case-heading"><div><span class="case-no">01</span><h2>解耦底层与心智模型<br>三层对象收进单一入口</h2></div><p>研发按底层复用把知识库、机器人、应用拆成三层，用户得先建完三层才能试问第一句——<strong>高冷启动门槛会在首屏劝退非技术用户。</strong></p></div>
  <div class="cu-compare">
-   <figure><h3><span>初版规划</span>先建 <b>3</b> 项</h3>
-   <div class="cu-route"><ol aria-label="初版试问前要创建的三项"><li>知识库</li><li>机器人</li><li>应用</li><li>试问</li></ol><p>先准备资料、绑定机器人，再建应用配置人设和音色。老师要到最后，才知道它会怎么回答。</p></div>
+   <figure><h3><b>3</b>层孤立对象串联<span class="cu-tag-muted">原方案 · 研发直译</span></h3>
    <button type="button" class="inspect" aria-label="放大查看初版规划，知识库、机器人、应用场景的关联关系"><img src="assets/cases/chatu/old.jpg" width="1170" height="755" alt="初版规划，知识库、机器人、应用场景的关联关系" decoding="async"><span aria-hidden="true"></span></button>
-   </figure>
-   <figure><h3><span>调整后</span>只建 <b>1</b> 项</h3>
-   <div class="cu-route"><ol aria-label="调整后试问前只要创建机器人"><li>机器人</li><li>试问</li></ol><p>人设和音色移到机器人设置里，默认使用通用知识。老师可以立即试问，再补充校方资料、选择发布渠道。</p></div>
+   <figcaption><strong>研发架构直译</strong>先建知识库、再绑机器人，最后才配人设与音色。试问前必须先懂整套后台关系。</figcaption></figure>
+   <figure><h3><b>1</b>个入口直达 Agent 试问<span class="cu-tag-pick">重构方案 · 任务入口</span></h3>
    <button type="button" class="inspect" aria-label="放大查看调整批注，把创建入口合并为机器人"><img src="assets/cases/chatu/new.jpg" width="1185" height="720" alt="调整批注，把创建入口合并为机器人" decoding="async"><span aria-hidden="true"></span></button>
-   </figure>
+   <figcaption><strong>我的架构重构</strong>保留底层复用，把人设音色收归 Agent 本体并默认挂载底座直接试问；私有资料后置按需接入。</figcaption></figure>
  </div>
- <details class="appendix cu-why" open><summary>为什么仍然保留独立的知识库？</summary><p>招生老师想先试问，服务多所高校的合作方却习惯先整理公共资料。保留独立入口，两种顺序都走得通。同一份资料可以关联多个机器人，宣传人员也能按渠道调整品牌形象。</p></details>
+ <details class="appendix cu-why"><summary>为什么还要保留独立的知识库？</summary><p>招生老师想尽快试用，宣传人员关心各个渠道的品牌形象，服务多所学校的合作方则会先整理公共资料。我把三种任务分开，让个人从创建机器人开始，也让已有资料的团队可以先维护知识库，再关联多个机器人。</p></details>
 </section>
 
 <section id="builder" class="cu-lab cu-chapter">
  <div class="wrap">
   <div class="cu-lab-heading">
-    <div><span class="case-no">02　智能搭建</span><h2>搭建助手，<br>从<em>一句话</em>开始</h2></div>
-    <p>初版把设置分在两个弹窗里，填完欢迎语也看不到效果。改成左侧配置、右侧试问，老师还是得从头写提示词。最终把第一步改成<strong>老师描述任务，AI 生成初稿，老师边试边调。</strong></p>
+   <div><span class="case-no">02　NL-to-Config 冷启动</span><h2>一句话生成配置<br><em>同屏沙盒验证</em></h2></div>
+   <p>改成左右分屏后，非技术用户面对空白表单仍不知如何写 Prompt。我引入 <strong>NL-to-Config 冷启动</strong>：一句话说清业务目标，系统自动生成配置，右侧即时试问。</p>
   </div>
-  <section class="cu-studio" aria-label="自然语言生成配置，预设交互示意">
-    <div class="cu-studio-top">
-     <div class="choices" role="group" aria-label="切换搭建任务"><button type="button" data-build="welcome" aria-pressed="true">新生报到</button><button type="button" data-build="visit" aria-pressed="false">校园开放日</button></div>
-     <small>交互示意 · 预设场景</small>
-    </div>
-    <p class="cu-instruction" aria-live="polite">帮我创建一个<em data-build-role>迎新助手</em>，<br>解答<em data-build-task>新生报到的时间和地点</em>。</p>
-    <div class="cu-mapping">
-      <div class="cu-draft">
-        <h3>AI 生成的配置</h3>
-        <dl>
-          <div><dt>名称</dt><dd data-build-name>云岚迎新助手</dd></div>
-          <div><dt>任务</dt><dd data-build-job>解答新生报到时间、地点等问题</dd></div>
-        </dl>
-        <label for="cu-greeting">欢迎语 <small>试着修改，预览会同步更新</small></label>
-        <textarea id="cu-greeting" maxlength="90" rows="2">你好，我是云岚迎新助手。报到有什么疑问吗？</textarea>
-      </div>
-      <div class="cu-preview">
-        <h3>考生看到的对话</h3>
-        <div class="cu-turn"><span class="cu-robot" aria-hidden="true"></span><p data-greeting-preview>你好，我是云岚迎新助手。报到有什么疑问吗？</p></div>
-        <p class="cu-query" data-build-question>我被录取了！什么时候报到？地点在哪儿？</p>
-        <a class="cu-next" href="#trial">用这个问题试问 <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      </div>
-    </div>
-  </section>
-  <details class="appendix cu-gallery"><summary>查看搭建过程的设计原稿<span>4 张</span></summary>
   <div class="cu-stage" data-gallery>
 <div class="cu-stage-index" role="group" aria-label="查看搭建原型的演进"><button type="button" data-choice="0" aria-pressed="false"><i>01</i>双弹窗原型</button><button type="button" data-choice="1" aria-pressed="false"><i>02</i>描述任务</button><button type="button" data-choice="2" aria-pressed="false"><i>03</i>生成配置</button><button type="button" data-choice="3" aria-pressed="true"><i>04</i>分屏调试</button></div><div class="cu-frames" aria-live="polite"><div data-shot="0" hidden><figure><div class="cu-frame"><button type="button" class="inspect" aria-label="放大查看创建应用场景与样式调整的初版弹窗"><img src="assets/cases/chatu/early.jpg" width="1380" height="663" alt="创建应用场景与样式调整的初版弹窗" decoding="async"><span aria-hidden="true"></span></button></div><figcaption><strong>填完欢迎语，去哪儿看效果？</strong>一个弹窗填人设和欢迎语，另一个预览悬浮入口。两处都看不到助手会怎样开口。</figcaption></figure></div>
-<div data-shot="1" hidden><figure><div class="cu-frame"><button type="button" class="inspect" aria-label="放大查看一句话描述任务或选择模板"><img src="assets/chatu-ai-gen.png" width="1164" height="912" alt="一句话描述任务或选择模板" decoding="async"><span aria-hidden="true"></span></button></div><figcaption><strong>先说任务，再填配置</strong>老师可以用一句话描述助手要做的事，也可以直接选择场景模板。</figcaption></figure></div>
+<div data-shot="1" hidden><figure><div class="cu-frame"><button type="button" class="inspect" aria-label="放大查看一句话描述任务或选择模板"><img src="assets/chatu-ai-gen.png" width="1164" height="912" alt="一句话描述任务或选择模板" decoding="async"><span aria-hidden="true"></span></button></div><figcaption><strong>先说任务，少填一张空表</strong>分屏能解决看不见结果的问题，面对空表却依然难下手。我把一句话描述和场景模板放在最前面。</figcaption></figure></div>
 <div data-shot="2" hidden><figure><div class="cu-frame"><button type="button" class="inspect" aria-label="放大查看基本信息、人设、知识库和样式的生成进度"><img src="assets/cases/chatu-ai-progress.png" width="1200" height="996" alt="基本信息、人设、知识库和样式的生成进度" decoding="async"><span aria-hidden="true"></span></button></div><figcaption><strong>逐项检查生成进度</strong>把生成过程拆成基本信息、人设、知识库和样式。业务人员能看到系统正在替自己填写哪一部分。</figcaption></figure></div>
 <div data-shot="3"><figure><div class="cu-frame"><button type="button" class="inspect" aria-label="放大查看左侧配置，右侧以新生身份试问开学需要带什么"><img src="assets/chatu-builder.png" width="1290" height="724" alt="左侧配置，右侧以新生身份试问开学需要带什么" decoding="async"><span aria-hidden="true"></span></button></div><figcaption><strong>配置与试问同屏</strong>左侧改欢迎语和知识来源，右侧用新生的口吻试问。观察回答是否符合预期。</figcaption></figure></div>
-</div></div></details></div></section>
+</div></div></div></section>
 <section id="try" class="wrap cu-chapter">
- <div class="case-heading"><div><span class="case-no">03　对话调试</span><h2>没有依据时，<br>AI 会说不知道吗？</h2></div><p>人设可以生成，学校今年的安排却要有出处。两次试问<strong>用同一个助手、问同一个问题，只改变知识来源</strong>。先看缺少资料时助手会不会编造细节，再接入校方通知，逐项核对答案。</p></div>
- <section class="cu-trial" id="trial" data-trial data-stage="choose" aria-label="预设问答演示，比较接入通知前后的 AI 回答">
+ <div class="case-heading"><div><span class="case-no">03　AI 可控性与对话调试</span><h2>上线前如何防 AI 瞎编？<br>先试问暴露盲区，再挂知识验证</h2></div><p>写好人设不代表 AI 懂本校业务。我设计了<strong>独立对话调试沙盒</strong>：不改配置，先裸跑试问暴露盲区，再挂载校方文档重测——亲眼验证回答<strong>有据可查</strong>才上线。</p></div>
+ <section class="cu-trial" data-trial data-stage="choose" aria-label="对话调试沙盒：对比挂载知识前后的 AI 回答">
   <div class="cu-bar">
-    <span class="cu-label"><b>ChatU</b> 对话调试</span>
-    <span class="cu-steps-hint">预设问答演示 · 非实时模型</span>
+    <span class="cu-label"><b>ChatU</b> 对话调试沙盒</span>
+    <span class="cu-steps-hint">① 裸跑试问暴露盲区 → ② 挂载校方文档 → ③ 核对有据回答</span>
     <button type="button" data-reset-trial disabled>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 5v6h6M3.3 11A8.8 8.8 0 1 1 6 18.6"/></svg>
       重置
@@ -117,39 +87,41 @@
   <div class="cu-starter">
     <div class="cu-intro">
       <span class="cu-robot" aria-hidden="true"></span>
-      <h3>以考生的身份试问</h3>
+      <h3>亲手调试一次：看挂载校方知识前后，AI 回答如何变化</h3>
     </div>
     <div class="cu-topics" role="group" aria-label="选择一条招生测试问题">
-      <button type="button" data-topic="welcome" aria-pressed="true">新生报到</button>
-      <button type="button" data-topic="visit" aria-pressed="false">校园开放日</button>
+      <button type="button" data-topic="welcome" aria-pressed="true">测试场景 A · 新生报到</button>
+      <button type="button" data-topic="visit" aria-pressed="false">测试场景 B · 校园开放日</button>
     </div>
-    <p class="cu-prompt" aria-live="polite">“我被录取了！什么时候报到？地点在哪儿？”</p><p class="cu-mission" data-mission>第一次试问只用通用知识，还没有学校的迎新通知。</p>
+    <p class="cu-prompt" aria-live="polite">“我被录取了！什么时候报到？地点在哪儿？”</p><p class="cu-mission" data-mission>当前仅配置了通用迎新人设，尚未挂载校方通知文档。</p>
     <button type="button" class="cu-action" data-generate>
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M10 5c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8ZM19 2v6m-3-3h6"/></svg>
-      查看第一次回答
+      开始对话调试 · 查看裸跑盲区 →
     </button>
   </div>
   <div class="cu-workspace" hidden>
     <div class="cu-setup">
-      <h3>助手与知识来源</h3>
+      <h3>当前调试配置（固定不变）</h3>
       <dl>
         <div><dt>名称</dt><dd data-name></dd></div>
         <div><dt>任务</dt><dd data-job></dd></div>
         <div><dt>知识源</dt><dd>通用招生知识<span class="cu-material-tag" hidden> + 校方通知</span></dd></div>
       </dl>
       <div class="cu-source" hidden>
-        <small data-source-state>待接入校方通知</small><strong><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8m-8 4h5"/></svg><span data-title></span></strong>
+        <small data-source-state>待挂载校方文档</small><strong><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8m-8 4h5"/></svg><span data-title></span></strong>
         <p data-evidence></p>
       </div>
     </div>
     <div class="cu-conversation">
-      <h3>同一个问题，两次回答</h3>
+      <h3>对话沙盒 · 挂载前后对比</h3>
+      <div class="cu-turn cu-hello"><span class="cu-robot" aria-hidden="true"></span><p data-hello></p></div>
       <p class="cu-query" data-question></p>
-      <div class="cu-turn cu-before" hidden><span class="cu-robot" aria-hidden="true"></span><div><small>仅有通用知识 · 明确告知无法确认</small><p data-first></p></div></div>
-      <div class="cu-turn cu-after" hidden><span class="cu-robot" aria-hidden="true"></span><div><small>接入校方通知 · 对照原文核实</small><p data-reply></p></div></div>
+      <div class="cu-turn cu-before" hidden><span class="cu-robot" aria-hidden="true"></span><div><small>① 挂载前 · 仅靠通用知识（暴露盲区）</small><p data-first></p></div></div>
+      <div class="cu-turn cu-after" hidden><span class="cu-robot" aria-hidden="true"></span><div><small>② 挂载校方文档后 · 有据可查</small><p data-reply></p></div></div>
       <p class="cu-verdict" hidden></p><div class="cu-controls">
-        <button type="button" class="cu-action" data-supply hidden>接入校方通知，重问一次 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-        <button type="button" class="cu-more" data-replay hidden>换一个场景 <span aria-hidden="true">→</span></button>
+        <button type="button" class="cu-action" data-ask>仅用通用知识试问 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3l18 9-18 9 3-9-3-9ZM6 12h15"/></svg></button>
+        <button type="button" class="cu-action" data-supply hidden>挂载校方通知，用原问题重测 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" class="cu-more" data-replay hidden>切换另一场景继续调试 <span aria-hidden="true">→</span></button>
       </div>
     </div>
   </div>
@@ -158,7 +130,7 @@
 </section>
 <section id="guide" class="cu-chapter cu-onboard">
  <div class="wrap">
- <div class="case-heading"><div><span class="case-no">04　新手引导</span><h2>引导结束后，<br>下次还找得到入口吗？</h2></div><p>三种引导方案都要过两关。备好资料的老师能否<strong>先建知识库</strong>？下次招生简章更新，没有向导，能否<strong>自己找到上传入口</strong>？</p></div>
+ <div class="case-heading"><div><span class="case-no">04　新手引导 · 方案对比与取舍</span><h2>三个引导方案，为何放弃前两种、<br>选定「小 U 随行引导」？</h2></div><p>我用两条标准评估三类主流范式：<strong>不锁死操作顺序</strong>，且<strong>走完一遍下次还能自己找到入口</strong>。点选标签，对照每个方案的原图与取舍依据。</p></div>
  <div class="cu-options" data-gallery>
   <div class="choices" role="group" aria-label="对比三种新手引导方案">
    <button type="button" class="is-drop" data-choice="0" aria-pressed="false">遮罩提示<span class="cu-tab-status drop">未采用</span></button>
@@ -169,10 +141,10 @@
    <div class="cu-alternative">
     <div>
      <small>方案 01 · 未采用</small>
-     <h3>聚焦一个按钮，丢了前后路径</h3>
+     <h3>单点遮罩，割裂跨页心智</h3>
      <dl class="cu-rationale">
       <div><dt>为什么考虑过</dt><dd>一个高亮遮罩就能把视线拉到目标按钮，实现成本最低，适合单页内介绍单个新功能。</dd></div>
-      <div class="why-drop"><dt>为什么最终放弃</dt><dd>从机器人列表到知识管理，再到文档上传，老师要跨页操作。遮罩盖住导航，点完按钮也难记住下一步去哪儿。</dd></div>
+      <div class="why-drop"><dt>为什么最终放弃</dt><dd>建助手需要横跨「机器人列表 → 知识管理 → 文档上传」多个页面，遮暗周边反而切断了页面间的空间关系，用户点完仍不懂上一页与下一页如何衔接。</dd></div>
      </dl>
     </div>
     <figure><button type="button" class="inspect cut" style="aspect-ratio:658/360;--iw:221.884498%;--ix:-5.927052%;--iy:-17.777778%" aria-label="放大查看未采用的遮罩提示参考"><img src="assets/cases/chatu/choices.jpg" width="1460" height="1159" data-region="39,64,658,360" alt="未采用方案 01 · 遮罩提示参考" decoding="async"><span aria-hidden="true"></span></button><figcaption>方案 01 参考 · 强遮罩遮蔽周边导航，不利于理解跨页结构</figcaption></figure>
@@ -182,10 +154,10 @@
    <div class="cu-alternative">
     <div>
      <small>方案 02 · 未采用</small>
-     <h3>向导能带人走完，菜单却藏了起来</h3>
+     <h3>分步弹窗，学不会日后维护</h3>
      <dl class="cu-rationale">
-      <div><dt>为什么考虑过</dt><dd>把配置和上传放进同一个弹窗，老师跟着「下一步」就能走完首次搭建。</dd></div>
-      <div class="why-drop"><dt>为什么最终放弃</dt><dd>向导限定了顺序，无法先整理资料再建助手。老师在弹窗里走完流程，也没见过平时维护知识库的入口。</dd></div>
+      <div><dt>为什么考虑过</dt><dd>把配置和上传都收进一个向导弹窗，用户只需一路点「下一步」，首次上手门槛看起来最低。</dd></div>
+      <div class="why-drop"><dt>为什么最终放弃</dt><dd>既强迫固定先后顺序（无法先整理资料再建助手），又把操作隔绝在虚拟弹窗里——老师走完一次从没见过真实菜单，下次要更新资料依然找不到入口。</dd></div>
      </dl>
     </div>
     <figure><button type="button" class="inspect cut" style="aspect-ratio:658/370;--iw:221.884498%;--ix:-118.996960%;--iy:-17.297297%" aria-label="放大查看未采用的分步弹窗草图"><img src="assets/cases/chatu/choices.jpg" width="1460" height="1159" data-region="783,64,658,370" alt="未采用方案 02 · 分步弹窗草图" decoding="async"><span aria-hidden="true"></span></button><figcaption>方案 02 草图 · 弹窗掩盖了真实的后台菜单位置</figcaption></figure>
@@ -197,52 +169,41 @@
      <small>最终方案 · 兼顾自由顺序与路径记忆</small>
      <h3>在真实菜单里跟着任务走</h3>
      <dl class="cu-rationale">
-      <div class="why-pick"><dt>为什么选定它</dt><dd>小 U 只在要操作的位置提示下一步，支持跳过或关闭。第一次上传和日后更新走的是同一条路。</dd></div>
+      <div class="why-pick"><dt>为什么选定它</dt><dd>小 U 贴着真实页面轻提示，不遮挡导航、不锁顺序且随时可关；亲手走一遍，日后更新招生资料顺着同一条路就能独立完成。</dd></div>
      </dl>
      <div class="cu-tour-steps" role="group" aria-label="查看小 U 完整引导路径">
       <button type="button" data-choice="0" aria-pressed="true"><i>01</i>建机器人</button>
-      <button type="button" data-choice="1" aria-pressed="false"><i>02</i>知识管理</button>
-      <button type="button" data-choice="2" aria-pressed="false"><i>03</i>选知识库</button>
-      <button type="button" data-choice="3" aria-pressed="false"><i>04</i>上传资料</button>
-      <button type="button" data-choice="4" aria-pressed="false"><i>05</i>学习状态</button>
+      <button type="button" data-choice="1" aria-pressed="false"><i>02</i>进知识管理</button>
+      <button type="button" data-choice="2" aria-pressed="false"><i>03</i>选对应知识库</button>
+      <button type="button" data-choice="3" aria-pressed="false"><i>04</i>真实入口上传</button>
+      <button type="button" data-choice="4" aria-pressed="false"><i>05</i>确认学习状态</button>
      </div>
     </div>
     <div aria-live="polite">
      <div data-shot="0"><figure><button type="button" class="inspect cut" style="aspect-ratio:1383/778;--iw:102.313811%;--ix:-1.663051%;--iy:-4.884319%" aria-label="放大查看小 U 引导 · 创建机器人"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,38,1383,778" alt="小 U 引导 · 创建机器人" decoding="async"><span aria-hidden="true"></span></button><figcaption><strong>1 / 5</strong>在真实列表页指向「新建机器人」，老用户可随时关闭跳过。</figcaption></figure></div>
-     <div data-shot="1" hidden><figure><button type="button" class="inspect cut" style="aspect-ratio:1383/778;--iw:102.313811%;--ix:-1.663051%;--iy:-119.665810%" aria-label="放大查看小 U 引导 · 转到知识管理"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,931,1383,778" alt="小 U 引导 · 转到知识管理" decoding="async"><span aria-hidden="true"></span></button><figcaption><strong>2 / 5</strong>建完助手，指向左侧的「知识管理」。</figcaption></figure></div>
+     <div data-shot="1" hidden><figure><button type="button" class="inspect cut" style="aspect-ratio:1383/778;--iw:102.313811%;--ix:-1.663051%;--iy:-119.665810%" aria-label="放大查看小 U 引导 · 转到知识管理"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,931,1383,778" alt="小 U 引导 · 转到知识管理" decoding="async"><span aria-hidden="true"></span></button><figcaption><strong>2 / 5</strong>建完后直接指出左侧「知识管理」真实菜单位置，建立跨页心智。</figcaption></figure></div>
      <div data-shot="2" hidden><figure><button type="button" class="inspect cut" style="aspect-ratio:1383/778;--iw:102.313811%;--ix:-1.663051%;--iy:-234.447301%" aria-label="放大查看小 U 引导 · 选择知识库"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,1824,1383,778" alt="小 U 引导 · 选择知识库" decoding="async"><span aria-hidden="true"></span></button><figcaption><strong>3 / 5</strong>明确区分多机器人对应的知识库，避免后续更新传错库。</figcaption></figure></div>
      <div data-shot="3" hidden><figure><button type="button" class="inspect cut" style="aspect-ratio:1383/778;--iw:102.313811%;--ix:-1.663051%;--iy:-349.228792%" aria-label="放大查看小 U 引导 · 上传文档"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,2717,1383,778" alt="小 U 引导 · 上传文档" decoding="async"><span aria-hidden="true"></span></button><figcaption><strong>4 / 5</strong>在日后真正用于更新资料的文档列表里完成首次上传。</figcaption></figure></div>
-     <div data-shot="4" hidden><figure><button type="button" class="inspect cut" style="aspect-ratio:1383/778;--iw:102.313811%;--ix:-1.663051%;--iy:-464.010283%" aria-label="放大查看小 U 引导 · 确认状态"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,3610,1383,778" alt="小 U 引导 · 确认状态" decoding="async"><span aria-hidden="true"></span></button><figcaption><strong>5 / 5</strong>小 U 提示上传完成，列表中的文档仍处于「待学习」状态。</figcaption></figure></div>
+     <div data-shot="4" hidden><figure><button type="button" class="inspect cut" style="aspect-ratio:1383/778;--iw:102.313811%;--ix:-1.663051%;--iy:-464.010283%" aria-label="放大查看小 U 引导 · 确认状态"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,3610,1383,778" alt="小 U 引导 · 确认状态" decoding="async"><span aria-hidden="true"></span></button><figcaption><strong>5 / 5</strong>显性提示「待学习」状态，让业务清楚上传完成≠立即可检索。</figcaption></figure></div>
     </div>
    </div>
   </div>
  </div>
  </div></section>
 <section id="operate" class="wrap cu-chapter">
- <div class="case-heading"><div><span class="case-no">05　上线维护</span><h2>收到一条差评，<br>该改回答，还是改资料？</h2></div><p>助手理解错了、资料过期了，还是引用错了？从<strong>差评回到原对话，再查关联知识库</strong>，老师就能对照考生的原话和资料，判断该改哪一处。</p></div>
+ <div class="case-heading"><div><span class="case-no">05</span><h2>上线维护<br>从一次差评追到知识源</h2></div><p>多站共用一套助手，官网更新后旧答案极易残留。我设计了两步溯源：<strong>从差评直达原对话，再回查关联知识库</strong>，并支持按节奏自动同步网页。</p></div>
  <div class="cu-maintain" data-gallery>
  <div class="choices" role="group" aria-label="查看上线后的维护场景"><button type="button" data-choice="0" aria-pressed="true">追查错答</button><button type="button" data-choice="1" aria-pressed="false">更新来源</button><button type="button" data-choice="2" aria-pressed="false">多站接入</button></div>
- <div aria-live="polite"><div data-shot="0"><div class="cu-op"><div><h3>把差评放回完整对话</h3><p>按评价筛出差评，再读前后几轮对话。比如考生问“什么时候报到”，先弄清楚他问的是哪批新生。</p></div><button type="button" class="inspect" aria-label="放大查看对话记录中的评价筛选与上下文"><img src="assets/cases/chatu-logs.png" width="1600" height="900" alt="对话记录中的评价筛选与上下文" decoding="async"><span aria-hidden="true"></span></button></div></div>
-<div data-shot="1" hidden><div class="cu-op"><div><h3>让资料跟上业务变化</h3><p>临时政策往往先发在官网。把通知页作为知识来源，老师可以设置同步频率，减少两边反复更新的工作。</p></div><button type="button" class="inspect" aria-label="放大查看网页知识采集与同步设置"><img src="assets/cases/chatu-crawl.png" width="1200" height="888" alt="网页知识采集与同步设置" decoding="async"><span aria-hidden="true"></span></button></div></div>
-<div data-shot="2" hidden><div class="cu-op"><div><h3>多个入口共用同一套知识</h3><p>开发人员可以把同一个机器人接入多个获授权的网站，老师只需维护一份资料。</p></div><button type="button" class="inspect" aria-label="放大查看机器人站点接入设置"><img src="assets/cases/chatu-embed.png" width="1400" height="1000" alt="机器人站点接入设置" decoding="async"><span aria-hidden="true"></span></button></div></div>
+ <div aria-live="polite"><div data-shot="0"><div class="cu-op"><div><h3>把差评放回完整对话</h3><p>一句“答错了”很难直接用来修改资料。按评价筛选对话后，先看考生的原话和上下文，判断是助手理解偏了，还是回答引用了过期信息。</p></div><button type="button" class="inspect" aria-label="放大查看对话记录中的评价筛选与上下文"><img src="assets/cases/chatu-logs.png" width="1600" height="900" alt="对话记录中的评价筛选与上下文" decoding="async"><span aria-hidden="true"></span></button></div></div>
+<div data-shot="1" hidden><div class="cu-op"><div><h3>让资料跟上业务变化</h3><p>临时政策有时先发在官网。我把网页链接也纳入知识来源，让维护者设置同步频率，减少官网和助手之间的版本差。</p></div><button type="button" class="inspect" aria-label="放大查看网页知识采集与同步设置"><img src="assets/cases/chatu-crawl.png" width="1200" height="888" alt="网页知识采集与同步设置" decoding="async"><span aria-hidden="true"></span></button></div></div>
+<div data-shot="2" hidden><div class="cu-op"><div><h3>多个入口共用同一套知识</h3><p>同一机器人可以交给开发人员接入获授权的网站。老师在一处维护知识，避免为不同站点反复更新同一份资料。</p></div><button type="button" class="inspect" aria-label="放大查看机器人站点接入设置"><img src="assets/cases/chatu-embed.png" width="1400" height="1000" alt="机器人站点接入设置" decoding="async"><span aria-hidden="true"></span></button></div></div>
 </div></div><details class="appendix"><summary>查看管理后台与多端适配原稿<span>4 张</span></summary><div class="archive"><figure><button type="button" class="inspect" aria-label="放大查看机器人管理"><img src="assets/cases/chatu-bot-mgr.png" width="1920" height="1080" alt="机器人管理" decoding="async"><span aria-hidden="true"></span></button><figcaption>机器人管理</figcaption></figure><figure><button type="button" class="inspect" aria-label="放大查看知识库管理"><img src="assets/cases/chatu-kb-mgr.png" width="1920" height="1080" alt="知识库管理" decoding="async"><span aria-hidden="true"></span></button><figcaption>知识库管理</figcaption></figure><figure><button type="button" class="inspect" aria-label="放大查看桌面与移动端预览"><img src="assets/cases/chatu-style-preview.png" width="1600" height="900" alt="桌面与移动端预览" decoding="async"><span aria-hidden="true"></span></button><figcaption>桌面与移动端预览</figcaption></figure><figure><button type="button" class="inspect" aria-label="放大查看悬浮窗口样式与位置"><img src="assets/cases/chatu-adv-settings.png" width="1920" height="1080" alt="悬浮窗口样式与位置" decoding="async"><span aria-hidden="true"></span></button><figcaption>悬浮窗口样式与位置</figcaption></figure></div></details></section>
-<section class="cu-lesson cu-chapter" id="reflection">
+<section class="cu-lesson cu-chapter">
  <div class="wrap">
-  <div class="cu-retro">
-   <div>
-    <span class="case-no">复盘　/　AI 产品的成功状态</span>
-    <h2>文件上传了，<br>助手就能用了吗？</h2>
-    <p>原稿里，小 U 已经在庆祝，文档却还停在「待学习」。老师马上试问，助手可能仍然查不到刚上传的通知。</p>
-    <p><strong>老师需要知道，什么时候能用新资料回答考生的问题。</strong></p>
-   </div>
-   <figure>
-    <button type="button" class="inspect cut" style="aspect-ratio:990/330;--iw:142.929293%;--ix:-31.313131%;--iy:-1109.090909%" aria-label="放大查看第五步引导原稿"><img src="assets/cases/chatu/guide.jpg" width="1415" height="4420" data-region="23,3610,1383,778" alt="第五步引导原稿，上传提示和待学习状态同时出现" decoding="async"><span aria-hidden="true"></span></button>
-    <figcaption>当时的设计局部 · 上传完成时的提示</figcaption>
-   </figure>
-  </div>
-  <h3>如果今天重做，先试问再发布</h3>
-  <ol class="cu-status-line"><li>已上传</li><li>解析中</li><li>可检索</li><li>试问验证</li><li>可发布</li></ol>
-  <p>等资料可检索，再提示老师试问，核对关键事实和原文出处。把答错过的问题保留下来，每次更新资料都重测一遍，确认旧问题没有重现。</p>
+  <span class="case-no">方法论跃迁　/　AI 产品可信闭环</span>
+  <h2>从「文件已上传」到「回答可验证」：<br>RAG 产品的确定性闭环</h2>
+  <div><p><strong>核心洞察：上传成功不是 RAG 的终点</strong>传统 SaaS 到“文件已上传”就结束了，但在智能体产品里，文档进入「待学习」不等于能答对——用户买单的不是上传动作，而是下一条真实提问的准确率。</p>
+  <p><strong>方法论反哺：沉淀为企业级 AI 验收标准</strong>把知识状态拆成「上传 → 解析 → 可检索」，上线前用黄金问题集核对出处，错答自动沉淀进回归集——这套可信验收思路，后来直接用进了我在 OPPO 搭建的 AI 工作流门禁中。</p></div>
  </div>
 </section>
 </main>

@@ -143,50 +143,9 @@
 #retail .work-art img { left: -97.3%; transform-origin: 75% 25% }
 #school .work-art img { top: -95.45%; transform-origin: 25% 75% }
 #systems .work-art img { left: -100%; top: -95.45%; transform-origin: 75% 75% }
-.work-monogram { position: absolute; top: 4%; left: 5.7%; width: 8.3%; fill: currentColor }
-.work-open {
-  position: absolute;
-  right: 3.2%;
-  top: 2.2%;
-  display: flex;
-  align-items: center;
-  gap: .44em;
-  padding: .56em .64em .56em .94em;
-  font-size: clamp(12px, .94vw, 15px);
-  font-weight: 550;
-  line-height: 1.35;
-  border-radius: 100px;
-  pointer-events: none;
-  transition: color .2s;
-}
-.work-open::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid #ffffffde;
-  border-radius: inherit;
-  background: rgb(255 255 255 / 82%);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 4px 16px #31478819;
-  opacity: 0;
-  clip-path: inset(-12px -12px -18px 70% round 36px);
-  transition: clip-path .35s cubic-bezier(.2,.75,.22,1), opacity .18s;
-}
-.work-open span {
-  position: relative;
-  opacity: 0;
-  transform: translateX(8px);
-  transition: opacity .12s, transform .22s;
-}
-.work-launch {
-  position: relative;
-  width: 1.4em;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  fill: none;
-  transition: transform .3s cubic-bezier(.2,.75,.22,1);
-}
+.work-art svg { position: absolute; top: 4% }
+.work-monogram { left: 5.7%; width: 8.3%; fill: currentColor }
+.work-launch { right: 5.7%; width: 6.5%; stroke: currentColor; stroke-width: 1.65; fill: none; transition: transform .25s }
 .work-note {
   display: block;
   padding-top: 12px;
@@ -198,43 +157,29 @@
 .work-note strong { display: block; color: var(--ink); margin-bottom: .3em; font-size: 1.13em; line-height: 1.45 }
 @media (hover: hover) and (pointer: fine) {
   .work-nav button:enabled:hover { color: #fff; border-color: var(--accent); background: var(--accent) }
-}
-/* Keep the caption in flow. The glass label unfolds from the existing arrow. */
-.work-card.is-preview .work-name, .work-card.is-preview .work-open,
-.work-track:not(.is-restoring) .work-card:focus-visible .work-open { color: var(--accent) }
-.work-card.is-preview .work-open::before,
-.work-track:not(.is-restoring) .work-card:focus-visible .work-open::before {
-  opacity: 1;
-  clip-path: inset(-12px -12px -18px -12px round 36px);
-}
-.work-card.is-preview .work-open span,
-.work-track:not(.is-restoring) .work-card:focus-visible .work-open span {
-  opacity: 1;
-  transform: none;
-  transition-delay: .07s;
-}
-.work-card.is-preview .work-launch,
-.work-track:not(.is-restoring) .work-card:focus-visible .work-launch {
-  transform: translate(2%, -2%) scale(.86);
-}
-#selected .work-card { -webkit-tap-highlight-color: transparent }
-@media (prefers-reduced-motion: no-preference) {
-  .work-art {
-    transition: transform .4s cubic-bezier(.2,.75,.22,1), box-shadow .35s;
+  .work-note {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    padding: clamp(13px, 1.14vw, 19px);
+    border-radius: 0 0 var(--radius) var(--radius);
+    color: #334057;
+    background: rgb(255 255 255 / 82%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(6px);
+    visibility: hidden;
+    transition: transform .28s, opacity .22s, visibility .28s;
   }
-  .work-card.is-preview .work-art {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 22px -12px rgb(28 57 127 / 34%);
+  .work-track:not(.is-dragging) .work-card:is(:hover,:focus-visible) .work-note {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
   }
-  .work-card.is-preview .work-art img {
-    transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)) scale(1.032);
-    transition-duration: .36s;
-  }
-  .work-track:not(.is-dragging) .work-card:active .work-art {
-    transform: scale(.986);
-    box-shadow: none;
-    transition-duration: .1s;
-  }
+  .work-track:not(.is-dragging) .work-card:is(:hover,:focus-visible) .work-art img { transform: scale(1.036) }
+  .work-card:is(:hover,:focus-visible) .work-name { color: var(--accent) }
+  .work-card:is(:hover,:focus-visible) .work-launch { transform: translate(12%, -12%) }
 }
 
 /* Let the previous print fade as it passes the fixed title. */
@@ -421,6 +366,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   #selected *, .job-toggle, .timeline summary::before { transition: none }
+  .work-track:not(.is-dragging) .work-card:is(:hover,:focus-visible) .work-art img { transform: none }
 }
 
 /* Closing spread reuses the orbit on the cover. */

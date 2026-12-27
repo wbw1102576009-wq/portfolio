@@ -37,19 +37,19 @@
 <section class="cover">
  <div class="spread">
   <div class="lead">
-   <div class="chapter"><i>上海亿阁科技</i><span>B2B 会员卡订单与发货系统</span></div>
+   <div class="chapter"><i>上海亿阁科技</i><span>高风险 B2B 交易履约系统重构</span></div>
    <h1>优代理 2.0</h1>
-   <p>代理商批量采购升学服务卡，商务要在多个后台抄单号、发卡密。改版后，<strong>系统按已付款订单自动制卡</strong>，商务在发货前核对收件人和卡密附件。</p>
-   <dl class="role"><dt>设计职责</dt><dd>主导业务走查、订单与发货流程重构、人工复核设计和上线验收。</dd></dl>
+   <p>旧系统割裂在多套后台，发卡要反复抄录单号，卡密一旦错发无法追回。我以<strong>订单单源驱动自动制卡</strong>，并在不可逆发货前保留强制人工确认（HITL）门禁。</p>
+   <dl class="role"><dt>我的职责</dt><dd>主导全链路业务走查、履约信息架构重构、高风险 HITL 防错设计与上线验收</dd></dl>
   </div>
   <div class="sculpture" aria-hidden="true"><span></span></div>
-  <div class="facts"><div><strong>发卡业务效率提升 <b>80<em>%</em></b></strong><small>按订单制卡 · 发货复核 · 一人多卡追溯</small></div></div>
+  <div class="facts"><div><strong>核心发卡履约提效 <b>80<em>%</em></b></strong><small>单源自动制卡 + 发货防错门禁 + 一人多卡全链路溯源</small></div></div>
  </div>
  <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#walk"><i>01</i>业务走查<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#order"><i>02</i>订单重构<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#verify"><i>03</i>发货防错<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#support"><i>04</i>售后追溯<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
 </section>
 
 <section id="walk" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">01　业务流程诊断</span><h2>一笔订单，为什么要<br>填三次发行单号？</h2></div><p>“发一次卡要点太多次。”按商务的操作从签约走到发货，一笔含多种卡的订单要处理近十分钟，最费时的步骤都在付款之后。</p></div>
+ <div class="case-heading"><div><span class="case-no">01　业务流程诊断</span><h2>一笔订单，为什么要<br>填三次发行单号？</h2></div><p>带着“发一次卡要点太多次”的反馈，我以商务身份从签约走到发货。处理一笔混合订单要近十分钟，最折腾的卡点全在付款之后。</p></div>
  <div class="ag-walk">
   <div class="ag-order">
    <small>走查样例 · 代理商购卡单</small>
@@ -59,14 +59,14 @@
   <figure class="ag-map"><button class="inspect" type="button" aria-label="放大查看商务旅程原稿 · 一笔订单包含志愿卡 2 张、升学卡 10 张、艺考卡 15 张"><img src="assets/youdaili-journey.png" alt="商务旅程原稿 · 一笔订单包含志愿卡 2 张、升学卡 10 张、艺考卡 15 张" width="1600" height="1240" decoding="async"><span aria-hidden="true"></span></button><figcaption>商务旅程图 · 点击查看完整走查记录</figcaption></figure>
  </div>
  <div class="ag-finding">
-  <h3>制卡所需的信息，购卡单上已经有了</h3>
-  <p>商务建单时就填好了卡种和数量。财务确认收款后，商务却要在另一个后台分别制卡、发行，再把三个发行单号填回购卡单。<strong>更大的风险是，同一个发行单号能绑到多笔订单上。</strong></p>
+  <h3>购卡单里已经有了答案</h3>
+  <p>商务建单时就填好了卡种和数量。财务确认收款后，商务却要在另一个后台分别制卡、发行，再把三个发行单号填回购卡单。<strong>我在走查中发现，同一个发行单号甚至能绑到多笔订单上。</strong></p>
  </div>
 </section>
 
 <div class="band">
 <section id="order" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">02　订单重构</span><h2>确认收款后，<br>按订单自动制卡</h2></div><p>即使加上「批量制卡」，商务仍要跨后台抄单号。拆开流程看，「发行」只负责让卡生效。财务确认收款后，系统就可以按订单明细制卡、发行，并把每张卡绑回原订单。</p></div>
+ <div class="case-heading"><div><span class="case-no">02　根因重构 · 订单单源自动化</span><h2>不打表层补丁，<br>按订单单源自动制卡</h2></div><p>表层加一个「批量制卡」按钮治标不治本，商务仍要跨后台抄录单号。我向下追问「发行」的业务本质，发现它只负责让卡生效——订单既已付款，系统完全可按明细直出并绑定原订单。</p></div>
  <div class="order-flow ag-comparison" data-gallery>
   <div class="choices" role="group" aria-label="对照原流程与新版订单处理"><button type="button" data-choice="0" aria-pressed="false">原有流程</button><button type="button" data-choice="1" aria-pressed="true">重构后</button></div>
   <div aria-live="polite"><div class="ag-state" data-shot="0" hidden>
@@ -93,7 +93,7 @@
 </div>
 
 <section id="verify" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">03　发货复核 · HITL</span><h2>制卡可以自动，<br>发货为什么要再确认？</h2></div><p>卡绑错了还能改，卡密发错邮箱却无法追回。发货前保留一次人工确认，弹窗只分两区，分别核对<strong>发给谁、发什么</strong>。</p></div>
+ <div class="case-heading"><div><span class="case-no">03　克制自动化 · 不可逆节点防错（HITL）</span><h2>提效 80% 后，发货前<br>为何刻意保留人工门禁？</h2></div><p>高风险系统从不追求盲目全自动：制卡绑定可逆、交给系统零出错，但邮箱写错发出虚拟卡密便无法追回。我刻意在终审前保留<strong>双区聚焦的 HITL 确认弹窗</strong>，把人工精力锁在最致命的两处核对上。</p></div>
  <div class="ag-review">
   <figure class="ag-modal"><button class="inspect" type="button" aria-label="放大查看发货弹窗原稿 · 红区核对代理与收货信息，蓝区核对商品和卡密附件"><img src="assets/cases/youdaili-hitl-modal.png" alt="发货弹窗原稿 · 红区核对代理与收货信息，蓝区核对商品和卡密附件" width="640" height="625" decoding="async"><span aria-hidden="true"></span></button><figcaption>发货确认原稿 · 图中为另一笔订单</figcaption></figure>
   <div class="ag-consent">
@@ -105,7 +105,7 @@
 
 <div class="band">
 <section id="support" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">04　售后追溯</span><h2>只有一个手机号，<br>怎么查回原订单？</h2></div><p>考生可能用同一个手机号激活多张卡，旧系统却查不全。售后改从手机号查起，先确认出问题的是哪张卡，再沿卡号追查订单。</p></div>
+ <div class="case-heading"><div><span class="case-no">04　售后追溯</span><h2>只有一个手机号，<br>怎么查回原订单？</h2></div><p>卡分销到考生后，售后拿到的线索通常只有一个手机号。旧系统查不出一号多卡，我把路径反过来：从手机号找卡，再沿卡号直接追溯原订单。</p></div>
  <div class="ag-trace" data-gallery>
   <div class="ag-trace-copy">
    <div class="choices" role="group" aria-label="查看售后查询原稿中的不同位置"><button type="button" data-choice="0" aria-pressed="true">找卡</button><button type="button" data-choice="1" aria-pressed="false">查订单</button><button type="button" data-choice="2" aria-pressed="false">看记录</button></div>
@@ -121,9 +121,9 @@
 </div>
 
 <section class="takeaway"><div class="wrap">
- <div class="chapter"><i>复盘</i><span>从交易防错到 AI 协作</span></div>
- <div><h2>自动化在哪一步停下来？</h2>
-  <p>取消跨系统抄单号，保留发货复核，发卡业务<strong>效率提升 80%</strong>。这条原则也用在后来的 OPPO AI 工作流和 CCA 协作助手里。涉及资金、权限或写入共享知识库时，<strong>先由负责人逐项确认，再执行并记录决定。</strong></p>
+ <div class="chapter"><i>架构复利</i><span>从交易防错到 AI 治理</span></div>
+ <div><h2>可逆的重复交给机器，不可逆的代价留给人</h2>
+  <p>发卡履约<strong>提效 80%</strong>，靠的是用订单单源消灭跨系统手工搬运。这套高风险防错思路，后来直接延续进我在 OPPO 搭建的 AI 工作流与 CCA 中枢——<strong>高频重复交给自动化，涉及资金、权限与知识库写入的不可逆动作，强制人工确认（HITL）并留痕溯源。</strong></p>
  </div>
 </div></section>
 </main>

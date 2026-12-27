@@ -4,12 +4,12 @@ function initFlowOptics(model, stages, reduced) {
  const steps = model.querySelector('.optics-steps');
  const caption = model.nextElementSibling;
  const descriptions = [
-  '确认谁要完成什么任务',
-  '用两套原型对比操作路径',
-  '复用项目组件，生成 TSX 源码',
-  '用 Playwright 执行 74 项布局检查',
-  '研发审核代码，联调后发布',
-  '用原需求复测，再更新共用规则'
+  '结构化拆解业务目标与约束',
+  'DeepDesign + UX Skill 推演方向与原型',
+  'UI Skill 仓级复用直出 TSX 源码',
+  'Playwright 74 项双视口布局门禁',
+  '研发评审 PR 并联调发布',
+  '隔离测试沉淀公共 Skill 复利'
  ];
  let active = -1;
  const highlights = [];

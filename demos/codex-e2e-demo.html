@@ -2333,7 +2333,7 @@ main{padding:clamp(8px,2vw,18px);max-width:840px}
           <button type="button" class="ms-lbl" data-jump-stage="deepdesign"><span class="ms-idx">1</span>需求分析</button>
           <div class="ms-dots">
             <button type="button" class="ms-dot" data-jump-round="0" title="第 1 轮：立规与建账"></button>
-            <button type="button" class="ms-dot" data-jump-round="1" title="第 2 轮：核对口述与追问"></button>
+            <button type="button" class="ms-dot" data-jump-round="1" title="第 2 轮：字数闸门与尖锐挑刺"></button>
             <button type="button" class="ms-dot" data-jump-round="2" title="第 3 轮：角色代入与 3 方向"></button>
             <button type="button" class="ms-dot" data-jump-round="3" title="第 4 轮：组合升级与契约收口"></button>
           </div>
@@ -2446,23 +2446,23 @@ main{padding:clamp(8px,2vw,18px);max-width:840px}
 
 const STAGE_META = {
   deepdesign: {
-    name: '@DeepDesign 需求推演',
-    highlight: '<strong>需求推演：</strong>从晨会任务出发，区分事实与推测，比较三个方向，给原型设计留下三条约束。',
+    name: '@DeepDesign 深度共创',
+    highlight: '<strong>反套路深度共创：</strong>4 轮层层深挖，从建账 → 事实分离挑刺 → 角色代入三方向 → 锁死下游硬约束。',
     badge: 'STAGE 1 · 显式 @DeepDesign',
     steps: [
       { short: 'R1 建账立规', loadTitle: '正在初始化私有会话账本 events.jsonl...' },
-      { short: 'R2 核对口述与追问', loadTitle: '正在校验口述字数并拆解事实 / 推断...' },
+      { short: 'R2 字数闸门与挑刺', loadTitle: '正在校验口述字数并拆解事实 / 推断...' },
       { short: 'R3 角色代入三方向', loadTitle: '正在推翻旧假设并展开 3 个异构方向...' },
-      { short: 'R4 交接三条约束', loadTitle: '正在核对验收标准，记录 3 条约束...' }
+      { short: 'R4 锁死硬约束交接', loadTitle: '正在复核验收标准并锁死 3 条下游硬约束...' }
     ],
     handoff: {
-      fromKicker: '需求起点 · 评审反馈',
-      fromTitle: '「本周计划」符合规范，评审 30 秒就被打回',
-      fromDesc: '主管说“看着好看但不好用”。晨会前，他究竟要看什么、做什么决定？',
+      fromKicker: '需求起点 · 评审痛点输入',
+      fromTitle: '旧版「TL 桌面 · 本周计划」UI 规范但 30 秒被否决',
+      fromDesc: '评审反馈“看着好看但不好用”——缺的不是视觉美化，而是晨会巡查的真实体验定义。',
       fromTags: [{ txt: 'tl-before-screenshot.png', cls: '' }, { txt: '评审会吐槽摘录.md', cls: '' }],
       toKicker: 'STAGE 1 增量加工 · @DeepDesign 做什么',
-      toTitle: '先看主管怎么开晨会，再决定原型要改什么',
-      toDesc: '把评审原话与设计假设分开，推演 9:15 的工作场景。比较三个方向后，把三条约束交给 ux-skill。'
+      toTitle: '拒绝 AI 直接画稿，4 轮共创逼出真痛点并锁死硬约束',
+      toDesc: '依次完成建账立规 → 字数闸门与事实推断分离 → 早 9:15 角色代入推翻旧想法 → 打包 3 条不可漂移硬约束移交 ux-skill。'
     },
     engTabs: [
       { id: 'events', label: 'events.jsonl (0o600)' },
@@ -2471,7 +2471,7 @@ const STAGE_META = {
   },
   ux: {
     name: 'ux-skill 交互原型',
-    highlight: '<strong>原型对比：</strong>结合现有代码确认两项业务规则，按 ISO 9241 核查两套交互方案。',
+    highlight: '<strong>承接 DeepDesign 约束 → 出双方案真原型：</strong>读仓零重述，2 项业务确认 → ISO 9241 门禁 → 落盘双方案交互。',
     badge: 'STAGE 2 · 后台默认 ux-skill',
     steps: [
       { short: 'R1 承接约束与确认', loadTitle: '正在读取 DeepDesign 账本与研发代码仓路由...' },
@@ -2480,8 +2480,8 @@ const STAGE_META = {
     ],
     handoff: {
       fromKicker: '← 承接 Stage 1 · @DeepDesign 产物',
-      fromTitle: '从 events.jsonl（seq=8）读取 3 条约束',
-      fromDesc: '沿用需求推演的结论，标出仍需确认的问题。',
+      fromTitle: '直接读取 events.jsonl (seq=8) 已锁死的 3 条硬约束',
+      fromDesc: '无需重复向 AI 讲背景，上游深度共创的结论与留白缺口自动转为本阶段设计边界：',
       fromTags: [
         { txt: '🔒 保留 3 级原导航', cls: 'lock' },
         { txt: '🔒 6 分类水平平铺 Tab', cls: 'lock' },
@@ -2489,8 +2489,8 @@ const STAGE_META = {
         { txt: '⚠ 留白：跨组权限待定', cls: 'gap' }
       ],
       toKicker: '+ STAGE 2 增量加工 · ux-skill 在此基础上做了什么',
-      toTitle: '让业务方用同一组工单试走两套原型',
-      toDesc: '核对现有字段和两项业务规则，按 ISO 9241 检查交互。将两套原型和 ux-contract.json 交给 ui-skill。'
+      toTitle: '把抽象约束翻译成「可点、可评审、可防漂移」的双方案原型',
+      toDesc: '结合代码仓既有字段补齐 2 项业务口径 → 跑 ISO 9241 定性门禁 → 生成 A/B 双方案真原型与 ux-contract.json 移交 ui-skill。'
     },
     engTabs: [
       { id: 'contract', label: 'ux-contract.json' },
@@ -2499,7 +2499,7 @@ const STAGE_META = {
   },
   ui: {
     name: 'ui-skill & 布局门禁',
-    highlight: '<strong>方案 A · 代码验收：</strong>保留交互结构，复用项目组件和 Token。修复间距后，两个窗口尺寸下的 74 项检查全部通过。',
+    highlight: '<strong>承接 UX 方案 A → 沉淀专属 Token 出码 & 74/74 门禁：</strong>100% 锁死交互结构，双视口拦截 0px 塌陷自愈。',
     badge: 'STAGE 3 · 后台默认 ui-skill + 门禁',
     steps: [
       { short: 'R1 沉淀 Token 与出码', loadTitle: '正在读仓复用 L1 组件并首次沉淀专属 Design Token...' },
@@ -2507,16 +2507,16 @@ const STAGE_META = {
     ],
     handoff: {
       fromKicker: '← 承接 Stage 2 · ux-skill 产物',
-      fromTitle: '业务评审选定方案 A，交互规则写入 ux-contract.json',
-      fromDesc: '沿用 3 个视图和 6 个横向分类标签，仅按项目规范调整样式。',
+      fromTitle: '业务全票拍板「方案 A」+ ux-contract.json 控件锁',
+      fromDesc: '交互骨架、3 视图与 6 分类水平 Tab 形态已定型，本阶段只做视觉工程化，严禁私改交互：',
       fromTags: [
         { txt: '🔒 方案 A 逐层下钻', cls: 'lock' },
         { txt: '🔒 categoryControl: horizontal-tabs', cls: 'lock' },
         { txt: '🔒 保留 3 级侧栏', cls: 'lock' }
       ],
       toKicker: '+ STAGE 3 增量加工 · ui-skill 在此基础上做了什么',
-      toTitle: '复用项目组件，提取 AntD v5 Token 并检查布局',
-      toDesc: '按 L1、L2、L3 的顺序复用组件生成 WeeklyPlan.tsx，支持两套项目主题。Playwright 发现卡片与面板间距为 0px，修复后 74 项检查全部通过。'
+      toTitle: '复用仓内组件 + 首次沉淀专属 AntD v5 Token + 机器布局门禁',
+      toDesc: '按 L1>L2>L3 复用业务组件生成 WeeklyPlan.tsx（支持双战队一键换肤），再用 Playwright 双视口拦下 0px 塌陷并打补丁 74/74 过检。'
     },
     engTabs: [
       { id: 'tokens', label: 'design-tokens.json' },
@@ -2525,9 +2525,9 @@ const STAGE_META = {
     ]
   },
   cca: {
-    name: '@CCA 协作助手',
-    highlight: '<strong>团队协作：</strong>负责人先审核，四类成员按角色查看任务。17:30 汇总群聊和会议记录。',
-    badge: 'STAGE 4 · @CCA 协作试点',
+    name: '@CCA 组织协作中枢',
+    highlight: '<strong>承接过检产物 → 组织级入库、派单与群聊降噪：</strong>先审后入库防污染 → 4 角色精准问答 → 17:30 推审批入 5 区池。',
+    badge: 'STAGE 4 · 显式 @CCA 中枢',
     steps: [
       { short: 'R1 Pending 审核防污染', loadTitle: '正在比对线上 Main v1.2 并生成 L3 审核卡 #CCA-096...' },
       { short: 'R2 4 角色问答与派单', loadTitle: '正在核验远端版本、5 节点回执并拆解子任务...' },
@@ -2535,16 +2535,16 @@ const STAGE_META = {
     ],
     handoff: {
       fromKicker: '← 承接 Stage 3 · ui-skill 全链路产物',
-      fromTitle: '通过 74 项检查的源码、项目 Token 和设计依据',
-      fromDesc: '交接之后，团队怎么找到生效版本，避免草稿覆盖现行方案？',
+      fromTitle: '74/74 过检源码 + 专属沉淀 Token + 上游约束与设计依据',
+      fromDesc: '设计到前端源码已经自洽闭环，接下来解决“多人多端同步断层与草稿覆盖线上”问题：',
       fromTags: [
         { txt: '✓ WeeklyPlan.tsx (74/74)', cls: 'lock' },
         { txt: '✓ 专属 Design Token', cls: 'lock' },
         { txt: '⚠ 遗留缺口：跨组权限', cls: 'gap' }
       ],
       toKicker: '+ STAGE 4 增量加工 · @CCA 在此基础上做了什么',
-      toTitle: '谁批准了哪版方案，哪些改动仍在等待确认？',
-      toDesc: '审核时限定适用范围。研发、产品、设计与负责人按权限查进度、分派任务。每日 17:30 汇总群聊，按五种状态整理记录。'
+      toTitle: '把单人高质量产出升级为「全团队同源、防覆盖、可追溯」的协作资产',
+      toDesc: '先进 Pending 审核卡加「适用范围锁」→ 研发/产品/交互/负责人按权限查进度并自动派单 → 每日 17:30 汇总群聊分流 5 区池。'
     },
     engTabs: [
       { id: 'runtime', label: 'cca-runtime.log (Git+SQLite+MCP)' },
@@ -2557,25 +2557,25 @@ const ROUNDS = [
   // ==================== STAGE 1: @DeepDesign (R1-R4) ====================
   {
     id: 0, roundNo: 1, stage: 'deepdesign',
-    divider: 'STAGE 1 · @DeepDesign 需求推演（4 轮）',
+    divider: 'STAGE 1 · @DeepDesign 深度共创（4 轮）',
     runtimeText: '显式触发 · @DeepDesign', runtimeAuto: false,
     files: ['tl-before-screenshot.png', '评审会吐槽摘录.md'],
-    preset: '@DeepDesign 重做「TL 桌面 · 本周计划」。按规范改完样式，业务评审才过 30 秒就被打回。主管说，页面好看了，晨会前还是不好用。',
-    userHtml: '<span class="at-mention">@DeepDesign</span> 重做「TL 桌面 · 本周计划」。按规范改完样式，业务评审才过 30 秒就被打回。主管说，页面好看了，晨会前还是不好用。',
+    preset: '@DeepDesign 帮我重做「TL 桌面 · 本周计划」。旧版刚用规范美化完，但在业务评审会 30 秒就被否决，说界面好看了但根本不好用。来吧，我们开始吧。',
+    userHtml: '<span class="at-mention">@DeepDesign</span> 帮我重做「TL 桌面 · 本周计划」。旧版刚用规范美化完，但在业务评审会 30 秒就被否决，说界面好看了但根本不好用。来吧，我们开始吧。',
     thinkTitle: '已思考 0.31s · 执行 session_ledger.py init，建立私有会话账本',
     thinkSteps: [
       { cmd: 'python3 scripts/session_ledger.py init ./private/tl-weekly --project "TL桌面本周计划" --goal "..."', sub: '创建私有只读权限文件 events.jsonl (chmod 0o600, seq=1)', ms: '124ms' },
       { cmd: 'session_ledger.py status ./private/tl-weekly', sub: 'phase=intake · 判定为高价值体验重构，不走小改动快速退出', ms: '86ms' }
     ],
     aiHtml: `
-      <p>已创建私有记录（<code>events.jsonl</code>，<code>seq=1</code>）。请先讲讲下面四点，讲完后说「第一轮讲完」。</p>
+      <p>私有会话账本已建好（<code>events.jsonl</code>，<code>seq=1</code>）。先不分析也不给方案，请先讲你自己的第一轮项目思考，可分段发，最后说「第一轮讲完」：</p>
       <ol>
-        <li>业务方为什么要改版？</li>
+        <li>业务为什么做？你到底想改变什么？</li>
         <li>谁在什么具体场景完成什么任务？前后环节是什么？</li>
-        <li>用户卡在哪一步？有何影响？依据是什么？</li>
+        <li>用户最难受的一刻、付出的代价和你的证据是什么？</li>
         <li>你的设计想法与最不确定的点是什么？</li>
       </ol>
-      <blockquote>演示仅展示口述摘要。字数按完整转写稿统计，去掉重复内容和口头禅，满 1,000 字开始分析，目标约 2,000 字。</blockquote>
+      <blockquote>标尺参考：首轮目标约 2,000 个有效中文字；低于 1,000 字不进入观点提炼，复读需求或口头禅不计入有效字数。</blockquote>
     `,
     subTab: 'evo', engTab: 'events'
   },
@@ -2583,8 +2583,8 @@ const ROUNDS = [
     id: 1, roundNo: 2, stage: 'deepdesign',
     runtimeText: '显式触发 · @DeepDesign', runtimeAuto: false,
     files: ['第一轮语音口述转写.txt'],
-    preset: '首轮口述摘要。主管每天早上要看 3 个开发小组的进展。现在入口太散，主管说“抓不到重点、找人太慢”。初步想法是把总览图表放在顶部，6 个分类收到下拉框里，再加一个「一键转派」。第一轮讲完。',
-    userHtml: '<strong>首轮口述摘要。</strong>主管每天早上要看 3 个开发小组的进展。现在入口太散，主管说“抓不到重点、找人太慢”。初步想法是把总览图表放在顶部，6 个分类收到下拉框里，再加一个「一键转派」。第一轮讲完。',
+    preset: '第一轮讲完：这个系统给管 3 个开发小组的 TL 晨间巡查用。旧版入口太散，我打算顶部放总览图表，下面把 6 个缺陷分类收进下拉框让页面更清爽，再加个「一键转派」按钮提效。业务吐槽主要是“抓不到重点、找人太慢”。',
+    userHtml: '<strong>第一轮讲完：</strong>这个系统给管 3 个开发小组的 TL 晨间巡查用。旧版入口太散，我打算顶部放总览图表，下面把 6 个缺陷分类收进下拉框让页面更清爽，再加个「一键转派」按钮提效。业务吐槽主要是“抓不到重点、找人太慢”。',
     thinkTitle: '已思考 1.08s · 执行 count_transcript.py、POST /v1/review，写入 events.jsonl',
     thinkSteps: [
       { cmd: 'python3 scripts/count_transcript.py --target 2000 < round1.txt', sub: 'raw_han=1428 · basic_effective_han=1386 · below_hard_floor=false', ms: '148ms' },
@@ -2592,10 +2592,10 @@ const ROUNDS = [
       { cmd: 'session_ledger.py add ./private/tl-weekly < transcript+review_result.json', sub: '追加 seq=2..4 · 触发 round1_review 深度挑战', ms: '112ms' }
     ],
     aiHtml: `
-      <p>首轮完整转写稿共 <strong>1,386 个有效字</strong>。已分别记录评审事实和设计假设。</p>
-      <blockquote><strong>还需要弄清主管为什么找人慢。</strong>加图表、收起分类和一键转派，分别能帮他做出什么判断？</blockquote>
-      <p>请代入主管，用<strong>第一人称、现在时</strong>再讲一遍。</p>
-      <p><strong>“现在是 9:15，离晨会还有 15 分钟。3 个组共 22 条问题，你最怕漏掉哪一条？什么情况下不能直接转派？”</strong></p>
+      <p>第一轮有效中文字 <strong>1,386 字</strong>（已过 1,000 底线，距 2,000 目标仍有深度缺口）。已将你的原话拆开事实与推断入账。</p>
+      <blockquote><strong>最重要的一处不足：你现在是在给旧流程“装修”。</strong>你提到的“加总览图表、把 6 个高频分类收进下拉框、加一键转派”全是控件整理，却没有说出 TL 在晨会前那一刻究竟卡在哪一步、做错了会付出什么代价。</blockquote>
+      <p>进入第二段讲述，开头一分钟请先做一次角色代入——忘掉按钮、图表和下拉框，用<strong>第一人称、现在时</strong>回答这一个问题：</p>
+      <p><strong>“现在是周一早上 9:15，离 9:30 晨会只剩 15 分钟，你管着 3 个组 22 条问题。你打开页面那一秒最担心发生什么？哪一步让你不敢直接动手操作，最希望立刻解除什么负担？”</strong></p>
     `,
     subTab: 'evidence', engTab: 'scripts'
   },
@@ -2603,23 +2603,23 @@ const ROUNDS = [
     id: 2, roundNo: 3, stage: 'deepdesign',
     runtimeText: '显式触发 · @DeepDesign', runtimeAuto: false,
     files: ['第二轮角色代入转写.txt'],
-    preset: '第二轮口述摘要。现在是 9:15，9:30 要开晨会。最怕漏掉一个逾期的 P1 整机缺陷。林晨手上积了 6 条，也许已经在查原因，直接转派只会让别人重做一遍。希望 10 秒内看清谁遇到了困难，先私聊核实，再决定是否转派。第二轮讲完。',
-    userHtml: '<strong>第二轮口述摘要。</strong>现在是 9:15，9:30 要开晨会。最怕漏掉一个逾期的 P1 整机缺陷。林晨手上积了 6 条，也许已经在查原因，直接转派只会让别人重做一遍。希望 10 秒内看清谁遇到了困难，先私聊核实，再决定是否转派。第二轮讲完。',
+    preset: '第二轮讲完：我现在是早 9:15 的 TL。我根本不想看炫酷图表——我最怕 9:30 晨会上漏掉 1 个超期 P1 整机缺陷被老板问住；更怕看见林晨名下积压 6 条就直接点转派，结果他其实已经在定位根因，我当众把活派给别人既伤士气又返工。我最想 10 秒看清谁卡住了、先私聊核实一嘴，确认真卡住再调整分配。',
+    userHtml: '<strong>第二轮讲完：</strong>我现在是早 9:15 的 TL。我根本不想看炫酷图表——我最怕 9:30 晨会上漏掉 1 个超期 P1 整机缺陷被老板问住；更怕看见林晨名下积压 6 条就直接点转派，结果他其实已经在定位根因，我当众把活派给别人既伤士气又返工。我最想 10 秒看清谁卡住了、先私聊核实一嘴，确认真卡住再调整分配。',
     thinkTitle: '已思考 0.94s · 合并两轮思考，标记旧假设推翻并生成 3 个异构方向',
     thinkSteps: [
       { cmd: 'session_ledger.py add ./private/tl-weekly < round2_transcript.json', sub: '追加 seq=5 (标注：角色代入属设计师推测，不冒充用户研究)', ms: '130ms' },
-      { cmd: 'POST /v1/review (phase="round2_review")', sub: '确认主解在信息层级与防误伤核查机制；推翻“总览图表 / 下拉折叠”', ms: '580ms' },
+      { cmd: 'POST /v1/review (phase="round2_review")', sub: '确认主解在信息层级与防误伤核查机制；推翻“总览炫图 / 下拉折叠”', ms: '580ms' },
       { cmd: 'session_ledger.py add ./private/tl-weekly < directions.json', sub: '追加 seq=6 · 写入 3 个机制不同方向', ms: '110ms' }
     ],
     aiHtml: `
-      <p>主管需要<strong>先发现逾期风险，再核实处理进度</strong>。已撤回总览图表和分类下拉的提议。这条判断来自角色推演，还需向主管核实。</p>
-      <p>可以比较<strong>三个方向</strong>。</p>
+      <p>这一段代入把原先误判的痛点翻过来了：真正卡住 TL 的不是“操作慢”，而是<strong>“晨会漏险 + 不核实盲目转派伤协作”</strong>。我已在账本中将“总览炫图 / 6 分类藏下拉”标记为推翻（同时把角色代入标为待验证推测，不冒充用户研究）。</p>
+      <p>基于此给你打开 <strong>3 个机制完全不同的方向</strong>：</p>
       <ul>
         <li><strong>方向 A · 总览到人员逐层下钻：</strong>4 指标首位放「待处理」→ 6 分类<strong>水平平铺 Tab</strong> → 小组折叠展开到成员，完整保留团队上下文。</li>
-        <li><strong>方向 B · 需关注对象优先队列：</strong>根据逾期、更新间隔和任务量，把需要跟进的人放在首屏。</li>
-        <li><strong>方向 C · 晨会前推送提醒：</strong>跳过常规表格巡查，早 9:10 自动推送“今日必须介入的 3 个人”微卡片（依赖企业 IM 主动推送权限，可行性标为待核查）。</li>
+        <li><strong>方向 B · 需关注对象优先队列：</strong>按「超期 + 久未更新 + 高负载」直接把最需跟进的人顶到第一屏，极速止损。</li>
+        <li><strong>方向 C（大胆）· 晨会前异常雷达直推：</strong>跳过常规表格巡查，早 9:10 自动推送“今日必须介入的 3 个人”微卡片（依赖企业 IM 主动推送权限，可行性标为待核查）。</li>
       </ul>
-      <p><strong>你会保留哪种方案？</strong>哪些做法值得对照试用？哪些规则必须保留？</p>
+      <p><strong>不要只回复“选方向 A”。</strong>请说明你准备取哪个方向做主干、想借另一个方向的什么机制，以及你自己还要往上加什么不可妥协的升级点或边界？</p>
     `,
     subTab: 'dirs', engTab: 'events'
   },
@@ -2627,15 +2627,15 @@ const ROUNDS = [
     id: 3, roundNo: 4, stage: 'deepdesign',
     runtimeText: '显式触发 · @DeepDesign', runtimeAuto: false,
     files: [],
-    preset: '保留 A 的团队视图和 B 的「需关注优先」，请业务方对比试用。C 需要 IM 推送权限，留到二期。请记下三条约束。① 左侧三级导航保持原样。② 6 类工作项横向平铺，不能收进下拉框。③ 核查抽屉先放「联系处理人核实」，再放「重新分配」。',
-    userHtml: '保留 A 的团队视图和 B 的「需关注优先」，请业务方对比试用。C 需要 IM 推送权限，留到二期。请记下三条约束。① 左侧三级导航保持原样。② 6 类工作项横向平铺，不能收进下拉框。③ 核查抽屉先放「联系处理人核实」，再放「重新分配」。',
+    preset: '我拍板组合升级：主骨架取「方向 A」保留团队上下文，同时给业务提供「方向 B 需关注优先」做双方案评审比选（方向 C 依赖 IM 推送权限暂放二期）。我自己加三条硬约束：① 严禁改动原左侧 3 级导航（本周计划/工作统计/项目进展）；② 6 个工作项分类必须水平平铺 Tab，下游绝不许改成下拉；③ 核查抽屉必须把「联系处理人核实」放在「重新分配」之前。帮我收口账本！',
+    userHtml: '我拍板组合升级：主骨架取「方向 A」保留团队上下文，同时给业务提供「方向 B 需关注优先」做双方案评审比选（方向 C 依赖 IM 推送权限暂放二期）。我自己加三条硬约束：① 严禁改动原左侧 3 级导航（本周计划/工作统计/项目进展）；② 6 个工作项分类必须水平平铺 Tab，下游绝不许改成下拉；③ 核查抽屉必须把「联系处理人核实」放在「重新分配」之前。帮我收口账本！',
     thinkTitle: '已思考 0.62s · 复核三项固定验收标准，写入 checkpoint(phase="done")',
     thinkSteps: [
       { cmd: 'session_ledger.py add ./private/tl-weekly < synthesis+criteria_update.json', sub: '追加 seq=7 · 记录设计师本人升级点与 3 条硬约束', ms: '190ms' },
       { cmd: 'session_ledger.py gate ./private/tl-weekly story && checkpoint done', sub: '追加 seq=8 · 三项验收标准覆盖完毕，显式保留「跨组转派权限待核实」', ms: '210ms' }
     ],
     aiHtml: `
-      <p>已核对三条验收标准。跨组转派权限仍待业务方确认。</p>
+      <p>升级点已记入账本，三项固定验收标准逐条复核完毕（未解决的跨组权限口径已诚实保留，不掩盖）：</p>
       <table class="md-tbl">
         <thead><tr><th>验收标准</th><th>收口结论</th><th>状态</th></tr></thead>
         <tbody>
@@ -2644,7 +2644,7 @@ const ROUNDS = [
           <tr><td><strong>显式保留待验证</strong></td><td>跨组转派后的权限与工时归属口径（待业务与产品评审确认）</td><td>待验证</td></tr>
         </tbody>
       </table>
-      <p>记录已归档，可以开始做原型。</p>
+      <p>会话已归档收口，你可以直接用自然语言进入交互设计与原型阶段。</p>
     `,
     subTab: 'evo', engTab: 'events'
   },
@@ -2655,8 +2655,8 @@ const ROUNDS = [
     divider: 'STAGE 2 · 后台默认托管 ux-skill（无需 @ 命令 · 3 轮）',
     runtimeText: '后台自动托管 · ux-skill', runtimeAuto: true,
     files: ['repo://rd-collab-web'],
-    preset: '按刚才的两套方案和三条约束，生成「本周计划」的交互方案和原型。',
-    userHtml: '按刚才的两套方案和三条约束，生成「本周计划」的交互方案和原型。',
+    preset: '按刚才定好的方向和三条硬约束，直接帮我把 TL 桌面本周计划的交互方案和原型梳理出来。',
+    userHtml: '按刚才定好的方向和三条硬约束，直接帮我把 TL 桌面本周计划的交互方案和原型梳理出来。',
     thinkTitle: '已思考 0.88s · 后台自动命中 ux-skill，读仓并继承 events.jsonl 约束',
     thinkSteps: [
       { cmd: 'skill_router: intent("交互方案和原型") → auto_attach("ux-skill")', sub: '未显式 @ 特殊技能，默认由后台主链 ux-skill 静默接管', ms: '68ms' },
@@ -2681,17 +2681,17 @@ const ROUNDS = [
     thinkTitle: '已思考 1.12s · 执行 ISO 9241 定性原则核查，固化 ux-contract.json',
     thinkSteps: [
       { cmd: 'ux_audit --ruleset ISO-9241-110-7+6 --mode qualitative-gate', sub: '逐项输出 PASS / LOCK / OPEN_GAP（拒绝虚构数值打分）', ms: '520ms' },
-      { cmd: 'write ux-contract.json (categoryControl="horizontal-tabs")', sub: '记录控件类型，供 ui-skill 核对', ms: '240ms' }
+      { cmd: 'write ux-contract.json (categoryControl="horizontal-tabs")', sub: '锁定控件形态指纹，透传给下游 ui-skill 防漂移', ms: '240ms' }
     ],
     aiHtml: `
       <p>业务口径已锁定，并完成 <strong>ISO 9241 7+6 交互原则定性核查</strong>（全部关键项均通过 80 分基线门禁）：</p>
       <ul>
         <li><strong>[PASS] 任务适配性：</strong>KPI 首位放「待处理」而非总量，对齐早 9:15 止损扫描路径；</li>
-        <li><strong>[LOCK] 控件契约：</strong>6 个工作项分类使用 <code>horizontal-tabs</code> 横向展示各类数量，保留标签页；</li>
+        <li><strong>[LOCK] 控件契约：</strong>6 个工作项分类锁死为 <code>horizontal-tabs</code> 水平平铺带计数，严禁下游改成下拉；</li>
         <li><strong>[PASS] 容错防误伤：</strong>核查抽屉将「企业 IM 私聊核实」置于「重新分配」之前；</li>
         <li><strong>[OPEN_GAP] 诚实留白：</strong>未接入统计口径与跨组权限规则显式标注待补，不在原型里虚构字段。</li>
       </ul>
-      <p>确认后生成两套可交互原型，并附上评审用的《设计依据》。</p>
+      <p>确认无误后我将立刻生成双方案可交互原型与评审《设计依据》。</p>
     `,
     subTab: 'checklist', engTab: 'iso'
   },
@@ -2736,7 +2736,7 @@ const ROUNDS = [
       <ul>
         <li><strong>三级组件复用：</strong>最高优先级复用仓内 L1 业务组件 <code>BizGroupTable</code> 与 <code>BizIssueDrawer</code>，避免重复造轮子；</li>
         <li><strong>首次沉淀专属 AntD v5 Token：</strong>通过 <code>ConfigProvider</code> + <code>theme.useToken()</code> 绑定各战队沉淀的专属变量，切换不同业务仓仅变更主色、圆角与间距；</li>
-        <li><strong>沿用方案 A：</strong>左侧 3 级导航、4 张 KPI 顺位、3 视图与 <strong>6 个水平平铺分类 Tab</strong> 均保持不变。</li>
+        <li><strong>零结构漂移：</strong>左侧 3 级导航、4 张 KPI 顺位、3 视图与 <strong>6 个水平平铺分类 Tab</strong> 与上游方案 A 严格同构。</li>
       </ul>
     `,
     engTab: 'tokens'
@@ -2750,7 +2750,7 @@ const ROUNDS = [
     thinkTitle: '已思考 1.82s · Playwright 双视口门禁拦截 0px 塌陷，打 Git Diff 补丁并 74/74 通过',
     thinkSteps: [
       { cmd: 'npx playwright test tests/layout-gate.spec.ts --project=1440x900,1280x800', sub: 'FAIL · KPI_ROW → PANEL_HEAD 实测间距 0px < 契约 16px（传统单测/控制台均漏检）', ms: '760ms' },
-      { cmd: 'git apply fix-kpi-gap.patch (WeeklyPlan.tsx: marginBottom 0 → token.paddingMD)', sub: 'Codex 读取失败断言，将硬编码 0 替换为项目 Token paddingMD (16px)', ms: '240ms' },
+      { cmd: 'git apply fix-kpi-gap.patch (WeeklyPlan.tsx: marginBottom 0 → token.paddingMD)', sub: 'Codex 读取失败断言，将硬编码 0 替换为专属沉淀 Token paddingMD (16px)', ms: '240ms' },
       { cmd: 'npx playwright test tests/layout-gate.spec.ts', sub: '74 passed (74/74) · 双视口 0 塌陷 · 0 截断 · 控件契约一致', ms: '820ms' }
     ],
     aiHtml: `
@@ -2769,8 +2769,8 @@ const ROUNDS = [
     divider: 'STAGE 4 · CCA 协作试点演示（第 10–12 轮）',
     runtimeText: '显式触发 · @CCA', runtimeAuto: false,
     files: ['ux-contract.json', 'WeeklyPlan.tsx (74/74)', 'design-tokens.json'],
-    preset: '@CCA 把刚才过检的 TL 桌面方案 A、设计依据和项目 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
-    userHtml: '<span class="at-mention">@CCA</span> 把刚才过检的 TL 桌面方案 A、设计依据和项目 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
+    preset: '@CCA 把刚才过检的 TL 桌面方案 A、设计依据和专属沉淀 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
+    userHtml: '<span class="at-mention">@CCA</span> 把刚才过检的 TL 桌面方案 A、设计依据和专属沉淀 Token 版本提交到企业共享仓，比对现行 v1.2 并生成负责人结构化审核卡，记得加上适用范围锁防止下游 AI 误泛化。',
     thinkTitle: '已思考 1.09s · 比对 Git Main v1.2，写入 Pending 分支与 SQLite 审核卡 #CCA-096',
     thinkSteps: [
       { cmd: 'cca_mcp.diff_main(project="tl-weekly", base="v1.2")', sub: '检出 4 项结构变更 + 1 项待确认边界（跨组转派权限）', ms: '290ms' },
@@ -2784,15 +2784,15 @@ const ROUNDS = [
     id: 10, roundNo: 11, stage: 'cca',
     runtimeText: '显式触发 · @CCA', runtimeAuto: false,
     files: [],
-    preset: '@CCA 「本周计划」进展如何？请核对 5 个节点的记录，列出研发、产品、设计和负责人各自的下一步。',
-    userHtml: '<span class="at-mention">@CCA</span> 「本周计划」进展如何？请核对 5 个节点的记录，列出研发、产品、设计和负责人各自的下一步。',
+    preset: '@CCA 展示一下研发、产品、交互和负责人各自在个人 Codex 里问「TL 本周计划现在到哪一步了？我下一步该干什么？」时，CCA 怎么按角色过滤噪音、核验 5 节点证据链并自动拆解派发子任务。',
+    userHtml: '<span class="at-mention">@CCA</span> 展示一下研发、产品、交互和负责人各自在个人 Codex 里问「TL 本周计划现在到哪一步了？我下一步该干什么？」时，CCA 怎么按角色过滤噪音、核验 5 节点证据链并自动拆解派发子任务。',
     thinkTitle: '已思考 1.21s · 核验远端共享仓版本，按 4 角色生成专属简报并派发 3 条子任务',
     thinkSteps: [
       { cmd: 'cca_mcp.read_verified_context(roles=["dev","pm","ux","lead"])', sub: '读取前强制核验远端 Git HEAD 与 SQLite 生效指针，同一底座按角色过滤噪音', ms: '360ms' },
       { cmd: 'sqlite3 cca.db "SELECT * FROM delivery_receipts WHERE card_id=\'CCA-096\'"', sub: '核验 5 节点证据链：IM通知 → 本人已读 → 个人AI拉取 → 执行中 → 复验', ms: '390ms' },
       { cmd: 'dispatch_subtasks(TASK-301[研发], TASK-302[产品], TASK-303[交互])', sub: '拆解子任务并关联同一事项编号，通过企业 IM 精准提醒（0 重复外发）', ms: '460ms' }
     ],
-    aiHtml: `<p>这条需求包含 3 项任务。切换角色，查看各自的交付内容。</p>`,
+    aiHtml: `<p>我把这条需求拆成了 3 项任务。切换角色，查看每个人要交付什么。</p>`,
     subTab: 'dispatch', engTab: 'runtime'
   },
   {
@@ -2807,7 +2807,7 @@ const ROUNDS = [
       { cmd: 'speaker_attribution_guard(matched=4, total=5)', sub: '1 处发言归属置信度不足 → 显式标为待核对缺口，禁止自动派单', ms: '340ms' },
       { cmd: 'git commit review-drafts/2026-12-04/daily.md && notify_reviewers()', sub: '分流至 Candidate / Exploration / Pending / Main / Archive 5 区', ms: '620ms' }
     ],
-    aiHtml: `<p>251 条群消息和会议记录中有 14 条变更，其中 3 件事需要跟进。</p>`,
+    aiHtml: `<p>我从 251 条群消息和会议记录里提取了 14 条变更，整理出 3 件需要跟进的事。</p>`,
     subTab: 'digest', engTab: 'daily'
   }
 ];
@@ -2845,13 +2845,13 @@ let digestConverted = false;
 let speakerVerified = false;
 let ccaCards = [
   {
-    id: 'CCA-096', level: 'L3 正式约束', title: 'TL 桌面 · 本周计划方案 A 与项目 Token v1.3',
+    id: 'CCA-096', level: 'L3 正式约束', title: 'TL 桌面 · 本周计划方案 A 与专属沉淀 Token v1.3',
     state: 'pending', scope: '仅限「研发协同台 · 本周计划」生效（严禁误泛化全公司）',
     why: '线上旧版 v1.2 已过时；本版刚过 74/74 门禁，必须经负责人签收入库，否则研发和产品 AI 下次还会按旧版继续开发。',
     payloads: [
-      { tag: '交互契约', txt: '保留原左侧 3 级导航 · KPI 首位切「待处理」· 6 分类横向平铺' },
+      { tag: '交互契约', txt: '保留原左侧 3 级导航 · KPI 首位切「待处理」· 6 分类锁死水平平铺 Tab' },
       { tag: '防误伤机制', txt: '核查抽屉前置「企业 IM 私聊核实」，确认卡点后再重新分配' },
-      { tag: '工程代码', txt: '已过检 WeeklyPlan.tsx + 项目 Token (colorPrimary: #1B4DFF, paddingMD: 16px)' }
+      { tag: '工程代码', txt: '已过检 WeeklyPlan.tsx + 专属沉淀 Token (colorPrimary: #1B4DFF, paddingMD: 16px)' }
     ],
     from: '设计师个人 Codex 回传 · 关联评审录音与 74/74 门禁报告',
     note: ''
@@ -3596,7 +3596,7 @@ function buildStageHandoffOut(stage, completedRound, isLoading) {
     return `
       <div class="stage-handoff-out">
         <div class="sho-left">
-          <b>✓ STAGE 2 完成 · 方案 A 和 ux-contract.json → 移交 ui-skill</b>
+          <b>✓ STAGE 2 收口完毕 · 方案 A + ux-contract.json 已锁死 → 移交 ui-skill</b>
           <span>下一步进入 Stage 3，看 ui-skill 如何在严禁改交互的前提下沉淀专属 Token 出码并过 74/74 门禁。</span>
         </div>
         <button type="button" class="sho-btn" data-next-stage-round="7">进入 Stage 3 · ui-skill →</button>
@@ -3607,7 +3607,7 @@ function buildStageHandoffOut(stage, completedRound, isLoading) {
     return `
       <div class="stage-handoff-out">
         <div class="sho-left">
-          <b>✓ STAGE 3 完成 · 源码与项目 Token 交给 @CCA</b>
+          <b>✓ STAGE 3 收口完毕 · 74/74 过检源码 + 专属 Token → 移交 @CCA 中枢</b>
           <span>下一步进入 Stage 4，看 @CCA 如何把单人过检产出纳入组织审核流、按角色派单并防覆盖入库。</span>
         </div>
         <button type="button" class="sho-btn" data-next-stage-round="9">进入 Stage 4 · @CCA →</button>
@@ -3618,7 +3618,7 @@ function buildStageHandoffOut(stage, completedRound, isLoading) {
     return `
       <div class="stage-handoff-out final-done">
         <div class="sho-left">
-          <b>✓ 4 个阶段、12 轮演示已完成</b>
+          <b>✓ 全链路 4 阶段 12 轮递进闭环完成</b>
           <span>从 @DeepDesign 共创锁约束 → ux-skill 双方案原型 → ui-skill 专属 Token 出码与门禁 → @CCA 组织协同；上方所有审批、角色与 5 区池均可继续交互验证。</span>
         </div>
       </div>
@@ -3642,7 +3642,7 @@ function updateEngTicker(stage, completedRound) {
     const words = r <= 0 ? 0 : r === 1 ? '1,386' : '2,546';
     el.innerHTML = `<b>events.jsonl (0o600)</b> · seq=${seq} · 有效字数 ${words}/2,000 · POST /v1/review`;
   } else if (stage === 'ux') {
-    el.innerHTML = `<b>ux-contract.json</b> · 方案 ${uxScheme} / ${tlCat} · 保留 categoryControl: "horizontal-tabs"`;
+    el.innerHTML = `<b>ux-contract.json</b> · 方案 ${uxScheme} / ${tlCat} · 锁死 categoryControl: "horizontal-tabs"`;
   } else if (stage === 'ui') {
     const isEm = uiSquad === 'emerald';
     el.innerHTML = `<b>design-tokens.json (AntD v5)</b> · ${isEm ? '零售仓 #0E7C66 (8px)' : '研发仓 #1B4DFF (4px)'} · Playwright ${gateFixed ? '74/74 PASS' : '0px 塌陷拦截中'}`;
@@ -3677,12 +3677,12 @@ function renderVisualDD(completedRound, isLoading) {
     layers += `
       <div class="${layerCls(0, r)}" id="layer-deepdesign-0" data-step="1">
         <div class="pl-head">
-          <div class="pl-title-wrap"><span class="pl-round">R1 / 4</span><h3>创建私有记录，设定口述要求</h3></div>
+          <div class="pl-title-wrap"><span class="pl-round">R1 / 4</span><h3>私有账本建档 &amp; 设定有效口述字数闸门</h3></div>
           <span class="chip ${r>=1?'ok':'co'}">events.jsonl · seq=${seq}</span>
         </div>
         <div class="kpi-strip-2">
           <div class="meter-card">
-            <div class="meter-hd"><span>完整转写稿统计 (count_transcript.py)</span><b>${words.toLocaleString()} / 2,000 字</b></div>
+            <div class="meter-hd"><span>有效口述字数闸门 (count_transcript.py)</span><b>${words.toLocaleString()} / 2,000 字</b></div>
             <div class="m-bar"><div class="m-fill ${words>=1000?'ok':''}" style="width:${wordPct}%"></div></div>
           </div>
           <div class="meter-card">
@@ -3705,10 +3705,10 @@ function renderVisualDD(completedRound, isLoading) {
     layers += `
       <div class="${layerCls(1, r)}" id="layer-deepdesign-1" data-step="2">
         <div class="pl-head">
-          <div class="pl-title-wrap"><span class="pl-round">R2 / 4</span><h3>区分评审事实和设计假设</h3></div>
+          <div class="pl-title-wrap"><span class="pl-round">R2 / 4</span><h3>事实 / 推断强制分离 + 拦截“给旧流程装修”</h3></div>
           <span class="chip ${r>=2?'err':'warn'}">${r>=2?'旧假设已被 R3 推翻':'已拦截 · 缺角色代价'}</span>
         </div>
-        <div class="pl-inherit-note"><b>首轮口述</b>完整转写稿共 <b>1,386 个有效字</b>。<code>POST /v1/review</code> 将已有证据、初步想法和待核实问题分列。</div>
+        <div class="pl-inherit-note">↳ 承接 <b>R1 账本</b>：首轮口述校验 <b>1,386 有效字</b>（过 1,000 底线，距 2,000 目标仍有深度缺口），强制拆开客观事实与设计师臆断，由 <code>POST /v1/review</code> 精准挑刺：</div>
         <div class="tri-grid">
           <div class="tri-card">
             <h4>已证实事实</h4>
@@ -3721,15 +3721,15 @@ function renderVisualDD(completedRound, isLoading) {
           <div class="tri-card">
             <h4>首轮原始想法 ${r>=2?'<span style="color:var(--err);font-weight:800;">(已推翻)</span>':'(待挑战)'}</h4>
             <ul class="evo-list" style="padding-left:0;">
-              <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>顶部增加总览图表</span></li>
+              <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>顶部加炫酷总览图表“像大盘”</span></li>
               <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>把 6 个分类收进下拉框“更清爽”</span></li>
               <li class="${r>=2?'struck':''}"><span>${r>=2?'✕':'•'}</span><span>看见积压直接点「一键转派」</span></li>
             </ul>
           </div>
           <div class="tri-card" style="border-color:var(--warn-border);background:var(--warn-soft);">
-            <h4 style="color:var(--warn);">/v1/review 追问</h4>
+            <h4 style="color:var(--warn);">/v1/review 尖锐诊断</h4>
             <ul>
-              <li>只描述了控件变化</li>
+              <li>全部停留在“控件整理与装修”</li>
               <li>没说出早 9:15 究竟卡在哪一步</li>
               <li>追问：第一人称现在时做角色代入</li>
             </ul>
@@ -3744,10 +3744,10 @@ function renderVisualDD(completedRound, isLoading) {
     layers += `
       <div class="${layerCls(2, r)}" id="layer-deepdesign-2" data-step="3">
         <div class="pl-head">
-          <div class="pl-title-wrap"><span class="pl-round">R3 / 4</span><h3>代入晨会场景，比较三个方向</h3></div>
+          <div class="pl-title-wrap"><span class="pl-round">R3 / 4</span><h3>早 9:15 第一人称代入 → 推翻旧假设 &amp; 3 异构方向</h3></div>
           <span class="chip ${r>=3?'ok':'co'}">${r>=3?'已组合升级：A主干+B对照':'待设计师组合拍板'}</span>
         </div>
-        <div class="pl-inherit-note"><b>9:15，距晨会还有 15 分钟。</b>主管可能担心<b>漏掉逾期 P1，或误转派造成重复工作</b>。这两点来自角色推演，仍需向主管核实。</div>
+        <div class="pl-inherit-note">↳ 承接 <b>R2 角色追问</b>：推翻“炫图 + 下拉折叠”旧设想，锁定真痛点 = <b>怕 9:30 晨会漏超期 P1 + 怕不核实盲派伤研发士气</b>（已标为待验证推测，不冒充用研），展开 3 个机制不同方向：</div>
         <div class="tri-grid">
           <div class="tri-card" style="${r>=3?'border-color:var(--cobalt);background:#F5F8FF;':''}">
             <h4>方向 A · 逐层下钻 ${r>=3?'<span style="color:var(--cobalt-deep);">[主干 ✓]</span>':''}</h4>
@@ -3771,13 +3771,13 @@ function renderVisualDD(completedRound, isLoading) {
     layers += `
       <div class="${layerCls(3, r)}" id="layer-deepdesign-3" data-step="4">
         <div class="pl-head">
-          <div class="pl-title-wrap"><span class="pl-round">R4 / 4</span><h3>交接三条设计约束和待确认问题</h3></div>
+          <div class="pl-title-wrap"><span class="pl-round">R4 / 4</span><h3>拍板收口 · 锁死 3 条下游硬约束 &amp; 诚实留白</h3></div>
           <span class="chip ok">3/3 验收通过 · READY FOR UX</span>
         </div>
         <div class="pl-inherit-note">↳ 承接 <b>R3 方向共创</b>：确立 <b>A 主干 + B 对照</b>，并把设计师本人的 3 条硬边界写进私有账本，向下游 <code>ux-skill</code> 强制透传：</div>
         <div class="lock-grid-3">
-          <div class="lock-card"><b>🔒 边界锁 · 留 3 级导航</b>保留「本周计划」「工作统计」「项目进展」，只调整主工作区。</div>
-          <div class="lock-card"><b>🔒 结构锁 · 6 分类平铺 Tab</b>「待处理」KPI 置顶，6 个工作项分类横向显示，方便直接切换。</div>
+          <div class="lock-card"><b>🔒 边界锁 · 留 3 级导航</b>严禁改动原左侧 3 级导航（本周计划 / 工作统计 / 项目进展），拒绝越界重构。</div>
+          <div class="lock-card"><b>🔒 结构锁 · 6 分类平铺 Tab</b>「待处理」KPI 置顶，6 个工作项分类必须水平平铺 Tab，下游严禁偷改下拉。</div>
           <div class="lock-card"><b>🔒 交互锁 · 先联系再转派</b>核查抽屉前置「企业 IM 私聊核实」，确认真实卡点后再执行重新分配。</div>
         </div>
         <div class="kv" style="padding-top:4px;"><b>显式留白</b><span style="color:var(--warn);font-weight:700;">跨组转派后的权限与工时归属口径 → 诚实保留为待业务评审确认项（不编造规则）</span></div>
@@ -3814,7 +3814,7 @@ function renderVisualUX(completedRound, isLoading) {
             <h4><span>已自动吸收上游边界</span><span class="chip ok">ZERO REPEAT</span></h4>
             <ul class="evo-list">
               <li><span>✓</span><span>保留原左侧 3 级导航（锁定仅改「本周计划」区）</span></li>
-              <li><span>✓</span><span>接口已有 6 个分类字段，保留横向标签</span></li>
+              <li><span>✓</span><span>6 个高频分类字段命中代码仓接口，锁死水平 Tab</span></li>
               <li><span>✓</span><span>承接「先联系再转派」与跨组权限留白缺口</span></li>
             </ul>
           </div>
@@ -3901,7 +3901,7 @@ function renderVisualUI(completedRound, isLoading) {
             <button type="button" class="seg-tab em ${isEm?'on':''}" id="skinEmerald">零售仓翡翠青</button>
           </div>
         </div>
-        <div class="pl-inherit-note">↳ 承接 <b>ux-skill 拍板的方案 A 与 ux-contract.json</b>：优先复用仓内 L1 组件 <code>BizGroupTable / BizIssueDrawer</code>，首次沉淀专属 AntD v5 Token；切换不同业务仓仅热更新主色、圆角与间距，<b>左侧 3 级导航与 6 个分类标签保持不变</b>：</div>
+        <div class="pl-inherit-note">↳ 承接 <b>ux-skill 拍板的方案 A 与 ux-contract.json</b>：优先复用仓内 L1 组件 <code>BizGroupTable / BizIssueDrawer</code>，首次沉淀专属 AntD v5 Token；切换不同业务仓仅热更新主色、圆角与间距，<b>左侧 3 级导航与 6 分类平铺 Tab 零漂移</b>：</div>
         ${buildTlWorkbenchHtml({ mode: 'ui', scheme: 'A', isEmerald: isEm })}
       </div>
     `;
@@ -3915,7 +3915,7 @@ function renderVisualUI(completedRound, isLoading) {
           <div class="pl-title-wrap"><span class="pl-round">R2 / 2</span><h3>Playwright 双视口盒模型门禁（1440×900 &amp; 1280×800）</h3></div>
           <span class="chip ${gateFixed?'ok':'err'}">${gateFixed?'✓ Git Diff 自愈 · 74/74 PASS':'✕ 捕获 0px 塌陷熔断'}</span>
         </div>
-        <div class="pl-inherit-note">↳ 承接 <b>R1 生成源码 WeeklyPlan.tsx</b>：常规单测漏检 0px 外边距塌陷，Playwright 几何探针硬拦截并自动替换为项目 Token <code>token.paddingMD (16px)</code> 后 74/74 全绿通过：</div>
+        <div class="pl-inherit-note">↳ 承接 <b>R1 生成源码 WeeklyPlan.tsx</b>：常规单测漏检 0px 外边距塌陷，Playwright 几何探针硬拦截并自动替换为专属沉淀 Token <code>token.paddingMD (16px)</code> 后 74/74 全绿通过：</div>
         <div class="gate-stage">
           <div class="gate-scan"></div>
           <div class="gs-block"><span>&lt;Row className="kpi-strip"&gt; 待处理 16 / 今日新增 5 / 已完成 6 / 已超期 2</span><span>bottom: 148px</span></div>
@@ -4073,10 +4073,10 @@ function convertDigest(){
  if(digestConverted)return;
  digestConverted=true;
  ccaCards.push({
-        id: 'CCA-099', level: 'L2 日报立项', title: '移动端与 Web 端缺陷状态色统一至项目 Token',
+        id: 'CCA-099', level: 'L2 日报立项', title: '移动端与 Web 端缺陷状态色统一至专属沉淀 Token',
         state: 'pending', scope: '研发协同台 · Web 与移动端双端',
         why: '负责人从 17:30 项目汇总卡转为待办，统一两端缺陷超期/待处理颜色语义。',
-        payloads: [{ tag: '视觉规范', txt: '将两端状态色统一绑定至项目 Token，消除一线误读' }],
+        payloads: [{ tag: '视觉规范', txt: '将两端状态色统一绑定至专属沉淀 Token，消除一线误读' }],
         from: '17:30 日报审批卡一键立项（#AI 试点群 · 16:08）', note: ''
       });
  logCCA('daily_card -> CREATE #CCA-099 (Pending) | pending_review | auto_dispatch=false (simulated)');
@@ -4105,7 +4105,7 @@ function renderVisualCCA(completedRound, isLoading) {
     },
     pm: {
       name: '产品同学',
-      ask: '“哪些需求还没说清楚？有方案被退回、需要补充材料吗？”',
+      ask: '“TL 桌面需求还有哪些口子没讲清？设计方案有没有退回或要我补证的？”',
       verBadge: c0 === 'main' ? 'Main v1.3 已对齐' : '待补证 1 项',
       summary: c0 === 'main'
         ? '方案 A 已升入 Main v1.3 可直接同步业务方；但还留有 1 个跨组权限口径待你补齐。'
@@ -4114,14 +4114,14 @@ function renderVisualCCA(completedRound, isLoading) {
           : '方案 A 审核卡 #CCA-096 已自动送达负责人（无需在群里追问）；目前只需要你补清跨组转派口径。',
       points: [
         '设计依据与业务理由已完整沉淀，下次跨部门同步可直接引用，不必翻聊天记录',
-        '待确认项已列入 TASK-302，补充后可继续审核 #CCA-097'
+        '待补缺口已自动拆为子任务 TASK-302，补清后推进 #CCA-097 即可闭环'
       ],
       taskIdx: 1,
       nodes: [1, 1, 1, 2, 0]
     },
     ux: {
       name: '交互设计师',
-      ask: '“哪些交互规则已经入库？还有哪些异常状态要补？”',
+      ask: '“我的 TL 交互约束哪些已经正式入库了？还有哪些异常态缺口要跟进？”',
       verBadge: c0 === 'main' ? '已沉淀 Main v1.3' : '待签收 #CCA-096',
       summary: c0 === 'main'
         ? '方案 A 的 3 条硬约束与《设计依据》已正式写入 Main v1.3，并附带「仅限研发协同台」防误泛化范围锁。'
@@ -4135,7 +4135,7 @@ function renderVisualCCA(completedRound, isLoading) {
     },
     lead: {
       name: '团队负责人',
-      ask: '“今天有哪些改动需要我确认？”',
+      ask: '“今天群聊和各人 AI 产出了那么多东西，哪些真正需要我拍板？哪些是噪音？”',
       verBadge: `待你拍板 ${pendingCnt} 项`,
       summary: `已自动过滤 251 条群聊与会议噪音，当前仅剩 ${pendingCnt} 张高价值审核卡需要你花 30 秒决策。`,
       points: [
@@ -4402,7 +4402,7 @@ function renderEngConsole(stage, tab, completedRound) {
       }
       if (r >= 2) {
         lines.push(`{"seq":5,"type":"transcript","phase":"round2","text":"怕漏超期P1 + 误派伤士气（标为待验证推测）"}`);
-        lines.push(`{"seq":6,"type":"direction","id":"A/B/C","text":"推翻总览图表与下拉折叠，打开3个异构方向"}`);
+        lines.push(`{"seq":6,"type":"direction","id":"A/B/C","text":"推翻总览炫图与下拉折叠，打开3个异构方向"}`);
       }
       if (r >= 3) {
         lines.push(`{"seq":7,"type":"synthesis","designer_contribution":"主A对照B + 留3级导航 + 平铺6Tab + 先联系再转派"}`);
@@ -4434,7 +4434,7 @@ POST /v1/review  →  200 OK
 
   if (stage === 'ux') {
     if (tab === 'contract') {
-      cap.innerHTML = `<span><b>交互约束 · ux-contract.json</b> — ui-skill 只读取已确认的控件类型</span><span>ACTIVE: 方案 ${uxScheme} / ${tlCat}</span>`;
+      cap.innerHTML = `<span><b>上下游防漂移契约 · ux-contract.json</b> — 锁死交互控件形态，下游 ui-skill 只读不改</span><span>ACTIVE: 方案 ${uxScheme} / ${tlCat}</span>`;
       engBody.innerHTML = `<pre class="eng-pre"><span class="c-dim">// 实时同步上方交互状态，并作为硬契约透传下游 ui-skill</span>
 {
   <span class="c-key">"project"</span>: <span class="c-str">"tl-weekly-plan"</span>,
@@ -4464,7 +4464,7 @@ POST /v1/review  →  200 OK
   if (stage === 'ui') {
     const isEm = uiSquad === 'emerald';
     if (tab === 'tokens') {
-      cap.innerHTML = `<span><b>Ant Design v5 项目 Token · .ui-skill/design-tokens.json</b> — 切换上方战队皮肤此处实时热更新</span><span>${isEm?'retail-emerald':'rd-cobalt'}</span>`;
+      cap.innerHTML = `<span><b>Ant Design v5 专属沉淀 Token · .ui-skill/design-tokens.json</b> — 切换上方战队皮肤此处实时热更新</span><span>${isEm?'retail-emerald':'rd-cobalt'}</span>`;
       engBody.innerHTML = `<pre class="eng-pre"><span class="c-dim">// 首次读仓扫描沉淀专属 Design Token · 直接喂给 Ant Design v5 &lt;ConfigProvider theme={...}&gt;</span>
 {
   <span class="c-key">"squadRepo"</span>: <span class="c-str">"${isEm ? 'retail-ops-web' : 'rd-collab-web'}"</span>,
