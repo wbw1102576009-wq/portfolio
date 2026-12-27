@@ -1,0 +1,162 @@
+/* ChatU — one task, one set of evidence, from the first prompt to maintenance. */
+.case-chatu main {font-size:16px;line-height:1.78}
+.case-chatu main ::selection {background:#dad9ff;color:var(--ink)}
+.case-chatu .spread {padding-block:clamp(42px,5vw,78px) clamp(30px,4vw,52px)}
+.case-chatu h1 {font-size:clamp(34px,3.3vw,50px);font-weight:650;letter-spacing:-.025em;line-height:1.15;margin:16px 0 24px}
+.case-chatu h1 span {display:block;font-size:clamp(65px,6.8vw,96px);font-weight:690;line-height:1;letter-spacing:-.04em;margin-bottom:10px}
+.case-chatu .lead .cu-purpose {color:var(--accent);font-weight:630;font-size:clamp(19px,1.78vw,26px);line-height:1.45;letter-spacing:-.018em}
+.case-chatu .lead strong {font-weight:600;color:var(--ink)}
+.case-chatu .lead p:not(.cu-purpose) {font-size:16px;max-width:35em}
+.case-chatu .role {font-size:14px}
+.case-chatu .facts {max-width:560px;gap:clamp(46px,6vw,90px)}
+.case-chatu .facts div+div strong {font-size:clamp(18px,1.7vw,24px)}
+.case-chatu .sculpture > svg {width:122%;height:auto;max-width:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#736eda;opacity:.32}
+.case-chatu .sculpture span {height:min(43vw,136%,630px)}
+.case-chatu .cu-chapter,.case-chatu #architecture,.case-chatu #try {padding-block:clamp(62px,6.1vw,96px);scroll-margin-top:60px}
+.case-chatu .case-heading,.case-chatu .cu-lab-heading {align-items:center;margin-bottom:clamp(28px,3vw,44px);column-gap:5%}
+.case-chatu .case-heading p,.case-chatu .cu-lab-heading p,.cu-op p,.cu-retro p {font-size:16px;line-height:1.8;align-self:center}
+.case-chatu .case-heading h2,.case-chatu .cu-lab-heading h2,.case-chatu .cu-lesson h2 {font-size:clamp(28px,2.8vw,42px);line-height:1.3;letter-spacing:-.026em}
+.case-chatu .case-no {font-weight:620;font-family:inherit;font-size:14px;line-height:1.5;margin-bottom:12px;letter-spacing:.04em}
+.cu-compare b {font-size:clamp(35px,3.8vw,58px);letter-spacing:-.04em}
+.case-chatu .cu-why p {font-size:15px;max-width:50em}
+.case-chatu .cu-why summary,.case-chatu .cu-gallery summary {font-size:16px}
+.case-chatu .cu-lab {background:radial-gradient(ellipse 64% 50% at 73% 51%,#e0e2ff,transparent),linear-gradient(132deg,#f7f8ff,#ebecff 76%,#f7f8ff)}
+.case-chatu .cu-lab::before,.case-chatu .cu-lab .wrap::after {display:none}
+.cu-studio {margin-block:8px 34px}
+.cu-studio-top {display:flex;align-items:center;justify-content:space-between;border-top:1px solid #bbc0e0;padding-top:8px}
+.cu-studio-top small {font-size:14px}
+.cu-instruction {position:relative;width:fit-content;margin:clamp(28px,3.2vw,47px) auto clamp(32px,4vw,60px);text-align:center;font-size:clamp(28px,3.05vw,46px);font-weight:570;color:var(--ink);letter-spacing:-.025em;line-height:1.55}
+.cu-instruction em {color:var(--accent);font-weight:660;font-style:normal;position:relative}
+.cu-instruction::before,.cu-instruction::after {position:absolute;font:normal 2.3em/1 Georgia,serif;color:#adaeee}
+.cu-instruction::before {content:"“";top:0;left:-.68em}
+.cu-instruction::after {content:"”";bottom:-.48em;right:-.63em}
+.cu-mapping {width:min(100%,990px);margin:auto;display:grid;grid-template-columns:1fr 1.1fr;position:relative;background:white;box-shadow:0 18px 52px -24px #45459347;border-radius:14px}
+.cu-mapping h3 {font-size:18px;margin-bottom:20px}
+.cu-draft,.cu-preview {min-width:0;padding:clamp(22px,2.5vw,36px)}
+.cu-draft dl>div {display:grid;grid-template-columns:3.4em 1fr;gap:8px;margin-bottom:9px}
+.cu-draft dt,.cu-draft label {color:var(--mute);font-size:15px}
+.cu-draft label {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;margin:16px 0 6px}
+.cu-draft label small {color:var(--accent);font-size:13px}
+.cu-draft textarea {font:inherit;font-size:15px;line-height:1.6;color:var(--ink);border-radius:8px;border:1px solid #c3c8e0;background:#fcfcff;padding:10px 12px;display:block;width:100%;max-width:100%;caret-color:var(--accent);resize:vertical;min-height:72px}
+.cu-draft textarea:focus {border-color:var(--accent);outline:2px solid #d9d8ff}
+.cu-preview {background:linear-gradient(125deg,#f5f6ff,#eeefff);display:flex;flex-direction:column;border-radius:0 14px 14px 0}
+.cu-preview .cu-robot {mix-blend-mode:multiply}
+.cu-preview p {font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.cu-preview .cu-query {margin-block:14px 18px;background:#e0e3ff}
+.cu-next {margin-top:auto;align-self:flex-end;display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:15px;text-decoration:none;font-weight:600;min-height:42px}
+.cu-next:hover {text-decoration:underline;text-underline-offset:4px}
+.cu-next:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.cu-gallery {border-color:#bbc0e0}
+.cu-gallery .cu-stage {margin-top:16px}
+.cu-gallery .cu-frame img {max-height:min(55vh,482px)}
+.cu-gallery .cu-frames figcaption {border:0;background:transparent;padding-inline:0}
+.cu-steps-hint {background:none;padding:0;font-size:13px}
+.cu-trial h3 {font-size:17px}
+.cu-trial .cu-mission {font-size:14px}
+.cu-trial .cu-bar small {font-size:14px}
+.cu-trial {border:0;box-shadow:0 12px 42px -14px #2827622b}
+.cu-trial .cu-starter {min-height:310px;background:linear-gradient(145deg,#fafaff,#f0f1ff)}
+.cu-source p {font-size:15px;color:var(--ink)}
+.cu-trial .cu-prompt {background:#e6e7ff}
+.cu-trial .cu-bar {min-height:54px}
+.cu-trial .cu-action {min-height:44px}
+.cu-chapter .cu-tour figure,.cu-chapter .cu-alternative figure {max-width:100%}
+.cu-rationale dd {font-size:15px;line-height:1.75}
+.cu-options>.choices button[aria-pressed="false"].is-drop,.cu-alternative small {color:var(--mute)}
+.cu-tour-steps button {min-height:43px}
+.cu-tab-status.drop {color:var(--slate)}
+.cu-op .inspect {max-height:412px}
+.cu-lesson .wrap>.cu-retro {display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:center;gap:5%}
+.cu-retro p+p {margin-top:12px}
+.cu-lesson .wrap>h3 {margin-top:40px;padding-top:30px;border-top:1px solid #bec4db}
+.cu-lesson .wrap>p {max-width:46em}
+.cu-status-line {display:flex;padding:0;list-style:none;gap:1.6%;align-items:center;margin:23px 0;font-size:clamp(18px,1.9vw,28px);font-weight:580}
+.cu-status-line li {display:flex;align-items:center;gap:16px;white-space:nowrap}
+.cu-status-line li:not(:last-child) {flex:1}
+.cu-status-line li:not(:last-child)::after {content:"";display:block;flex:1;height:1px;background:#a0a5c5}
+.cu-status-line li:nth-last-child(-n+2) {color:var(--accent)}
+@media(min-width:761px) and (max-width:1050px) {
+ .case-chatu .case-heading,.case-chatu .cu-lab-heading {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4%}
+ .case-chatu .cu-lab-heading h2 {font-size:clamp(25px,3.15vw,30px)}
+ .case-chatu .cu-tour,.case-chatu .cu-alternative {grid-template-columns:36fr 60fr;align-items:center}
+ .cu-lesson .wrap>.cu-retro {grid-template-columns:1fr 1fr}
+ .cu-draft,.cu-preview {padding:20px}
+}
+@media(max-width:760px) {
+ .case-chatu .spread {padding-block:32px 28px;grid-template-columns:minmax(0,1fr) 28%}
+ .case-chatu .lead h1 {font-size:clamp(21px,6.1vw,32px);margin-block:12px 21px}
+ .case-chatu .lead h1 span {font-size:clamp(48px,12vw,64px);margin-bottom:8px}
+ .case-chatu .lead p {z-index:2}
+ .case-chatu .lead .cu-purpose {font-size:clamp(17px,4.5vw,22px)}
+ .case-chatu .lead p:not(.cu-purpose) {font-size:15px;margin-top:8px}
+ .case-chatu .sculpture span {height:auto;width:min(135%,150px);margin-top:0}
+ .case-chatu .sculpture >svg {width:160%}
+ .case-chatu .facts {gap:clamp(24px,9vw,58px);padding-top:17px;margin-top:20px;align-items:end}
+ .case-chatu .facts strong {font-size:29px}
+ .case-chatu .facts div+div strong {font-size:17px}
+ .case-chatu .facts small {font-size:13px}
+ .case-chatu .cu-chapter,.case-chatu #architecture,.case-chatu #try {padding-block:44px}
+ .case-chatu .cu-lab-heading h2,.case-chatu .case-heading h2,.case-chatu .cu-lesson h2 {font-size:clamp(24px,6.65vw,30px);text-wrap:initial}
+ .case-chatu .case-heading p,.case-chatu .cu-lab-heading p,.cu-retro p,.cu-op p,.cu-lesson .wrap>p {font-size:15px}
+ .case-chatu .cu-why summary,.case-chatu .cu-gallery summary {font-size:14px;gap:6px}
+ .cu-studio-top {flex-wrap:wrap}
+ .cu-studio-top .choices {font-size:14px;gap:14px}
+ .cu-studio-top small {font-size:12px}
+ .cu-instruction {font-size:clamp(20px,5.3vw,28px);text-wrap:balance;line-height:1.55;margin:24px auto}
+ .cu-instruction::before,.cu-instruction::after {display:none}
+ .cu-mapping {grid-template-columns:minmax(0,1fr)}
+ .cu-draft,.cu-preview {padding:18px}
+ .cu-preview {border-radius:0 0 14px 14px}
+ .cu-mapping h3 {font-size:16px;margin-bottom:12px}
+ .cu-draft dl {font-size:14px}
+ .cu-draft dt,.cu-draft label,.cu-preview p {font-size:14px}
+ .cu-draft textarea {font-size:16px;padding:7px 10px;min-height:68px}
+ .cu-draft label {margin-top:10px}
+ .cu-preview .cu-query {margin-block:10px}
+ .cu-studio {margin-bottom:24px}
+ .cu-gallery .cu-frame {min-height:0}
+ .cu-gallery .cu-stage-index button {font-size:13px;white-space:normal}
+ .cu-steps-hint {font-size:12px}
+ .cu-trial .cu-prompt {text-align:center}
+ .cu-tour .cu-tour-steps {gap:5px}
+ .cu-tour .cu-tour-steps button {min-width:0;white-space:nowrap;font-size:clamp(12px,3.6vw,15px);min-height:60px;justify-content:start}
+ .cu-tour .cu-tour-steps button i {min-height:18px}
+ .cu-tab-status {display:none}
+ .cu-lesson .wrap>.cu-retro {grid-template-columns:minmax(0,1fr);gap:24px}
+ .cu-status-line {font-size:clamp(12px,3.6vw,16px);margin:18px 0;gap:4px}
+ .cu-status-line li {gap:4px}
+ .cu-lesson .wrap>h3 {margin-top:22px;padding-top:20px}
+}
+/* Same task, same unit. Supporting planning sheets keep their native zoom. */
+.case-chatu .cu-compare {display:block}
+.case-chatu .cu-compare figure {display:grid;grid-template-columns:minmax(106px,16%) minmax(0,1fr) minmax(152px,22%);align-items:center;gap:4%;padding-block:24px}
+.case-chatu .cu-compare h3 {display:flex;gap:7px;flex-wrap:wrap;font-size:16px;margin:0;align-items:baseline}
+.cu-compare h3 span {flex-basis:100%;font-size:15px;font-weight:550;letter-spacing:.025em}
+.cu-route ol {display:grid;gap:0;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin-bottom:14px}
+.cu-route li {font-weight:630;display:flex;align-items:center;white-space:nowrap;gap:14px;font-size:clamp(16px,1.5vw,21px)}
+.cu-route li:not(:last-child)::after {content:"";height:12px;flex:1;margin-right:14px;background:linear-gradient(currentColor,currentColor) left center / 100% 1px no-repeat;opacity:.65}
+.cu-route li:not(:last-child) {position:relative}
+.cu-route li:not(:last-child)::before {position:absolute;content:"";width:7px;height:7px;right:14px;transform:rotate(45deg);border:solid currentColor;border-width:1px 1px 0 0;opacity:.75}
+.cu-route li:last-child::after {content:"";background:currentColor;width:6px;height:6px;border-radius:50%;margin-left:-6px}
+.cu-route p {font-size:15px;line-height:1.74;max-width:36em}
+.cu-compare figure+figure .cu-route li {color:var(--accent)}
+.case-chatu .cu-compare .inspect {max-height:150px;box-shadow:0 8px 20px -10px #27386c29}
+.case-chatu .cu-why {margin-top:0}
+@media(max-width:940px) {
+ .cu-route li {gap:9px}
+ .cu-route li:not(:last-child)::after {margin-right:9px}
+ .cu-route li:not(:last-child)::before {right:9px}
+}
+@media(max-width:760px) {
+ .case-chatu .cu-compare figure {grid-template-columns:minmax(0,1fr) 34%;gap:16px}
+ .case-chatu .cu-compare h3 {grid-area:1/1;gap:5px}
+ .cu-compare h3 span {font-size:14px}
+ .case-chatu .cu-compare .inspect {grid-area:1/2}
+ .cu-route {grid-area:2/1/3/-1}
+ .cu-route p {font-size:14px}
+ .cu-route li {font-size:clamp(14px,4vw,17px)}
+ .cu-route li:not(:last-child)::before {width:5px;height:5px}
+ .cu-route ol {margin-bottom:8px}
+}
+
+#top #case-closing .folio-step-label small span{color:#435b82}

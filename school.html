@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="高校招生小程序的多校需求分析、可配置业务组件与考生录取报告设计。团队为 25 所高校交付，单校交付周期从 2 个月缩至 3 周。">
   <title>高校招生小程序 · 文博文</title>
-  <link rel="stylesheet" href="case.css?v=1223w">
-  <link rel="stylesheet" href="assets/case-links.css">
+  <link rel="stylesheet" href="assets/cases/stories.css?v=review7">
 <link rel="stylesheet" href="assets/project-nav.css?v=1221c">
 <script defer src="assets/project-nav.js?v=1221c"></script>
+<link rel="stylesheet" href="assets/cases/campus.css?v=2">
+<script defer src="assets/cases/campus.js?v=2"></script>
+<link rel="stylesheet" href="assets/cases/school-review.css?v=3">
+<link rel="stylesheet" href="assets/project-closing.css?v=1">
+<script defer src="assets/project-closing.js?v=1"></script>
 </head>
-<body id="top" class="board-case">
+<body id="top" class="case-school">
 <header class="folio-bar" data-project="04">
   <div class="folio-inner">
     <a class="folio-back" href="index.html#school" aria-label="返回作品集"><svg class="folio-arrow left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>返回<span class="folio-long">作品集</span></span></a>
@@ -30,54 +35,190 @@
   </div>
   <div class="folio-progress" aria-hidden="true"></div>
 </header>
-<main aria-label="高校招生小程序原稿">
-  <div id="s42">
-    <figure id="page42"><button type="button"><img src="boards/art42.jpg" width="1920" height="3101" fetchpriority="high" decoding="async" alt="招生小程序背景与职责"></button></figure>
-    <figure id="page43"><button type="button"><img src="boards/art43.jpg" width="1920" height="4872" loading="lazy" decoding="async" alt="多校需求拆解"></button></figure>
+<main>
+<section class="cover">
+ <div class="spread">
+  <div class="lead"><div class="chapter"><i>上海亿阁科技</i><span>多租户教育 SaaS · GUI 与 AI 分工</span></div>
+    <h1>高校招生小程序<br>从逐校定制到多校共用</h1>
+    <p>一所学校定制要两个月，25 所高校却要在同一个招生季上线。对比 10 多所高校的需求后，<strong>80% 的功能由平台统一提供，20% 留给各校配置或扩展。</strong></p>
+    <dl class="role"><dt>设计职责</dt><dd>主导多校需求分析、多租户信息架构、业务组件与校方配置后台设计。</dd></dl>
   </div>
-  <div id="s44">
-    <figure id="page44"><button type="button"><img src="boards/art44.jpg" width="1920" height="6885" loading="lazy" decoding="async" alt="高校招生小程序高保真原型对接"></button></figure>
-    <figure id="page45"><button type="button"><img src="boards/art45.jpg" width="1920" height="1280" loading="lazy" decoding="async" alt="小程序界面总览"></button></figure>
+  <div class="sculpture" aria-hidden="true"><span></span></div>
+  <div class="facts"><div><strong>25<em> 所</em></strong><small>已上线高校</small></div><div><strong>2<em> 个月</em><span>→</span>3<em> 周</em></strong><small>单校交付周期缩短 62%</small></div></div>
+ </div>
+ <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#scope"><i>01</i>多校调研<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#configure"><i>02</i>组件配置<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#student"><i>03</i>考生咨询<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#report"><i>04</i>报考决策<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
+</section>
+<section class="wrap school-unit" id="scope">
+ <div class="case-heading"><div><span class="case-no">01　多校需求分析</span><h2>哪些功能共用，<br>哪些交给学校配置？</h2></div><p>三种首页看起来差别很大，考生却都要查招生计划和历年分数。判断一项需求要不要单独开发，先看<strong>它会不会改变考生办事的步骤</strong>。</p></div>
+ <div class="sc-grid sc-scope">
+  <div>
+   <div class="sc-trio sc-early">
+    <figure><button class="inspect" type="button" aria-label="放大查看早期首页方案 · 专业介绍"><img src="assets/cases/school/study0.png" width="510" height="955" alt="早期首页方案 · 专业介绍" decoding="async"><span aria-hidden="true"></span></button><figcaption>专业介绍</figcaption></figure>
+    <figure><button class="inspect" type="button" aria-label="放大查看早期首页方案 · 招生政策"><img src="assets/cases/school/study1.png" width="510" height="1475" alt="早期首页方案 · 招生政策" decoding="async"><span aria-hidden="true"></span></button><figcaption>招生政策</figcaption></figure>
+    <figure><button class="inspect" type="button" aria-label="放大查看早期首页方案 · 招生直播"><img src="assets/cases/school/study2.png" width="510" height="1465" alt="早期首页方案 · 招生直播" decoding="async"><span aria-hidden="true"></span></button><figcaption>招生直播</figcaption></figure>
+   </div>
+   <p class="sc-caption">早期首页的三种探索，展示重点不同，招生计划和历年录取始终都在。</p>
   </div>
-  <div id="s46">
-    <figure id="page46"><button type="button"><img src="boards/art46.jpg" width="1920" height="928" loading="lazy" decoding="async" alt="组件库沉淀"></button></figure>
-    <figure id="page47"><button type="button"><img src="boards/art47.jpg" width="1920" height="3021" loading="lazy" decoding="async" alt="组件规范"></button></figure>
-    <figure id="page48"><button type="button"><img src="boards/art48.jpg" width="1920" height="2058" loading="lazy" decoding="async" alt="配置后台设计"></button></figure>
-    <figure id="page49"><button type="button"><img src="boards/art49.jpg" width="1920" height="1762" loading="lazy" decoding="async" alt="两个重点场景"></button></figure>
+  <div class="scope-map">
+   <div class="proportions"><div><strong>80%</strong>多校共用</div><div><strong>20%</strong>学校配置与扩展</div></div>
+   <dl class="boundary">
+    <div><dt>共用功能</dt><dd>查分数、查招生计划的操作相同，各校共用一套界面，数据彼此隔离。</dd></div>
+    <div><dt>零代码配置</dt><dd>招办可以自行调整入口顺序、推荐话题和品牌样式，不必等研发排期。</dd></div>
+    <div><dt>独立扩展</dt><dd>艺考作品提交涉及额外的资格审核，单独做成插件，其他学校无需增加审核步骤。</dd></div>
+   </dl>
+   <small>十余所高校的需求，按复用方式分为三类。</small>
   </div>
-  <div id="s50">
-    <figure id="page50"><button type="button"><img src="boards/art50.jpg" width="1920" height="3816" loading="lazy" decoding="async" alt="招生助手原型与双角色诉求"></button></figure>
-    <figure id="page51"><button type="button"><img src="boards/art51.jpg" width="1920" height="1836" loading="lazy" decoding="async" alt="招生助手终稿与常见问题"></button></figure>
-    <figure id="page52"><button type="button"><img src="boards/art52.jpg" width="1920" height="1836" loading="lazy" decoding="async" alt="智能助手配置"></button></figure>
-    <figure id="page53"><button type="button"><img src="boards/art53.jpg" width="1920" height="1836" loading="lazy" decoding="async" alt="后台配置流程"></button></figure>
-    <figure id="page54"><button type="button"><img src="boards/art54.jpg" width="1920" height="1836" loading="lazy" decoding="async" alt="小程序预览"></button></figure>
-    <figure id="page55"><button type="button"><img src="boards/art55.jpg" width="1920" height="1280" loading="lazy" decoding="async" alt="其他配置页面"></button></figure>
+ </div>
+</section>
+<div class="band"><section class="wrap school-unit" id="configure">
+ <div class="case-heading"><div><span class="case-no">02　组件与配置</span><h2>把交互规则做进组件库</h2></div><p>输入框看起来一样，切到语音后怎么操作、历史消息怎么查，过去每接一所学校都要重新确认。把这些规则写进组件，招办只需选择开放哪些入口。</p></div>
+ <div class="sc-grid sc-lab">
+  <div class="sc-docs" data-gallery>
+   <div class="choices" role="group" aria-label="查看落地材料"><button type="button" data-choice="0" aria-pressed="true">业务组件原稿</button><button type="button" data-choice="1" aria-pressed="false">校方配置后台</button></div>
+   <figure data-shot="0"><button class="inspect sc-region" style="--r:1352/1080;--w:142.01183%;--x:-3.55030%;--y:-37.96296%" type="button" aria-label="放大查看输入、语音与历史消息的交互规范"><img src="assets/cases/school/art48.jpg" width="1920" height="2058" alt="输入、语音与历史消息的交互规范" decoding="async" data-region="48,410,1352,1080"><span aria-hidden="true"></span></button><figcaption>输入、语音和历史消息的操作规则随组件一起复用。</figcaption></figure>
+   <figure data-shot="1" hidden><button class="inspect" type="button" aria-label="放大查看配置后台与手机预览并排展示"><img src="assets/zhaosheng-saas.png" width="1290" height="726" alt="配置后台与手机预览并排展示" decoding="async"><span aria-hidden="true"></span></button><figcaption>后台同步显示手机预览，让招办在发布前检查页面排列。</figcaption></figure>
   </div>
-  <div id="s56">
-    <figure id="page56"><button type="button"><img src="boards/art56.jpg" width="1920" height="1864" loading="lazy" decoding="async" alt="录取概率信息拆解"></button></figure>
-    <figure id="page57"><button type="button"><img src="boards/art57.jpg" width="1920" height="2212" loading="lazy" decoding="async" alt="录取结果交互"></button></figure>
-    <figure id="page58"><button type="button"><img src="boards/art58.jpg" width="1920" height="1280" loading="lazy" decoding="async" alt="录取查询动线"></button></figure>
+  <div class="sc-workbench">
+   <h3>试试为一所学校调整首页</h3>
+   <p>打开「录取评估」，把推荐问题换成「专业选择」，再点一点考生端。</p>
+   <figure class="campus-lab" data-campus>
+  <div class="campus-lab-board">
+    <div class="campus-lab-form">
+      <div class="campus-lab-fixed">
+        <b>各校通用</b>
+        <span>招生计划、历年分数</span>
+      </div>
+      <fieldset class="campus-lab-switches">
+        <legend>选配服务</legend>
+        <label>咨询热线<input type="checkbox" role="switch" data-service="phone" checked></label>
+        <label>录取评估<input type="checkbox" role="switch" data-service="report"></label>
+      </fieldset>
+      <fieldset class="campus-lab-themes">
+        <legend>首页推荐问题</legend>
+        <div>
+          <label><input type="radio" name="campus-lab-topic" value="policy" checked><span>报考政策</span></label>
+          <label><input type="radio" name="campus-lab-topic" value="major"><span>专业选择</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="campus-lab-app" role="group" aria-label="考生端实时预览">
+      <div class="campus-lab-sky">
+        <svg viewBox="0 0 132 78" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-linejoin="round">
+            <path d="M4 78V36h27v42m68 0V36h29v42M4 36v-4h27m68 0h29v4M31 78V25h68v53M27 25l38-19 38 19zm8-4V17L65 2l30 15v4M30 29h70M31 72h68M3 70h28m68 0h29"/>
+            <path d="M39 30v42m7-42v42m38-42v42m7-42v42M54 72V49a11 11 0 0 1 22 0v23M8 40h7v10H8zm12 0h7v10h-7zm83 0h7v10h-7zm12 0h7v10h-7zM8 55h7v10H8zm12 0h7v10h-7zm83 0h7v10h-7zm12 0h7v10h-7z"/>
+            <circle cx="65" cy="17" r="4"/>
+          </g>
+        </svg>
+        <span>云川大学</span>
+        <b>你好，准新生</b>
+      </div>
+      <div class="campus-lab-icons">
+        <button type="button" data-entry="plan" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 26 26"><rect x="5" y="5" width="16" height="18" rx="3"/><path d="M10 3h6v4h-6zM9 12h8m-8 5h5"/></svg>招生计划
+        </button>
+        <button type="button" data-entry="score" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 26 26"><path d="M4 21h18M6 17v-5m7 5V5m7 12V9"/></svg>历年分数
+        </button>
+        <button type="button" data-entry="phone" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 26 26"><path d="M4 14v-2a9 9 0 0 1 18 0v2m-17-2h3v6H5c-2 0-2-6 0-6zm16 0h-3v6h3c2 0 2-6 0-6zm-1 6c0 3-1 4-7 4"/></svg>咨询热线
+        </button>
+        <button type="button" data-entry="report" aria-pressed="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 26 26"><path d="M13 3a10 10 0 1 0 10 10H13zm4 0v6h6a10 10 0 0 0-6-6z"/></svg>录取评估
+        </button>
+      </div>
+      <div class="campus-lab-prompts">
+        <b>大家都在问</b>
+        <button type="button" data-question="a" aria-pressed="false">报考时需要哪些选考科目？</button>
+        <button type="button" data-question="b" aria-pressed="false">符合什么条件可以转专业？</button>
+      </div>
+      <div class="campus-lab-response" role="status" aria-live="polite" aria-atomic="true">点选服务或问题，查看示例回答</div>
+    </div>
   </div>
+  <figcaption>校方配置与考生端联动示意，院校和数据均为虚构</figcaption>
+</figure>
+  </div>
+ </div>
+</section></div>
+<section class="wrap school-unit" id="student">
+ <div class="case-heading"><div><span class="case-no">03　GUI 与 AI 交互边界</span><h2>查分直接点，<br>选专业再聊</h2></div><p>初版只有聊天框。历史咨询记录显示，<strong>超过 50% 的高频问题是查分数、查计划这类有明确答案的查询</strong>。考生本可以点开就看，却得先打字，再等 AI 回答。</p></div>
+ <div class="sc-grid sc-compare">
+  <div class="sc-phones">
+   <figure><button class="inspect sc-region" style="--r:344/744;--w:558.13953%;--x:-47.38372%;--y:-92.74194%" type="button" aria-label="放大查看招生助手早期对话原型"><img src="assets/cases/school/art50.jpg" width="1920" height="3816" alt="招生助手早期对话原型" decoding="async" data-region="163,690,344,744"><span aria-hidden="true"></span></button><figcaption>初版 · 纯对话（输入与等待成本高）</figcaption></figure>
+   <span aria-hidden="true">→</span>
+   <figure><button class="inspect" type="button" aria-label="放大查看济小招的查询工具和分类问答"><img src="assets/zhaosheng-mini.png" width="506" height="1120" alt="济小招的查询工具和分类问答" decoding="async"><span aria-hidden="true"></span></button><figcaption>改版 · GUI 直达与 AI 问答并列</figcaption></figure>
+  </div>
+  <div class="sc-steps">
+   <div><h3>为什么不把「查分数」交给 AI？</h3><p>把「历年分数」「招生计划」放在对话框上方，点选只需 2 秒，省去组织问题和等待回答的时间。</p></div>
+   <div><h3>哪些问题适合对话？</h3><p>“我适合什么专业？”要结合兴趣和选科才能讨论。按招生、规划等主题给出推荐问法，方便考生和 AI 继续聊。</p></div>
+   <div><h3>换一所学校，哪些地方要改？</h3><p>查询工具、推荐问法与院校知识库可以分别配置。学校更换资料或增减服务，考生仍按熟悉的方式查分。</p></div>
+  </div>
+ </div>
+</section>
+<div class="band"><section class="wrap school-unit" id="report">
+ <div class="case-heading"><div><span class="case-no">04　决策支持</span><h2>按报考决策的顺序，<br>重排八屏分析报告</h2></div><p>“我这个分能报吗？”考生想先看录取风险，初版却把答案埋在八屏分析里。新版按<strong>等待、判断、比较</strong>的顺序展开，第一屏就能看到风险。</p></div>
+ <div class="sc-grid sc-report">
+  <div class="sc-original">
+   <figure><button class="inspect sc-region" style="--r:1412/812;--w:135.97734%;--x:-17.35127%;--y:-102.70936%" type="button" aria-label="放大查看初版录取分析报告的连续内容"><img src="assets/cases/school/art56.jpg" width="1920" height="1864" alt="初版录取分析报告的连续内容" decoding="async" data-region="245,834,1412,812"><span aria-hidden="true"></span></button><figcaption>初版原型 · 长报告局部</figcaption></figure>
+   <h3>保留依据，让结论先出现</h3>
+   <p>把分析范围放到生成期间说明，报告打开就能看到专业组的录取风险。想知道原因，再展开具体专业，或跳到优劣势与报考热度。下载入口也移到阅读结束的位置。</p>
+  </div>
+  <div>
+   <div class="sc-trio sc-final">
+    <figure><button class="inspect" type="button" aria-label="放大查看分析生成进度"><img src="assets/cases/gaokao-ai-2.png" width="513" height="1113" alt="分析生成进度" decoding="async"><span aria-hidden="true"></span></button><figcaption>显示分析进度</figcaption></figure>
+    <figure><button class="inspect" type="button" aria-label="放大查看分析依据与范围"><img src="assets/cases/gaokao-ai-1.png" width="513" height="1134" alt="分析依据与范围" decoding="async"><span aria-hidden="true"></span></button><figcaption>说明分析范围</figcaption></figure>
+    <figure><button class="inspect" type="button" aria-label="放大查看专业组录取风险与分类导航"><img src="assets/cases/gaokao-ai-3.png" width="513" height="1134" alt="专业组录取风险与分类导航" decoding="async"><span aria-hidden="true"></span></button><figcaption>先看录取风险</figcaption></figure>
+   </div>
+   <p class="sc-caption">设计稿中的省份、分数与录取概率均为占位示例。</p>
+  </div>
+ </div>
+</section></div>
+<section class="takeaway"><div class="wrap"><div class="chapter"><i>复盘</i><span>多租户 SaaS 与 AI 分工</span></div><div><h2>学校可以各有特色，<br>考生不用重新学一遍</h2><p>25 所高校上线，单校交付周期缩短 62%。各校可以调整服务，<strong>考生仍按相同步骤查分</strong>。设计 AI 产品也有类似的取舍。能点选的直接展示，<strong>需要补充条件、比较选项时再引入对话</strong>。</p></div></div></section>
 </main>
-<footer class="folio-end">
+<footer class="folio-end" id="case-closing">
   <div class="folio-inner">
-    <nav class="folio-adjacent" aria-label="继续浏览">
-      <a class="folio-step folio-left" href="retail.html">
-        <span class="folio-step-label"><small><svg class="folio-arrow left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>上一篇　03</small><b>OPPO 全球零售 App</b></span>
-        <span class="folio-thumb folio-art-3" aria-hidden="true"></span>
+    <div class="work-carousel" role="region" aria-label="浏览作品" aria-roledescription="轮播">
+      <button type="button" class="work-turn work-prev" aria-label="上一件作品" aria-controls="project-cover">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M25 14H4M13 5l-9 9 9 9"/></svg>
+      </button>
+      <a class="folio-step" id="project-cover" href="#top" draggable="false" aria-label="回到当前作品开头，高校招生 小程序与配置后台">
+        <span class="folio-step-label" aria-live="polite" aria-atomic="true">
+          <small><span class="work-kind">当前作品</span><i></i><span class="work-count">04</span><span>/ 05</span></small>
+          <b>高校招生</b>
+          <span class="folio-next-name">小程序与配置后台</span>
+        </span>
+        <span class="folio-stage" aria-hidden="true">
+          <svg class="folio-wires" viewBox="0 0 500 290" fill="none" stroke="currentColor" stroke-width=".85"><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-26.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-24.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-23.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-21.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-20.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-18.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-17.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-15.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-14.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-12.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-11.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-9.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-8.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-6.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-5.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-3.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-2.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-0.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(1.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(2.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(4.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(5.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(7.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(8.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(10.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(11.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(13.0 250 145)"/></svg>
+          <span class="folio-thumb folio-art-4"></span>
+        </span>
       </a>
-      <a class="folio-step folio-right" href="agency.html">
-        <span class="folio-step-label"><small><svg class="folio-arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>下一篇　05</small><b>优代理 2.0</b></span>
-        <span class="folio-thumb folio-art-5" aria-hidden="true"></span>
-      </a>
-    </nav>
+      <button type="button" class="work-turn work-next" aria-label="下一件作品" aria-controls="project-cover">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14h21M15 5l9 9-9 9"/></svg>
+      </button>
+    </div>
     <div class="folio-base">
-      <a class="folio-back" href="index.html#school"><svg class="folio-monogram" viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><path d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/></svg>返回作品集</a>
-      <nav class="folio-index" aria-label="按编号切换作品"><a href="oppo-ai-workflow-v2.html" aria-label="01 OPPO AI 设计研发工作流" title="OPPO AI 设计研发工作流">01</a><a href="chatu.html" aria-label="02 ChatU 智能客服搭建平台" title="ChatU 智能客服搭建平台">02</a><a href="retail.html" aria-label="03 OPPO 全球零售 App" title="OPPO 全球零售 App">03</a><span aria-current="page" aria-label="04 高校招生小程序">04</span><a href="agency.html" aria-label="05 优代理 2.0" title="优代理 2.0">05</a></nav>
+      <a class="folio-back" href="index.html#cover"><svg class="folio-monogram" viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><path d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/></svg>作品集首页</a>
+      <div class="folio-directory">
+        <a class="folio-all" href="index.html#works"><svg class="folio-grid" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="6" height="6" rx="1"/><rect x="10" width="6" height="6" rx="1"/><rect y="10" width="6" height="6" rx="1"/><rect x="10" y="10" width="6" height="6" rx="1"/></svg>全部作品</a>
+        <div class="folio-index" role="group" aria-label="按编号切换作品"><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 01 OPPO AI 设计研发工作流" data-url="oppo-ai-workflow-v2.html" data-title="OPPO" data-caption="AI 设计研发工作流">01</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 02 ChatU 智能客服搭建平台" data-url="chatu.html" data-title="ChatU" data-caption="智能客服搭建平台">02</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 03 OPPO 全球零售 App" data-url="retail.html" data-title="OPPO" data-caption="全球零售 App">03</button><button type="button" aria-controls="project-cover" aria-pressed="true" aria-label="展示作品 04 高校招生 小程序与配置后台" data-url="#top" data-title="高校招生" data-caption="小程序与配置后台">04</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 05 优代理 2.0 企业交易平台" data-url="agency.html" data-title="优代理 2.0" data-caption="企业交易平台">05</button></div>
+      </div>
       <a class="folio-top" href="#top">回到顶部<svg class="folio-arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </div>
 </footer>
-<script src="zoom.js"></script>
+<dialog aria-label="查看设计原稿">
+    <div class="toolbar">
+      <button type="button" data-close>关闭 ×</button>
+      <button type="button" data-zoom>放大 ＋</button>
+      <div class="pager">
+        <button type="button" aria-label="上一张" data-prev>←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="下一张" data-next>→</button>
+      </div>
+    </div>
+    <div class="viewer"><img alt=""></div>
+    <p></p>
+  </dialog>
+  <script src="assets/cases/stories.js?v=review5"></script>
 </body>
 </html>

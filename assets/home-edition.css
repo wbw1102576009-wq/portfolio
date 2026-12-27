@@ -1,0 +1,4 @@
+/* Each project keeps one line for its type and one concrete outcome. */
+#selected .work-tags { flex-wrap: nowrap; gap: .42em; font-variant-numeric: tabular-nums }
+#selected .work-tags > span { padding-inline: .42em }
+#selected .work-card { min-inline-size: min(210px, 100%) }

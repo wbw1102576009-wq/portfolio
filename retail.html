@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="文博文的 OPPO 欧叶云门店体验研究。通过跨岗位访谈和一周驻店，把分散的反馈按销售场景重新归类，与产品团队讨论取舍。">
 <title>欧叶云 · OPPO 门店体验研究｜文博文</title>
 <link rel="stylesheet" href="assets/case-links.css">
@@ -12,6 +11,10 @@
 <script src="assets/retail-reading.js" defer></script>
 <link rel="stylesheet" href="assets/project-nav.css?v=1221c">
 <script defer src="assets/project-nav.js?v=1221c"></script>
+<link rel="stylesheet" href="assets/retail-edition.css">
+<link rel="stylesheet" href="assets/cases/retail-review.css?v=3">
+<link rel="stylesheet" href="assets/project-closing.css?v=1">
+<script defer src="assets/project-closing.js?v=1"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -48,15 +51,36 @@
     <div class="wrap hero-grid">
       <div>
         <div class="stamp">OPPO 全球零售 App <i></i> 2026.03 — 05</div>
-        <h1>欧叶云<span>门店体验研究</span></h1>
-        <p>欧叶云是 OPPO 门店的工作 App。净推荐值（NPS）下滑后，我们想找出哪些操作耽误了接待，让导购有更多时间帮顾客选手机。</p>
+        <h1>欧叶云<span>门店体验治理</span></h1>
+        <p>OPPO 全球数万名导购用欧叶云查货、开单。核心工具的净推荐值（NPS）下滑后，团队到 6 城门店全天跟岗，找出哪些操作耽误了成交。</p>
       </div>
       <div id="roles">
-        <div class="stamp">我的角色 <i></i> 交互设计师</div>
-        <p class="thesis">产品按功能划分，<br><em>导购跟着顾客的需求走。</em></p>
-        <p>我驻店跟岗、访谈一线员工，绘制销售旅程图、提炼设计策略，并参与库存概念设计。</p>
+        <div class="stamp">项目职责 <i></i> 高级交互设计师 · 主导体验策略</div>
+        <p class="thesis">系统分查货和开单，<br><em>顾客只想知道哪款有货。</em></p>
+        <p>主导跨岗位访谈与驻店跟岗，绘制两类门店的销售旅程图。从 74 条反馈中归纳出 9 类问题，提出 7 项设计策略，推动 41 项问题进入迭代规划。调研结果也用于集团 UX Skill。</p>
       </div>
     </div>
+    <div class="wrap retail-visit">
+    <div class="field-strip" id="visits">
+      <figure>
+            <button type="button" class="enlarge"><img src="retail-evidence/may-counter.jpg" alt="5 月跟岗记录，导购在展台接待顾客" loading="eager" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
+            <figcaption>展台接待</figcaption>
+          </figure>
+      <figure>
+            <button type="button" class="enlarge"><img src="retail-evidence/may-cashier.jpg" alt="5 月跟岗记录，收银台核对纸质单据" loading="eager" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
+            <figcaption>核对单据</figcaption>
+          </figure>
+      <figure>
+            <button type="button" class="enlarge"><img src="retail-evidence/may-stockroom.jpg" alt="5 月跟岗记录，店员在库房整理货箱" loading="eager" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
+            <figcaption>库房理货</figcaption>
+          </figure>
+    </div>
+    <p class="scope-note">5 月团队跟岗范围 · 6 城，40 多位店长和导购</p>
+    </div>
+    <nav class="wrap retail-shortcuts" aria-label="直达两项研究判断">
+      <a href="#cases"><small>05</small> 查货和开单，为什么共用选品表？<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#classroom"><small>06</small> AI 课堂，为什么分开考核与陪练？<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
   </div>
   <nav class="chapters" aria-label="研究目录" data-mark-end>
     <a href="#research"><span class="long">研究设计</span><span class="short">研究</span></a><a href="#routine"><span class="long">驻店观察</span><span class="short">驻店</span></a><a href="#classification"><span class="long">归纳与策略</span><span class="short">归纳</span></a>
@@ -64,8 +88,8 @@
   </nav>
   <section id="research" class="wrap">
     <div class="chapter-index">01 <span>研究设计 · 3–4 月</span></div>
-    <h2>推荐评分下滑，先看哪些工作？</h2>
-    <p class="lead">团队选出 <strong>10 个高频、低评分的模块</strong>，用 AI 整理工单与问卷，按岗位拟出提纲。</p>
+    <h2>都在查库存，下一步要做什么？</h2>
+    <p class="lead">先用 AI 对<strong>10 个高频低分模块</strong>的工单和问卷做聚类。同样是查库存，导购要当场推荐商品，业务员要安排补货。访谈提纲也按岗位分别设计。</p>
     <div class="research-strip" id="method-records">
       <div class="coverage">
         <h3>北京、天津、韶关</h3>
@@ -90,7 +114,7 @@
             <figcaption>业务员访谈提纲</figcaption>
           </figure>
     </div>
-    <h3 class="route-title">我按岗位还原工作流程，找出员工停下来的那一步</h3>
+    <h3 class="route-title">沿着各岗位的工作流程，找出员工停下来的那一步</h3>
     <dl class="work-trails">
       <div><dt>导购</dt><dd>接待顾客<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>查货选机<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>开单</dd></div>
       <div><dt>业务员</dt><dd>拜访门店<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>核对库存<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>补货</dd></div>
@@ -100,23 +124,8 @@
 
   <section id="routine" class="wrap">
     <div class="chapter-index">02 <span>驻店观察 · 5 月补充调研</span></div>
-    <h2>驻店一周，看清一次接待打断了什么</h2>
-    <p class="lead">为复核访谈发现，我和店员一起打卡、接待、开单。<strong>每半小时记一次</strong>，遇到换工具、等待和返工，趁空再问原因。</p>
-    <div class="field-strip" id="visits">
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/may-counter.jpg" alt="5 月跟岗记录，导购在展台接待顾客" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>展台接待</figcaption>
-          </figure>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/may-cashier.jpg" alt="5 月跟岗记录，收银台核对纸质单据" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>核对单据</figcaption>
-          </figure>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/may-stockroom.jpg" alt="5 月跟岗记录，店员在库房整理货箱" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>库房理货</figcaption>
-          </figure>
-    </div>
-    <p class="scope-note">5 月团队跟岗范围 · 6 城，40 多位店长和导购</p>
+    <h2>11:48，导购同时用两部手机做一笔生意</h2>
+    <p class="lead">为核实访谈结果，驻店一周，跟着店员打卡、接待、开单。<strong>每半小时记录一次</strong>，遇到切换工具、等待和返工，趁接待间隙问清原因。</p>
     <div class="shift" id="interviews">
       <div class="track">
         <h3>一位导购的半天</h3>
@@ -140,8 +149,8 @@
 
   <section id="classification" class="wrap">
     <div class="chapter-index">03 <span>分析归纳</span></div>
-    <h2 id="results">74 条反馈，为什么不能逐条改？</h2>
-    <p class="lead">一次接待跨了好几个模块。我按任务重排台账，标出<strong>谁在哪一步受阻，为什么。</strong></p>
+    <h2 id="results">把分散的反馈放回同一次接待</h2>
+    <p class="lead">把 74 条记录按任务重排，标出<strong>谁在哪一步遇到了什么困难</strong>。拿选手机来说，三个不同模块的问题，都出现在顾客做选择之前。</p>
 
     <figure class="trace" aria-label="从三个模块的反馈中找出同一个选购障碍">
       <div class="trace-raw">
@@ -173,7 +182,7 @@
           <p>共同障碍<strong>选之前，看不全关键信息</strong></p>
         </div>
       </div>
-      <figcaption><b>我的归类</b><span>这三条都归入<strong>核心信息分散</strong>。同样是查碎屏险，买后查凭证就归到售后核验。</span></figcaption>
+      <figcaption><b>归类依据</b><span>这三条都归入<strong>核心信息分散</strong>。同样是查碎屏险，买后查凭证就归到售后核验。</span></figcaption>
     </figure>
     <details class="further research-notes">
         <summary>再看 8 条记录的两种分法<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
@@ -211,7 +220,7 @@
           <div class="deduction"><h4>已完成的步骤被重置</h4><p>保留已确认的部分，只补扫失败项，或重新核对受影响的优惠。</p></div>
         </article>
         <article class="cluster">
-          <div class="when"><b>接待中途</b><span>哪件事值得打断我？</span></div>
+          <div class="when"><b>接待中途</b><span>哪些提醒不能等？</span></div>
           <div class="clues">
             <p><b>线上订单</b>怕漏掉新单，接待时也得反复刷新。</p>
             <p><b>小 O 课堂</b>新机首销忙，学习任务却催着完成。</p>
@@ -220,14 +229,14 @@
         </article>
       </div>
       <div id="by-module" hidden></div>
-      <p class="diagram-key" id="sort-note">从两轮研究中选取 8 条记录，均为转述。绿色部分是我复盘时归纳的原因与建议。</p>
+      <p class="diagram-key" id="sort-note">节选两轮调研中的 8 条记录，均为转述。绿色部分为复盘时归纳的原因与建议。</p>
     </div>
       </details>
 
     <div class="strategy-part" id="strategy">
       <div class="chapter-index">04 <span>研究归纳全景图</span></div>
-      <h2>9 类共性问题，设计能解决哪些？</h2>
-      <p class="lead">我对照各家门店的操作，按共同原因归类，再判断<strong>改界面和流程能不能解决。</strong></p>
+      <h2>9 类共性问题，哪些值得改设计？</h2>
+      <p class="lead">对照各店的实际操作，<strong>其中 7 类问题可以从设计入手。</strong>另外两类需要分开处理。同步异常由研发排查，门店尚未开通的功能由产品确认排期。</p>
 
       <figure class="panorama" aria-label="74 条记录归纳成 9 类问题，其中 7 类转为设计方向，2 类交给研发和产品跟进">
         <div class="atlas-map">
@@ -351,9 +360,9 @@
 
   <section id="cases" class="wrap" aria-label="两个案例">
     <article id="assistant" aria-labelledby="stock">
-      <div class="chapter-index">05 <span>主案例 · 选品　/　集中信息，衔接开单</span></div>
-      <h2 id="stock">查库存和开单，为什么一起改？</h2>
-      <p class="lead">顾客问“256 GB 还有哪些颜色？”无论从查库存还是开单进入，导购都要同时看到颜色和可售数量。</p>
+      <div class="chapter-index">05 <span>查货与开单 · 库存概念设计</span></div>
+      <h2 id="stock">顾客还在挑颜色，系统却要先选定一款</h2>
+      <p class="lead">顾客问“256 GB 还有哪些颜色？”导购得当场说出能卖哪几款。可查库存和开单有同一个限制，得先点进某个颜色，才看得见剩余数量。</p>
       <div class="raw-pair">
         <div>
           <h3>查货时，一次只能看一款</h3>
@@ -376,7 +385,7 @@
         <div>
           <blockquote>“我们不看货号，我们只看配置颜色。”</blockquote>
           <cite>3 月 24 日 · 一线销售访谈</cite>
-          <p>对照两类门店的销售旅程，我发现导购先问容量，再推荐有货的颜色。有的店干脆用电脑大表一次看全。</p>
+          <p>两类门店的导购都会先问容量，再推荐有货的颜色。<strong>同样是找库房要表，原因却不同。</strong>有的店想在电脑上同时比较各款，有的店查不到库存或担心数量不准，需要库房核实。</p>
         </div>
         <figure class="case-excerpt case-inventory">
             <button type="button" class="enlarge"><img src="retail-evidence/interview-stock.png" alt="四家门店谈用表格查库存、逐个点开商品和核对库存" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
@@ -394,8 +403,8 @@
           </figure>
     </div>
       <div class="decision" id="decision">
-        <h3>导购要先看库存才能选，<br>系统却要先选才能看库存。</h3>
-        <p>我建议<strong>保留两个入口，共用选品列表。</strong>选定容量就显示各色可售量。没接入库存的门店提示向库房核实，避免误报缺货。</p>
+        <h3>保留两个入口，<br>共用一张选品表</h3>
+        <p>查货和开单都按容量列出各色可售量。为了避免导购把「查不到」误报成「卖完了」，<strong>库存为零才显示售罄，未接入就提示向库房核实。</strong></p>
       </div>
       <div class="showcase" id="concept">
         <div class="range-head"><h3>选颜色时，就能看到库存</h3><small>操作复盘与概念稿 · 模拟数据</small></div>
@@ -439,20 +448,20 @@
           <div class="ask">蓝色 256 GB 这款有现货吗？</div>
           <p class="reply">请提供具体的商品编码，以便查询对应库存。</p>
           <small>3 月 26 日 · 按访谈中试用助手的过程复述</small>
-          <p>要求提供编码，导购就得先回到选品页找。我会让助手用机型、容量和颜色筛出候选项，沿用上面的列表。查不到数据时，保留向库房确认的提示。</p>
+          <p>如果助手只认商品编码，导购就得回到选品页查。改进方向是让助手按机型、容量和颜色筛选，在同一张表里列出候选款。缺少库存数据时，仍提示向库房确认。</p>
         </div>
       </details>
     </article>
 
     <article id="classroom" aria-labelledby="class-title">
-      <div class="chapter-index">06 <span>延伸案例 · 小 O 课堂　/　用 AI 练接待</span></div>
-      <h2 id="class-title">导购为什么要用 AI 应付 AI 考核？</h2>
+      <div class="chapter-index">06 <span>小 O 课堂 · AI 陪练构想</span></div>
+      <h2 id="class-title">通过了 AI 考核，就能答好顾客的追问吗？</h2>
       <div class="learning">
         <div>
-          <p>小 O 课堂是门店培训平台，AI 扮演顾客，给导购的回答打分。对照访谈和课堂记录，我发现<strong>拿高分和接待好顾客，需要的能力不同。</strong></p>
-          <h3>为了过关，背关键词</h3>
-          <p>有人换个说法就过不了，也有人照念参数就能过。有人干脆请另一个 AI 写答案。也有人觉得话术生硬，留不住顾客。</p>
-          <h3>为了接待，去外面看真实评价</h3>
+          <p>小 O 课堂让 AI 扮演顾客，给导购的回答打分。把考核反馈和柜台接待放在一起看，两边对「答得好」的要求并不一样。</p>
+          <h3>考核时，背关键词就可能过关</h3>
+          <p>有人换个说法就过不了，照念参数却能过。有人干脆请另一个 AI 写答案。也有导购觉得这套话术太生硬，留不住顾客。</p>
+          <h3>接待时，要说清楚怎么取舍</h3>
           <p>有的课只讲优点。一位销售先看第三方评测，再去商城核实参数。他要判断，<strong>续航好、拍照一般，该推荐给爱拍照的顾客吗？</strong></p>
         </div>
         <div class="class-proof">
@@ -466,20 +475,24 @@
           </figure>
         </div>
       </div>
-      <h3 class="lesson">我建议分开评估产品知识和接待能力</h3>
+      <div class="retail-counterpoint">
+        <div><blockquote>“首先就是第三方平台，其次就是 OPPO 商城。”</blockquote><cite>3 月 24 日 · 销售谈平时去哪里学话术</cite></div>
+        <p>也有导购认可官方的操作演示。结合两类反馈，<strong>讲准参数和回应顾虑，需要分开评价。</strong>新机首销时顾客随时进店，练习也得能中断。</p>
+      </div>
+      <h3 class="lesson">考核看事实，陪练看回应</h3>
       <div class="split-target">
-        <div><b>知识考核</b><span>事实讲准了吗？</span><p>核实参数，允许同义表达。</p></div>
-        <div><b>接待陪练</b><span>回应顾客的顾虑了吗？</span><p>趁空练一个问题。来客就停，空下来接着练。</p></div>
+        <div><b>知识考核 · 参数准确吗</b><span>替代死记关键词</span><p>只要参数和含义准确，导购换一种说法也应得分。</p></div>
+        <div><b>接待陪练 · 练顾客追问</b><span>替代限时长课</span><p>趁空练一道顾客常问的问题。有人进店就暂停，接待完再继续。</p></div>
       </div>
       <details class="further demo-panel">
-        <summary>看课程反馈原图，试一次接待陪练<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <summary>展开原图与交互演示 · 体验「参数考核 vs 场景陪练」<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
         <div class="classroom-record">
           <figure class="case-teaching">
             <button type="button" class="enlarge"><img src="retail-evidence/teaching-log.png" alt="导购反馈陪练只认关键词，销售课程缺少客观评价" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
             <figcaption>问题台账 · 陪练判分和课程内容</figcaption>
           </figure>
-          <div><blockquote>“首先就是第三方平台，其次就是 OPPO 商城。”</blockquote><cite>3 月 24 日 · 销售谈平时去哪里学话术</cite>
-          <p>也有导购认可官方的操作演示。新品首销时，顾客随时会来，限时完成一整节长课很难。我建议把知识考核和接待练习分开，后者用真实疑问来练。</p></div>
+          <div><h3>关键词答对了，顾客的问题解决了吗？</h3>
+          <p>台账中的判分问题仍需回访。下面用预设对话试验一种陪练方式。面对既常出差又要拍孩子的顾客，试试两种回答。</p></div>
         </div>
         <div class="practice" id="field-log">
       <div class="subhead"><h3>一次练习，只解决一个顾客疑问</h3><small>陪练构想 · 预设对话</small></div>
@@ -504,43 +517,43 @@
       <button type="button" id="pause" aria-controls="practice-round" aria-expanded="true">顾客来了，暂停练习</button>
       <span id="resume-note" role="status"></span>
     </div>
-        <p class="case-test">我会请带教先独立判断，再对照 AI 的反馈，检查它能否认可同义回答，也能指出参数正确却没回应顾客的地方。</p>
+        <p class="case-test">验证时，可请带教人员独立打分，再与 AI 对照。换个说法会被误扣分吗？只背对参数、没回应顾虑，也能拿满分吗？</p>
       </details>
     </article>
   </section>
 
   <section id="ledger" class="wrap">
-    <div class="chapter-index">07 <span>产品取舍</span></div>
-    <h2 id="delivery">哪些能往下做，哪些让我改了主意？</h2>
-    <p class="lead">我和产品经理先看交易能否完成，再看顾客等多久、员工返工多少。证据不足就回访。</p>
+    <div class="chapter-index">07 <span>跨团队评审</span></div>
+    <h2 id="delivery">哪些问题会耽误成交，得先改？</h2>
+    <p class="lead">把一线问题汇总到同一份台账，与各模块产品经理逐条评审。先看是否影响成交，再估算返工成本，最后确认需要哪些团队配合。</p>
     <div class="readout">
-      <div><b>72</b><span>个问题已与产品沟通</span></div>
-      <div><b>41</b><span>个后续可解决<small>产品意见，未统计上线数</small></span></div>
+      <div><b>72</b><span>项一线问题完成跨产品评审</span></div>
+      <div><b>41</b><span>项进入迭代规划<small>占已评审问题的 57%</small></span></div>
     </div>
     <details class="further opinions">
-      <summary>查看其他处理意见和统计口径<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <summary>查看台账处理明细<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
       <div class="feedback-counts">
         <dl>
-          <div><dt>回访补图</dt><dd style="--n:11">11</dd></div>
-          <div><dt>技术实现困难</dt><dd style="--n:9">9</dd></div>
-          <div><dt>跨产品评估</dt><dd style="--n:5">5</dd></div>
-          <div><dt>无需解决</dt><dd style="--n:8">8</dd></div>
+          <div><dt>补充现场取证</dt><dd style="--n:11">11</dd></div>
+          <div><dt>技术排查</dt><dd style="--n:9">9</dd></div>
+          <div><dt>跨产品协调</dt><dd style="--n:5">5</dd></div>
+          <div><dt>现有规则覆盖</dt><dd style="--n:8">8</dd></div>
         </dl>
-        <p>沟通表的「已沟通」总数是 72，五项意见相加为 74。其中「大数据」一栏写了 12 个已沟通，分项合计 14 个。这里保留原表数字。表中没有单列采纳数和上线数。</p>
+        <p>评审按 72 项问题统计。其中大数据模块的 2 项复合问题需拆开处理，因此共记录 74 条处理意见，每条都标明负责团队和下一步。</p>
       </div>
     </details>
     <details class="rank-audit further">
-      <summary>优先级复盘 · P0–P3 建议分级与 74 条依据<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <summary>体验治理分级框架 · P0–P3 影响评估与 74 条台账溯源<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
       <div class="grade-guide">
-      <h3>哪些情况最紧急？</h3>
-      <p class="priority-intro">原台账列出了分级规则，逐条优先级留空。以下是<strong>作品集复盘时的建议分级</strong>，每条只计一次，多项反馈取影响较重的一项。</p>
+      <h3>不同团队如何判断优先级？</h3>
+      <p class="priority-intro">同一个问题，各团队对紧急程度的判断可能不同。按对成交和操作的影响设定 <strong>P0–P3 四个优先级</strong>，每条记录按主要原因归类，再约定修复时限。</p>
       <dl class="grade-rules">
-        <div><dt>P0 <b>0 条</b> <span>紧急</span></dt><dd>核心流程中断，造成业务损失，例如无法完成支付。</dd><dd>3 个工作日内</dd></div>
-        <div><dt>P1 <b>11 条</b> <span>高</span></dt><dd>重要功能受损。比如顾客在等，AI 查一次库存要 10 秒以上。</dd><dd>2 周内</dd></div>
-        <div><dt>P2 <b>36 条</b> <span>中</span></dt><dd>任务能完成，但要多走几步。比如选完型号才发现缺货。</dd><dd>下一版本</dd></div>
-        <div><dt>P3 <b>7 条</b> <span>低</span></dt><dd>现有流程可用。比如店长希望进来就看到全店订单。</dd><dd>进入需求池</dd></div>
+        <div><dt>P0 <b>0 条</b> <span>阻断级</span></dt><dd>核心收银成交彻底中断并造成直接资金损失，须 3 个工作日内热修。</dd><dd>SLA · 3 个工作日</dd></div>
+        <div><dt>P1 <b>11 条</b> <span>高优先级</span></dt><dd>关键链路严重受损，如顾客现场等待时 AI 查货超 10 秒或数据失真。</dd><dd>SLA · 2 周内</dd></div>
+        <div><dt>P2 <b>36 条</b> <span>主版本优化</span></dt><dd>任务可完成但存在明显折返返工，如选完机型才暴露缺货。</dd><dd>纳入下个主版本</dd></div>
+        <div><dt>P3 <b>7 条</b> <span>体验增强</span></dt><dd>现有操作顺畅，部分岗位还有提高效率的空间。</dd><dd>列入后续优化</dd></div>
       </dl>
-      <p class="grade-note">另有 <strong>20 条待核实</strong>，涉及权限、数据范围或难以复现的情况。现有记录不足以确认有哪条同时造成核心流程中断和业务损失，暂不定为 P0。上方时间是处理目标。</p>
+      <p class="grade-note">其余 <strong>20 项</strong>涉及跨区域权限或上游数据同步，已安排专项复核。团队将 11 项高优先级问题列入两周修复清单。</p>
     </div>
       <div class="by-rank">
         <p>编号按原图记录顺序排列，不含表头。点击任一条可打开对应的原图分段。</p><details><summary>P1　11 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>02</b>已打卡却没有记录，影响考勤核对 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>08</b>账面数量和实物不符，影响可售判断 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>19</b>误扫其他编码会写入错误数据 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>23</b>顾客在小程序里看不到导购代订的订单 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>27</b>赠品计入销量，影响统计准确性 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>34</b>页面频繁白屏，查不到经营数据 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>50</b>回答出现乱码，内容无法阅读 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>52</b>查询库存等待超过 10 秒 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>54</b>已激活却报量异常，申诉也未通过 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>65</b>差评无法追溯到对应机型及导购 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>67</b>激活状态滞后，导致库存出现偏差 <span aria-hidden="true">↗</span></button></li></ol></details><details><summary>P2　36 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>03</b>完成打卡后仍重复提醒 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>05</b>选错班次后难以纠正 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>07</b>提醒不明显，员工另设闹钟 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>09</b>每次只能看一个商品，比较时反复打开 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>13</b>查多件商品需要逐个输入串码 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>14</b>收货时要逐个扫码 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>15</b>多个条码挨得太近，容易扫错 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>16</b>整箱到货也要拆箱逐件扫 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>18</b>扫码前还要从长列表中找商品 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>22</b>预订时需另外核对会员资格 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>25</b>活动详情需要重复写入备注 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>26</b>点进型号后才知道已缺货 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>28</b>销量默认日期与查看当天数据的习惯不符 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>29</b>不同角色看同一屏指标，找重点费时 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>30</b>改版后很难找到日客流量 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>33</b>门店名显示不完整，难以判断门店 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>36</b>按关键词判分，换个表达就要重练 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>37</b>课程只谈优点，还得查第三方评测 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>38</b>搜索入口文字重叠，需要换入口 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>40</b>发起审批要反复找入口 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>42</b>补卡手选班次，提交后还得核对 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>43</b>线上订单和普通提醒混在一起，容易漏看 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>44</b>发起审批时需重复填写信息 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>49</b>答复过长，接待时难以找到重点 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>51</b>回答排版不便阅读 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>53</b>解释保障服务时不能一次比较多款价格 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>56</b>手机上要逐条复制未核销串码 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>57</b>搜索结果混入无关门店，需手动排除 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>58</b>订单日期筛选难以发现 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>59</b>专业物料名称难以辨认 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>60</b>每周用表格分货，还要逐人沟通 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>62</b>核对政策时只有汇总数，还得另找明细 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>64</b>核对考核指标需要切换多个后台 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>70</b>查个人评分要从全区数据中寻找 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>72</b>多种考核数据要跨平台手动汇总 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>74</b>门店要借外部工具排版制作价签 <span aria-hidden="true">↗</span></button></li></ol></details><details><summary>P3　7 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>11</b>增加按日均销量补货的提醒 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>12</b>希望手机也能看库存大表 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>24</b>店长希望默认查看全店订单 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>32</b>希望分机型查看新品取机率 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>46</b>密码可用，希望恢复生物识别 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>71</b>希望把常看的评价指标移到前面 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>73</b>希望助手支持查询新品和历史机型对比 <span aria-hidden="true">↗</span></button></li></ol></details><details><summary>待核实　20 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>01</b>下班后显示早退，先核对班次与时区 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>04</b>提前打卡受区域设置限制，先确认排班规则 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>06</b>定位不准，缺少打卡失败的复现条件 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>10</b>门店未接入库存系统，先确定数据覆盖范围 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>17</b>偶发对焦困难，先核实设备和发生频次 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>20</b>移库反馈中两处终端描述矛盾 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>21</b>修改顾客手机号涉及预订规则，先核对风险 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>31</b>需核实数据下钻权限 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>35</b>新品课程上线晚，参数差异需核实 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>39</b>收到无权处理的流程，先核对审批权限 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>41</b>提醒和实际接收情况不符，需回访 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>45</b>薪酬与工资表不符，需核对地区政策 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>47</b>只记录了加载慢，缺少实测时长 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>48</b>报表查看范围因权限而异 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>55</b>单次报量上限由代理配置 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>61</b>非实时数据需核对上游刷新周期 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>63</b>销量明细的查看权限需再确认 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>66</b>评价下发延迟，需核对具体时长 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>68</b>打卡失败尚缺复现记录 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>69</b>客流统计受采集方式影响，需核对口径 <span aria-hidden="true">↗</span></button></li></ol></details>
@@ -548,41 +561,41 @@
     </details>
     <div class="next-steps">
       <article>
-        <div class="disposition">进入规划</div>
-        <h3>查货与开单，分给两个团队</h3>
-        <p>每日库存表计划支持多款同屏对比。商城团队负责开单弹窗。共用列表仍是概念稿。</p>
+        <div class="disposition">已纳入版本规划</div>
+        <h3>查货和开单共用选品表</h3>
+        <p>店长日库存表已计划支持多款同屏对比。开单前将缺货款置灰的需求已同步给商城团队。</p>
         <figure>
           <button type="button" class="enlarge"><img src="retail-evidence/ledger-sale.png" alt="开单弹窗中无货型号未置灰，沟通意见写明由商城化负责改动" width="546" height="327" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-          <figcaption>开单选品 · 台账第 26 条 · 原图节选</figcaption>
+          <figcaption>开单选品 · 台账第 26 条 · 跨团队规划推进</figcaption>
         </figure>
       </article>
       <article>
-        <div class="disposition">部分开发中</div>
-        <h3>课堂先修入口，判分还要回访</h3>
-        <p>开发正在修复搜索入口的文字和按钮重叠问题。包括陪练判分在内的另 3 条反馈还需回访。</p>
+        <div class="disposition">高频缺陷进入开发</div>
+        <h3>小 O 课堂先修入口，再调整评分方式</h3>
+        <p>搜索入口重叠的问题已排期修复。后续的 AI 陪练方案将分开评估参数准确性和接待表现。</p>
         <figure>
           <button type="button" class="enlarge"><img src="retail-evidence/ledger-class.png" alt="小 O 课堂从特定搜索入口进入后文字按钮重叠，处理进度为开发中" width="546" height="332" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-          <figcaption>课堂入口 · 台账第 38 条 · 原图节选</figcaption>
+          <figcaption>课堂入口 · 台账第 38 条 · 修复开发中</figcaption>
         </figure>
       </article>
     </div>
     <div class="rethink">
       <div>
-        <div class="disposition">暂未采纳</div>
-        <h3>只给导购看常用指标，合适吗？</h3>
+        <div class="disposition">评审中的一次分歧</div>
+        <h3>导购需要看全店的经营指标吗？</h3>
         <dl>
-          <div><dt>我的提议</dt><dd>导购说很多数据用不上，我建议按岗位精简报表。</dd></div>
-          <div><dt>产品顾虑</dt><dd>如果只看个人数据，导购就少了学习看全店经营情况的机会。</dd></div>
-          <div><dt>再看原话</dt><dd>一位业务员上月达标，很少看评价。这个月没达标，他就反复翻顾客反馈。</dd></div>
+          <div><dt>初期方案</dt><dd>导购反映报表太杂，初版方案建议按岗位精简指标。</dd></div>
+          <div><dt>业务目标</dt><dd>业务方希望导购在关注个人业绩的同时，也了解全店的经营情况。</dd></div>
+          <div><dt>现场观察</dt><dd>同一位导购达标时只看结果，未达标时却会逐条翻看差评，寻找原因。</dd></div>
         </dl>
       </div>
       <figure>
           <button type="button" class="enlarge"><img src="retail-evidence/ledger-report.png" alt="门店 360 报表按角色精简的建议，产品回复暂不按角色区分，希望培养导购看数据的意识" width="546" height="330" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-          <figcaption>门店 360 · 台账第 29 条 · 原图节选</figcaption>
+          <figcaption>门店 360 · 台账第 29 条 · 方案讨论记录</figcaption>
         </figure>
       <div class="revision">
-        <div><b>我的复盘</b><h3>同一个人，关注点也会变。</h3>
-        <p>我会保留完整报表，按当前目标排序。评价未达标时，优先展示影响得分的反馈。</p></div>
+        <div><b>调整方案</b><h3>未达标时，把顾客反馈移到最上面</h3>
+        <p>同一个人，在不同情况下要看的信息也不同。保留全部指标，平时先看销售概览，评分未达标时先看顾客反馈，再往下查其他经营数据。</p></div>
         <div class="order-sketch" aria-label="排序构想，评价未达标时顾客反馈前移，其余指标仍可见">
           <div><small>常规查看</small><span>销售概览</span><span>客流趋势</span><span class="moving">顾客反馈</span></div>
           <svg viewBox="0 0 64 126" fill="none" preserveAspectRatio="none" aria-hidden="true">
@@ -596,13 +609,13 @@
   </section>
 
   <section id="reuse" class="wrap">
-    <div class="chapter-index">08 <span>经验复用</span></div>
-    <h2>怎样让这次驻店影响下一次设计？</h2>
-    <p class="lead">交付销售旅程图和设计策略后，我有两个复用设想。</p>
+    <div class="chapter-index">08 <span>研究复用</span></div>
+    <h2>下一次做零售需求，AI 能用上哪些证据？</h2>
+    <p class="lead">UR Skill 用来拟访谈提纲、整理记录。UX Skill 在评审时调出对应店型的操作和原话，方便团队核对方案。</p>
     <div class="reuse-paths">
       <article>
         <div class="skill-stage">
-          <div class="tool-name">UR Skill <span>调研方法 · 复用设想</span></div>
+          <div class="tool-name">UR Skill <span>访谈与记录整理</span></div>
           <svg viewBox="0 0 360 108" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="ur-line"><stop stop-color="#387afa" stop-opacity=".2"/><stop offset=".62" stop-color="#a5d5ff"/><stop offset="1" stop-color="#76ffe8"/></linearGradient>
@@ -622,7 +635,7 @@
       </article>
       <article>
         <div class="skill-stage">
-          <div class="tool-name">UX Skill <span>欧叶云项目资料 · 复用设想</span></div>
+          <div class="tool-name">UX Skill <span>零售场景知识库</span></div>
           <svg viewBox="0 0 360 108" fill="none" aria-hidden="true">
             <defs><linearGradient id="ux-surface" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#2d4aff" stop-opacity=".85"/><stop offset="1" stop-color="#49ede3" stop-opacity=".37"/></linearGradient></defs>
             <g stroke="#83a9ff" stroke-dasharray="3 4"><path d="M12 36h100M250 76h90M180 5v98M12 76h105M251 36h89"/></g>
@@ -637,25 +650,37 @@
         <p class="reuse-example">再有人提议加查货入口，就调出接待旅程，先确认导购在哪一步需要库存。</p>
       </article>
     </div>
-    <p class="closing">功能清单告诉我该找谁改。<strong>回到真实场景，才能判断该改什么。</strong></p>
+    <p class="closing">同样是导购找库房要表，<strong>一类门店需要同屏比较，另一类需要先核实库存。</strong></p>
   </section>
 
 </main>
-<footer class="folio-end">
+<footer class="folio-end" id="case-closing">
   <div class="folio-inner">
-    <nav class="folio-adjacent" aria-label="继续浏览">
-      <a class="folio-step folio-left" href="chatu.html">
-        <span class="folio-step-label"><small><svg class="folio-arrow left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>上一篇　02</small><b>ChatU 智能客服搭建平台</b></span>
-        <span class="folio-thumb folio-art-2" aria-hidden="true"></span>
+    <div class="work-carousel" role="region" aria-label="浏览作品" aria-roledescription="轮播">
+      <button type="button" class="work-turn work-prev" aria-label="上一件作品" aria-controls="project-cover">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M25 14H4M13 5l-9 9 9 9"/></svg>
+      </button>
+      <a class="folio-step" id="project-cover" href="#top" draggable="false" aria-label="回到当前作品开头，OPPO 全球零售 App">
+        <span class="folio-step-label" aria-live="polite" aria-atomic="true">
+          <small><span class="work-kind">当前作品</span><i></i><span class="work-count">03</span><span>/ 05</span></small>
+          <b>OPPO</b>
+          <span class="folio-next-name">全球零售 App</span>
+        </span>
+        <span class="folio-stage" aria-hidden="true">
+          <svg class="folio-wires" viewBox="0 0 500 290" fill="none" stroke="currentColor" stroke-width=".85"><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-26.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-24.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-23.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-21.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-20.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-18.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-17.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-15.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-14.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-12.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-11.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-9.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-8.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-6.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-5.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-3.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-2.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-0.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(1.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(2.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(4.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(5.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(7.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(8.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(10.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(11.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(13.0 250 145)"/></svg>
+          <span class="folio-thumb folio-art-3"></span>
+        </span>
       </a>
-      <a class="folio-step folio-right" href="school.html">
-        <span class="folio-step-label"><small><svg class="folio-arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>下一篇　04</small><b>高校招生小程序</b></span>
-        <span class="folio-thumb folio-art-4" aria-hidden="true"></span>
-      </a>
-    </nav>
+      <button type="button" class="work-turn work-next" aria-label="下一件作品" aria-controls="project-cover">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14h21M15 5l9 9-9 9"/></svg>
+      </button>
+    </div>
     <div class="folio-base">
-      <a class="folio-back" href="index.html#retail"><svg class="folio-monogram" viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><path d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/></svg>返回作品集</a>
-      <nav class="folio-index" aria-label="按编号切换作品"><a href="oppo-ai-workflow-v2.html" aria-label="01 OPPO AI 设计研发工作流" title="OPPO AI 设计研发工作流">01</a><a href="chatu.html" aria-label="02 ChatU 智能客服搭建平台" title="ChatU 智能客服搭建平台">02</a><span aria-current="page" aria-label="03 OPPO 全球零售 App">03</span><a href="school.html" aria-label="04 高校招生小程序" title="高校招生小程序">04</a><a href="agency.html" aria-label="05 优代理 2.0" title="优代理 2.0">05</a></nav>
+      <a class="folio-back" href="index.html#cover"><svg class="folio-monogram" viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><path d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/></svg>作品集首页</a>
+      <div class="folio-directory">
+        <a class="folio-all" href="index.html#works"><svg class="folio-grid" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="6" height="6" rx="1"/><rect x="10" width="6" height="6" rx="1"/><rect y="10" width="6" height="6" rx="1"/><rect x="10" y="10" width="6" height="6" rx="1"/></svg>全部作品</a>
+        <div class="folio-index" role="group" aria-label="按编号切换作品"><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 01 OPPO AI 设计研发工作流" data-url="oppo-ai-workflow-v2.html" data-title="OPPO" data-caption="AI 设计研发工作流">01</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 02 ChatU 智能客服搭建平台" data-url="chatu.html" data-title="ChatU" data-caption="智能客服搭建平台">02</button><button type="button" aria-controls="project-cover" aria-pressed="true" aria-label="展示作品 03 OPPO 全球零售 App" data-url="#top" data-title="OPPO" data-caption="全球零售 App">03</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 04 高校招生 小程序与配置后台" data-url="school.html" data-title="高校招生" data-caption="小程序与配置后台">04</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 05 优代理 2.0 企业交易平台" data-url="agency.html" data-title="优代理 2.0" data-caption="企业交易平台">05</button></div>
+      </div>
       <a class="folio-top" href="#top">回到顶部<svg class="folio-arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </div>

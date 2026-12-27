@@ -20,9 +20,10 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
  document.addEventListener('click',event=>{
   if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   const link=event.target.closest('a[href]');
-  const project=starts.get(link?.getAttribute('href'));
+  const project=starts.get(link?.getAttribute('href')?.split('#')[0]);
   const id=link?.getAttribute('href')==='resume.html'
    ? (link.closest('#contact,#experience')?.id || (link.closest('.profile')?'profile':'cover'))
+   : project && link.closest('.book,.edge') ? (document.body.classList.contains('on-profile')?'profile':'cover')
    : project==='results' && link.closest('#workflow') ? 'works' : project;
   if(!id)return;
   history.scrollRestoration='auto';
@@ -56,7 +57,6 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 </script>
 <meta name="format-detection" content="telephone=no,email=no">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <script async src="assets/wb-foil.js"></script>
 <link rel="preload" as="image" href="assets/portrait-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/wb-orbit.webp">
@@ -661,6 +661,8 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <link rel="stylesheet" href="assets/collection.css">
 <link rel="stylesheet" href="assets/studio.css?v=1221b">
 <link rel="stylesheet" href="assets/wb-gallery.css?v=1221b">
+<link rel="stylesheet" href="assets/home-edition.css">
+<link rel="stylesheet" href="assets/home-stories.css">
 <script defer src="assets/wb-gallery.js?v=2"></script>
 </head>
 <body id="cover" class="in-studio">
@@ -679,7 +681,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 </defs></svg>
 <header><div class="wrap flex">
 <a class="brand" href="#cover" aria-label="文博文，返回首页顶部"><svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><use href="#wb-mono"/></svg>WEN BOWEN</a>
-<nav aria-label="首页导航"><a href="#profile">关于我</a><a href="#works">精选作品</a><a href="#experience">工作经历</a><a class="contact" href="#contact">联系我 <svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></nav>
+<nav aria-label="首页导航"><a href="#profile">个人简介</a><a href="#works">精选作品</a><a href="#experience">工作经历</a><a class="contact" href="#contact">联系方式 <svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></nav>
 </div></header>
 <main>
 <section id="opening" aria-label="作品集封面与个人介绍"><div id="profile"></div><div id="works"><span id="flagship"></span></div><div id="unfold" aria-hidden="true"></div><div id="results"></div>
@@ -696,19 +698,20 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
    <path pathLength="1" stroke-width="1.75" d="M74 55Q132 44 216 45"/>
   </svg></h1>
  <div class="caption">
- <strong>高级交互设计师 <i></i> AI 产品体验设计师</strong>
- <p>7 年设计经验，在 OPPO <span>主导设计侧 AI 工作流建设</span></p>
+ <strong>高级 AI 产品体验设计师 <i></i> 设计工程化</strong>
+ <p>7 年复杂产品设计经验<span>在 OPPO 推动 AI 工作流跨部门落地</span></p>
  <div class="cover-links">
+  <a class="cover-case" href="oppo-ai-workflow-v2.html" aria-label="查看代表项目，OPPO AI 设计研发工作流">查看代表项目<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
   <a href="resume.html">在线简历<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
  </div>
 </div>
 </div>
 <div class="profile" inert>
-<div class="edition">文博文 <i></i> 交互设计师 · 2019 — 2026</div>
-<h2>从交互设计，<br>到 <em>AI</em> 工作流。</h2>
-<p>过去 7 年，我设计过金融运维人员的故障排查流程、高校老师的招生助手，也到门店看导购怎么查货。</p>
-<p>现在，我在 OPPO 集团 IT 部门主导设计侧 AI 工作流建设，把设计师判断业务需求、选择方案和检验界面的方法，做成团队可以复用的工具。</p>
-<div class="actions"><a class="action" href="#works">查看核心项目 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
+<div class="edition">文博文 <i></i> AI 产品体验设计师 · 2019 — 2026</div>
+<h2>把设计判断<br>写进 <em>AI</em> 工作流</h2>
+<p>同样是库存栏空白，商品售罄时，导购可以推荐其他机型。查询失败时，得先核实库存。两种情况，不能只给一句“暂无数据”。</p>
+<p>在 OPPO 主导设计侧 AI 工作流，将这类<strong>业务判断和验收标准</strong>写进团队共用的 Skill，带领 3 位设计师在 8 个部门试点。</p>
+<div class="actions"><a class="action" href="#works">体验工作流 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
 </div>
 <svg id="lanyard" aria-hidden="true"><defs>
 <pattern id="fabric" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
@@ -733,6 +736,13 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <span class="identity">文博文 <small>WEN BOWEN</small></span><span class="barcode"></span><span class="star">✳</span></span></span></button></div>
 <div class="edge">
  <a href="#works" class="lead-work"><svg viewBox="0 0 68 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width=".95"><path d="M1 12C14-24 22 49 34 12S55 48 67 12"/><path d="M1 12C14-12 22 37 34 12S55 36 67 12"/><path d="M1 12C14 0 22 24 34 12S55 24 67 12"/><path d="M1 12C14 24 22 0 34 12S55 0 67 12"/><path d="M1 12C14 36 22-12 34 12S55-12 67 12"/></g></svg><span>01</span> OPPO AI 设计研发工作流</a>
+ <div class="case-index" role="group" aria-label="直达其他作品">
+  <a href="chatu.html"><span>02</span>ChatU</a>
+  <a href="retail.html"><span>03</span>全球零售</a>
+  <a href="school.html"><span>04</span>高校招生</a>
+  <a href="agency.html"><span>05</span>优代理</a>
+ </div>
+ <a class="case-jump" href="#selected">其他作品 ↓</a>
  <span class="folio-year">SELECTED WORKS　/　2019 — 2026</span>
  <a href="#profile" id="more">向下探索　↓</a>
 </div>
@@ -741,13 +751,13 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <canvas id="threads" aria-hidden="true"></canvas>
 <div id="workflow" inert>
 <div class="wfHead"><div class="wfTitle">
-<div class="project-label"><span>01</span>流程演示</div>
-<h2><span>OPPO</span> AI 设计研发工作流</h2>
+<div class="project-label"><span>01</span>OPPO AI 设计研发工作流</div>
+<h2>晨会前，<span>该先跟进谁？</span></h2>
 <a href="oppo-ai-workflow-v2.html" class="action">查看完整项目 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
-<p>产品、设计和研发共享业务规则。AI 执行各阶段任务，由人确认目标、方案和发布时机。</p></div></div>
+<p>AI 统一了页面样式，主管却打回了方案。他每天还得在几个菜单之间来回切换，拼出一张待办清单。</p></div></div>
 <div id="stages" role="group" aria-label="选择工作流阶段"></div>
 <div class="readout">
-<div class="readTop"><span>运维工作台 <small>需求示例</small></span><div><button id="backStep" aria-label="上一步">←</button><span id="countStep"></span><button id="nextStep" aria-label="下一步">→</button></div></div>
+<div class="readTop"><span>主管工作台 <small>需求示例</small></span><div><button id="backStep" aria-label="上一步">←</button><span id="countStep"></span><button id="nextStep" aria-label="下一步">→</button></div></div>
 <div id="facts" aria-live="polite"></div>
 </div></div>
 <div class="outcome" inert>
@@ -761,11 +771,11 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 </div>
 <div class="optics-caption" aria-hidden="true"><b></b><span></span></div>
 <div class="outTop">
-<div class="project-label"><span>01</span>首月试点</div>
+<div class="project-label"><span>01</span>产研团队首月试点</div>
 <h2>OPPO AI 设计研发工作流</h2>
-<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>需求从提出到完成，含测试与上线</p></div>
-</div><div class="outBottom"><dl class="stats"><div><dt>试点部门</dt><dd>8</dd></div><div><dt>业务战队 <small>（150+ 产研）</small></dt><dd>30+</dd></div><div><dt>完整需求</dt><dd>200+</dd></div><div class="tasks"><dt>AI 拆解子任务</dt><dd>3,000+</dd></div></dl>
-<div class="end"><p>从试点到跨团队复用，设计师如何把交互判断和验收规则写进工作流？</p><a href="oppo-ai-workflow-v2.html" class="action">查看完整项目 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div></div></div>
+<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>从需求提出到测试上线</p></div>
+</div><div class="outBottom"><dl class="stats"><div><dt>试点部门</dt><dd>8</dd></div><div><dt>接入战队 <small>（150+ 产研）</small></dt><dd>30+</dd></div><div><dt>完整需求</dt><dd>200+</dd></div><div class="tasks"><dt>AI 拆解子任务</dt><dd>3,000+</dd></div></dl>
+<div class="end"><p>一个团队一周接了 5 条页面需求，一次也没用 Skill。推广卡在哪儿？</p><a href="oppo-ai-workflow-v2.html#sec-act3" class="action">查看试点复盘 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div></div></div>
 </div></section>
 
 <section id="selected" aria-labelledby="work-heading" aria-roledescription="横向作品画廊">
@@ -779,50 +789,50 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
  <div class="work-track" id="work-track">
   <a class="work-card" id="chatu" href="chatu.html" draggable="false" aria-labelledby="chatu-name" aria-describedby="chatu-tags chatu-note">
    <span class="work-name" id="chatu-name"><span aria-hidden="true">02</span>ChatU 智能客服</span>
-   <span class="work-tags" id="chatu-tags"><span>AI 搭建平台</span> <span>0→1 产品设计</span></span>
+   <span class="work-tags" id="chatu-tags"><span>AI 产品 0→1</span> <span>3 周交付首版设计</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
      <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
-    <span class="work-note" id="chatu-note"><strong>AI 交互设计</strong><span>让没有技术背景的人也能理解和调整 AI 的行为。</span></span>
+    <span class="work-note" id="chatu-note"><strong>从定制机器人到零代码搭建</strong><span>让招生老师自己搭建、试问和更新 AI 助手。获年度创新项目奖。</span></span>
    </span>
   </a>
   <a class="work-card" id="retail" href="retail.html" draggable="false" aria-labelledby="retail-name" aria-describedby="retail-tags retail-note">
    <span class="work-name" id="retail-name"><span aria-hidden="true">03</span>OPPO 全球零售 App</span>
-   <span class="work-tags" id="retail-tags"><span>门店工具</span> <span>用户研究与策略</span></span>
+   <span class="work-tags" id="retail-tags"><span>6 城门店调研</span> <span>41 项进入迭代规划</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
      <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
-    <span class="work-note" id="retail-note"><strong>用户研究与体验策略</strong><span>从零散反馈中识别共性，判断哪些差异值得单独设计。</span></span>
+    <span class="work-note" id="retail-note"><strong>跟着导购，重看查货与开单</strong><span>区分“已售罄”和“查不到”，让导购知道下一步该推荐商品还是核实库存。</span></span>
    </span>
   </a>
   <a class="work-card" id="school" href="school.html" draggable="false" aria-labelledby="school-name" aria-describedby="school-tags school-note">
    <span class="work-name" id="school-name"><span aria-hidden="true">04</span>高校招生小程序</span>
-   <span class="work-tags" id="school-tags"><span>教育 SaaS</span> <span>可配置产品架构</span></span>
+   <span class="work-tags" id="school-tags"><span>教育 SaaS</span> <span>2 个月 → 3 周</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
      <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
-    <span class="work-note" id="school-note"><strong>产品架构设计</strong><span>分清哪些功能适合统一，哪些应留给客户自主配置。</span></span>
+    <span class="work-note" id="school-note"><strong>25 所高校，共用一套产品</strong><span>共用查分工具，让各校自主配置服务入口和 AI 推荐问题。</span></span>
    </span>
   </a>
   <a class="work-card" id="systems" href="agency.html" draggable="false" aria-labelledby="systems-name" aria-describedby="systems-tags systems-note">
    <span class="work-name" id="systems-name"><span aria-hidden="true">05</span>优代理 2.0</span>
-   <span class="work-tags" id="systems-tags"><span>企业交易平台</span> <span>复杂流程重构</span></span>
+   <span class="work-tags" id="systems-tags"><span>流程重构</span> <span>业务效率提升 80%</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
      <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
-    <span class="work-note" id="systems-note"><strong>复杂流程设计</strong><span>权衡效率与风险，判断哪一步能省、哪一步必须确认。</span></span>
+    <span class="work-note" id="systems-note"><strong>自动制卡，保留人工终审</strong><span>订单付款后自动制卡，发送卡密前由商务核对收件人和卡种。</span></span>
    </span>
   </a>
  </div>
@@ -858,10 +868,10 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
     <span class="period"><time datetime="2025-08">2025.08</time> — 至今</span>
     <strong>OPPO 集团 IT 部门</strong>
     <span class="job-role">高级交互设计师</span>
-    <span class="job-focus">主导 AI 设计工作流，推动跨部门协作</span>
+    <span class="job-focus">主导设计侧 AI 工作流，推动跨部门试点</span>
     <i class="job-toggle" aria-hidden="true"></i>
    </summary>
-   <p class="job-more">独立搭建首版 UI Skill，带领 3 位同事维护业务知识库。搭建 UX Skill，推动设计方案接入研发流程。参与搭建 CCA 协作助手，目前正与 ColorOS 团队试点。<b>OPPO「闪光之星」 · 2026 半年度绩效 A</b></p>
+   <p class="job-more">用 DeepDesign 和 UX Skill 推演需求，复用项目组件生成页面代码，再用 Playwright 检查 74 项布局规则。<br><br>带领 3 位设计师推进试点，覆盖 8 个部门、30 多个团队。从需求提出到测试上线，首月平均耗时缩短 72%。<br><br>发起 CCA 协作助手，主导产品设计与试点。团队已在日常工作中使用，正与 ColorOS 设计团队联合试点。<b>OPPO「闪光之星」 · 2026 半年度绩效 A</b></p>
   </details>
  </div>
 </section>
@@ -879,7 +889,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <script src="assets/flow-optics.js?v=replay"></script>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-const sections=[['profile','关于我'],['works','OPPO 工作流'],['selected','其他作品'],['experience','工作经历'],['contact','联系方式']];
+const sections=[['profile','个人简介'],['works','OPPO 工作流'],['selected','其他作品'],['experience','工作经历'],['contact','联系方式']];
 const rail=$('#slimRail'),menu=$('#menu'),sheet=$('#sheet');
 for(const [id,title] of sections){
   const link=document.createElement('a');link.href='#'+id;link.setAttribute('aria-label',title);
@@ -1058,14 +1068,14 @@ const threads=$('#threads'), g=threads.getContext('2d'),foil=$('#foil'),sky=$('.
  draft=$('.draft'),facts=$('#facts'),rope=$('#lanyard');
 // The example and the six lenses use the same order as the project detail.
 const example=[
- ['需求确认','主管想在早会前找出各组积压的任务。','梳理使用场景、统计口径和查看权限。','产品确认只看管理范围内的逾期任务。'],
- ['原型评审','按分类看任务，主管容易漏掉逾期项。','UX Skill 生成按分类和按风险排序的原型。','主管试用后选定逾期优先，再按人筛选。'],
- ['前端开发','原型已确认，需沿用原工作台的样式。','UI Skill 复用现有组件，生成可运行页面。','设计与研发核对交互和代码改动范围。'],
- ['测试验收','小屏上也要看清任务和负责人。','自测排序与权限，用 Playwright 检查布局。','设计与研发确认两种屏幕下的验收结果。'],
- ['发布上线','验收通过，新版能否交给主管使用？','研发审查代码，核对验收报告。','研发确认发布，上线后复查关键操作。'],
- ['项目复盘','一线反馈还需逐个查看负责人。','归纳反馈，关联到原需求与设计决策。','产品判断是否新增按负责人分组的视图。']
+ ['需求确认','主管每天要把不同工单拼成一份清单。','整理晨会任务，标出尚未确认的权限和范围。','主管确认，昨天没做完的任务也得算在内。'],
+ ['原型推演','同一人负责多类工单，分开看容易漏掉待办。','用 DeepDesign 和 UX Skill 对比分类查看和跨类汇总。','主管试走后，优先看逾期任务，保留按类型筛选。'],
+ ['生成代码','只改待办排序，其他筛选和样式都要保留。','UI Skill 读取现有组件和样式规范，生成页面源码。','设计师和研发一起确认，只改了待办排序。'],
+ ['布局验收','任务面板和上方数据贴在一起，层次不清。','用 Playwright 在两种窗口尺寸下检查 74 项布局规则，定位间距异常。','复验修复结果，再由设计师走一遍晨会任务。'],
+ ['审核上线','布局通过了，主管切换筛选后还能找到逾期项吗？','研发对照需求单检查代码，联调数据和筛选逻辑。','用真实工单验证筛选结果，确认无误后发布。'],
+ ['复盘复用','另一个团队也有跨类型待办，要照搬排序规则吗？','对照原需求复测，区分当前项目的特例和共性问题。','设计团队保留通用的检查方法，具体排序按业务决定。']
 ];
-const outputs=['跨组逾期任务需求说明','风险优先原型','总览页面代码','验收报告','上线版本','下一轮改进建议'];
+const outputs=['晨会任务与查看范围','两套可试用的原型','工作台页面源码','双视口验收报告','新版主管工作台','可复用的检查规则'];
 const output=document.createElement('div');
 output.className='handoff';
 $('.wfHead').append(output);
@@ -1107,7 +1117,7 @@ function choose(i){
 
  buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
  $('#countStep').textContent='0'+(i+1)+' / 06';
- facts.innerHTML=['场景输入',i===4?'研发执行':i===3?'自动检查':'AI 执行','人的决策'].map((label,j)=>'<div><small>'+label+'</small><p>'+example[i][j+1]+'</p></div>').join('');
+ facts.innerHTML=['业务问题',i===4?'研发联调':i===3?'自动检查':i===5?'隔离测试':'AI 执行','人的判断'].map((label,j)=>'<div><small>'+label+'</small><p>'+example[i][j+1]+'</p></div>').join('');
  if(!reduced.matches)Array.from(facts.children).forEach((child,j)=>child.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:270,delay:j*38,fill:'both'}))
 }
 $('#backStep').onclick=()=>choose((selected+5)%6);$('#nextStep').onclick=()=>choose((selected+1)%6);choose(1);

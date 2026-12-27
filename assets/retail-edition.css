@@ -1,0 +1,85 @@
+/* A quiet field report. Keep the portfolio's blue navigation and its original evidence. */
+:root {
+  --bg: #f7f9f8;
+  --ink: #101d24;
+  --text: #354b50;
+  --muted: #52676c;
+  --line: #d3e0dc;
+  --blue: #14695d;
+  --green: #28654a;
+  --soft: #e5f4ed;
+  --ice: #e8f2ef;
+  --inventory: #265d74;
+  --inventory-bg: #e8f1f5;
+  --heading: clamp(19px,1.56vw,22px);
+  --copy: 16px;
+  --note: 14px;
+}
+main, #viewer {font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;}
+main ::selection {background:#c6e6d9; color:var(--ink)}
+main :is(button,summary,a):focus-visible,#viewer :focus-visible {outline-color:var(--blue)}
+.hero {
+  background:radial-gradient(95% 180% at 100% 10%,#deeee7,transparent 76%),#eff5f2;
+  color:var(--ink);
+}
+.hero p {color:var(--text)}
+.stamp,#roles .stamp,.thesis em {color:var(--blue)}
+.hero .thesis {font-size:clamp(21px,2.04vw,28px);color:var(--ink)}
+#roles,.coverage dl,main>.wrap+.wrap,#strategy,#classroom,.raw-pair,.decision,.further,.trace,.trace-raw li,.panorama {border-color:var(--line)}
+.hero p:not(.thesis),#roles p:last-child,.lead,.raw-pair p,.next-steps p,.learning p,.journey p,.decision p,.revision p,.split-target p,.case-routes p,.trace-raw p,.trace>figcaption,#reuse .reuse-paths p,.track li {font-size:var(--copy)}
+h3,.route-title,.coverage h3,.rethink h3,#ledger .grade-guide h3,.range-head h3,.takeaways strong,.case-routes strong,.trace-compare strong,#reuse .reuse-paths h3 {font-size:var(--heading)}
+.chapter-index,.stamp,main figcaption,main small,.scope-note,.coverage small,.trace-raw button,.trace h3 span,.range-head small,cite,#reuse .tool-name span {font-size:var(--note)}
+.work-trails>div {border-color:#96bfb1}
+.work-trails .icon {color:#73958c}
+.track li:nth-child(2):after {border-color:#368c7d}
+.feedback-counts dd:before {background:#569b8c}
+.further>summary:hover,.choices button:hover,.pause-demo button:hover,.viewer-bar button:hover {background:var(--ice);color:var(--blue)}
+.switch-sort,.choices,.exchange,.reply,#by-module p {background:#f1f6f4}
+.ask {background:var(--blue)}
+.clues b,#by-module b,.trace-raw button,.trace-compare>div+div {color:var(--blue)}
+.trace-raw li>.icon {background:var(--ice)}
+.trace-thread {stroke:#82bfae}
+.trace-thread circle {fill:var(--blue)}
+.trace-compare {background:linear-gradient(133deg,#f3f8f5,#dfefe7)}
+.trace-compare p,.trace-compare>div {color:var(--muted);border-color:#bdd6ca}
+.trace-compare strong,.trace>figcaption strong {color:var(--ink)}
+.atlas-head b,.coverage dd,.readout b {font-family:inherit;font-variant-numeric:tabular-nums}
+.atlas-thread {background-image:radial-gradient(#d9e7e3 .85px,transparent 1px)}
+#ribbon-ink stop:first-child {stop-color:#96cabc}
+#ribbon-ink stop:nth-child(2) {stop-color:#3f9384}
+#ribbon-ink stop:last-child {stop-color:var(--blue)}
+.atlas-thread circle[fill="#205aff"],.atlas-thread circle[cx="120"] {fill:var(--blue)}
+.atlas-thread [stroke="#1749d9"] {stroke:var(--inventory)}
+.atlas-thread [fill="#1749d9"]:not([cx="120"]) {fill:var(--inventory)}
+.atlas-thread [stroke="#008477"] {stroke:var(--green)}
+.atlas-thread [fill="#008477"] {fill:var(--green)}
+/* Differentiate inventory and coaching from the evidence map through both demos. */
+.atlas-paths .path-stock,.route-stock {--tone:var(--inventory);--tint:var(--inventory-bg)}
+.atlas-paths .path-learn,.route-learn {--tone:var(--green);--tint:var(--soft)}
+.raw-pair h3,.learning h3:first-of-type,#cases .chapter-index:has(+ #stock) {color:var(--inventory)}
+.decision h3 {color:var(--ink)}
+.showcase {background:linear-gradient(113deg,#e9f0f4,#e6f2ed);border-color:var(--line)}
+.choice-old div:first-child {box-shadow:inset 0 0 0 1px var(--inventory);border-color:var(--inventory);background:#f3f8fa}
+.try-stock .choices {background:#d1e4df}
+.split-target div:first-child {color:var(--inventory);background:var(--inventory-bg)}
+.split-target div+div {background:var(--soft)}
+#reuse .reuse-paths {background:#102c2a}
+#reuse .reuse-paths::before {background:radial-gradient(ellipse at 18% 28%,#164640,transparent 55%),radial-gradient(ellipse at 94% 10%,#173b42,transparent 55%)}
+#reuse .reuse-paths p {color:#d6e6e3}
+#reuse .tool-name span,#reuse .reuse-paths p.reuse-example {color:#a8dfce;border-color:#497069}
+@media(max-width:1000px) {
+  :root {--heading:18px}
+  .coverage h3 {font-size:16px}
+}
+@media(max-width:720px) {
+  :root {--copy:15px;--note:13px}
+  .coverage h3 {font-size:15px}
+  .atlas-proof figcaption {font-size:12px}
+  .hero .thesis br {display:block}
+  .trace h3 {flex-wrap:wrap;gap:2px 12px}
+  .trace-raw button {min-height:32px}
+}
+@media(max-width:380px) {
+  .coverage h3 {font-size:14px}
+  .trace-raw p,.trace>figcaption {font-size:14px}
+}

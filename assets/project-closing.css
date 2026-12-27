@@ -1,0 +1,170 @@
+/* A project cover floats above the closing wire drawing. */
+.folio-end#case-closing {
+  border:0;background:#fff;position:relative;isolation:isolate;overflow-x:clip;
+  --next-accent:#1646df;--next-ink:#102348;
+}
+#case-closing::before {
+  position:absolute;content:"";inset:0 0 auto;height:1px;background:#d8e3fa;
+}
+#case-closing .folio-step {
+  position:relative;isolation:isolate;display:grid;min-height:clamp(194px,23vw,292px);
+  grid-template-columns:36% minmax(0,1fr) auto;align-items:center;gap:0;
+  text-align:left;direction:ltr;border:0;padding:0;color:var(--next-ink);
+}
+#case-closing .folio-step::before {
+  content:"";position:absolute;z-index:-1;inset:0 calc((100% - 100vw) / 2);
+  background:linear-gradient(106deg,#f6f9ff,#e6eeff 65%,#eff4ff);
+}
+#case-closing .folio-step-label {gap:0;align-items:flex-start}
+#case-closing .folio-step-label small {
+  gap:9px;flex-direction:row;color:var(--next-accent);
+  font:620 clamp(13px,1.2vw,15px)/1.5 var(--folio-mono);letter-spacing:.03em
+}
+#case-closing .folio-step-label small i {width:clamp(24px,3vw,46px);height:1px;background:#6e91fa}
+#case-closing .folio-step-label small span {color:#556d98}
+#case-closing .folio-step-label b {
+  margin:.24em 0 .11em;font:640 clamp(52px,5.9vw,85px)/1.08 -apple-system,"Helvetica Neue",sans-serif;
+  letter-spacing:-.052em
+}
+#case-closing .folio-next-name {font:600 clamp(17px,1.8vw,25px)/1.5 var(--sans,sans-serif);letter-spacing:.01em}
+#case-closing .folio-stage {
+  align-self:stretch;display:grid;position:relative;justify-items:center;align-items:center;
+  color:#769cff;pointer-events:none
+}
+#case-closing .folio-wires {
+  display:block;position:absolute;inset:0;margin:auto;width:100%;height:100%;opacity:.76
+}
+#case-closing .folio-thumb {
+  display:block;position:relative;rotate:10deg;
+  width:clamp(96px,10.9vw,142px);border-radius:12%;
+  border:2px solid #fff;box-shadow:0 1px 2px #102c811a,0 14px 24px -7px #13389e47;
+  transition:transform .45s cubic-bezier(.2,.67,.26,1)
+}
+#case-closing .folio-launch {
+  display:grid;place-items:center;width:clamp(50px,5.2vw,70px);aspect-ratio:1;border-radius:50%;
+  color:var(--next-accent);border:1.3px solid #547cf1;
+  transition:color .2s,background-color .2s
+}
+#case-closing .folio-launch svg {width:53%;height:auto}
+#case-closing .folio-step:is(:hover,:focus-visible) {color:var(--next-accent)}
+#case-closing .folio-step:is(:hover,:focus-visible) .folio-launch {color:white;background:#1a4aff;border-color:#1a4aff}
+#case-closing .folio-step:focus-visible {outline-offset:-3px}
+#case-closing .folio-base {border:0;min-height:96px;padding-block:18px max(18px,env(safe-area-inset-bottom));color:#273c5e}
+#case-closing .folio-directory,#case-closing .folio-all {display:flex;align-items:center}
+#case-closing .folio-all {gap:8px;min-height:42px;white-space:nowrap}
+#case-closing .folio-grid {width:13px;height:13px}
+#case-closing .folio-directory {justify-content:center;gap:15px}
+#case-closing .folio-index {gap:1px}
+#case-closing .folio-index [aria-current] {background:#e8efff;color:#1742d4;border-radius:50%}
+#case-closing .folio-index [aria-current]::after {content:none}
+#case-closing .folio-index a {border-radius:50%}
+#case-closing .folio-monogram {color:var(--next-accent)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #case-closing .folio-step:hover .folio-thumb {transform:translateY(-4px) rotate(-7deg)}
+}
+@media (max-width:880px) {
+  #case-closing .folio-inner {width:90%}
+  #case-closing .folio-base {padding-bottom:max(54px,env(safe-area-inset-bottom))}
+}
+@media (max-width:760px) {
+  #case-closing .folio-directory {grid-column:1/-1;grid-row:1;padding-bottom:10px;border-bottom:1px solid #dfe6f4;justify-content:space-between}
+  #case-closing .folio-index {gap:clamp(0px,2vw,14px)}
+}
+@media (max-width:620px) {
+  #case-closing .folio-step {min-height:175px;grid-template-columns:42% minmax(0,1fr) auto}
+  #case-closing .folio-step-label b {font-size:clamp(37px,8.9vw,52px);margin:.32em 0 .15em}
+  #case-closing .folio-next-name {font-size:clamp(14px,3.2vw,17px)}
+  #case-closing .folio-step-label small {gap:5px;font-size:12px}
+  #case-closing .folio-step-label small i {width:18px}
+  #case-closing .folio-launch {width:35px}
+  #case-closing .folio-wires {width:108%;left:-4%;opacity:.85}
+  #case-closing .folio-thumb {width:clamp(62px,17.5vw,94px)}
+  #case-closing .folio-directory {gap:4px}
+  #case-closing .folio-all {font-size:13px;gap:5px}
+  #case-closing .folio-index {gap:2px}
+}
+@media (max-width:355px) {
+  #case-closing .folio-index>* {min-width:38px;min-height:38px}
+  #case-closing .folio-next-name {font-size:13px}
+}
+/* Local controls for the five project covers. */
+#case-closing .work-carousel {
+  --rail:clamp(48px,4.5vw,64px);
+  --edge:max(5vw,calc(50vw - 580px));
+  --gap:clamp(24px,3.5vw,60px);
+  position:relative; margin-inline:calc((100% - 100vw)/2);
+  background:linear-gradient(106deg,#f6f9ff,#e6eeff 65%,#eff4ff);
+  overflow:hidden;
+}
+#case-closing #project-cover {
+  padding-inline:calc(var(--edge) + var(--rail) + var(--gap));grid-template-columns:45% 55%;
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none;touch-action:pan-y pinch-zoom;
+}
+#case-closing #project-cover::before {content:none}
+#case-closing #project-cover:focus-visible {outline-offset:-4px}
+#case-closing .work-kind,#case-closing .work-count {color:var(--next-accent)}
+#case-closing .work-count {font-variant-numeric:tabular-nums}
+#case-closing .folio-next-name::after {
+  content:"↗";display:inline-block;margin-left:.4em;line-height:1;
+  font-weight:450;color:var(--next-accent);transition:transform var(--folio-ease)
+}
+#case-closing #project-cover[href="#top"] .folio-next-name::after {content:"↑"}
+#case-closing #project-cover .folio-step-label b {white-space:nowrap}
+#case-closing #project-cover .folio-thumb.folio-art-1 {
+  rotate:8deg; width:clamp(138px,17vw,218px); aspect-ratio:1.36; border-radius:9%;
+  background:linear-gradient(135deg,#fff,#dce8ff);
+}
+#case-closing #project-cover .folio-art-1::before {background-size:100% auto}
+#case-closing .work-turn,#case-closing .folio-index button {
+  display:grid;place-items:center;padding:0;color:var(--next-accent);border-radius:50%;
+  background:transparent;border:none;cursor:pointer;touch-action:manipulation;
+  transition:color .2s,background-color .2s,border-color .2s;
+}
+#case-closing .work-turn {
+  position:absolute;z-index:1;top:50%;transform:translateY(-50%);
+  width:var(--rail);height:var(--rail);border:1.3px solid #6e91fa
+}
+#case-closing .work-prev{left:var(--edge)}
+#case-closing .work-next{right:var(--edge)}
+#case-closing .work-turn svg{width:51%;height:auto}
+#case-closing .folio-index button {
+  font:580 13px/1 var(--folio-mono);color:var(--folio-slate);width:42px;height:42px;
+}
+#case-closing .folio-index button[aria-pressed="true"] {color:#1742d4;background:#e8efff}
+#case-closing button:focus-visible {outline:2px solid var(--folio-blue);outline-offset:2px}
+#case-closing .work-hold {cursor:grabbing}
+#case-closing .work-hold :is(.folio-step-label,.folio-stage){translate:var(--drag-x,0) 0}
+@media (hover:hover){
+  #case-closing .work-turn:hover {color:white;background:#1a4aff;border-color:#1a4aff}
+  #case-closing .folio-index button:hover {color:#1742d4;background:#eff4ff}
+  #case-closing #project-cover:hover .folio-next-name::after {transform:translate(1px,-2px)}
+}
+@media(max-width:880px){
+  #case-closing .work-carousel {--rail:45px;--gap:22px}
+  #case-closing #project-cover .folio-step-label b {font-size:clamp(32px,6.1vw,52px)}
+}
+@media(max-width:620px){
+  #case-closing .work-carousel {--edge:2.5vw;--rail:38px;--gap:2.8vw}
+  #case-closing .work-turn::after {content:"";position:absolute;inset:-4px}
+  #case-closing #project-cover {grid-template-columns:52% 48%}
+  #case-closing #project-cover .folio-thumb.folio-art-1 {width:clamp(84px,25vw,130px);border-width:1px}
+  #case-closing #project-cover .folio-step-label b {font-size:clamp(27px,8.3vw,43px)}
+  #case-closing #project-cover .folio-step-label small {letter-spacing:0;gap:4px;font-size:11px;white-space:nowrap}
+  #case-closing #project-cover .folio-next-name {font-size:clamp(12px,3.32vw,16px)}
+  #case-closing #project-cover .folio-wires{width:106%;left:-3%}
+}
+@media(max-width:365px){
+  #case-closing .work-carousel {--rail:34px;--gap:7px}
+  #case-closing #project-cover .folio-step-label small i {width:10px}
+  #case-closing #project-cover .folio-next-name::after {display:none}
+  #case-closing .folio-index button {width:38px;height:38px}
+}
+
+#case-closing {--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+#case-closing .work-turn {padding:0}
+#case-closing .folio-stage {min-width:0}
+@media(max-width:520px) {
+ #case-closing #project-cover {grid-template-columns:53% 47%}
+ #case-closing #project-cover .folio-step-label b {font-size:clamp(23px,7.4vw,38px)}
+ #case-closing #project-cover .folio-next-name {white-space:nowrap}
+}

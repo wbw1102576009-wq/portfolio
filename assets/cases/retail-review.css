@@ -1,0 +1,76 @@
+/* Photographs and chapter markers · compact laptop-first scale */
+:root{--pad:clamp(30px,3.2vw,44px)}
+@media screen and (min-width:1100px){
+  main{--width:min(88%,1160px)}
+}
+.hero .hero-grid{padding-block:clamp(22px,2.4vw,34px) 0}
+.hero h1{font-size:clamp(28px,3.2vw,42px);line-height:1.18;letter-spacing:-.04em;margin:10px 0 10px}
+.hero h1 span{font-size:.84em}
+.hero .field-strip{margin-top:clamp(16px,2vw,24px);grid-template-columns:1.65fr 1fr .84fr}
+.hero .field-strip img{height:clamp(144px,13.5vw,182px)}
+.hero .field-strip :is(.enlarge,figcaption){border-radius:3px}
+.hero .retail-visit .scope-note{margin:8px 0 14px;font-size:var(--note);color:var(--muted)}
+.retail-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding-bottom:12px}
+.retail-shortcuts a{display:flex;gap:12px;align-items:center;border-top:1px solid #afc7be;padding:11px 0;color:var(--inventory);font-size:clamp(15px,1.25vw,17.5px);font-weight:600;text-decoration:none}
+.retail-shortcuts small{font-variant-numeric:tabular-nums;font-weight:500}
+.retail-shortcuts a+a{color:var(--green)}
+.retail-shortcuts .icon{flex:none;margin-left:auto;transform:rotate(45deg);width:18px;height:18px;transition:transform .2s}
+.retail-shortcuts a:is(:hover,:focus-visible) .icon{transform:translate(3px,3px) rotate(45deg)}
+.retail-shortcuts a:hover{border-color:currentColor}
+main h2{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.032em;line-height:1.26;text-wrap:pretty}
+main .chapter-index{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.04em;line-height:1.1;font-weight:500;margin-bottom:10px}
+main .chapter-index span{font-size:var(--note);line-height:1.45;letter-spacing:.03em}
+main .chapter-index span::before{width:clamp(28px,3.4vw,52px)}
+main .lead{max-width:44em;font-size:15px;margin-top:8px}
+main :is(.enlarge,.showcase,.rethink,.readout,.split-target div,.shift,.panorama){border-radius:5px}
+main :is(.shift,.readout,.rethink){background:transparent;padding-inline:0;border-radius:0;border-top:1px solid var(--line);padding-bottom:0}
+main .readout>div{justify-content:flex-start;padding-left:5%}
+main .readout b{font-size:clamp(42px,4.5vw,60px)}
+.retail-counterpoint{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:var(--column);padding-block:18px;border-block:1px solid var(--line);margin-top:20px}
+main #decision{grid-template-columns:.8fr 1.2fr;align-items:center}
+main :is(.lesson,.decision h3,.revision h3){font-size:clamp(20px,1.9vw,26px);line-height:1.32;letter-spacing:-.025em}
+main .journey blockquote{color:var(--inventory)}
+main blockquote{font-size:clamp(17px,1.5vw,21px);text-wrap:balance}
+main .learning{grid-template-columns:.93fr 1.07fr}
+main .learning .class-proof{grid-column:1;grid-row:1}
+main .learning>div:first-child{grid-column:2}
+main .learning h3{margin-top:16px}
+main .maps .enlarge{border-radius:2px}
+@media(min-width:721px){
+  main .chapter-index{float:left;display:block;width:clamp(104px,12.5vw,160px);margin:1px 16px 0 0;font-size:clamp(28px,3.2vw,44px);font-weight:450;line-height:1}
+  main .chapter-index span{display:block;margin-top:6px;letter-spacing:0;text-wrap:balance}
+  main .chapter-index span::before{display:none}
+  main .chapter-index+h2, main .chapter-index+h2+.lead{margin-left:calc(clamp(104px,12.5vw,160px) + 16px)}
+  main :is(.learning,.research-strip,.shift,.trace,.panorama,.raw-pair,.readout,.reuse-paths){clear:both}
+  main #classroom .learning{padding-top:14px}
+  main .research-strip,main .raw-pair,main .shift,main .trace,main .panorama,main .readout,main .reuse-paths{margin-top:22px}
+  main .raw-pair h3{font-size:clamp(17px,1.55vw,21px)}
+}
+@media(min-width:721px) and (max-width:910px){
+  .retail-shortcuts{gap:4%}
+  .retail-shortcuts a{gap:8px;font-size:15px}
+  main .hero h1{font-size:4.4vw}
+  main .lead{font-size:15px}
+}
+@media(max-width:720px){
+  .hero .hero-grid{padding-top:28px}
+  .hero h1{font-size:clamp(30px,9.4vw,47px)}
+  .hero .field-strip{grid-template-columns:1.45fr 1fr 1fr;gap:4px;margin-top:20px}
+  .hero .field-strip figure:first-child{grid-column:auto}
+  .hero .field-strip figure img,.hero .field-strip figure:first-child img{aspect-ratio:auto;height:clamp(104px,31vw,174px)}
+  .hero .field-strip figcaption{font-size:12px;padding:22px 6px 6px}
+  .hero .field-strip .loupe{width:21px;height:21px;right:5px;top:5px}
+  .hero .retail-visit .scope-note{margin-bottom:15px;font-size:12px}
+  .retail-shortcuts{grid-template-columns:1fr;gap:0;padding-bottom:10px}
+  .retail-shortcuts a{font-size:clamp(13px,3.7vw,16px);gap:7px;padding:12px 0}
+  main h2{font-size:clamp(25px,6.5vw,32px);text-wrap:balance}
+  main #decision, main .learning, .retail-counterpoint{grid-template-columns:1fr}
+  main #decision br{display:none}
+  main .learning>div:first-child{grid-column:1}
+  main .learning h3{margin-top:16px}
+  main .lesson,main .revision h3{font-size:clamp(20px,5.6vw,23px);text-wrap:balance}
+  .retail-counterpoint{padding:20px 0;gap:12px;font-size:var(--copy)}
+  main .readout>div{padding-left:0}
+  main .readout b{font-size:42px}
+  main .readout>div+div{padding-left:12px}
+}
