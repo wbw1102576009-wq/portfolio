@@ -20,6 +20,52 @@
   track.addEventListener('scroll', update, {passive: true});
   new ResizeObserver(update).observe(track);
 
+  // Returning by #project or browser history can focus the old link. Keep the
+  // focus and scroll position, but do not present it as a keyboard selection.
+  let preview = null;
+  let drag = null;
+  const historyReturn = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  function returning() {
+    track.classList.add('is-restoring');
+    clearPreview();
+  }
+  if (historyReturn || cards.some(card => '#' + card.id === location.hash)) returning();
+  document.addEventListener('keydown', e => {
+    if (['Tab','ArrowLeft','ArrowRight','Home','End'].includes(e.key)) {
+      track.classList.remove('is-restoring');
+      clearPreview();
+    }
+  }, true);
+  window.addEventListener('pagehide', returning);
+
+  // Only a moving pointer opens the preview. A stationary cursor on Back
+  // and a tap on a touch screen should both leave the card at rest.
+  function clearPreview() {
+    if (!preview) return;
+    preview.classList.remove('is-preview');
+    preview.style.removeProperty('--shift-x');
+    preview.style.removeProperty('--shift-y');
+    preview = null;
+  }
+  const relative = n => Math.max(-1, Math.min(1, 2 * n - 1));
+  track.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.buttons || drag) return;
+    const card = e.target.closest('.work-card');
+    if (preview !== card) {
+      clearPreview();
+      if (!card) return;
+      preview = card;
+      preview.classList.add('is-preview');
+    }
+    if (!preview || reduced.matches) return;
+    const rect = preview.querySelector('.work-art').getBoundingClientRect();
+    preview.style.setProperty('--shift-x', (relative((e.clientX - rect.left) / rect.width) * 2).toFixed(1) + 'px');
+    preview.style.setProperty('--shift-y', (relative((e.clientY - rect.top) / rect.height) * 3).toFixed(1) + 'px');
+  });
+  track.addEventListener('pointerleave', clearPreview);
+  track.addEventListener('pointercancel', clearPreview);
+  window.addEventListener('blur', clearPreview);
+
   function reveal(card, instant) {
     const style = getComputedStyle(track);
     const left = card.offsetLeft - parseFloat(style.paddingLeft);
@@ -27,7 +73,7 @@
     if (left < track.scrollLeft - 1 || right > track.scrollLeft + 1) slide(left, instant);
   }
   track.addEventListener('focusin', e => {
-    if (cards.includes(e.target) && e.target.matches(':focus-visible')) reveal(e.target, true);
+    if (!track.classList.contains('is-restoring') && cards.includes(e.target) && e.target.matches(':focus-visible')) reveal(e.target, true);
   });
   gallery.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -43,11 +89,10 @@
   });
 
   // Native touch/trackpad scrolling; capture the mouse only after it moves.
-  let drag = null;
   let blockClick = false;
   track.addEventListener('pointerdown', e => {
     blockClick = false;
-    if (e.pointerType !== 'mouse' || e.button !== 0 || !e.isPrimary) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !e.isPrimary || last() <= 1) return;
     drag = {id: e.pointerId, start: e.clientX, origin: track.scrollLeft, moving: false};
   });
   track.addEventListener('pointermove', e => {
@@ -55,6 +100,7 @@
     const dx = drag.start - e.clientX;
     if (!drag.moving) {
       if (Math.abs(dx) < 6) return;
+      clearPreview();
       drag.moving = true;
       track.setPointerCapture(e.pointerId);
       track.classList.add('is-dragging');
@@ -90,8 +136,8 @@
   }
   window.addEventListener('hashchange', showLinkedWork);
   window.addEventListener('pageshow', event => {
-    if (!event.persisted && !track.dataset.restored &&
-        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') showLinkedWork();
+    if (event.persisted) returning();
+    else if (!track.dataset.restored && !historyReturn) showLinkedWork();
     update();
   });
   update();
