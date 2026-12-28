@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OPPO 企业级 AI-Native 设计研发工作流｜文博文</title>
+<meta name="description" content="OPPO 企业级 AI-Native 设计研发工作流完整复盘：将 13 个瀑布环节重构为 6 阶段，涵盖 UI Skill 仓级出码（Token 命中率 80%+、4–5 分钟出 TSX）、UX Skill + DeepDesign 主管工作台重构、Playwright 双视口 74 项门禁、0/5 推广破局跨 8 部门 30+ 战队落地（首月平均耗时缩短 72%）及 CCA 协作中枢。">
+<link rel="alternate" type="text/plain" href="llms.txt" title="AI Portfolio Summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "OPPO 企业级 AI-Native 设计研发工作流",
+  "author": { "@type": "Person", "name": "文博文", "jobTitle": "高级交互设计师 · AI 产品体验与设计工程" },
+  "url": "https://bowen-ai.cn/oppo-ai-workflow-v2.html",
+  "abstract": "在 OPPO 集团 IT 部门从 0 到 1 搭建企业级设计侧 AI 工作流，将 13 个交付环节重塑为 6 阶段。核心突破包括：(1) UI Skill 读仓提取 Design Token（命中率 80%+）复用 L1 业务组件，4–5 分钟直出可合入 TSX；(2) DeepDesign + UX Skill 解决主管工作台跨工单晨会架构错位；(3) Playwright 1440×900 与 1280×800 双视口 74 项布局门禁自修复；(4) 面对某战队 5 条需求 0 条使用 Skill 的推广阻力，转为主推 UX Skill 并用业务操作成本账赢得高层背书，带 3 位设计师通过隔离测试回归机制推广至 8 部门 30+ 战队（150+ 产研、200+ 需求、3,000+ 子任务），首月端到端平均耗时缩短 72%；(5) 发起主导 CCA 分项审核协作中枢，目前团队内部已投入日常使用，对外与 OPPO ColorOS 设计团队联合共研使用。"
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090F'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='%232563EB'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/workflow-base.css">
 <link rel="stylesheet" href="assets/project-nav.css?v=1221c">
@@ -61,14 +73,14 @@
       </div>
     </div>
 <div class="ed-role">
-  <div><small>OPPO 集团 IT 部门平台设计中枢</small><b>高级交互设计师 · AI 工作流负责人</b></div>
+  <div><small>OPPO 集团 IT 部门平台设计中枢</small><b>高级交互设计师 · AI 产品体验与设计工程</b></div>
   <p>从 0 到 1 搭建企业级设计侧 AI 工作流：主导 <strong>DeepDesign + UX Skill</strong> 产品推演、<strong>UI Skill</strong> 仓级出码（Token 命中率 80%+）与 Playwright 74 项门禁；带 3 位设计师推广至 8 部门 30+ 战队，并发起主导 <strong>CCA 协同中枢</strong>（内部已投入日常使用，对外与 ColorOS 团队共研使用）。</p>
 </div>    <div class="hero-metric-strip" aria-label="工作流首月试点耗时与业务接入规模">
       <div class="hms-primary">
         <div class="hms-big">72%</div>
         <div class="hms-p-copy">
-          <b>端到端平均交付耗时缩短</b>
-          <span>需求提出 → 源码验收上线</span>
+          <b>产研端到端平均耗时缩短</b>
+          <span>团队首月试点实测 · 需求提出至测试上线</span>
         </div>
       </div>
       <div class="hms-col">
@@ -577,7 +589,7 @@
         <span>Playwright 74 项双视口确定性校验</span>
         <div class="eng-vp-switch" role="group" aria-label="切换门禁视口校验报告">
           <button type="button" data-eng-vp="1440" aria-pressed="true">1440×900</button>
-          <button type="button" data-eng-vp="1280" aria-pressed="false">1280×720</button>
+          <button type="button" data-eng-vp="1280" aria-pressed="false">1280×800</button>
         </div>
       </div>
       <ul class="eng-suite-list">
@@ -600,7 +612,7 @@
   const btns = [...wrap.querySelectorAll('[data-eng-vp]')];
   const copy = {
     '1440': '<b>1440×900 门禁实录：</b>自动捕获筛选操作栏按钮间距偏离项目 Token 4px，UI Skill 自主回读 <code>tokens.project.json</code> 修正并二轮复验通过，未进入人工走查即清零缺陷。',
-    '1280': '<b>1280×720 门禁实录：</b>在笔记本密集视口下拦截到表格操作列向右溢出 14px 及筛选标签换行错位，自动触发紧凑密度 Token 适配并复验 74/74 全通过。'
+    '1280': '<b>1280×800 门禁实录：</b>在笔记本密集视口下拦截到表格操作列向右溢出 14px 及筛选标签换行错位，自动触发紧凑密度 Token 适配并复验 74/74 全通过。'
   };
   btns.forEach(btn => btn.addEventListener('click', () => {
     const vp = btn.dataset.engVp;
@@ -1665,7 +1677,7 @@
             <div><strong>27</strong><span>套端到端原型</span><small>打通执行者与审批者双视角</small></div>
           </div>
         </div>
-<div id="cca-plan"><h3><span>4.3</span>架构演进蓝图 · 全生命周期人机协作工作台</h3><p class="cc-explain">完整规划从单点协同助手迈向企业级人机共享上下文平台的演进路径，让每一条需求从立项到复盘均保持可审计、可复用的决策血缘。</p><a class="ed-link" href="oppo-cca-roadmap.html">查看 CCA 协作工作台完整架构蓝图与模拟推演 <span aria-hidden="true">↗</span></a></div>      </div>
+<div id="cca-plan"><h3><span>4.3</span>后续演进蓝图 · 全生命周期协作工作台（规划推演）</h3><p class="cc-explain">从当前协作中枢迈向跨项目共享上下文工作台的后续演进规划，让每条需求从立项到复盘都保留可追溯的决策记录（以下为架构推演示例）。</p><a class="ed-link" href="oppo-cca-roadmap.html">查看 CCA 协作工作台完整架构蓝图与模拟推演 <span aria-hidden="true">↗</span></a></div>      </div>
 
       <script>
       (() => {

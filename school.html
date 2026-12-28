@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/cases/school-review.css?v=3">
 <link rel="stylesheet" href="assets/project-closing.css?v=1">
 <script defer src="assets/project-closing.js?v=1"></script>
+<link rel="stylesheet" href="assets/cases/school-v9.css?v=1">
 </head>
 <body id="top" class="case-school">
 <header class="folio-bar" data-project="04">
@@ -51,16 +52,32 @@
  <div class="spread">
   <div class="lead"><div class="chapter"><i>上海亿阁科技</i><span>多租户教育 SaaS 架构 · GUI 与 AI 边界设计</span></div>
     <h1>80/20 多租户教育 SaaS：<br>把逐校定制重构为规模交付</h1>
+    <p class="ed-intro">招办在后台配置招生服务，考生在小程序里查分数、问专业、看录取评估。</p>
     <p>单校定制耗时两月，却要支撑 25 校同季上线。我解构 10+ 高校业务，划定 <strong>80% 标准底座 + 20% 可配扩展</strong>边界，并厘清了 GUI 与 AI 的交互分工。</p>
     <dl class="role"><dt>我的职责</dt><dd>主导 10+ 高校需求抽象、多租户信息架构、业务组件契约与 SaaS 配置后台设计</dd></dl>
   </div>
   <div class="sculpture" aria-hidden="true"><span></span></div>
   <div class="facts"><div><strong>25<em> 所</em></strong><small>规模化上线高校</small></div><div><strong>2<em> 个月</em><span>→</span>3<em> 周</em></strong><small>单校交付周期压缩 62%</small></div></div>
  </div>
- <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#scope"><i>01</i>多校调研<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#configure"><i>02</i>组件配置<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#student"><i>03</i>考生咨询<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#report"><i>04</i>报考决策<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
+ 
+<div class="wrap ed-users" aria-label="项目背景与三方目标">
+ <div><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M3 21h18M5 21V5h9v16m0-12h5v12M8 8h3M8 12h3M8 16h3"/></svg><b>公司</b><span>减少重复开发，赶上招生季</span></div>
+ <div><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M2 9l10-6 10 6H2Zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 21h18"/></svg><b>高校招生办</b><span>展示学校特色，减少重复答疑</span></div>
+ <div><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg><b>考生</b><span>了解学校和专业，判断能否报考</span></div>
+</div>
+<nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#scope"><i>01</i>多校调研<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#configure"><i>02</i>组件配置<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#needs"><i>03</i>师生需求<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#student"><i>04</i>考生咨询<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#report"><i>05</i>报考决策<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#lessons"><i>06</i>项目总结<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
 </section>
-<section class="wrap school-unit" id="scope">
+
+<section id="scope" class="wrap school-unit">
  <div class="case-heading"><div><span class="case-no">01　多租户边界定义</span><h2>穿透十余所高校定制诉求<br>划定 80/20 平台底座</h2></div><p>单校外包定制耗时 2 个月，25 校同季上线必然崩盘。我以<strong>“是否改变底层任务流”</strong>为唯一标尺，将复杂诉求分层隔离，单校交付压缩至 3 周。</p></div>
+ <div class="ed-study">
+  <div class="ed-sequence">
+   <div><b>对照多校招生网</b><p>各校都提供哪些服务？</p></div>
+   <div><b>制作通用原型</b><p>把共同需求画成首页。</p></div>
+   <div><b>和招办逐校沟通</b><p>对照原型，确认各校想突出什么。</p></div>
+   <div><b>划分共性与差异</b><p>哪些能共用，哪些需要单独做？</p></div>
+  </div>
+ </div>
  <div class="sc-grid sc-scope">
   <div>
    <div class="sc-trio sc-early">
@@ -70,7 +87,8 @@
    </div>
    <p class="sc-caption">早期首页的三种探索，展示重点不同，招生计划和历年录取始终都在。</p>
   </div>
-  <div class="scope-map">
+  
+   <div class="scope-map">
    <div class="proportions"><div><strong>80%</strong>跨校标准底座</div><div><strong>20%</strong>配置与例外扩展</div></div>
    <dl class="boundary">
     <div><dt>统一底座</dt><dd>查分数、查招生计划底层任务完全同构——数据租户隔离，交互路径全校复用。</dd></div>
@@ -80,19 +98,41 @@
    <small>基于十余所头部高校全量需求解构沉淀的多租户架构分层模型。</small>
   </div>
  </div>
+
+ <div class="ed-material">
+  <figure><button class="inspect sc-region " style="--r:1572/828;--w:122.137405%;--x:-11.068702%;--y:-145.652174%" type="button" aria-label="放大查看多所高校招生网站调研范围"><i><img src="boards/art43.jpg" width="1920" height="4872" alt="多所高校招生网站调研范围" decoding="async" data-region="174,1206,1572,828"></i><span aria-hidden="true"></span><b>各校招生网调研</b></button></figure>
+  <figure><button class="inspect sc-region " style="--r:1672/920;--w:114.832536%;--x:-7.535885%;--y:-263.043478%" type="button" aria-label="放大查看标准化与定制化需求拆解原稿"><i><img src="boards/art43.jpg" width="1920" height="4872" alt="标准化与定制化需求拆解原稿" decoding="async" data-region="126,2420,1672,920"></i><span aria-hidden="true"></span><b>需求拆解原稿</b></button></figure>
+  <figure><button class="inspect sc-region " style="--r:1920/1104;--w:100.000000%;--x:0.000000%;--y:0.000000%" type="button" aria-label="放大查看不同院校的首页设计方案"><i><img src="boards/art45.jpg" width="1920" height="1280" alt="不同院校的首页设计方案" decoding="async" data-region="0,0,1920,1104"></i><span aria-hidden="true"></span><b>院校首页方案</b></button></figure>
+ </div>
 </section>
-<div class="band"><section class="wrap school-unit" id="configure">
+
+<div class="band">
+ <section id="configure" class="wrap school-unit">
  <div class="case-heading"><div><span class="case-no">02　组件与配置</span><h2>把交互规则做进组件库</h2></div><p>只给输入框样式，语音切换与历史消息每次仍要重聊。我把状态流转与交互规则直接写进业务组件，再将可选入口开放给校方后台自助配置。</p></div>
- <div class="sc-grid sc-lab">
-  <div class="sc-docs" data-gallery>
-   <div class="choices" role="group" aria-label="查看落地材料"><button type="button" data-choice="0" aria-pressed="true">业务组件原稿</button><button type="button" data-choice="1" aria-pressed="false">校方配置后台</button></div>
-   <figure data-shot="0"><button class="inspect sc-region" style="--r:1352/1080;--w:142.01183%;--x:-3.55030%;--y:-37.96296%" type="button" aria-label="放大查看输入、语音与历史消息的交互规范"><img src="assets/cases/school/art48.jpg" width="1920" height="2058" alt="输入、语音与历史消息的交互规范" decoding="async" data-region="48,410,1352,1080"><span aria-hidden="true"></span></button><figcaption>输入、语音和历史消息的操作规则随组件一起复用。</figcaption></figure>
-   <figure data-shot="1" hidden><button class="inspect" type="button" aria-label="放大查看配置后台与手机预览并排展示"><img src="assets/zhaosheng-saas.png" width="1290" height="726" alt="配置后台与手机预览并排展示" decoding="async"><span aria-hidden="true"></span></button><figcaption>后台同步显示手机预览，让招办在发布前检查页面排列。</figcaption></figure>
+ <div class="ed-docs sc-grid" data-gallery>
+  <div class="choices" role="group" aria-label="查看落地材料">
+   <button type="button" data-choice="basis" aria-pressed="false"><span>01</span><b>提取业务组件</b><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><small>服务入口、资讯和联系方式，各校都能用。</small></button>
+   <button type="button" data-choice="0" aria-pressed="false"><span>02</span><b>业务组件原稿</b><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><small>定义语音切换、历史消息等交互规则，减少重复确认。</small></button>
+   <button type="button" data-choice="1" aria-pressed="true"><span>03</span><b>校方配置后台</b><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><small>招办调整内容时，可以同时看到考生端效果。</small></button>
   </div>
-  <div class="sc-workbench">
+  <div class="ed-proof" aria-live="polite">
+   <figure data-shot="basis" hidden><button class="inspect sc-region " style="--r:1730/1460;--w:110.982659%;--x:-5.202312%;--y:-24.452055%" type="button" aria-label="放大查看基础组件池"><img src="boards/art47.jpg" width="1920" height="3021" alt="基础组件池" decoding="async" data-region="90,357,1730,1460"><span aria-hidden="true"></span></button><figcaption>将服务按钮、资讯、报告和联系方式做成通用模块。</figcaption></figure>
+   <figure data-shot="0" hidden><button class="inspect sc-region" style="--r:1352/1080;--w:142.01183%;--x:-3.55030%;--y:-37.96296%" type="button" aria-label="放大查看输入、语音与历史消息的交互规范"><img src="assets/cases/school/art48.jpg" width="1920" height="2058" alt="输入、语音与历史消息的交互规范" decoding="async" data-region="48,410,1352,1080"><span aria-hidden="true"></span></button><figcaption>输入、语音和历史消息的操作规则随组件一起复用。</figcaption></figure>
+   <figure data-shot="1"><button class="inspect" type="button" aria-label="放大查看配置后台与手机预览并排展示"><img src="assets/zhaosheng-saas.png" width="1290" height="726" alt="配置后台与手机预览并排展示" decoding="async"><span aria-hidden="true"></span></button><figcaption>后台同步显示手机预览，让招办在发布前检查页面排列。</figcaption></figure>
+  
+  </div>
+ </div>
+ <div class="ed-lab sc-workbench">
+  <div>
    <h3>试试为一所学校调整首页</h3>
    <p>打开「录取评估」，把推荐问题换成「专业选择」，再点一点考生端。</p>
-   <figure class="campus-lab" data-campus>
+   
+   <dl>
+    <div><dt>各校共用</dt><dd>查招生计划、历年分数的方式保持不变。</dd></div>
+    <div><dt>学校自选</dt><dd>决定开放哪些服务，优先推荐哪些问题。</dd></div>
+   </dl>
+  </div>
+  <figure class="campus-lab" data-campus>
   <div class="campus-lab-board">
     <div class="campus-lab-form">
       <div class="campus-lab-fixed">
@@ -148,11 +188,35 @@
   </div>
   <figcaption>校方配置与考生端联动示意，院校和数据均为虚构</figcaption>
 </figure>
+ </div>
+ </section>
+</div>
+<section class="wrap school-unit" id="needs">
+ <div class="case-heading"><div><span class="case-no">03　师生需求</span><h2>同一个招生首页，<br>考生和老师各自需要什么？</h2></div><p>学校可以配置首页了。接下来要判断，考生提出不同的问题时，哪种方式最能帮他们找到答案。</p></div>
+ <div class="ed-motives">
+  <dl>
+   <div><dt><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M2 9l10-6 10 6H2Zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M3 21h18"/></svg>招生老师</dt><dd>减少重复答疑，介绍学校特色，帮助考生选择专业。</dd></div>
+   <div><dt><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg>考生</dt><dd>先了解学校和专业，再结合自己的成绩判断报考机会。</dd></div>
+  </dl>
+  <figure><button class="inspect sc-region " style="--r:1686/1910;--w:113.879004%;--x:-6.642942%;--y:-89.790576%" type="button" aria-label="放大查看学生动机和高校老师业务诉求分析"><img src="boards/art50.jpg" width="1920" height="3816" alt="学生动机和高校老师业务诉求分析" decoding="async" data-region="112,1715,1686,1910"><span aria-hidden="true"></span></button><figcaption>师生需求分析原稿</figcaption></figure>
+ </div>
+ <div class="ed-branch">
+  <h3>三种问题，三种回答方式</h3>
+  <svg class="ed-wire" viewBox="0 0 900 46" preserveAspectRatio="none" aria-hidden="true"><path d="M450 0V46M150 46V34Q150 20 164 20H436Q450 20 450 6Q450 20 464 20H736Q750 20 750 34V46"/></svg>
+  <div class="ed-routes">
+   <a href="#student"><strong>去年学校的最低分是多少？</strong><span><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 9h7m-7 3h4"/></svg>数据查询</span><small>提供直接查询入口<svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></small></a>   <a href="#student"><strong>我比较适合哪些专业？</strong><span><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M6 4h12q3 0 3 3v7q0 3-3 3h-6l-5 4v-4H6q-3 0-3-3V7q0-3 3-3Z"/><path d="M8 10.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"/></svg>智能咨询</span><small>用推荐问题引导对话<svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></small></a>   <a href="#report"><strong>我能考上这个学校吗？</strong><span><svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM8.5 16v-3m3.5 3V9m3.5 7v-5"/></svg>录取评估</span><small>用报告展示风险和依据<svg viewBox="0 0 24 24" class="ed-ico" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></small></a>
   </div>
  </div>
-</section></div>
+</section>
+
+<div class="band">
 <section class="wrap school-unit" id="student">
- <div class="case-heading"><div><span class="case-no">03　GUI 与 AI 交互边界</span><h2>拒绝“万物皆对话框”<br>划清 GUI 与 AI 的边界</h2></div><p>初版沿用纯对话形态，把所有入口都塞进聊天框。复盘历史咨询日志后我发现，<strong>超 50% 高频诉求是查分、查计划等确定性查询</strong>——逼用户打字等 AI 生成反而是体验倒退。</p></div>
+ <div class="case-heading"><div><span class="case-no">04　GUI 与 AI 交互边界</span><h2>拒绝“万物皆对话框”<br>划清 GUI 与 AI 的边界</h2></div><p>初版沿用纯对话形态，把所有入口都塞进聊天框。复盘历史咨询日志后我发现，<strong>超过一半的用户问过常用功能相关的问题</strong>——逼用户打字等 AI 生成反而是体验倒退。</p></div>
+ <div class="ed-decision">
+  <div><small>初始原型</small><b>对话框和三个推荐问题</b></div>
+  <div><small>回看咨询记录</small><b>查数据的需求反复出现</b></div>
+  <div><small>设计取舍</small><b>常用查询前置，个性问题留给对话</b></div>
+ </div>
  <div class="sc-grid sc-compare">
   <div class="sc-phones">
    <figure><button class="inspect sc-region" style="--r:344/744;--w:558.13953%;--x:-47.38372%;--y:-92.74194%" type="button" aria-label="放大查看招生助手早期对话原型"><img src="assets/cases/school/art50.jpg" width="1920" height="3816" alt="招生助手早期对话原型" decoding="async" data-region="163,690,344,744"><span aria-hidden="true"></span></button><figcaption>初版 · 纯对话（输入与等待成本高）</figcaption></figure>
@@ -160,31 +224,52 @@
    <figure><button class="inspect" type="button" aria-label="放大查看济小招的查询工具和分类问答"><img src="assets/zhaosheng-mini.png" width="506" height="1120" alt="济小招的查询工具和分类问答" decoding="async"><span aria-hidden="true"></span></button><figcaption>改版 · GUI 直达与 AI 问答并列</figcaption></figure>
   </div>
   <div class="sc-steps">
-   <div><h3>为什么不把「查分数」交给 AI？</h3><p>结构化数据查询 2 秒点选即可一步直达。将「历年分数」「招生计划」前置到对话框上方，省去描述问题和等待流式输出的无效损耗。</p></div>
+   <div><h3>为什么不把「查分数」交给 AI？</h3><p>结构化数据查询 可通过入口直接查询。将「历年分数」「招生计划」前置到对话框上方，省去描述问题和等待流式输出的无效损耗。</p></div>
    <div><h3>什么问题才真正留给对话框？</h3><p>“我适合什么专业？”这类无标准答案的开放式决策留给 AI 深度推理，并按招生、规划主题提供引导词，帮考生迈出第一步。</p></div>
    <div><h3>换一所高校怎么低成本复用？</h3><p>将查询工具栏、推荐问法与院校知识库彻底解耦：招办按需增减工具，考生熟悉的查询心智和底层交互框架保持稳定不变。</p></div>
   </div>
  </div>
+
 </section>
-<div class="band"><section class="wrap school-unit" id="report">
- <div class="case-heading"><div><span class="case-no">04　决策支持</span><h2>按报考决策的顺序，<br>重排八屏分析报告</h2></div><p>考生点进评估最想知道“我这个分能报吗？”。初版把分析铺成八屏，我按<strong>等待、判断、细比</strong>三个时刻重排信息，让录取风险开屏可见。</p></div>
- <div class="sc-grid sc-report">
-  <div class="sc-original">
-   <figure><button class="inspect sc-region" style="--r:1412/812;--w:135.97734%;--x:-17.35127%;--y:-102.70936%" type="button" aria-label="放大查看初版录取分析报告的连续内容"><img src="assets/cases/school/art56.jpg" width="1920" height="1864" alt="初版录取分析报告的连续内容" decoding="async" data-region="245,834,1412,812"><span aria-hidden="true"></span></button><figcaption>初版原型 · 长报告局部</figcaption></figure>
+</div>
+
+<section class="wrap school-unit" id="report">
+ <div class="case-heading"><div><span class="case-no">05　决策支持</span><h2>按报考决策的顺序，<br>重排八屏分析报告</h2></div><p>考生点进评估最想知道“我这个分能报吗？”。初版把分析铺成八屏，我按<strong>等待、判断、细比</strong>三个时刻重排信息，让录取风险开屏可见。</p></div>
+ <div class="ed-remap sc-grid">
+  <figure><button class="inspect sc-region " style="--r:337/1496;--w:569.732938%;--x:-50.148368%;--y:-34.157754%" type="button" aria-label="放大查看初版报告的专业组分析长页"><img src="boards/art57.jpg" width="1920" height="2212" alt="初版报告的专业组分析长页" decoding="async" data-region="169,511,337,1496"><span aria-hidden="true"></span></button><figcaption>初版 · 连续长页</figcaption></figure>
+  <div class="ed-moves">
    <h3>保留依据，让结论先出现</h3>
-   <p>把分析范围放到生成期间说明，报告打开就能看到专业组的录取风险。想知道原因，再展开具体专业，或跳到优劣势与报考热度。下载入口也移到阅读结束的位置。</p>
+   <div><span>分析内容与范围</span><i></i><b>等待生成时说明</b></div>
+   <div><span>专业组录取风险</span><i></i><b>打开报告即可判断</b></div>
+   <div><span>专业详细分析</span><i></i><b>感兴趣再展开</b></div>
+   <div><span>优劣势、报考热度</span><i></i><b>按需切换分类</b></div>
   </div>
-  <div>
-   <div class="sc-trio sc-final">
-    <figure><button class="inspect" type="button" aria-label="放大查看分析生成进度"><img src="assets/cases/gaokao-ai-2.png" width="513" height="1113" alt="分析生成进度" decoding="async"><span aria-hidden="true"></span></button><figcaption>显示分析进度</figcaption></figure>
-    <figure><button class="inspect" type="button" aria-label="放大查看分析依据与范围"><img src="assets/cases/gaokao-ai-1.png" width="513" height="1134" alt="分析依据与范围" decoding="async"><span aria-hidden="true"></span></button><figcaption>说明分析范围</figcaption></figure>
-    <figure><button class="inspect" type="button" aria-label="放大查看专业组录取风险与分类导航"><img src="assets/cases/gaokao-ai-3.png" width="513" height="1134" alt="专业组录取风险与分类导航" decoding="async"><span aria-hidden="true"></span></button><figcaption>先看录取风险</figcaption></figure>
-   </div>
-   <p class="sc-caption">设计稿中的省份、分数与录取概率均为占位示例。</p>
-  </div>
+  <figure><button class="inspect" type="button" aria-label="放大查看专业组录取风险与分类导航"><img src="assets/cases/gaokao-ai-3.png" width="513" height="1134" alt="专业组录取风险与分类导航" decoding="async"><span aria-hidden="true"></span></button><figcaption>先看录取风险</figcaption></figure>
  </div>
+ <div class="ed-stages sc-grid">
+  <div>
+   <h3>等待、判断、细比</h3>
+   <p>把分析范围放到生成期间说明，报告打开就能看到专业组的录取风险。想知道原因，再展开具体专业，或跳到优劣势与报考热度。下载入口也移到了页面底部。</p>
+  
+   <p class="sc-caption">设计稿中的省份、分数与录取概率均为占位示例。</p>
+  
+  </div>
+  <figure><button class="inspect sc-region" style="--r:1412/812;--w:135.97734%;--x:-17.35127%;--y:-102.70936%" type="button" aria-label="放大查看初版录取分析报告的连续内容"><img src="assets/cases/school/art56.jpg" width="1920" height="1864" alt="初版录取分析报告的连续内容" decoding="async" data-region="245,834,1412,812"><span aria-hidden="true"></span></button><figcaption>初版原型 · 长报告局部</figcaption></figure>
+  <figure><button class="inspect" type="button" aria-label="放大查看分析生成进度"><img src="assets/cases/gaokao-ai-2.png" width="513" height="1113" alt="分析生成进度" decoding="async"><span aria-hidden="true"></span></button><figcaption>显示分析进度</figcaption></figure>
+    <figure><button class="inspect" type="button" aria-label="放大查看分析依据与范围"><img src="assets/cases/gaokao-ai-1.png" width="513" height="1134" alt="分析依据与范围" decoding="async"><span aria-hidden="true"></span></button><figcaption>说明分析范围</figcaption></figure>
+    
+ </div>
+</section>
+<div class="band"><section class="wrap school-unit" id="lessons">
+ <div class="case-heading"><div><span class="case-no">06　项目总结</span><h2>团队交付与设计方法</h2></div><div class="ed-results"><span>团队覆盖 <strong>25 所高校</strong></span><span>单校交付 <strong>2 个月 → 3 周</strong></span></div></div>
+ <div class="ed-summary">
+  <div><b>识别共性</b><p>先画出共用原型，再让不同客户对照着说清差异。</p></div>
+  <div><b>判断配置范围</b><p>内容、样式和入口可以开放。改变任务流程的需求单独评估。</p></div>
+  <div><b>选择交互方式</b><p>查数据、问建议和比较风险，分别用查询、对话和报告来支持。</p></div>
+ </div>
+ <div class="takeaway"><div class="ed-close"><div class="chapter"><i>架构沉淀</i><span>多租户 SaaS 与 AI 边界</span></div><div><h2>规模化平台的两条底线：<br>守住配置边界与交互确定性</h2><p>支撑 25 校上线、交付缩减 62%，靠的是两条至今仍在用的原则：<strong>只开放不破坏底层契约的配置项</strong>，防止多租户演进失控；<strong>不迷信单一对话</strong>，确定性操作用 GUI 直达，非标决策交给 AI 推理。</p></div></div></div>
+
 </section></div>
-<section class="takeaway"><div class="wrap"><div class="chapter"><i>架构沉淀</i><span>多租户 SaaS 与 AI 边界</span></div><div><h2>规模化平台的两条底线：<br>守住配置边界与交互确定性</h2><p>支撑 25 校上线、交付缩减 62%，靠的是两条至今仍在用的原则：<strong>只开放不破坏底层契约的配置项</strong>，防止多租户演进失控；<strong>不迷信单一对话</strong>，确定性操作用 GUI 直达，非标决策交给 AI 推理。</p></div></div></section>
 </main>
 <footer class="folio-end" id="case-closing">
   <div class="folio-inner">

@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="assets/cases/agency-review.css?v=3">
 <link rel="stylesheet" href="assets/project-closing.css?v=1">
 <script defer src="assets/project-closing.js?v=1"></script>
+<link rel="stylesheet" href="assets/cases/agency-v9.css?v=1">
 </head>
 <body id="top" class="case-agency">
 <header class="folio-bar" data-project="05">
@@ -45,22 +46,28 @@
   <div class="folio-progress" aria-hidden="true"></div>
 </header>
 <main>
+
 <section class="cover">
  <div class="spread">
   <div class="lead">
    <div class="chapter"><i>上海亿阁科技</i><span>高风险 B2B 交易履约系统重构</span></div>
-   <h1>优代理 2.0</h1>
+   <h1>优代理 2.0</h1><div class="ag-business" aria-label="公司提供升学服务会员卡，代理商购卡后分销给考生">
+<b><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M5 21V4h10v17M15 10h5v11M8 8h4M8 12h4M9 21v-5h2v5"/></svg>公司</b><span>提供升学服务会员卡</span><b><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v9h16v-9M5 3h14l3 6a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 9zM9 21v-6h6v6"/></svg>代理商</b><span>分销会员卡</span><b><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></svg>考生</b></div>
    <p>旧系统割裂在多套后台，发卡要反复抄录单号，卡密一旦错发无法追回。我以<strong>订单单源驱动自动制卡</strong>，并在不可逆发货前保留强制人工确认（HITL）门禁。</p>
    <dl class="role"><dt>我的职责</dt><dd>主导全链路业务走查、履约信息架构重构、高风险 HITL 防错设计与上线验收</dd></dl>
   </div>
   <div class="sculpture" aria-hidden="true"><span></span></div>
   <div class="facts"><div><strong>核心发卡履约提效 <b>80<em>%</em></b></strong><small>单源自动制卡 + 发货防错门禁 + 一人多卡全链路溯源</small></div></div>
  </div>
- <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#walk"><i>01</i>业务走查<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#order"><i>02</i>订单重构<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#verify"><i>03</i>发货防错<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#support"><i>04</i>售后追溯<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
-</section>
-
-<section id="walk" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">01　业务流程诊断</span><h2>一笔订单，为什么要<br>填三次发行单号？</h2></div><p>带着“发一次卡要点太多次”的反馈，我以商务身份从签约走到发货。处理一笔混合订单要近十分钟，最折腾的卡点全在付款之后。</p></div>
+ <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#walk"><i>01</i>业务走查<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a><a href="#cause"><i>02</i>业务归因<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a><a href="#system"><i>03</i>系统架构<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a><a href="#order"><i>04</i>订单重构<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a><a href="#verify"><i>04.2</i>发货防错<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a><a href="#support"><i>05</i>售后追溯<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a><a href="#standards"><i>06</i>设计规范<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a><a href="#results"><i>07</i>项目总结<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></a></nav></section>
+<section class="ag-chapter wrap" id="walk">
+<header class="case-heading"><div><span class="case-no">01　用户反馈与业务走查</span><h2>一笔购卡单，要经过哪些人？</h2></div><p>代理商批量采购会员卡，再分发给考生。公司内部从建单到售后，每次交接都要核对同一笔订单。</p></header>
+<div class="d-line"><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H5V2zM14 2v6h5M8 12h8m-8 4h5"/></svg>商务建单</span><i><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6h-16V20h16v-5M4 6V4l13-2v4M22 10h-6a2.5 2.5 0 1 0 0 5h6zM16 12.5h.1"/></svg>财务确认收款</span><i><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h17v13H5zM2 16V4h16M5 11h17m-13 5h4"/></svg>制卡与发货</span><i><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM7 10l2 2 4-4"/></svg>售后处理</span></div>
+<div class="voices"><div class="role-table">
+<div class="th"><span>角色</span><span>主要工作</span><span>遇到的问题</span></div><div><b><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg>产品与业务管理</b><span>支撑新业务、统计经营数据</span><span>旧流程繁琐，业务数据不完整</span></div><div><b><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21a8 8 0 1 1 16 0z"/></svg>商务</b><span>建单、制卡、对接发货</span><span>跨系统操作，重复录入容易出错</span></div><div><b><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>仓管</b><span>核对订单、库存和发货</span><span>交接有误差，出入库靠人工记录</span></div><div><b><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18H2v4h4L21 7l-4-4zM14 6l4 4M4 5l6 6M6 3l-4 4M14 15l6 6"/></svg>内部产研团队</b><span>持续迭代产品</span><span>相似功能操作不一，增加协作成本</span></div></div>
+<div class="voice-src"><figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看用户反馈与内部走查" style="--ratio:1740/610;--wd:110.34482758620689%;--lt:-4.942528735632184%;--tp:-74.59016393442623%"><img src="boards/art23.jpg" alt="用户反馈与内部走查" width="1920" height="1280" decoding="async"><span aria-hidden="true"></span></button><figcaption>用户反馈与内部走查</figcaption></figure><figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看角色分析原稿" style="--ratio:1700/962;--wd:112.94117647058823%;--lt:-6.176470588235294%;--tp:-28.066528066528065%"><img src="boards/art25.jpg" alt="角色分析原稿" width="1920" height="1354" decoding="async"><span aria-hidden="true"></span></button><figcaption>角色分析原稿</figcaption></figure></div></div>
+<div class="walk-study">
+ <div class="case-heading"><div><span class="case-no">01.1　业务流程诊断</span><h2>一笔订单，为什么要<br>填三次发行单号？</h2></div><p>带着“发一次卡要点太多次”的反馈，我以商务身份从签约走到发货。处理一笔混合订单要近十分钟，最折腾的卡点全在付款之后。</p></div>
  <div class="ag-walk">
   <div class="ag-order">
    <small>走查样例 · 代理商购卡单</small>
@@ -73,39 +80,62 @@
   <h3>购卡单里已经有了答案</h3>
   <p>商务建单时就填好了卡种和数量。财务确认收款后，商务却要在另一个后台分别制卡、发行，再把三个发行单号填回购卡单。<strong>我在走查中发现，同一个发行单号甚至能绑到多笔订单上。</strong></p>
  </div>
+</div>
 </section>
+<section id="cause" class="ag-chapter ag-wash"><div class="wrap">
+<header class="case-heading"><div><span class="case-no">02　业务归因</span><h2>从不同岗位的反馈中，<br>找出四类共性问题</h2></div><p>把同一笔订单在不同岗位上的操作连起来看。商务反复抄号，仓管又要核对，两个岗位都在重新整理订单里已有的信息。</p></header>
+<div class="cause-map"><div class="cause-head"><span>现场发现</span><span>共性问题</span><span>设计方向</span></div><a class="cause-row" href="#system"><span class="observed">同一任务散在多个菜单<br>处理一笔单要反复跳页</span><svg class="fork-lines" aria-hidden="true" viewBox="0 0 72 52" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 9C36 9 30 26 65 26M0 43C36 43 30 26 65 26" vector-effect="non-scaling-stroke"/><circle cx="2" cy="9" r="2" fill="currentColor"/><circle cx="2" cy="43" r="2" fill="currentColor"/><path d="m60 21 6 5-6 5" vector-effect="non-scaling-stroke"/></svg><b>功能分散，操作不连贯</b><i class="shaft"></i><strong>按业务任务重组导航<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></strong></a><a class="cause-row" href="#order"><span class="observed">按卡种反复制卡<br>跨系统抄录发行单号</span><svg class="fork-lines" aria-hidden="true" viewBox="0 0 72 52" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 9C36 9 30 26 65 26M0 43C36 43 30 26 65 26" vector-effect="non-scaling-stroke"/><circle cx="2" cy="9" r="2" fill="currentColor"/><circle cx="2" cy="43" r="2" fill="currentColor"/><path d="m60 21 6 5-6 5" vector-effect="non-scaling-stroke"/></svg><b>订单信息没有被复用</b><i class="shaft"></i><strong>按订单自动制卡<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></strong></a><a class="cause-row" href="#verify"><span class="observed">发货前容易核错信息<br>出错后难以追查</span><svg class="fork-lines" aria-hidden="true" viewBox="0 0 72 52" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 9C36 9 30 26 65 26M0 43C36 43 30 26 65 26" vector-effect="non-scaling-stroke"/><circle cx="2" cy="9" r="2" fill="currentColor"/><circle cx="2" cy="43" r="2" fill="currentColor"/><path d="m60 21 6 5-6 5" vector-effect="non-scaling-stroke"/></svg><b>交付缺少核对和关联记录</b><i class="shaft"></i><strong>发货复核与售后追溯<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></strong></a><a class="cause-row" href="#standards"><span class="observed">同类列表样式不一<br>相似功能操作不同</span><svg class="fork-lines" aria-hidden="true" viewBox="0 0 72 52" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 9C36 9 30 26 65 26M0 43C36 43 30 26 65 26" vector-effect="non-scaling-stroke"/><circle cx="2" cy="9" r="2" fill="currentColor"/><circle cx="2" cy="43" r="2" fill="currentColor"/><path d="m60 21 6 5-6 5" vector-effect="non-scaling-stroke"/></svg><b>缺少统一的交互规范</b><i class="shaft"></i><strong>建立设计规范和组件<svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l15 14m0-12v12H6"/></svg></strong></a></div>
+</div></section>
+<section class="wrap ag-chapter" id="system">
+<header class="case-heading"><div><span class="case-no">03　系统架构与工作方式</span><h2>按业务对象找入口，<br>按工作状态处理订单</h2></div><p>旧版把生成、发行、变更拆成不同菜单。新版先区分订单、商品、库存和代理，再把处理同一件事需要的信息放到一起。</p></header>
+<div class="architecture">
+<div class="menus"><div class="before-after"><figure class=""><button class="inspect" type="button" aria-label="放大查看旧版导航 · 购卡单藏在多级菜单中"><img src="assets/cases/youdaili-nav-before.png" alt="旧版导航 · 购卡单藏在多级菜单中" width="498" height="716" decoding="async"><span aria-hidden="true"></span></button><figcaption>旧版导航</figcaption></figure><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><figure class=""><button class="inspect" type="button" aria-label="放大查看新版导航 · 按业务对象组织功能"><img src="assets/cases/youdaili-nav-after.png" alt="新版导航 · 按业务对象组织功能" width="498" height="716" decoding="async"><span aria-hidden="true"></span></button><figcaption>新版导航</figcaption></figure></div>
+<div class="nav-desc"><strong>找入口</strong><p>查会员卡进商品管理，处理发货进订单管理。</p></div></div>
+<div class="tab-pair" data-gallery>
+<div class="choices" role="group" aria-label="查看订单与库存原稿"><button type="button" data-choice="0" aria-pressed="true">订单管理</button><button type="button" data-choice="1" aria-pressed="false">库存管理</button></div>
+<div aria-live="polite"><div data-shot="0"><figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看待发货列表 · 商品明细和操作列" style="--ratio:1240/733;--wd:154.83870967741936%;--lt:0.0%;--tp:-43.656207366984994%"><img src="boards/art33.jpg" alt="待发货列表 · 商品明细和操作列" width="1920" height="1280" decoding="async"><span aria-hidden="true"></span></button><figcaption>待发货列表 · 商品明细和操作列</figcaption></figure><div class="nav-desc"><strong>看状态</strong><p>在待发货列表里，商务核对商品明细后就能发货。</p></div></div>
+<div data-shot="1" hidden><figure class=""><button class="inspect" type="button" aria-label="放大查看库存查询与出入库明细"><img src="assets/cases/youdaili-inventory.png" alt="库存查询与出入库明细" width="1421" height="800" decoding="async"><span aria-hidden="true"></span></button><figcaption>库存查询与出入库明细</figcaption></figure><div class="nav-desc"><strong>查库存</strong><p>仓管按卡号段查看数量，沿出入库记录追到对应订单。</p></div></div></div></div></div>
+<div class="open-set"><button type="button" data-open-nav>查看导航重组与库存原稿 <span>3 张</span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
+</section>
+<section class="ag-chapter ag-wash" id="order"><div class="wrap">
+<div class="case-intro"><span class="case-no">04　案例一 · 订单重构与发货防错</span><h2>一笔订单，为什么要分三批制卡？</h2></div>
+<div class="order-figure">
+<div class="flow-meta original"><b>原流程</b><span>每个卡种都要单独操作</span></div>
+<div class="order-old">
+<div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H5V2zM14 2v6h5M8 12h8m-8 4h5"/></svg><b>确认付款</b><small>一单 27 张</small></div><svg class="branches" aria-hidden="true" viewBox="0 0 100 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 90C53 90 42 30 100 30M0 90H100M0 90C53 90 42 150 100 150" vector-effect="non-scaling-stroke"/></svg>
+<div class="lanes"><span><b>志愿卡 × 2</b><i class="shaft"></i>制卡　→　发行</span><span><b>升学卡 × 10</b><i class="shaft"></i>制卡　→　发行</span><span><b>艺考卡 × 15</b><i class="shaft"></i>制卡　→　发行</span></div>
+<div class="join"><svg class="branches" aria-hidden="true" viewBox="0 0 100 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 90C53 90 42 30 100 30M0 90H100M0 90C53 90 42 150 100 150" vector-effect="non-scaling-stroke"/></svg></div><div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2v2H3zM9 6h12M3 11h2v2H3zM9 12h12M3 17h2v2H3zM9 18h12"/></svg><b>回填单号</b><small>手动关联三次</small></div><i class="shaft"></i><div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><b>核对发货</b><small>交给代理商</small></div>
+</div>
+<div class="order-notes"><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 4 7M1 9l3 3 3-3M12 7v5l4 2"/></svg>商务发起发行后，还要自己再同意一次。</span><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 6v12h4M14 3h7v6h-7zM14 15h7v6h-7z"/></svg>同一发行单号可以绑到多笔购卡单。</span></div>
+</div><div class="judgements"><h3 class="rule-title">每一步都在确认什么？</h3><div class="decision-list"><div><span>01</span><b>增加批量制卡就够了吗？</b><p>制卡更快，商务依然要在两个后台核对单号。</p><i class="shaft"></i><strong>仍有错绑风险</strong></div><div><span>02</span><b>为什么要单独发行？</b><p>发行是让卡生效。付款确认后，生成会员卡时就可以让它生效。</p><i class="shaft"></i><strong>合并制卡与发行</strong></div><div><span>03</span><b>谁来关联订单？</b><p>订单已经写明卡种和数量。按明细制卡时，每张卡就能关联到原订单。</p><i class="shaft"></i><strong>由系统自动关联</strong></div><div><span>04</span><b>发货也能自动完成吗？</b><p>订单能确定卡种和数量，但收件信息和附件还需要核对。</p><i class="shaft"></i><strong>保留发货前确认</strong></div></div></div>
 
-<div class="band">
-<section id="order" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">02　根因重构 · 订单单源自动化</span><h2>不打表层补丁，<br>按订单单源自动制卡</h2></div><p>表层加一个「批量制卡」按钮治标不治本，商务仍要跨后台抄录单号。我向下追问「发行」的业务本质，发现它只负责让卡生效——订单既已付款，系统完全可按明细直出并绑定原订单。</p></div>
- <div class="order-flow ag-comparison" data-gallery>
-  <div class="choices" role="group" aria-label="对照原流程与新版订单处理"><button type="button" data-choice="0" aria-pressed="false">原有流程</button><button type="button" data-choice="1" aria-pressed="true">重构后</button></div>
-  <div aria-live="polite"><div class="ag-state" data-shot="0" hidden>
+ <div class="case-heading"><div><span class="case-no">04.1　根因重构 · 订单单源自动化</span><h2>不打表层补丁，<br>按订单单源自动制卡</h2></div><p>表层加一个「批量制卡」按钮治标不治本，商务仍要跨后台抄录单号。我向下追问「发行」的业务本质，发现它只负责让卡生效——订单既已付款，系统完全可按明细直出并绑定原订单。</p></div>
+ 
+<div class="reworked">
+<div class="flow-meta"><b>重构后</b><span>一笔已付款订单，按明细自动处理</span></div>
+<div class="order-new"><div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H5V2zM14 2v6h5M8 12h8m-8 4h5"/></svg><b>确认付款</b><small>一单 27 张</small></div><i class="shaft"></i>
+<div class="automatic"><strong>系统自动处理</strong>
+<div><div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2v2H3zM9 6h12M3 11h2v2H3zM9 12h12M3 17h2v2H3zM9 18h12"/></svg><b>读取明细</b><small>卡种与数量</small></div><i class="shaft"></i><div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h17v13H5zM2 16V4h16M5 11h17m-13 5h4"/></svg><b>生成并生效</b><small>一次生成 27 张</small></div><i class="shaft"></i><div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 6v12h4M14 3h7v6h-7zM14 15h7v6h-7z"/></svg><b>关联订单</b><small>每张卡可追溯</small></div></div></div>
+<i class="shaft"></i><div class="stop"><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM7 10l2 2 4-4"/></svg><b>核对发货</b><small>商务确认</small></div></div></div>
+<div class="order-flow ag-comparison" data-gallery>
+  <div class="choices" role="group" aria-label="对照原流程与新版订单处理"><button type="button" data-choice="0" aria-pressed="true">原有流程</button><button type="button" data-choice="1" aria-pressed="false">重构后</button></div>
+  <div aria-live="polite"><div class="ag-state" data-shot="0">
        <div class="ag-mechanism">
         <span class="ag-owner"><b class="executor">商务</b>手动处理</span>
         <h3>每种卡都要单独发行</h3><p>商务逐批确认起止卡号，再把发行单号抄回购卡单。</p><div class="ag-split"><span>志愿卡</span><span>升学卡</span><span>艺考卡</span></div>
        </div><figure class="ag-screen ag-old"><button class="inspect" type="button" aria-label="放大查看旧版购卡单列表 · 回填发行单号后再发货"><img src="assets/cases/youdaili-before.png" alt="旧版购卡单列表 · 回填发行单号后再发货" width="1600" height="661" decoding="async"><span aria-hidden="true"></span></button><figcaption>旧版原稿 · 逐笔回填发行单号，点击查看全图</figcaption></figure>
-      </div><div class="ag-state" data-shot="1" >
+      </div><div class="ag-state" data-shot="1" hidden>
        <div class="ag-mechanism">
         <span class="ag-owner"><b class="executor">系统</b>自动处理</span>
         <h3>每张卡都带着原订单号</h3><p>商务打开待发货列表，就能核对整笔订单。</p><div class="ag-joined"><b>27 <small>张</small></b><span>走查样例 · 一次生成</span></div>
        </div><figure class="ag-screen ag-new"><button class="inspect" type="button" aria-label="放大查看新版订单管理 · 商品明细与发货操作在同一行"><img src="assets/youdaili-after.png" alt="新版订单管理 · 商品明细与发货操作在同一行" width="1600" height="898" decoding="async"><span aria-hidden="true"></span></button><figcaption>新版原稿 · 从订单直接发货，点击查看全图</figcaption></figure>
       </div></div>
  </div>
- <details class="appendix">
-  <summary>查看导航重组与库存原稿<span>3 张</span></summary>
-  <div class="archive">
-   <figure class=""><button class="inspect" type="button" aria-label="放大查看旧版导航 · 购卡单藏在多级菜单中"><img src="assets/cases/youdaili-nav-before.png" alt="旧版导航 · 购卡单藏在多级菜单中" width="498" height="716" decoding="async"><span aria-hidden="true"></span></button><figcaption>旧版导航</figcaption></figure>
-   <figure class=""><button class="inspect" type="button" aria-label="放大查看新版导航 · 按业务对象组织功能"><img src="assets/cases/youdaili-nav-after.png" alt="新版导航 · 按业务对象组织功能" width="498" height="716" decoding="async"><span aria-hidden="true"></span></button><figcaption>新版导航</figcaption></figure>
-   <figure class=""><button class="inspect" type="button" aria-label="放大查看库存查询与出入库明细"><img src="assets/cases/youdaili-inventory.png" alt="库存查询与出入库明细" width="1421" height="800" decoding="async"><span aria-hidden="true"></span></button><figcaption>库存查询与出入库明细</figcaption></figure>
-  </div>
- </details>
-</section>
-</div>
-
+ 
+</div></section>
 <section id="verify" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">03　克制自动化 · 不可逆节点防错（HITL）</span><h2>提效 80% 后，发货前<br>为何刻意保留人工门禁？</h2></div><p>高风险交易系统不能一味追求全自动：制卡绑定可逆、交给系统零出错，但邮箱写错发出虚拟卡密便无法追回。我刻意在终审前保留<strong>双区聚焦的 HITL 确认弹窗</strong>，把人工精力锁在最关键的两处核对上。</p></div>
- <div class="ag-review">
+ <div class="case-heading"><div><span class="case-no">04.2　克制自动化 · 不可逆节点防错（HITL）</span><h2>提效 80% 后，发货前<br>为何刻意保留人工门禁？</h2></div><p>高风险交易系统不能一味追求全自动：系统按订单明细制卡并关联原订单，但邮箱写错发出虚拟卡密便无法追回。我刻意在终审前保留<strong>双区聚焦的 HITL 确认弹窗</strong>，把人工精力锁在最关键的两处核对上。</p></div>
+ <div class="compare-reviews"><div><b>发行确认</b><span>同一个人再次确认自己的操作</span><i class="shaft"></i><div><strong>合并</strong><small>没有新增核对信息</small></div></div><div><b>发货确认</b><span>核对实际收件人和发货内容</span><i class="shaft"></i><div><strong>保留</strong><small>能发现邮箱、卡种与附件错误</small></div></div></div><div class="ag-review">
   <figure class="ag-modal"><button class="inspect" type="button" aria-label="放大查看发货弹窗原稿 · 红区核对代理与收货信息，蓝区核对商品和卡密附件"><img src="assets/cases/youdaili-hitl-modal.png" alt="发货弹窗原稿 · 红区核对代理与收货信息，蓝区核对商品和卡密附件" width="640" height="625" decoding="async"><span aria-hidden="true"></span></button><figcaption>发货确认原稿 · 图中为另一笔订单</figcaption></figure>
   <div class="ag-consent">
    <div><h3>发给谁</h3><p>先对照代理商，核实收件人、地址和邮箱。发现有误，可以在收货信息旁直接修改。</p></div>
@@ -113,11 +143,16 @@
   </div>
  </div>
 </section>
-
-<div class="band">
-<section id="support" class="wrap ag-chapter">
- <div class="case-heading"><div><span class="case-no">04　售后追溯</span><h2>只有一个手机号，<br>怎么查回原订单？</h2></div><p>卡分销到考生后，售后拿到的线索通常只有一个手机号。旧系统查不出一号多卡，我把路径反过来：从手机号找卡，再沿卡号直接追溯原订单。</p></div>
- <div class="ag-trace" data-gallery>
+<section id="support" class="ag-chapter ag-wash"><div class="wrap">
+ <div class="case-heading"><div><span class="case-no">05　案例二 · 售后追溯</span><h2>只有一个手机号，<br>怎么查回原订单？</h2></div><p>卡分销到考生后，售后拿到的线索通常只有一个手机号。旧系统查不出一号多卡，我把路径反过来：从手机号找卡，再沿卡号直接追溯原订单。</p></div>
+ 
+<div class="trace-system" data-gallery>
+ <div class="paths" role="group" aria-label="选择售后线索，查看对应操作原稿"><button type="button" data-choice="0" aria-pressed="false"><b>已知订单</b><span class="trace-route"><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H5V2zM14 2v6h5M8 12h8m-8 4h5"/></svg>订单详情</span><i class="shaft"></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h17v13H5zM2 16V4h16M5 11h17m-13 5h4"/></svg>关联会员卡</span><i class="shaft"></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18H2v4h4L21 7l-4-4zM14 6l4 4M4 5l6 6M6 3l-4 4M14 15l6 6"/></svg>处理异常</span></span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></button><button type="button" data-choice="1" aria-pressed="true"><b>只有手机号</b><span class="trace-route"><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4q0-2 2-2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2zM10 18h4M11 5h2"/></svg>手机号</span><i class="shaft"></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h17v13H5zM2 16V4h16M5 11h17m-13 5h4"/></svg>选择会员卡</span><i class="shaft"></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H5V2zM14 2v6h5M8 12h8m-8 4h5"/></svg>查原订单</span><i class="shaft"></i><span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18H2v4h4L21 7l-4-4zM14 6l4 4M4 5l6 6M6 3l-4 4M14 15l6 6"/></svg>处理异常</span></span><svg class="ag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></button></div>
+ <div class="trace-stage">
+ <div class="trace-forward" data-shot="0" hidden>
+ <div><h3>从订单找到需要处理的卡</h3><p>以前，订单详情和会员卡变更分在两个页面。现在，先看这笔订单下有哪些卡，再选中需要变更的卡，处理禁用、注销等异常。</p></div>
+ <figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看会员卡变更原稿 · 从订单详情处理关联卡" style="--ratio:802/452;--wd:239.40149625935163%;--lt:-123.56608478802993%;--tp:-93.36283185840708%"><img src="boards/art37.jpg" alt="会员卡变更原稿 · 从订单详情处理关联卡" width="1920" height="1901" decoding="async"><span aria-hidden="true"></span></button><figcaption>会员卡变更原稿 · 从订单详情处理关联卡</figcaption></figure></div>
+ <div data-shot="1"><div class="ag-trace" data-gallery>
   <div class="ag-trace-copy">
    <div class="choices" role="group" aria-label="查看售后查询原稿中的不同位置"><button type="button" data-choice="0" aria-pressed="true">找卡</button><button type="button" data-choice="1" aria-pressed="false">查订单</button><button type="button" data-choice="2" aria-pressed="false">看记录</button></div>
    <div aria-live="polite">
@@ -128,10 +163,15 @@
   </div>
   <figure class="ag-lookup"><button class="inspect" type="button" aria-label="放大查看会员卡查询原稿 · 先选卡，再查订单、激活信息与操作日志"><img src="assets/cases/youdaili-card-lookup.png" alt="会员卡查询原稿 · 先选卡，再查订单、激活信息与操作日志" width="984" height="552" decoding="async"><span aria-hidden="true"></span></button><figcaption>售后查询原稿 · 同一手机号下的多张会员卡</figcaption></figure>
  </div>
-</section>
-</div>
-
-<section class="takeaway"><div class="wrap">
+</div></div></div></div></section>
+<section class="wrap ag-chapter" id="standards">
+<header class="case-heading"><div><span class="case-no">06　设计规范与落地</span><h2>相同的操作，<br>在各个后台保持一致</h2></div><p>多个后台的列表和操作方式各不相同。统一常用组件、视觉样式和交互规则后，设计和研发可以共用一套规范。</p></header>
+<div class="manual"><figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看通用组件" style="--ratio:1192/1136;--wd:161.0738255033557%;--lt:-55.11744966442953%;--tp:-3.961267605633803%"><img src="boards/art27.jpg" alt="通用组件" width="1920" height="1280" decoding="async"><span aria-hidden="true"></span></button><figcaption>通用组件</figcaption></figure><figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看字体与色彩" style="--ratio:1670/840;--wd:114.97005988023952%;--lt:-6.88622754491018%;--tp:-29.166666666666668%"><img src="boards/art28.jpg" alt="字体与色彩" width="1920" height="1280" decoding="async"><span aria-hidden="true"></span></button><figcaption>字体与色彩</figcaption></figure><figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看图标与手势" style="--ratio:1730/972;--wd:110.98265895953756%;--lt:-5.953757225433526%;--tp:-21.296296296296298%"><img src="boards/art29.jpg" alt="图标与手势" width="1920" height="1280" decoding="async"><span aria-hidden="true"></span></button><figcaption>图标与手势</figcaption></figure><figure class="paper-fig"><button type="button" class="inspect crop" aria-label="放大查看间距与栅格" style="--ratio:1770/865;--wd:108.47457627118644%;--lt:-5.593220338983051%;--tp:-39.421965317919074%"><img src="boards/art30.jpg" alt="间距与栅格" width="1920" height="1280" decoding="async"><span aria-hidden="true"></span></button><figcaption>间距与栅格</figcaption></figure></div></section>
+<section id="results" class="takeaway ag-wash">
+<div class="wrap results-head"><span class="case-no">07　项目成果与方法总结</span>
+<h2>从业务走查到售后追溯</h2>
+<dl class="lessons"><div><dt>业务理解</dt><dd>逐步核对每个动作的目的，找出没有新增信息的重复确认。</dd></div><div><dt>自动化判断</dt><dd>订单里已有的信息由系统复用，发货前由人核对收件人和内容。</dd></div><div><dt>系统设计</dt><dd>让订单和会员卡相互关联，既能按订单处理卡，也能从卡找回订单。</dd></div></dl>
+</div><div class="wrap">
  <div class="chapter"><i>经验延续</i><span>从交易防错到 AI 审核</span></div>
  <div><h2>可逆的重复交给机器，不可逆的代价留给人</h2>
   <p>发卡履约<strong>提效 80%</strong>，靠的是用订单单源替代跨系统手工搬运。这套高风险防错思路，后来直接延续进我在 OPPO 搭建的 AI 工作流与 CCA 中枢——<strong>高频重复交给自动化，涉及资金、权限与团队知识库写入的不可逆动作，保留人工确认（HITL）并留痕溯源。</strong></p>
@@ -183,5 +223,6 @@
     <p></p>
   </dialog>
   <script src="assets/cases/stories.js?v=review5"></script>
+<script src="assets/cases/agency-v9.js"></script>
 </body>
 </html>

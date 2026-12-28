@@ -712,6 +712,14 @@ html.wb-loading #wb-preloader{display:flex}
 <link rel="stylesheet" href="assets/wb-gallery.css?v=1221b">
 <link rel="stylesheet" href="assets/home-edition.css?v=20261228b">
 <script defer src="assets/wb-gallery.js?v=2"></script>
+<style>
+#board .profile h2{font-size:min(4.12vw,8svh,76px);white-space:nowrap}
+#board .profile h2 br{display:revert}
+#board .profile h2 em{margin-inline:.10em}
+@media(max-width:1060px){#board .profile h2{font-size:min(4.48vw,8svh)}}
+@media(max-width:760px){#board .profile h2{font-size:min(7.8vw,4.2svh)}}
+@media(min-width:540px) and (max-height:610px) and (orientation:landscape){#board .profile h2{font-size:min(4vw,6svh)}}
+</style>
 </head>
 <body id="cover" class="in-studio">
 <div id="wb-preloader" role="status" aria-live="polite" aria-label="作品集资源加载中">
@@ -851,7 +859,7 @@ html.wb-loading #wb-preloader{display:flex}
 </div>
 <div class="profile" inert>
 <div class="edition">文博文 <i></i> 高级交互设计师 · AI 产品体验与设计工程</div>
-<h2>从画好一张图，<br>到重构 <em>AI</em> 交付。</h2>
+<h2>从画好一张图，<br>到定义新时代<em>AI</em>工作流</h2>
 <p>7 年深耕金融运维、教育 SaaS 与全球零售系统，独立从 0 到 1 做过获奖 AI 客服搭建平台，也深入一线重构过高风险 B2B 交易流程。</p>
 <p>现于 OPPO 集团 IT 设计中枢，围绕 8 大部门、30+ 战队搭建设计侧 AI 产研工作流——用 <strong>DeepDesign + UX/UI Skill、74 项自动化布局门禁与 CCA 协同审核</strong>，配合产研团队推动首月交付平均提效 72%。</p>
 <div class="actions"><a class="action" href="#works">查看核心项目 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
@@ -943,14 +951,14 @@ html.wb-loading #wb-preloader{display:flex}
   </a>
   <a class="work-card" id="retail" href="retail.html" draggable="false" aria-labelledby="retail-name" aria-describedby="retail-tags retail-note">
    <span class="work-name" id="retail-name"><span aria-hidden="true">03</span>OPPO 全球零售 App</span>
-   <span class="work-tags" id="retail-tags"><span>门店研究</span> <span>6 城跟岗 · 41/72 进规划</span></span>
+   <span class="work-tags" id="retail-tags"><span>体验治理</span> <span>6 城驻店 · 72 项台账</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
      <img src="assets/wb-projects.webp" width="1024" height="1536" decoding="async" draggable="false" alt="OPPO 全球零售 App 欧叶云封面预览">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
-    <span class="work-note" id="retail-note"><strong>门店体验研究与产品策略</strong><span>6 城驻店跟岗，跨模块归因 74 条一线反馈并推动 41 项进入迭代规划，重构查货开单与 AI 陪练方案。</span></span>
+    <span class="work-note" id="retail-note"><strong>全球门店体验治理与 AI 陪练重构</strong><span>跨模块归因 74 条一线痛点，推动 41 项进入产品规划，并反哺集团 UX Skill 场景库。</span></span>
    </span>
   </a>
   <a class="work-card" id="school" href="school.html" draggable="false" aria-labelledby="school-name" aria-describedby="school-tags school-note">
