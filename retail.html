@@ -2,699 +2,2424 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="文博文的 OPPO 欧叶云门店体验研究。通过跨岗位访谈和一周驻店，把分散的反馈按销售场景重新归类，与产品团队讨论取舍。">
-<title>欧叶云 · OPPO 门店体验研究｜文博文</title>
-<link rel="stylesheet" href="assets/case-links.css">
-<link rel="stylesheet" href="assets/retail-reading.css">
-<script src="assets/retail-case.js" defer></script>
-<script src="assets/retail-reading.js" defer></script>
-<link rel="stylesheet" href="assets/project-nav.css?v=1221c">
-<script defer src="assets/project-nav.js?v=1221c"></script>
-<link rel="stylesheet" href="assets/retail-edition.css">
-<link rel="stylesheet" href="assets/cases/retail-review.css?v=3">
-<link rel="stylesheet" href="assets/project-closing.css?v=1">
-<script defer src="assets/project-closing.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="欧叶云 · OPPO 全球零售 App 门店体验研究与产品策略。从驻店跟岗、双店型旅程对照到查货开单、小 O 课堂与跨团队评审推演。">
+<title>欧叶云 · OPPO 全球零售 App｜文博文</title>
+<link rel="alternate" type="text/plain" href="llms.txt" title="AI Portfolio Summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "欧叶云 · OPPO 全球零售 App 门店体验研究与产品策略",
+  "author": { "@type": "Person", "name": "文博文", "jobTitle": "高级交互设计师 · AI 产品体验与设计工程" },
+  "url": "https://bowen-ai.cn/retail.html",
+  "abstract": "主导 OPPO 全球零售 App（欧叶云）跨岗位调研与驻店跟岗（3–4 月首轮 3 城 12 店 5 岗位 18 人深访 + 5 月 6 城 40+ 店长导购驻店）。对比体专店（销售中查货调拨）与综合门店（销售前摸底库存）双店型旅程，提出保留独立查货与开单双入口、选品共用同一张按容量展示各色可售量表，并确立红线：只有可售量明确为零才能告诉顾客售罄。同时拆解小 O 课堂为知识考核与接待陪练两套标准，针对门店 360 报表分歧提出全量保留指标并在评价未达标时动态置顶顾客反馈。74 条一线反馈归为 9 类问题与 7 项设计方向；经跨产品评审 72 项议题，41 项进入迭代规划（57%）。"
+}
+</script>
+<style>
+/* ==========================================================================
+   Editorial Design System
+   Light, restrained gallery white & warm paper + deep pine accent (#0E6B5E)
+   Zero nested-card clutter; order built by typography, whitespace & hairlines.
+   ========================================================================== */
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --bg-white: #ffffff;
+  --bg-paper: #f6f5f0;
+  --bg-mist:  #f2f6f5;
+  --bg-stage: #f8f7f3;
+
+  --ink:       #14191f;
+  --ink-soft:  #3f4a56;
+  --ink-muted: #737e8a;
+
+  --pine:       #0e6b5e;
+  --pine-deep:  #094e45;
+  --pine-wash:  #e9f3f1;
+  --pine-line:  #bad8d3;
+
+  --amber:      #a84b10;
+  --amber-wash: #fbf2ea;
+  --amber-line: #f1d3b9;
+
+  --rule:       rgba(20, 25, 31, 0.11);
+  --rule-soft:  rgba(20, 25, 31, 0.06);
+
+  --max:        1160px;
+  --measure:    39em;
+  --ease:       cubic-bezier(0.2, 0.68, 0.24, 1);
+  --nav-h:      60px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg-white);
+  color: var(--ink);
+  font: 400 16px/1.85 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd, blockquote { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-break: strict; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ico {
+  width: 16px; height: 16px; fill: none; stroke: currentColor;
+  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+
+.wrap { width: min(90%, var(--max)); margin: 0 auto; }
+
+/* Reveal micro-motion (restrained 14px rise, 0.42s, continuous prose always visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ==================== TOP STICKY EDITORIAL BAR ==================== */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  height: var(--nav-h);
+  background: rgba(255, 255, 255, 0.90);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-inner {
+  width: min(90%, var(--max)); height: 100%; margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  font: 600 14px/1 var(--sans); color: var(--ink);
+}
+.back-home {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 550 13px/1 var(--sans); color: var(--ink-soft);
+  padding: 6px 10px 6px 0; transition: color 180ms var(--ease);
+}
+.back-home:hover { color: var(--pine); }
+.brand-no { font: 600 12.5px/1 var(--mono); color: var(--pine); letter-spacing: .04em; }
+.brand-sep { width: 18px; height: 1px; background: var(--rule); }
+.brand-sub { color: var(--ink-muted); font-weight: 450; }
+
+.chap-nav {
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 26px);
+  overflow-x: auto; scrollbar-width: none;
+}
+.chap-nav::-webkit-scrollbar { display: none; }
+.chap-nav a {
+  position: relative; padding: 19px 0; white-space: nowrap;
+  font: 500 13px/1 var(--sans); color: var(--ink-muted);
+  transition: color 180ms var(--ease);
+}
+.chap-nav a:hover { color: var(--ink); }
+.chap-nav a.active { color: var(--pine); font-weight: 600; }
+.chap-nav a.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--pine);
+}
+.read-pct {
+  font: 600 12px/1 var(--mono); color: var(--ink-muted);
+  font-variant-numeric: tabular-nums; min-width: 34px; text-align: right;
+}
+.progress-line {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--pine); transform: scaleX(0); transform-origin: left;
+  pointer-events: none;
+}
+
+/* ==================== SECTION RHYTHM & HEADINGS ==================== */
+.band { padding: clamp(60px, 6.6vw, 96px) 0; border-top: 1px solid var(--rule-soft); }
+.band-white { background: var(--bg-white); }
+.band-paper { background: var(--bg-paper); }
+.band-first { border-top: 0; padding-top: clamp(32px, 3.6vw, 48px); padding-bottom: clamp(56px, 6vw, 84px); }
+.band[id] { scroll-margin-top: var(--nav-h); }
+
+.kicker {
+  display: inline-flex; align-items: center; gap: 12px;
+  font: 600 13px/1.4 var(--sans); color: var(--pine);
+  margin-bottom: 16px; letter-spacing: .01em;
+}
+.kicker code { font: 700 12.5px/1 var(--mono); letter-spacing: .04em; }
+.kicker i { width: 22px; height: 1px; background: var(--pine-line); }
+
+.h-chapter {
+  font: 700 clamp(30px, 3.6vw, 48px)/1.18 var(--sans);
+  letter-spacing: -0.032em; color: var(--ink);
+  margin-bottom: 20px;
+}
+.h-sub {
+  font: 680 clamp(24px, 2.5vw, 34px)/1.25 var(--sans);
+  letter-spacing: -0.025em; color: var(--ink);
+  margin-bottom: 16px;
+}
+.lead {
+  font: 400 clamp(16px, 1.3vw, 18px)/1.8 var(--sans);
+  color: var(--ink-soft); max-width: var(--measure);
+}
+.prose { font: 400 15.5px/1.85 var(--sans); color: var(--ink-soft); max-width: var(--measure); }
+.prose + .prose { margin-top: 14px; }
+.prose strong { color: var(--ink); font-weight: 640; }
+
+/* ==================== ZOOMABLE EDITORIAL MEDIA ==================== */
+.media-btn {
+  position: relative; display: block; width: 100%; overflow: hidden;
+  border-radius: 6px; background: #ecebe6; cursor: zoom-in;
+}
+.media-btn img {
+  width: 100%; height: auto; display: block;
+  transition: transform 520ms var(--ease);
+}
+.media-btn.is-photo:hover img { transform: scale(1.024); }
+.zoom-mark {
+  position: absolute; right: 14px; bottom: 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px;
+  background: rgba(20, 25, 31, 0.72); color: #fff;
+  backdrop-filter: blur(8px);
+  font: 500 12px/1 var(--sans);
+  opacity: 0.88; transition: opacity 200ms var(--ease), background 200ms var(--ease);
+}
+.media-btn:hover .zoom-mark { opacity: 1; background: var(--pine); }
+.fig-cap {
+  margin-top: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font: 400 13px/1.55 var(--sans); color: var(--ink-muted);
+}
+
+/* ==================== 01 · HERO ==================== */
+.hero-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: end;
+  margin-bottom: clamp(22px, 2.5vw, 30px);
+}
+.hero-head h1 {
+  font: 720 clamp(32px, 4vw, 52px)/1.12 var(--sans);
+  letter-spacing: -0.036em; color: var(--ink);
+}
+.hero-meta {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  padding-bottom: 6px;
+  font: 500 13px/1.4 var(--mono); color: var(--ink-muted); white-space: nowrap;
+}
+.hero-meta b { font: 600 13.5px/1.4 var(--sans); color: var(--ink); }
+
+.hero-figure { margin-bottom: clamp(24px, 2.6vw, 32px); }
+.hero-figure .media-btn { border-radius: 10px; }
+.hero-figure .media-btn img {
+  max-height: clamp(280px, 42vh, 410px);
+  width: 100%; object-fit: cover; object-position: center 42%;
+}
+
+.hero-foot {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(24px, 4.5vw, 64px);
+  padding-top: 22px; border-top: 1px solid var(--rule); align-items: start;
+}
+.hero-scene {
+  font: 560 clamp(18px, 1.65vw, 22px)/1.65 var(--sans);
+  color: var(--ink); letter-spacing: -0.014em;
+}
+.hero-right { display: flex; flex-direction: column; gap: 14px; }
+.hero-role {
+  padding-top: 14px; border-top: 1px solid var(--rule-soft);
+  font: 600 15px/1.7 var(--sans); color: var(--pine-deep);
+}
+
+/* ==================== 02 · RESEARCH DESIGN ==================== */
+.res-split {
+  display: grid; grid-template-columns: 1.06fr 0.94fr; gap: clamp(32px, 4.8vw, 68px);
+  align-items: center; margin-bottom: clamp(44px, 5vw, 64px);
+}
+.res-photo .media-btn { border-radius: 8px; }
+.res-ask-box {
+  margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule);
+}
+.res-ask-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin-bottom: 10px;
+}
+.res-ask-label { font: 600 12.5px/1.4 var(--mono); color: var(--pine); letter-spacing: .03em; }
+.text-action {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 550 13px/1.4 var(--sans); color: var(--pine);
+  border-bottom: 1px solid transparent; padding-bottom: 1px;
+  transition: border-color 180ms var(--ease), gap 180ms var(--ease);
+}
+.text-action:hover { border-color: var(--pine); gap: 8px; }
+.res-question {
+  font: 580 clamp(18px, 1.65vw, 22px)/1.58 var(--sans); color: var(--ink);
+  min-height: 3.2em; transition: opacity 180ms var(--ease);
+}
+.res-question.is-swap { opacity: 0.25; }
+
+/* Three simultaneous work-routes on hairline rail (no heavy boxes) */
+.routes-bar {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.route-btn {
+  position: relative; text-align: left; padding: 22px 24px 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: background 200ms var(--ease);
+}
+.route-btn + .route-btn { border-left: 1px solid var(--rule); }
+.route-btn::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px;
+  background: transparent; transition: background 200ms var(--ease);
+}
+.route-btn:hover { background: rgba(14, 107, 94, 0.035); }
+.route-btn[aria-pressed="true"] { background: #ffffff; }
+.route-btn[aria-pressed="true"]::before { background: var(--pine); }
+.route-role {
+  display: flex; align-items: center; justify-content: space-between;
+  font: 680 15px/1.3 var(--sans); color: var(--ink);
+}
+.route-btn[aria-pressed="true"] .route-role { color: var(--pine); }
+.route-role span { font: 500 11.5px/1 var(--mono); color: var(--ink-muted); }
+.route-chain {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font: 500 14px/1.5 var(--sans); color: var(--ink-soft);
+}
+.route-chain b { color: var(--ink); font-weight: 650; }
+.route-chain i { font-style: normal; color: var(--ink-muted); }
+.route-why { font: 400 13.5px/1.6 var(--sans); color: var(--ink-muted); }
+
+.res-foot {
+  margin-top: 32px;
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(24px, 4vw, 56px); align-items: start;
+}
+.scope-strip {
+  padding-left: 22px; border-left: 2px solid var(--pine-line);
+  display: flex; flex-direction: column; gap: 10px;
+  font: 400 13.5px/1.7 var(--sans); color: var(--ink-soft);
+}
+.scope-strip b { color: var(--ink); font-weight: 650; }
+
+/* ==================== 03 · A DAY IN THE STORE (PLAN A · VERTICAL NARRATIVE) ==================== */
+.day-head { max-width: 720px; margin-bottom: clamp(36px, 4.4vw, 56px); }
+.day-grid {
+  display: grid; grid-template-columns: 1.06fr 0.94fr; gap: clamp(36px, 5vw, 76px);
+  align-items: start;
+}
+
+/* Vertical Timeline with Hairline Loop connecting 10:10 -> 13:40 */
+.tl-wrap {
+  position: relative; padding-left: 64px;
+}
+.tl-loop {
+  position: absolute; left: 0; top: 0; width: 54px; height: 100%;
+  pointer-events: none; overflow: visible;
+}
+.tl-list { list-style: none; padding: 0; margin: 0; position: relative; }
+.tl-list::before {
+  content: ""; position: absolute; left: 4px; top: 14px; bottom: 14px;
+  width: 1px; background: var(--rule);
+}
+.tl-item {
+  position: relative; padding: 13px 16px 13px 26px; border-radius: 8px;
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px 14px;
+  align-items: baseline; cursor: pointer;
+  transition: background 180ms var(--ease);
+}
+.tl-item + .tl-item { margin-top: 4px; }
+.tl-item::before {
+  content: ""; position: absolute; left: 0; top: 20px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg-white); border: 1.8px solid #9aa4ae;
+  transition: border-color 180ms var(--ease), background 180ms var(--ease), transform 180ms var(--ease);
+}
+.tl-item.is-linked::before { border-color: var(--pine); background: var(--pine-wash); }
+.tl-item:hover { background: var(--bg-paper); }
+.tl-item.is-focus { background: var(--pine-wash); }
+.tl-item.is-focus::before {
+  background: var(--pine); border-color: var(--pine);
+  box-shadow: 0 0 0 4px rgba(14, 107, 94, 0.16);
+}
+.tl-item time {
+  font: 650 13.5px/1.5 var(--mono); color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tl-item.is-focus time, .tl-item.is-linked time { color: var(--pine-deep); }
+.tl-text b { font: 650 15.5px/1.5 var(--sans); color: var(--ink); margin-right: 10px; }
+.tl-text span { font: 400 14.5px/1.65 var(--sans); color: var(--ink-soft); }
+.tl-loop-note {
+  display: inline-block; margin-left: 6px;
+  font: 500 12px/1.3 var(--sans); color: var(--pine);
+}
+
+/* Sticky Right Slice Focal Panel */
+.day-sticky {
+  position: sticky; top: calc(var(--nav-h) + 28px);
+  display: flex; flex-direction: column; gap: 24px;
+}
+.day-callout {
+  padding-left: 22px; border-left: 2.5px solid var(--pine);
+}
+.day-callout small {
+  display: block; font: 650 12px/1.4 var(--mono); color: var(--pine);
+  margin-bottom: 8px; letter-spacing: .04em;
+}
+.day-callout p {
+  font: 600 clamp(18px, 1.65vw, 22px)/1.58 var(--sans); color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.day-evidence {
+  display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 16px; align-items: start;
+}
+.note-sheet .media-btn {
+  border: 1px solid var(--rule); border-radius: 8px; background: #fff;
+}
+.note-sheet .media-btn img {
+  max-height: 368px; width: 100%; object-fit: cover; object-position: top;
+}
+.note-sheet .media-btn::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 100%);
+  pointer-events: none;
+}
+.day-photos { display: flex; flex-direction: column; gap: 14px; }
+.day-photos .media-btn { border-radius: 8px; }
+.day-photos .media-btn img { aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* ==================== 04 · PARALLEL STORE JOURNEYS (PLAN B) & ATTRIBUTION ==================== */
+.journey-head {
+  display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: end;
+  margin-bottom: 34px;
+}
+
+/* Plan B: Parallel Path Alignment Comparison */
+.parallel-stage {
+  padding: 30px 0 32px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-bottom: 36px;
+}
+.p-track {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px 28px; align-items: center;
+}
+.p-track + .p-track { margin-top: 26px; padding-top: 26px; border-top: 1px dashed var(--rule); }
+.p-meta b { display: block; font: 700 17px/1.35 var(--sans); color: var(--ink); }
+.p-meta span { display: block; font: 500 13px/1.5 var(--sans); color: var(--pine); margin-top: 3px; }
+
+.p-rail {
+  position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px; align-items: start;
+}
+.p-rail::before {
+  content: ""; position: absolute; left: 10%; right: 10%; top: 15px; height: 1.5px;
+  background: rgba(20, 25, 31, 0.16); z-index: 0;
+}
+.p-node {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 8px;
+}
+.p-dot {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bg-paper); border: 1.5px solid #adb6bf;
+  font: 600 11.5px/1 var(--mono); color: var(--ink-muted);
+}
+.p-node b { font: 550 13.5px/1.4 var(--sans); color: var(--ink-soft); }
+.p-node small { font: 400 12px/1.45 var(--sans); color: var(--ink-muted); max-width: 13em; }
+
+.p-node.is-hit .p-dot {
+  background: var(--pine); border-color: var(--pine); color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(14, 107, 94, 0.15);
+}
+.p-node.is-hit b { color: var(--pine-deep); font-weight: 700; }
+.p-node.is-hit small { color: var(--ink); }
+
+.p-verdict {
+  margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px 44px; align-items: baseline;
+}
+.p-verdict p { font: 600 clamp(17px, 1.55vw, 20px)/1.6 var(--sans); color: var(--ink); }
+.p-verdict p em { font-style: normal; color: var(--pine); }
+.p-verdict small { font: 400 13.5px/1.7 var(--sans); color: var(--ink-muted); }
+
+/* Panoramic Full-Width Store Journey Viewer */
+.jmap-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 20px; margin-bottom: 16px;
+}
+.tab-line { display: inline-flex; gap: 24px; border-bottom: 1px solid var(--rule); }
+.tab-line button {
+  position: relative; padding: 8px 0 11px;
+  font: 500 14.5px/1.3 var(--sans); color: var(--ink-muted);
+  transition: color 180ms var(--ease);
+}
+.tab-line button:hover { color: var(--ink); }
+.tab-line button[aria-pressed="true"] { color: var(--ink); font-weight: 680; }
+.tab-line button[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--pine);
+}
+.jmap-stage { position: relative; }
+.jmap-pane { transition: opacity 220ms var(--ease); }
+.jmap-pane[hidden] { display: none; }
+.jmap-pane .media-btn {
+  border: 1px solid var(--rule); border-radius: 8px; background: #fff;
+}
+.jmap-pin {
+  position: absolute; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(14, 107, 94, 0.92); color: #fff;
+  font: 600 12px/1.2 var(--sans);
+  box-shadow: 0 6px 20px rgba(9, 78, 69, 0.28);
+}
+.jmap-pin i {
+  width: 6px; height: 6px; border-radius: 50%; background: #a8f0e4; display: inline-block;
+}
+.jmap-desc {
+  margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  font: 400 14.5px/1.7 var(--sans); color: var(--ink-soft);
+}
+
+/* Second Beat of 04: 3-into-1 Attribution Stream */
+.sub-beat {
+  margin-top: clamp(64px, 7vw, 96px);
+  padding-top: clamp(48px, 5.5vw, 72px);
+  border-top: 1px solid var(--rule);
+}
+.converge-grid {
+  margin: 34px 0 32px;
+  display: grid; grid-template-columns: 1fr 84px 0.92fr; align-items: center;
+}
+.conv-list { list-style: none; padding: 0; margin: 0; }
+.conv-list li {
+  padding: 16px 0; border-top: 1px solid var(--rule);
+}
+.conv-list li:last-child { border-bottom: 1px solid var(--rule); }
+.conv-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px;
+}
+.conv-top b { font: 680 15.5px/1.4 var(--sans); color: var(--ink); }
+.ledger-link {
+  font: 600 12px/1 var(--mono); color: var(--pine);
+  padding: 4px 8px; border-radius: 4px; background: var(--pine-wash);
+  transition: background 160ms var(--ease), color 160ms var(--ease);
+}
+.ledger-link:hover { background: var(--pine); color: #fff; }
+.conv-list p { font: 400 14.5px/1.6 var(--sans); color: var(--ink-soft); }
+
+.conv-wires { width: 100%; height: 220px; display: block; }
+
+.conv-result {
+  padding: 26px 28px; border-left: 2.5px solid var(--pine); background: #ffffff;
+}
+.conv-pair { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.conv-row { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.conv-row span {
+  width: 68px; flex: none; font: 600 12.5px/1.3 var(--sans); color: var(--ink-muted);
+}
+.conv-row.is-human span { color: var(--pine); }
+.conv-row b { font: 660 15.5px/1.4 var(--sans); color: var(--ink); }
+.conv-barrier {
+  padding-top: 16px; border-top: 1px solid var(--rule);
+  font: 680 18px/1.45 var(--sans); color: var(--pine-deep);
+}
+.conv-barrier small {
+  display: block; font: 500 12px/1.4 var(--mono); color: var(--ink-muted); margin-bottom: 4px;
+}
+
+.attr-prose-row {
+  display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px 52px; align-items: start;
+}
+.attr-callout {
+  font: 600 17.5px/1.65 var(--sans); color: var(--ink);
+}
+
+/* Disclosure Accordion (ultra-clean Shiqi/editorial hairline) */
+.drawer {
+  margin-top: 32px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.drawer + .drawer { margin-top: 0; border-top: 0; }
+.drawer > summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 0; cursor: pointer;
+  font: 600 15px/1.5 var(--sans); color: var(--ink);
+  transition: color 180ms var(--ease);
+}
+.drawer > summary::-webkit-details-marker { display: none; }
+.drawer > summary:hover { color: var(--pine); }
+.drawer > summary small {
+  font: 500 13px/1 var(--sans); color: var(--pine); display: inline-flex; align-items: center; gap: 6px;
+}
+.drawer > summary small::after {
+  content: ""; width: 7px; height: 7px;
+  border: solid currentColor; border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg) translateY(-2px); transition: transform 200ms var(--ease);
+}
+.drawer[open] > summary small::after { transform: rotate(225deg) translateY(-1px); }
+.drawer-body { padding: 6px 0 32px; }
+
+/* 8-item sort demo inside 04 drawer */
+.sort-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 20px;
+}
+.sort-head p { font: 400 14px/1.6 var(--sans); color: var(--ink-muted); }
+.pill-switch {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: rgba(20, 25, 31, 0.06); gap: 2px;
+}
+.pill-switch button {
+  padding: 6px 15px; border-radius: 999px;
+  font: 550 13px/1.2 var(--sans); color: var(--ink-soft);
+  transition: background 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.pill-switch button[aria-pressed="true"] {
+  background: #ffffff; color: var(--pine-deep); font-weight: 650;
+  box-shadow: 0 2px 8px rgba(20, 25, 31, 0.08);
+}
+
+.scene-rows { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.scene-row {
+  display: grid; grid-template-columns: 0.72fr 1.25fr 1.03fr; gap: 16px 28px;
+  padding: 18px 0; border-bottom: 1px solid var(--rule-soft); align-items: start;
+}
+.scene-when b { display: block; font: 680 15px/1.4 var(--sans); color: var(--ink); }
+.scene-when span { display: block; font: 400 13px/1.5 var(--sans); color: var(--ink-muted); margin-top: 2px; }
+.scene-clues { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-soft); }
+.scene-clues b { color: var(--ink); font-weight: 620; margin-right: 8px; }
+.scene-ded {
+  padding-left: 16px; border-left: 2px solid var(--pine);
+}
+.scene-ded b { display: block; font: 650 14px/1.4 var(--sans); color: var(--pine-deep); margin-bottom: 3px; }
+.scene-ded span { display: block; font: 400 13.5px/1.55 var(--sans); color: var(--ink-soft); }
+
+.mod-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px;
+  border-top: 1px solid var(--rule);
+}
+.mod-grid[hidden], .scene-rows[hidden] { display: none; }
+.mod-grid p {
+  padding: 13px 0; border-bottom: 1px solid var(--rule-soft);
+  font: 400 14px/1.6 var(--sans); color: var(--ink-soft);
+}
+.mod-grid b { color: var(--ink); font-weight: 650; margin-right: 10px; }
+
+/* ==================== 05 · MAIN CASE: STOCK & ORDERING ==================== */
+.pano-evidence { margin: 34px 0 32px; }
+.pano-evidence .media-btn {
+  border: 1px solid var(--rule); border-radius: 8px; background: #fff;
+}
+
+.triage-cols {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
+.triage-col { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; }
+.triage-col + .triage-col { border-left: 1px solid var(--rule); }
+.triage-col small { font: 600 12px/1.3 var(--mono); color: var(--ink-muted); letter-spacing: .03em; }
+.triage-col.is-ui small { color: var(--pine); }
+.triage-col b { font: 700 18px/1.35 var(--sans); color: var(--ink); }
+.triage-col p { font: 400 14.5px/1.65 var(--sans); color: var(--ink-soft); }
+.triage-col strong {
+  margin-top: auto; padding-top: 10px;
+  font: 620 14px/1.5 var(--sans); color: var(--ink-muted);
+}
+.triage-col.is-ui strong { color: var(--pine-deep); }
+
+/* Counter-example editorial aside (小 O 助手) */
+.ai-aside {
+  margin-top: 38px; padding: 28px 0 28px 28px;
+  border-left: 2px solid var(--ink);
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px 48px; align-items: center;
+}
+.ai-aside h3 { font: 700 20px/1.35 var(--sans); color: var(--ink); margin-bottom: 10px; }
+.ai-quote {
+  font: 560 clamp(17px, 1.55vw, 20px)/1.6 var(--sans); color: var(--ink);
+  padding-left: 20px; border-left: 1px solid var(--rule);
+}
+.ai-quote cite {
+  display: block; margin-top: 8px; font-style: normal;
+  font: 400 13px/1.4 var(--sans); color: var(--ink-muted);
+}
+
+/* 05 Part 2 · Interactive Same-Scenario Comparator (Fixed Subject, Local Change) */
+.proto-stage {
+  margin: 34px 0 28px;
+  background: var(--bg-stage);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: clamp(26px, 3vw, 40px) clamp(20px, 3vw, 40px);
+  border-radius: 10px;
+}
+.proto-context {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px 24px; padding-bottom: 24px; margin-bottom: 26px;
+  border-bottom: 1px solid var(--rule);
+}
+.customer-ask small {
+  display: block; font: 600 12px/1.4 var(--mono); color: var(--pine);
+  margin-bottom: 4px; letter-spacing: .03em;
+}
+.customer-ask b {
+  font: 660 clamp(17px, 1.55vw, 20px)/1.4 var(--sans); color: var(--ink);
+}
+
+.proto-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 38px); align-items: stretch;
+}
+.phone-frame {
+  background: #ffffff; border: 1px solid var(--rule); border-radius: 12px;
+  padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 18px;
+  transition: opacity 180ms var(--ease);
+}
+.phone-frame.is-proposal { border-color: var(--pine-line); }
+.phone-frame.is-fading { opacity: 0.55; }
+
+.pf-top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--rule-soft);
+}
+.pf-top b { font: 700 15px/1.3 var(--sans); color: var(--ink); }
+.phone-frame.is-proposal .pf-top b { color: var(--pine-deep); }
+.pf-top span { font: 400 12.5px/1.3 var(--sans); color: var(--ink-muted); }
+
+.pf-spec {
+  display: flex; justify-content: space-between; align-items: center;
+  font: 600 13.5px/1.3 var(--sans); color: var(--ink);
+}
+.pf-spec code { font: 500 12.5px/1 var(--mono); color: var(--ink-muted); }
+
+.sku-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sku-tile {
+  padding: 16px 12px; border-radius: 10px; border: 1px solid var(--rule);
+  background: #fafaf8; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  text-align: center; transition: border-color 200ms var(--ease), background 200ms var(--ease), opacity 200ms var(--ease);
+}
+.sku-tile.is-picked { border-color: var(--ink); background: #f3f5f7; }
+.sku-tile.is-best { border-color: var(--pine); background: var(--pine-wash); }
+.sku-tile.is-zero { opacity: 0.58; background: #f6f7f8; }
+.sku-tile.is-unknown { border-style: dashed; background: #fafaf8; }
+
+.phone-silhouette {
+  width: 22px; height: 38px; border-radius: 5px;
+  border: 1px solid rgba(20, 25, 31, 0.16); position: relative;
+}
+.phone-silhouette::after {
+  content: ""; position: absolute; top: 4px; left: 4px; width: 6px; height: 10px;
+  border-radius: 2px; background: rgba(20, 25, 31, 0.2);
+}
+.phone-silhouette.blue { background: linear-gradient(155deg, #b5d2ff, #6d9be8); }
+.phone-silhouette.silver { background: linear-gradient(155deg, #f4f6f8, #d3dce4); }
+
+.sku-name { font: 600 14px/1.2 var(--sans); color: var(--ink); }
+.sku-qty { font: 700 13px/1.2 var(--mono); color: var(--pine-deep); }
+.sku-tile.is-zero .sku-qty { color: var(--amber); }
+.sku-tile.is-unknown .sku-qty { color: var(--ink-muted); }
+
+.pf-status {
+  margin-top: auto; padding: 12px 14px; border-radius: 8px;
+  font: 500 13.5px/1.55 var(--sans);
+}
+.pf-status.is-old-warn { background: var(--amber-wash); color: var(--amber); border: 1px solid var(--amber-line); }
+.pf-status.is-old-muted { background: #f1f3f5; color: var(--ink-soft); border: 1px solid var(--rule); }
+.pf-status.is-new-ok { background: var(--pine-wash); color: var(--pine-deep); border: 1px solid var(--pine-line); }
+.pf-status.is-new-unknown { background: #eef2f5; color: var(--ink); border: 1px solid rgba(20, 25, 31, 0.16); }
+.pf-status b { font-weight: 700; margin-right: 6px; }
+
+.proto-rule-bar {
+  margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px 44px; align-items: start;
+}
+.redline-quote {
+  font: 700 clamp(19px, 1.8vw, 24px)/1.45 var(--sans); color: var(--pine-deep);
+  letter-spacing: -0.02em;
+}
+.state-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.state-legend li {
+  display: grid; grid-template-columns: 78px 118px minmax(0, 1fr); gap: 10px;
+  font: 400 13.5px/1.55 var(--sans); color: var(--ink-soft);
+}
+.state-legend b { color: var(--ink); font-weight: 650; }
+.state-legend span { color: var(--pine-deep); font-family: var(--mono); font-size: 12.5px; }
+
+.proto-note {
+  margin-top: 16px; font: 400 12.5px/1.6 var(--sans); color: var(--ink-muted);
+}
+
+.ledger-strips {
+  margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+}
+.ledger-strips .media-btn { border: 1px solid var(--rule); background: #fff; border-radius: 6px; }
+
+/* ==================== 06 · AI CLASSROOM (FIXED SUBJECT, LOCAL CHANGE) ==================== */
+.class-top {
+  display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(28px, 4.5vw, 64px);
+  align-items: center; margin-bottom: clamp(28px, 3.2vw, 40px);
+}
+.class-top .media-btn { border-radius: 8px; }
+
+.coach-stage {
+  background: #ffffff; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: clamp(26px, 3vw, 38px) clamp(22px, 3vw, 38px); border-radius: 10px;
+}
+.coach-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 20px; padding-bottom: 20px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.coach-bar span { font: 600 12.5px/1.3 var(--mono); color: var(--pine); letter-spacing: .03em; }
+.pause-toggle {
+  padding: 7px 15px; border-radius: 999px;
+  border: 1px solid var(--pine-line); color: var(--pine-deep);
+  font: 600 13px/1.2 var(--sans);
+  transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+}
+.pause-toggle:hover, .pause-toggle[aria-pressed="true"] {
+  background: var(--pine); color: #fff; border-color: var(--pine);
+}
+
+.coach-grid {
+  display: grid; grid-template-columns: 0.86fr 1.14fr; gap: clamp(24px, 4vw, 52px); align-items: start;
+}
+.coach-fixed {
+  padding: 20px 22px; border-radius: 8px; background: var(--bg-paper);
+  border-left: 2.5px solid var(--ink);
+  transition: box-shadow 360ms var(--ease), border-color 360ms var(--ease), background 360ms var(--ease);
+}
+.coach-fixed.is-resumed {
+  border-left-color: var(--pine);
+  background: var(--pine-wash);
+  box-shadow: 0 0 0 4px rgba(14, 107, 94, 0.10);
+}
+.coach-fixed small { display: block; font: 600 12px/1.4 var(--mono); color: var(--ink-muted); margin-bottom: 8px; }
+.coach-fixed p { font: 620 clamp(17px, 1.55vw, 20px)/1.55 var(--sans); color: var(--ink); }
+
+.coach-dynamic { min-height: 188px; transition: opacity 200ms var(--ease); }
+.coach-dynamic.is-swap { opacity: 0.2; }
+.coach-active[hidden], .coach-paused[hidden] { display: none; }
+
+.coach-ans {
+  margin: 16px 0 14px; font: 500 15.5px/1.7 var(--sans); color: var(--ink);
+}
+.coach-fb {
+  padding: 14px 16px; border-radius: 8px; background: var(--pine-wash);
+  font: 500 14.5px/1.65 var(--sans); color: var(--pine-deep);
+}
+.coach-fb small {
+  display: block; font: 650 11.5px/1.3 var(--mono); color: var(--pine); margin-bottom: 4px;
+}
+.coach-paused {
+  padding: 20px 22px; border-radius: 8px; background: var(--bg-paper);
+  border: 1px dashed var(--pine-line);
+}
+.coach-paused b { display: block; font: 680 16px/1.4 var(--sans); color: var(--ink); margin-bottom: 6px; }
+.coach-paused p { font: 400 14.5px/1.65 var(--sans); color: var(--ink-soft); margin-bottom: 16px; }
+.resume-cta {
+  padding: 8px 18px; border-radius: 999px; background: var(--pine); color: #fff;
+  font: 600 13.5px/1.2 var(--sans); transition: background 180ms var(--ease);
+}
+.resume-cta:hover { background: var(--pine-deep); }
+
+.coach-foot {
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule-soft);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px;
+  font: 400 13.5px/1.7 var(--sans); color: var(--ink-muted);
+}
+.coach-foot strong { color: var(--ink); font-weight: 600; }
+
+.class-evidence {
+  margin-top: 26px; display: grid; grid-template-columns: 1.55fr 0.45fr; gap: 20px; align-items: start;
+}
+.class-evidence .media-btn { border: 1px solid var(--rule); background: #fff; border-radius: 6px; }
+.class-evidence .teach-tall .media-btn img { max-height: 150px; object-fit: cover; object-position: top; }
+
+/* ==================== 07 · DISAGREEMENT (360) & PROGRESS ==================== */
+.r360-grid {
+  margin-top: 34px;
+  display: grid; grid-template-columns: 0.98fr 1.02fr; gap: clamp(28px, 4.5vw, 60px);
+  align-items: start;
+}
+.r360-proof .media-btn { border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+.r360-objection {
+  margin-top: 20px; padding-left: 18px; border-left: 2px solid var(--rule);
+}
+.r360-objection small { display: block; font: 600 12px/1.4 var(--mono); color: var(--ink-muted); margin-bottom: 4px; }
+.r360-objection p { font: 500 15px/1.7 var(--sans); color: var(--ink); }
+
+/* Single Report Dynamic Reorder Simulator */
+.report-sim {
+  background: var(--bg-paper); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 24px 26px;
+}
+.report-sim-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--rule);
+}
+.report-sim-bar b { font: 680 15px/1.3 var(--sans); color: var(--ink); }
+.report-list {
+  list-style: none; padding: 0; margin: 0; position: relative;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.report-row {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 15px 16px; border-radius: 8px; background: #ffffff;
+  border: 1px solid var(--rule);
+  transition: transform 360ms var(--ease), border-color 240ms var(--ease), background 240ms var(--ease);
+}
+.report-row .r-idx { font: 700 12.5px/1 var(--mono); color: var(--ink-muted); }
+.report-row b { display: block; font: 650 15px/1.3 var(--sans); color: var(--ink); }
+.report-row small { display: block; font: 400 12.5px/1.4 var(--sans); color: var(--ink-muted); margin-top: 2px; }
+.report-row .r-val { font: 650 13.5px/1 var(--mono); color: var(--ink-soft); white-space: nowrap; }
+
+.report-row.is-elevated {
+  border-color: var(--pine); background: var(--pine-wash);
+}
+.report-row.is-elevated .r-idx,
+.report-row.is-elevated b { color: var(--pine-deep); }
+.report-row.is-elevated .r-val { color: var(--pine); }
+
+.r360-footnote {
+  margin-top: 14px; font: 400 12.5px/1.6 var(--sans); color: var(--ink-muted);
+}
+
+/* 07 Part 2 · Separate Counts (74 Research vs 72/41 Review) + Status Table */
+.counts-split {
+  margin: 34px 0 36px;
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(28px, 4.5vw, 56px);
+  padding: 32px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.count-col small {
+  display: block; font: 600 12px/1.4 var(--mono); color: var(--pine);
+  margin-bottom: 12px; letter-spacing: .04em;
+}
+.big-eq {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;
+  margin-bottom: 14px;
+}
+.big-eq b {
+  font: 720 clamp(34px, 3.4vw, 46px)/1 var(--mono); color: var(--ink);
+  letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+}
+.big-eq b.is-pine { color: var(--pine); }
+.big-eq span { font: 500 14px/1.4 var(--sans); color: var(--ink-soft); }
+.big-eq i { font-style: normal; color: var(--ink-muted); font-family: var(--mono); }
+
+.count-col + .count-col {
+  padding-left: clamp(24px, 4vw, 48px); border-left: 1px solid var(--rule);
+}
+
+/* Clean 9-type classification matrix (horizontal hairline editorial diagram) */
+.atlas-clean {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px; margin-bottom: 36px;
+}
+.atlas-item {
+  padding: 14px 0; border-bottom: 1px solid var(--rule-soft);
+}
+.atlas-item b { display: block; font: 650 14.5px/1.4 var(--sans); color: var(--ink); }
+.atlas-item span { display: block; font: 400 13.5px/1.55 var(--sans); color: var(--pine-deep); margin-top: 2px; }
+.atlas-item.is-other span { color: var(--ink-muted); }
+
+/* 4-row concrete progress table */
+.status-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+.status-table th {
+  text-align: left; padding: 11px 0; border-bottom: 1px solid var(--rule);
+  font: 600 12.5px/1.3 var(--mono); color: var(--ink-muted); letter-spacing: .03em;
+}
+.status-table td {
+  padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule-soft);
+  font: 400 14.5px/1.6 var(--sans); color: var(--ink-soft); vertical-align: middle;
+}
+.status-table td:first-child { font-weight: 660; color: var(--ink); white-space: nowrap; }
+.status-table td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+.st-mark {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 620 13px/1 var(--sans); color: var(--pine-deep);
+}
+.st-mark::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pine);
+}
+.st-mark.is-wait { color: var(--ink-muted); }
+.st-mark.is-wait::before { background: #9aa4ae; }
+.st-mark.is-dev { color: #1d4ed8; }
+.st-mark.is-dev::before { background: #2563eb; }
+
+.honesty-note { font: 400 13px/1.65 var(--sans); color: var(--ink-muted); margin-bottom: 14px; }
+
+/* P0-P3 & 10-page ledger inside drawer */
+.grade-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-bottom: 22px;
+}
+.grade-cell { padding: 16px 18px; }
+.grade-cell + .grade-cell { border-left: 1px solid var(--rule); }
+.grade-cell b { display: block; font: 700 15px/1.3 var(--mono); color: var(--ink); margin-bottom: 4px; }
+.grade-cell span { display: block; font: 550 12.5px/1.3 var(--sans); color: var(--pine); margin-bottom: 6px; }
+.grade-cell p { font: 400 13px/1.55 var(--sans); color: var(--ink-soft); }
+
+.report-thumbs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px;
+}
+.report-thumbs .media-btn { border: 1px solid var(--rule); background: #fff; border-radius: 6px; }
+
+.rank-groups details { border-top: 1px solid var(--rule-soft); }
+.rank-groups summary {
+  padding: 12px 0; cursor: pointer; font: 600 14px/1.4 var(--sans); color: var(--ink);
+}
+.rank-groups ol {
+  list-style: none; padding: 0 0 14px; margin: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px;
+}
+.rank-groups li button {
+  width: 100%; text-align: left; padding: 6px 0;
+  display: flex; align-items: baseline; gap: 10px;
+  font: 400 13.5px/1.5 var(--sans); color: var(--ink-soft);
+  border-bottom: 1px solid transparent; transition: color 150ms var(--ease);
+}
+.rank-groups li button:hover { color: var(--pine-deep); }
+.rank-groups li button b { font: 700 12px/1 var(--mono); color: var(--pine); flex: none; }
+.rank-groups li button span { margin-left: auto; color: var(--pine); font-size: 12px; }
+
+/* ==================== CLOSING / EPILOGUE ==================== */
+.epilogue {
+  padding: clamp(88px, 11vw, 148px) 0 clamp(76px, 9vw, 120px);
+  background: var(--bg-paper); border-top: 1px solid var(--rule);
+}
+.epi-inner { max-width: 780px; }
+.epi-inner h2 {
+  font: 720 clamp(30px, 3.6vw, 46px)/1.2 var(--sans);
+  letter-spacing: -0.032em; color: var(--ink); margin-bottom: 26px;
+}
+.epi-lead {
+  font: 560 clamp(18px, 1.65vw, 22px)/1.65 var(--sans); color: var(--ink);
+  margin-bottom: 20px;
+}
+.epi-body { font: 400 16px/1.9 var(--sans); color: var(--ink-soft); margin-bottom: 18px; }
+.epi-body strong { color: var(--ink); font-weight: 650; }
+
+.next-work {
+  margin-top: clamp(48px, 6vw, 72px); padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.next-work a {
+  display: inline-flex; align-items: center; gap: 14px;
+  font: 680 clamp(18px, 1.8vw, 23px)/1.3 var(--sans); color: var(--ink);
+  transition: color 200ms var(--ease);
+}
+.next-work a small {
+  font: 600 12px/1 var(--mono); color: var(--pine); letter-spacing: .04em;
+  display: block; margin-bottom: 4px;
+}
+.next-arrow {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--rule);
+  display: grid; place-items: center; color: var(--pine);
+  transition: transform 220ms var(--ease), background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease);
+}
+.next-work a:hover { color: var(--pine-deep); }
+.next-work a:hover .next-arrow {
+  transform: translateX(4px); background: var(--pine); border-color: var(--pine); color: #fff;
+}
+.colophon {
+  font: 400 12.5px/1.5 var(--mono); color: var(--ink-muted);
+}
+
+/* ==================== SHIQI-STYLE DARK BLUR LIGHTBOX ==================== */
+dialog#viewer {
+  width: min(94vw, 1260px); max-width: none; max-height: 92vh;
+  padding: 0; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
+  background: #101418; color: #f4f6f8; overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.56);
+}
+dialog#viewer::backdrop {
+  background: rgba(12, 16, 20, 0.80);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+dialog#viewer[open] { display: flex; flex-direction: column; }
+.v-bar {
+  display: flex; align-items: center; gap: 12px; padding: 13px 20px;
+  background: #161c22; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.v-bar b { flex: 1; font: 600 14px/1.4 var(--sans); color: #f4f6f8; }
+.v-bar button {
+  padding: 6px 13px; border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06);
+  color: #f4f6f8; font: 500 13px/1.2 var(--sans);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.v-bar button:hover { background: rgba(255, 255, 255, 0.16); }
+#v-close { width: 34px; height: 34px; padding: 0; }
+.v-canvas {
+  flex: 1; overflow: auto; display: grid; place-items: center;
+  padding: 24px; background: #0c1014; min-height: 360px; max-height: 76vh;
+}
+.v-canvas.is-zoom { display: block; cursor: grab; }
+.v-canvas.is-zoom.is-drag { cursor: grabbing; }
+.v-canvas img {
+  max-height: 70vh; max-width: 100%; width: auto; border-radius: 6px; user-select: none;
+}
+.v-canvas.is-zoom img { max-height: none; max-width: none; }
+.v-sheets {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  padding: 12px 20px; background: #161c22; border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.v-sheets[hidden] { display: none; }
+.v-sheets button {
+  padding: 6px 14px; border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08);
+  color: #fff; font-size: 13px;
+}
+.v-sheets button:disabled { opacity: 0.35; cursor: not-allowed; }
+.v-sheets span { font: 600 13px/1 var(--mono); color: #cbd5e1; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .hero-head, .hero-foot, .res-split, .res-foot, .day-grid,
+  .p-verdict, .attr-prose-row, .ai-aside, .proto-pair, .proto-rule-bar,
+  .class-top, .coach-grid, .r360-grid, .counts-split {
+    grid-template-columns: 1fr;
+  }
+  .hero-meta { align-items: flex-start; }
+  .day-sticky { position: static; }
+  .routes-bar, .triage-cols, .atlas-clean, .grade-strip { grid-template-columns: 1fr; }
+  .route-btn + .route-btn, .triage-col + .triage-col, .grade-cell + .grade-cell, .count-col + .count-col {
+    border-left: 0; border-top: 1px solid var(--rule); padding-left: 0;
+  }
+  .count-col + .count-col { padding-top: 28px; }
+  .converge-grid { grid-template-columns: 1fr; gap: 20px; }
+  .conv-wires { display: none; }
+  .p-track { grid-template-columns: 1fr; }
+  .class-evidence { grid-template-columns: 1fr; }
+  .scene-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .chap-nav { display: none; }
+  .p-rail { grid-template-columns: 1fr; gap: 14px; }
+  .p-rail::before { display: none; }
+  .p-node { flex-direction: row; text-align: left; align-items: center; }
+  .ledger-strips, .report-thumbs, .coach-foot, .mod-grid, .rank-groups ol, .day-evidence {
+    grid-template-columns: 1fr;
+  }
+  .state-legend li { grid-template-columns: 1fr; gap: 2px; }
+  .tl-wrap { padding-left: 34px; }
+  .tl-loop { width: 28px; }
+  .status-table td:last-child { text-align: left; }
+}
+</style>
 </head>
 <body id="top">
-<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
-  <symbol id="store" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 8l2-5h16l2 5a3.35 3.35 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.35 3.35 0 0 1 2 8ZM9 21v-6h6v6"/></symbol>
-  <symbol id="shine" viewBox="0 0 24 24"><path d="M10 3q.8 9.2 9 10-8.2.8-9 9-.8-8.2-9-9 8.2-.8 9-10ZM19 1v7m-3.5-3.5h7"/></symbol>
+
+<svg class="symbols" aria-hidden="true">
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 </svg>
-<a class="skip" href="#research">跳到研究设计</a>
-<header class="folio-bar" data-project="03">
-  <div class="folio-inner">
-    <a class="folio-back" href="index.html#retail" aria-label="返回作品集"><svg class="folio-arrow left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>返回<span class="folio-long">作品集</span></span></a>
-    <div class="folio-title"><span class="folio-no">03</span><span class="folio-long">OPPO 全球零售 App</span><span class="folio-short">OPPO 全球零售</span></div>
-    <div class="folio-actions">
-      
-      <details class="folio-menu">
-        <summary aria-label="全部作品"><svg class="folio-grid" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.3"/><rect x="11" y="1" width="6" height="6" rx="1.3"/><rect x="1" y="11" width="6" height="6" rx="1.3"/><rect x="11" y="11" width="6" height="6" rx="1.3"/></svg><span>全部作品</span></summary>
-        <nav aria-label="全部作品">
-          <a href="oppo-ai-workflow-v2.html"><span class="folio-no">01</span><span class="folio-choice"><b>OPPO AI 设计研发工作流</b><small>AI 工作流 · 人机协作设计</small></span><svg class="folio-arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<a href="chatu.html"><span class="folio-no">02</span><span class="folio-choice"><b>ChatU 智能客服搭建平台</b><small>AI 搭建平台 · 0→1 产品设计</small></span><svg class="folio-arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<span aria-current="page"><span class="folio-no">03</span><span class="folio-choice"><b>OPPO 全球零售 App</b><small>门店工具 · 用户研究与策略</small></span><span class="folio-here">当前</span></span>
-<a href="school.html"><span class="folio-no">04</span><span class="folio-choice"><b>高校招生小程序</b><small>教育 SaaS · 可配置产品架构</small></span><svg class="folio-arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<a href="agency.html"><span class="folio-no">05</span><span class="folio-choice"><b>优代理 2.0</b><small>企业交易平台 · 复杂流程重构</small></span><svg class="folio-arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        </nav>
-      </details>
+
+<!-- ==================== STICKY HEADER ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="back-home" href="index.html#retail" aria-label="返回作品集">← 返回作品集</a>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-no">03</span>
+      <a href="#top">欧叶云</a>
+      <span class="brand-sub">OPPO 全球零售 App</span>
     </div>
-  </div>
-  <div class="folio-progress" aria-hidden="true"></div>
-</header>
-<main>
-  <div class="hero" id="why">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="stamp">OPPO 全球零售 App <i></i> 2026.03 — 05</div>
-        <h1>欧叶云<span>门店体验治理</span></h1>
-        <p>欧叶云服务 OPPO 全球数万名一线门店导购。面对核心工具 NPS 下滑，我深入 6 城门店全天跟岗，从成交现场诊断体验断点，推动跨模块产品规划重构。</p>
-      </div>
-      <div id="roles">
-        <div class="stamp">我的角色 <i></i> 高级交互设计师 · 体验策略主导</div>
-        <p class="thesis">系统按后台模块切分，<br><em>成交却跟着顾客的瞬时决策走。</em></p>
-        <p>主导跨岗位调研与驻店跟岗，沉淀两类门店销售旅程图；将 74 条一线反馈跨模块归因为 9 类根因、7 项策略，推动 41 项纳入迭代规划并沉淀进集团 UX Skill。</p>
-      </div>
-    </div>
-    <div class="wrap retail-visit">
-    <div class="field-strip" id="visits">
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/may-counter.jpg" alt="5 月跟岗记录，导购在展台接待顾客" loading="eager" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>展台接待</figcaption>
-          </figure>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/may-cashier.jpg" alt="5 月跟岗记录，收银台核对纸质单据" loading="eager" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>核对单据</figcaption>
-          </figure>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/may-stockroom.jpg" alt="5 月跟岗记录，店员在库房整理货箱" loading="eager" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>库房理货</figcaption>
-          </figure>
-    </div>
-    <p class="scope-note">5 月团队跟岗范围 · 6 城，40 多位店长和导购</p>
-    </div>
-    <nav class="wrap retail-shortcuts" aria-label="直达两项研究判断">
-      <a href="#cases"><small>05</small> 查货和开单，为什么共用选品表？<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a href="#classroom"><small>06</small> AI 课堂，为什么分开考核与陪练？<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <nav class="chap-nav" aria-label="章节导航">
+      <a href="#s01" class="active">01 背景</a>
+      <a href="#s02">02 研究</a>
+      <a href="#s03">03 驻店</a>
+      <a href="#s04">04 旅程与归因</a>
+      <a href="#s05">05 查货提案</a>
+      <a href="#s06">06 小 O 课堂</a>
+      <a href="#s07">07 评审与推进</a>
+      <a href="#s08">尾声</a>
     </nav>
+    <span class="read-pct" id="readPct">00%</span>
   </div>
-  <nav class="chapters" aria-label="研究目录" data-mark-end>
-    <a href="#research"><span class="long">研究设计</span><span class="short">研究</span></a><a href="#routine"><span class="long">驻店观察</span><span class="short">驻店</span></a><a href="#classification"><span class="long">归纳与策略</span><span class="short">归纳</span></a>
-    <a href="#cases"><span class="long">两个案例</span><span class="short">案例</span></a><a href="#ledger"><span class="long">产品取舍</span><span class="short">取舍</span></a><a href="#reuse"><span class="long">经验复用</span><span class="short">复用</span></a>
-  </nav>
-  <section id="research" class="wrap">
-    <div class="chapter-index">01 <span>研究设计 · 3–4 月</span></div>
-    <h2>先按岗位，追问一次任务怎么完成</h2>
-    <p class="lead">先用 AI 聚类 <strong>10 个高频低分模块</strong>的工单与问卷。同是查库存，导购要当场卖货，业务员要排补货——我们按岗位拆出不同访谈提纲。</p>
-    <div class="research-strip" id="method-records">
-      <div class="coverage">
-        <h3>北京、天津、韶关</h3>
-        <dl>
-          <div><dt>门店</dt><dd>12 <small>家</small></dd></div>
-          <div><dt>岗位</dt><dd>5 <small>类</small></dd></div>
-          <div><dt>受访者</dt><dd>18 <small>人</small></dd></div>
-        </dl>
-        <p>导购、店长、库管、业务员、运营主管</p>
-        <small>首轮样本含同业对照</small>
-      </div>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/field.jpg" alt="天津走访，团队与一线员工交流工作流程" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>天津 · 门店访谈</figcaption>
-          </figure>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/interview-outline-guide.png" alt="导购访谈提纲节选，包含查询库存的场景与准确性问题" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>导购访谈提纲</figcaption>
-          </figure>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/interview-outline-rep.png" alt="业务员访谈提纲节选，了解门店走访与工作安排" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>业务员访谈提纲</figcaption>
-          </figure>
-    </div>
-    <h3 class="route-title">我按岗位还原工作流程，找出员工停下来的那一步</h3>
-    <dl class="work-trails">
-      <div><dt>导购</dt><dd>接待顾客<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>查货选机<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>开单</dd></div>
-      <div><dt>业务员</dt><dd>拜访门店<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>核对库存<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>补货</dd></div>
-      <div><dt>区域经理</dt><dd>看辖区数据<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>找异常<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>跟进门店</dd></div>
-    </dl>
-  </section>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+</header>
 
-  <section id="routine" class="wrap">
-    <div class="chapter-index">02 <span>驻店观察 · 5 月补充调研</span></div>
-    <h2>11:48，导购同时用两部手机做一笔生意</h2>
-    <p class="lead">为复核访谈发现，我驻店一周，跟店员一起打卡、接待、开单。<strong>每半小时记一次</strong>，遇到换工具、等待和返工，趁空再问原因。</p>
-    <div class="shift" id="interviews">
-      <div class="track">
-        <h3>一位导购的半天</h3>
-        <ol>
-          <li><time>10:10</time><span><b>补单</b>补录昨天的国补订单</span></li>
-          <li><time>11:32</time><span><b>接待</b>企业微信查权益，切回欧叶云查库存</span></li>
-          <li><time>11:48</time><span><b>成交</b>一部手机给旧机估价，另一部开新机订单</span></li>
-          <li><time>13:40</time><span><b>继续补单</b>回来接着做上午的订单</span></li>
-        </ol>
-      </div>
-      <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/may-shift.jpg" alt="导购的工作手记，上午补单、接待顾客，下午又接着补单" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>驻店手记 · 节选</figcaption>
-          </figure>
-      <div class="takeaways">
-        <div><span>顾客在等</span><strong>一次接待，要跨好几个工具。</strong></div>
-        <div><span>顾客走后</span><strong>同一项工作，要分几次做完。</strong></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="classification" class="wrap">
-    <div class="chapter-index">03 <span>分析归纳</span></div>
-    <h2 id="results">把分散的反馈放回同一次接待</h2>
-    <p class="lead">我把含重复项的 74 条记录按任务重排，标出<strong>谁在哪一步受阻、为什么。</strong>拿选手机来说，分属三个模块的问题，恰好都卡在做选择之前。</p>
-
-    <figure class="trace" aria-label="从三个模块的反馈中找出同一个选购障碍">
-      <div class="trace-raw">
-        <h3>按功能看<span>三个模块的反馈 · 台账转述</span></h3>
-        <ul>
-          <li>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13"/></svg>
-            <div><b>查库存</b><button type="button" aria-haspopup="dialog" data-sheet="1" aria-label="查看台账第 9 条所在原图">台账 09 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><p>一次只能看一款，比较颜色要反复点开。</p></div>
-          </li>
-          <li>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 9h6M9 13h4"/></svg>
-            <div><b>开单选品</b><button type="button" aria-haspopup="dialog" data-sheet="3" aria-label="查看台账第 26 条所在原图">台账 26 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><p>缺货的型号也能选，点进去才发现没货。</p></div>
-          </li>
-          <li>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 4 6 5 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Q16 4.9 12 2Z"/><path d="m8 11 3 3 5-5"/></svg>
-            <div><b>查碎屏险</b><button type="button" aria-haspopup="dialog" data-sheet="7" aria-label="查看台账第 53 条所在原图">台账 53 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><p>想对比保费和期限，得先选定具体机型。</p></div>
-          </li>
-        </ul>
-      </div>
-      <svg class="trace-thread" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path d="M4 50C55 50 35 150 88 150H100M4 150H88M4 250C55 250 35 150 88 150"/>
-        <circle cx="4" cy="50" r="3.5"/><circle cx="4" cy="150" r="3.5"/><circle cx="4" cy="250" r="3.5"/>
-      </svg>
-      <div class="trace-why">
-        <h3>按场景看<span>导购帮顾客选手机</span></h3>
-        <div class="trace-compare">
-          <div><span>系统要求</span><b>先选定</b><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><b>再看差异</b></div>
-          <div><span>顾客需要</span><b>先比较</b><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><b>再做决定</b></div>
-          <p>共同障碍<strong>选之前，看不全关键信息</strong></p>
+<main>
+  <!-- ==================== 01 · 项目背景 ==================== -->
+  <section class="band band-white band-first" id="s01">
+    <div class="wrap">
+      <div class="kicker"><code>01</code><i></i><span>项目背景</span></div>
+      <div class="hero-head">
+        <h1>顾客还在挑颜色，<br>导购却得先选一款</h1>
+        <div class="hero-meta">
+          <b>欧叶云 · 门店体验研究与产品策略</b>
+          <span>OPPO 全球零售 App · 2026.03 – 05</span>
         </div>
       </div>
-      <figcaption><b>我的归类</b><span>这三条都归入<strong>核心信息分散</strong>。同样是查碎屏险，买后查凭证就归到售后核验。</span></figcaption>
-    </figure>
-    <details class="further research-notes">
-        <summary>再看 8 条记录的两种分法<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-        <div class="sorting" id="map">
-      <div class="sort-bar">
-        <h3>同样的记录，两种归类方式</h3>
-        <div class="switch-sort" role="group" aria-label="切换归类方式">
-          <button type="button" data-sort="module" aria-pressed="false">按功能看</button>
-          <button type="button" data-sort="scene" aria-pressed="true">按场景看</button>
-        </div>
-      </div>
-      <div class="group-body" id="by-scene">
-        <article class="cluster">
-          <div class="when"><b>核对结果</b><span>这件事算办完了吗？</span></div>
-          <div class="clues">
-            <p><b>考勤打卡</b>打过卡，还收到打卡提醒。</p>
-            <p><b>登记销量</b>已激活的设备，报销量时仍提示异常。</p>
-          </div>
-          <div class="deduction"><h4>看不清最终结果</h4><p>先说现在是否成功、还要不要处理，历史异常留在详情里。</p></div>
-        </article>
-        <article class="cluster">
-          <div class="when"><b>接待顾客</b><span>现在能给他哪些选择？</span></div>
-          <div class="clues">
-            <p><b>库存查询</b>逐个点开规格，才能比哪款有货。</p>
-            <p><b>碎屏险</b>顾客还没选定机型，就想先比较保费。</p>
-          </div>
-          <div class="deduction"><h4>做选择前缺少比较依据</h4><p>选机时就能看到不同配置的可售情况和保费范围，确定机型后再核价。</p></div>
-        </article>
-        <article class="cluster">
-          <div class="when"><b>接着做完</b><span>刚才做过的还算吗？</span></div>
-          <div class="clues">
-            <p><b>扫码收货</b>连续扫码出错，部分货品要重扫。</p>
-            <p><b>开单结算</b>顾客加购一件商品，之前选的活动被清空。</p>
-          </div>
-          <div class="deduction"><h4>已完成的步骤被重置</h4><p>保留已确认的部分，只补扫失败项，或重新核对受影响的优惠。</p></div>
-        </article>
-        <article class="cluster">
-          <div class="when"><b>接待中途</b><span>哪件事值得打断我？</span></div>
-          <div class="clues">
-            <p><b>线上订单</b>怕漏掉新单，接待时也得反复刷新。</p>
-            <p><b>小 O 课堂</b>新机首销忙，学习任务却催着完成。</p>
-          </div>
-          <div class="deduction"><h4>提醒的时机不对</h4><p>限时订单及时提醒，学习任务留到空闲时，顾客来了随时能暂停。</p></div>
-        </article>
-      </div>
-      <div id="by-module" hidden></div>
-      <p class="diagram-key" id="sort-note">从两轮研究中选取 8 条记录，均为转述。绿色部分是我复盘时归纳的原因与建议。</p>
-    </div>
-      </details>
 
-    <div class="strategy-part" id="strategy">
-      <div class="chapter-index">04 <span>研究归纳全景图</span></div>
-      <h2>9 类共性问题，哪些值得改设计？</h2>
-      <p class="lead">我对照各店操作，按原因归成 9 类。<strong>其中 7 类可以从设计入手。</strong>同步异常要由研发排查，功能还没覆盖的门店则需要产品确认计划。</p>
-
-      <figure class="panorama" aria-label="74 条记录归纳成 9 类问题，其中 7 类转为设计方向，2 类交给研发和产品跟进">
-        <div class="atlas-map">
-          <div class="atlas-head">
-            <div><b>74</b>条一线记录</div>
-            <div><b>9</b>类共性问题</div>
-            <div><b>7</b>个设计方向</div>
-          </div>
-          <div class="atlas-flow">
-            <svg class="atlas-thread" aria-hidden="true" viewBox="0 0 240 450" preserveAspectRatio="none" fill="none">
-              <defs><linearGradient id="ribbon-ink"><stop stop-color="#82b3fd"/><stop offset=".45" stop-color="#194cfb"/><stop offset="1" stop-color="#153aba"/></linearGradient></defs>
-              <path stroke="url(#ribbon-ink)" opacity=".7" stroke-width="1" d="M6 13.0 C65 13.0 61 225 120 225 M6 18.8 C65 18.8 61 225 120 225 M6 24.6 C65 24.6 61 225 120 225 M6 30.4 C65 30.4 61 225 120 225 M6 36.2 C65 36.2 61 225 120 225 M6 42.0 C65 42.0 61 225 120 225 M6 47.8 C65 47.8 61 225 120 225 M6 53.7 C65 53.7 61 225 120 225 M6 59.5 C65 59.5 61 225 120 225 M6 65.3 C65 65.3 61 225 120 225 M6 71.1 C65 71.1 61 225 120 225 M6 76.9 C65 76.9 61 225 120 225 M6 82.7 C65 82.7 61 225 120 225 M6 88.5 C65 88.5 61 225 120 225 M6 94.3 C65 94.3 61 225 120 225 M6 100.1 C65 100.1 61 225 120 225 M6 105.9 C65 105.9 61 225 120 225 M6 111.7 C65 111.7 61 225 120 225 M6 117.5 C65 117.5 61 225 120 225 M6 123.4 C65 123.4 61 225 120 225 M6 129.2 C65 129.2 61 225 120 225 M6 135.0 C65 135.0 61 225 120 225 M6 140.8 C65 140.8 61 225 120 225 M6 146.6 C65 146.6 61 225 120 225 M6 152.4 C65 152.4 61 225 120 225 M6 158.2 C65 158.2 61 225 120 225 M6 164.0 C65 164.0 61 225 120 225 M6 169.8 C65 169.8 61 225 120 225 M6 175.6 C65 175.6 61 225 120 225 M6 181.4 C65 181.4 61 225 120 225 M6 187.2 C65 187.2 61 225 120 225 M6 193.1 C65 193.1 61 225 120 225 M6 198.9 C65 198.9 61 225 120 225 M6 204.7 C65 204.7 61 225 120 225 M6 210.5 C65 210.5 61 225 120 225 M6 216.3 C65 216.3 61 225 120 225 M6 222.1 C65 222.1 61 225 120 225 M6 227.9 C65 227.9 61 225 120 225 M6 233.7 C65 233.7 61 225 120 225 M6 239.5 C65 239.5 61 225 120 225 M6 245.3 C65 245.3 61 225 120 225 M6 251.1 C65 251.1 61 225 120 225 M6 256.9 C65 256.9 61 225 120 225 M6 262.8 C65 262.8 61 225 120 225 M6 268.6 C65 268.6 61 225 120 225 M6 274.4 C65 274.4 61 225 120 225 M6 280.2 C65 280.2 61 225 120 225 M6 286.0 C65 286.0 61 225 120 225 M6 291.8 C65 291.8 61 225 120 225 M6 297.6 C65 297.6 61 225 120 225 M6 303.4 C65 303.4 61 225 120 225 M6 309.2 C65 309.2 61 225 120 225 M6 315.0 C65 315.0 61 225 120 225 M6 320.8 C65 320.8 61 225 120 225 M6 326.6 C65 326.6 61 225 120 225 M6 332.5 C65 332.5 61 225 120 225 M6 338.3 C65 338.3 61 225 120 225 M6 344.1 C65 344.1 61 225 120 225 M6 349.9 C65 349.9 61 225 120 225 M6 355.7 C65 355.7 61 225 120 225 M6 361.5 C65 361.5 61 225 120 225 M6 367.3 C65 367.3 61 225 120 225 M6 373.1 C65 373.1 61 225 120 225 M6 378.9 C65 378.9 61 225 120 225 M6 384.7 C65 384.7 61 225 120 225 M6 390.5 C65 390.5 61 225 120 225 M6 396.3 C65 396.3 61 225 120 225 M6 402.2 C65 402.2 61 225 120 225 M6 408.0 C65 408.0 61 225 120 225 M6 413.8 C65 413.8 61 225 120 225 M6 419.6 C65 419.6 61 225 120 225 M6 425.4 C65 425.4 61 225 120 225 M6 431.2 C65 431.2 61 225 120 225 M6 437.0 C65 437.0 61 225 120 225"/>
-              <path stroke="#1749d9" stroke-width="1.6" d="M120 225C185 225 178 25 235 25"/><circle cx="235" cy="25" r="3.4" fill="#1749d9"/>
-              <path stroke="#1749d9" stroke-width="1.6" d="M120 225C185 225 178 75 235 75"/><circle cx="235" cy="75" r="3.4" fill="#1749d9"/>
-              <path stroke="#89a4d2" stroke-width="1.6" d="M120 225C185 225 178 125 235 125"/><circle cx="235" cy="125" r="3.4" fill="#89a4d2"/>
-              <path stroke="#008477" stroke-width="1.6" d="M120 225C185 225 178 175 235 175"/><circle cx="235" cy="175" r="3.4" fill="#008477"/>
-              <path stroke="#008477" stroke-width="1.6" d="M120 225C185 225 178 225 235 225"/><circle cx="235" cy="225" r="3.4" fill="#008477"/>
-              <path stroke="#89a4d2" stroke-width="1.6" d="M120 225C185 225 178 275 235 275"/><circle cx="235" cy="275" r="3.4" fill="#89a4d2"/>
-              <path stroke="#89a4d2" stroke-width="1.6" d="M120 225C185 225 178 325 235 325"/><circle cx="235" cy="325" r="3.4" fill="#89a4d2"/>
-              <path stroke="#8293ab" stroke-width="1.6" stroke-dasharray="5 5" d="M120 225C185 225 178 375 235 375"/><circle cx="235" cy="375" r="3.4" fill="#8293ab"/>
-              <path stroke="#8293ab" stroke-width="1.6" stroke-dasharray="5 5" d="M120 225C185 225 178 425 235 425"/><circle cx="235" cy="425" r="3.4" fill="#8293ab"/>
-              <circle cx="120" cy="225" r="15" fill="#205aff" fill-opacity=".12"/><circle cx="120" cy="225" r="8" fill="#1749d9" stroke="#fff" stroke-width="3"/></svg>
-            <ol class="atlas-paths">
-              <li class="path-stock"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h10m5 0h3m-5 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM3 18h4m4 0h10m-10 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></svg>业务流程中断<i aria-hidden="true"></i></span><strong>按任务串起操作</strong><a href="#cases" aria-label="查看案例 05，选品"><b><small>案例 </small>05</b><span>选品</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-              <li class="path-stock"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z"/></svg>核心信息分散<i aria-hidden="true"></i></span><strong>集中展示决策信息</strong></li>
-              <li class="path-base"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h9a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h10M6 2 3 5l3 3M16 16l3 3-3 3"/></svg>操作流程繁琐<i aria-hidden="true"></i></span><strong>批量处理，自动预填</strong></li>
-              <li class="path-learn"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2ZM12 7v14"/></svg>成长与回报<wbr>感知弱<i aria-hidden="true"></i></span><strong>学了能用，收益可查</strong><a href="#classroom" aria-label="查看案例 06，课堂"><b><small>案例 </small>06</b><span>课堂</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
-              <li class="path-learn"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 2v6m-3-3h6"/></svg>智能辅助不足<i aria-hidden="true"></i></span><strong>AI 按场景给建议</strong></li>
-              <li class="path-base"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 10a6.5 6.5 0 0 0-13 0q0 4-2.5 7h18q-2.5-3-2.5-7ZM12 2v1.5M10 20q2 2 4 0"/></svg>重要提醒被淹没<i aria-hidden="true"></i></span><strong>急事先提醒</strong></li>
-              <li class="path-base"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12q3 0 3 3v8q0 3-3 3h-7l-6 4v-4q-2 0-2-3V7q0-3 3-3ZM8 9h8m-8 4h5"/></svg>系统术语难懂<i aria-hidden="true"></i></span><strong>用门店日常用语命名</strong></li>
-              <li class="path-other"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>运行与同步异常<i aria-hidden="true"></i></span><strong>研发排查异常</strong><span class="atlas-handoff"><b>另 2 类</b><span>协作<span>处理</span></span></span></li>
-              <li class="path-other"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17.5h7M17.5 14v7"/></svg>关键功能待上线<i aria-hidden="true"></i></span><strong>产品评估排期</strong></li>
-            </ol>
-          </div>
-        </div>
-        <div class="atlas-proof" aria-label="问题台账与调研报告">
-          <div class="source-ledger">
-          <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-01.png" alt="第 1 至 7 条记录，脱敏原图，可翻阅 74 条" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 10 页</figcaption>
-          </figure>
-          <div hidden id="more-sheets"><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-02.png" alt="第 8 至 13 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 2 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-03.png" alt="第 14 至 20 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 3 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-04.png" alt="第 21 至 27 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 4 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-05.png" alt="第 28 至 34 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 5 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-06.png" alt="第 35 至 41 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 6 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-07.png" alt="第 42 至 48 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 7 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-08.png" alt="第 49 至 55 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 8 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-09.png" alt="第 56 至 65 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 9 / 10</figcaption>
-          </figure><figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/ledger-10.png" alt="第 66 至 74 条记录，台账原图节选" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>台账原图 · 10 / 10</figcaption>
-          </figure></div>
-        </div>
-          <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/report-12.png" alt="4 月调研报告第 12 页，9 类问题，按原文与版式还原" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>报告 12 · 问题归类</figcaption>
-          </figure>
-          <figure>
-            <button type="button" class="enlarge"><img src="retail-evidence/report-13.png" alt="4 月调研报告第 13 页，7 个设计方向，按原文与版式还原" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>报告 13 · 设计策略</figcaption>
-          </figure>
-        </div>
-        <figcaption>台账已脱敏，含重复记录。报告按 4 月原文与版式还原，5 月驻店复核。连线仅示意归纳思路。</figcaption>
+      <figure class="hero-figure reveal is-in">
+        <button type="button" class="media-btn is-photo js-zoom" data-title="展台接待现场">
+          <img src="retail-evidence/may-counter.jpg" alt="门店展台接待实拍，导购站在顾客身旁讲解样机" loading="eager" decoding="async">
+          <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>查看原图</span>
+        </button>
       </figure>
 
-      <details class="further matrix-notes">
-      <summary>补充资料 · 9 类问题的门店实例<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-      <div class="problem-matrix">
-      
-      <div class="axis" aria-hidden="true"><span>问题归类</span><span>员工遇到的困难</span><span>设计方向与后续处理</span></div>
-      <ol>
-        <li><b>业务流程中断</b><span>看到汇总数，还要另找明细才能处理。</span><strong>按任务组织页面，从数字进入明细，接着处理。</strong></li>
-        <li><b>核心信息分散</b><span>为了做一个决定，需要来回查几张表。</span><strong>按角色突出首页重点，把决策信息放在一起。</strong></li>
-        <li><b>操作流程繁琐</b><span>一箱货要逐件扫，已选的内容还要再填。</span><strong>支持批量操作，自动带入已有信息。</strong></li>
-        <li><b>成长与回报感知弱</b><span>学完课程用不上，提成也对不上。</span><strong>用真实接待场景练习，让员工能核对收益来源。</strong></li>
-        <li><b>智能辅助不足</b><span>员工要学会特定问法，AI 才答得上来。</span><strong>在任务旁给出能直接选择的问法和操作。</strong></li>
-        <li><b>重要提醒被淹没</b><span>线上订单和普通通知挤在一起，容易漏看。</span><strong>按时效区分提醒，限时订单优先出现。</strong></li>
-        <li><b>系统术语难懂</b><span>知道要办的事，却猜不到系统里叫什么。</span><strong>用门店日常用语给入口和操作命名。</strong></li>
-        <li class="outside"><b>运行与同步异常</b><span>完成激活，系统仍显示未激活。</span><strong>研发排查　核对数据源与同步时间。</strong></li>
-        <li class="outside"><b>关键功能待上线</b><span>线上还不能分货，只好继续发手工表格。</span><strong>产品确认　明确覆盖范围和上线计划。</strong></li>
-      </ol>
-    </div>
-    </details>
-      <div class="case-routes">
-        <h3>哪些要合并，哪些要拆开？</h3>
-        <a class="route-stock" href="#cases">
-          <svg class="route-glyph" aria-hidden="true" viewBox="0 0 54 44" fill="none" stroke="currentColor" stroke-width="1.8"><g><path d="M6 7C25 7 20 22 36 22H48M6 37C25 37 20 22 36 22"/><circle cx="6" cy="7" r="4" fill="white"/><circle cx="6" cy="37" r="4" fill="white"/><circle cx="48" cy="22" r="4" fill="currentColor"/></g></svg>
-          <div><small>05　查库存与开单</small>
-          <strong>两个入口，共用一张选品表</strong>
-          <p>查货和开单都要先确认哪款有货。把可售数量放在颜色旁，就能当场比较。</p></div>
-          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a class="route-learn" href="#classroom">
-          <svg class="route-glyph" aria-hidden="true" viewBox="0 0 54 44" fill="none" stroke="currentColor" stroke-width="1.8"><g transform="translate(54 0) scale(-1 1)"><path d="M6 7C25 7 20 22 36 22H48M6 37C25 37 20 22 36 22"/><circle cx="6" cy="7" r="4" fill="white"/><circle cx="6" cy="37" r="4" fill="white"/><circle cx="48" cy="22" r="4" fill="currentColor"/></g></svg>
-          <div><small>06　小 O 课堂</small>
-          <strong>同一门课，分开考核与陪练</strong>
-          <p>背熟参数也可能答不好顾客的追问。考核看参数讲得准不准，陪练看能否回应顾虑。</p></div>
-          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
+      <div class="hero-foot">
+        <p class="hero-scene">顾客看中一款手机，想知道 256 GB 还有哪些颜色今天能直接带走。导购得逐个点开颜色、记下库存，再退回去查下一款。</p>
+        <div class="hero-right">
+          <p class="prose">欧叶云是 OPPO 门店员工用来查货、开单的工作工具。核心模块满意度下滑后，团队带着工单与问卷里反复出现的问题走进门店，观察究竟是哪些操作耽误了接待。</p>
+          <p class="hero-role">主导跨岗位调研与驻店跟岗，负责体验策略；经跨团队评审，41 项议题进入迭代规划。</p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== 02 · 研究设计 ==================== -->
+  <section class="band band-paper" id="s02">
+    <div class="wrap">
+      <div class="res-split">
+        <figure class="res-photo reveal">
+          <button type="button" class="media-btn is-photo js-zoom" data-title="门店访谈现场 · 天津">
+            <img src="retail-evidence/field.jpg" alt="天津门店访谈现场，团队与一线门店员工围坐交流工作流程" loading="lazy" decoding="async">
+            <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>放大现场照</span>
+          </button>
+          <figcaption class="fig-cap"><span>天津门店访谈现场</span><span>按岗位还原真实任务流</span></figcaption>
+        </figure>
 
-  <section id="cases" class="wrap" aria-label="两个案例">
-    <article id="assistant" aria-labelledby="stock">
-      <div class="chapter-index">05 <span>查货与开单 · 库存概念设计</span></div>
-      <h2 id="stock">顾客还在挑颜色，系统却要先选定一款</h2>
-      <p class="lead">顾客问“256 GB 还有哪些颜色？”导购要当场说出能卖哪几款。我把查库存和开单的记录放在一起，发现两个入口都让导购提前做了选择。</p>
-      <div class="raw-pair">
         <div>
-          <h3>查货时，一次只能看一款</h3>
-          <p>导购要记下数量，再点开下一个颜色。</p>
-          <figure class="case-ledger">
-            <button type="button" class="enlarge"><img src="retail-evidence/stock.png" alt="库存查询一屏只能看一个商品，部分信息已遮挡" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>问题台账 · 库存查询</figcaption>
-          </figure>
-        </div>
-        <div>
-          <h3>开单时，选完才发现没货</h3>
-          <p>缺货的型号也能点，导购只好退回重选。</p>
-          <figure class="case-ledger">
-            <button type="button" class="enlarge"><img src="retail-evidence/sale.png" alt="开单时无货型号没有置灰，部分信息已遮挡" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>问题台账 · 开单选品</figcaption>
-          </figure>
+          <div class="kicker"><code>02</code><i></i><span>研究设计</span></div>
+          <h2 class="h-chapter">同样是查库存，<br>下一步要做什么？</h2>
+          <p class="lead">团队先用 AI 梳理了 10 个高频低分模块的工单和问卷。单看“库存查询”，很难知道员工查完这个数以后要做哪一项决定。</p>
+
+          <div class="res-ask-box">
+            <div class="res-ask-head">
+              <span class="res-ask-label" id="routeLabel">当前视角 · 导购</span>
+              <button type="button" class="text-action" id="outlineTrigger" data-src="retail-evidence/interview-outline-guide.png" data-title="导购原始访谈提纲节选">查看原始访谈提纲 ↗</button>
+            </div>
+            <p class="res-question" id="routeQuestion">导购上次查库存，是顾客问起了哪一款，还是接待前先看一遍？</p>
+          </div>
         </div>
       </div>
-      <div class="journey">
-        <div>
-          <blockquote>“我们不看货号，我们只看配置颜色。”</blockquote>
-          <cite>3 月 24 日 · 一线销售访谈</cite>
-          <p>对照两类门店的销售旅程，我发现导购先问容量，再推荐有货的颜色。<strong>同样是找库房要表，原因却不同。</strong>有的店想在电脑上一眼比全，有的店查不到库存或担心数量不准，要找库房核实。</p>
-        </div>
-        <figure class="case-excerpt case-inventory">
-            <button type="button" class="enlarge"><img src="retail-evidence/interview-stock.png" alt="四家门店谈用表格查库存、逐个点开商品和核对库存" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>四家门店访谈 · 查货和选品</figcaption>
-          </figure>
+
+      <!-- Three simultaneous work-routes -->
+      <div class="routes-bar reveal" role="group" aria-label="切换岗位路线查看对应的决定与提纲">
+        <button type="button" class="route-btn" data-route="guide" aria-pressed="true">
+          <div class="route-role">导购 <span>面向顾客</span></div>
+          <div class="route-chain"><span>接待顾客</span><i>→</i><b>查货选机</b><i>→</i><span>开单</span></div>
+          <p class="route-why">面对眼前顾客，得立刻知道今天能卖哪款。</p>
+        </button>
+        <button type="button" class="route-btn" data-route="rep" aria-pressed="false">
+          <div class="route-role">业务员 <span>巡店补货</span></div>
+          <div class="route-chain"><span>拜访门店</span><i>→</i><b>核对库存</b><i>→</i><span>补货</span></div>
+          <p class="route-why">走访门店时，要判断哪些缺口货品该补。</p>
+        </button>
+        <button type="button" class="route-btn" data-route="mgr" aria-pressed="false">
+          <div class="route-role">区域经理 <span>辖区巡检</span></div>
+          <div class="route-chain"><span>看辖区数据</span><i>→</i><b>找异常</b><i>→</i><span>跟进门店</span></div>
+          <p class="route-why">面对多店汇总，先挑出哪家店值得跟进。</p>
+        </button>
       </div>
-      <div class="records maps">
-      <figure>
-            <button type="button" class="enlarge"><img src="assets/ouyeyun-journey-mono.jpg" alt="体验专卖店的产品销售与导购体验地图" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>体验专卖店 · 销售旅程图</figcaption>
-          </figure>
-      <figure>
-            <button type="button" class="enlarge"><img src="assets/ouyeyun-journey-multi.jpg" alt="综合卖场的产品销售与导购体验地图" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>综合卖场 · 销售旅程图</figcaption>
-          </figure>
+
+      <div class="res-foot">
+        <p class="prose">访谈时，请导购回忆上一次接待，听业务员从出门拜访讲起。但访谈只能听见记忆里的主线——要看导购怎么在几件事之间被频繁打断、来回切换，还得在店里跟上一整班。</p>
+        <div class="scope-strip">
+          <div><b>3–4 月首轮访谈：</b>覆盖 3 城、12 店、5 类岗位（导购、店长、库管、业务员、运营主管）共 18 人，含同业对照。</div>
+          <div><b>5 月驻店跟岗：</b>团队在 6 城门店全天跟岗，接触 40 多位店长和导购。两轮范围分别统计。</div>
+        </div>
+      </div>
     </div>
-      <div class="decision" id="decision">
-        <h3>保留两个入口，<br>共用一张选品表</h3>
-        <p>我建议在查货和开单时都按容量展示各色可售量。但排版解决不了数据缺失。<strong>库存为零才显示售罄，没接入就提示向库房核实。</strong></p>
+  </section>
+
+  <!-- ==================== 03 · 驻店跟岗（方案 A · 纵向时间叙事） ==================== -->
+  <section class="band band-white" id="s03">
+    <div class="wrap">
+      <div class="day-head">
+        <div class="kicker"><code>03</code><i></i><span>驻店跟岗</span></div>
+        <h2 class="h-chapter">导购的一天</h2>
+        <p class="lead">10:10 开始补录昨天的国补订单。三个半小时后，手记里又出现了同一件事。中间这段时间，导购收了货、接待顾客、办完以旧换新，还帮顾客迁移了半小时资料。</p>
       </div>
-      <div class="showcase" id="concept">
-        <div class="range-head"><h3>选颜色时，就能看到库存</h3><small>操作复盘与概念稿 · 模拟数据</small></div>
-        <div class="compare-views">
-          <div class="old-view">
-            <h4>原流程 <span>先选型号，再查数量</span></h4>
-            <div class="device">
-              <div class="specs">选择颜色 <span>256 GB</span></div>
-              <div class="choice-old">
-                <div><i class="phone blue"></i>蓝色</div><div><i class="phone silver"></i>银色</div>
-              </div>
-              <div class="backtrack">选中蓝色<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>发现缺货<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>返回重选</div>
+
+      <div class="day-grid">
+        <!-- Left: Vertical Timeline with Hairline Loop 10:10 <-> 13:40 -->
+        <div class="tl-wrap reveal" id="tlWrap">
+          <svg class="tl-loop" id="tlLoop" aria-hidden="true"></svg>
+          <ol class="tl-list" id="tlList">
+            <li class="tl-item" data-time="09:30" data-note="在商场中庭开晨会，随后开门陈列样机，准备迎接早间客流。">
+              <time>09:30</time>
+              <div class="tl-text"><b>晨会</b><span>在商场中庭开会，随后开店。</span></div>
+            </li>
+            <li class="tl-item is-linked" id="tlStart" data-time="10:10" data-note="上午刚得空开始补录昨天的国补订单，但没做完就被快递收货与进店顾客连续打断。">
+              <time>10:10</time>
+              <div class="tl-text"><b>补录订单</b><span>把昨天的国补订单录入系统。</span><em class="tl-loop-note">中途搁下</em></div>
+            </li>
+            <li class="tl-item" data-time="10:30" data-note="快递到店，手工逐件核对并扫码收货。">
+              <time>10:30</time>
+              <div class="tl-text"><b>收货</b><span>快递送到，手工收货。</span></div>
+            </li>
+            <li class="tl-item is-focus" id="tlFocus" data-time="11:32" data-note="把时间拨回 11:32。顾客就在柜台前，导购从企业微信查完权益，又切到欧叶云看库存。这一次，最想知道的是哪款手机能卖。">
+              <time>11:32</time>
+              <div class="tl-text"><b>接待与查货</b><span>企业微信查权益，欧叶云查可调拨库存。</span></div>
+            </li>
+            <li class="tl-item" data-time="11:48" data-note="确认购买后同时处理两项业务：一部手机测旧机估价，另一部同步开新机订单。">
+              <time>11:48</time>
+              <div class="tl-text"><b>估价与开单</b><span>一部手机估旧机价格，另一部开单。</span></div>
+            </li>
+            <li class="tl-item" data-time="12:15" data-note="顾客旧机资料较多，迁移耗时约 30 分钟，占满午间窗口。">
+              <time>12:15</time>
+              <div class="tl-text"><b>资料迁移</b><span>开始帮顾客转移手机资料。</span></div>
+            </li>
+            <li class="tl-item is-linked" id="tlResume" data-time="13:40" data-note="距离 10:10 已经过去三个半小时，顾客离开后才回头接上上午搁下的国补订单。">
+              <time>13:40</time>
+              <div class="tl-text"><b>接着补单</b><span>回到上午搁下的国补订单。</span><em class="tl-loop-note">接续 10:10</em></div>
+            </li>
+            <li class="tl-item" data-time="17:18" data-note="晚高峰再次进入同样节奏：介绍权益、查库存、申请调拨、开单。">
+              <time>17:18</time>
+              <div class="tl-text"><b>再次接待</b><span>介绍权益、查库存、调拨、开单。</span></div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Right: Sticky Focal Reading + Authentic Field Note & Photos -->
+        <div class="day-sticky reveal">
+          <div class="day-callout">
+            <small id="dayCalloutTime">焦点时刻 · 11:32</small>
+            <p id="dayCalloutText">把时间拨回 11:32。顾客就在柜台前，导购从企业微信查完权益，又切到欧叶云看库存。这一次，最想知道的是哪款手机能卖。</p>
+          </div>
+
+          <div class="day-evidence">
+            <figure class="note-sheet">
+              <button type="button" class="media-btn js-zoom" data-title="驻店手记原图 · 导购的一天">
+                <img src="retail-evidence/may-shift.jpg" alt="驻店手记原图，记录 9:30 到 17:18 导购一天的工作节点" loading="lazy" decoding="async">
+                <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>看原手记</span>
+              </button>
+              <figcaption class="fig-cap"><span>驻店手记原图</span></figcaption>
+            </figure>
+
+            <div class="day-photos">
+              <figure>
+                <button type="button" class="media-btn is-photo js-zoom" data-title="收银台核对纸质单据">
+                  <img src="retail-evidence/may-cashier.jpg" alt="收银台核对纸质单据实拍" loading="lazy" decoding="async">
+                  <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                </button>
+                <figcaption class="fig-cap"><span>收银台核对单据</span></figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="media-btn is-photo js-zoom" data-title="库房整理货箱">
+                  <img src="retail-evidence/may-stockroom.jpg" alt="店员在库房整理货箱实拍" loading="lazy" decoding="async">
+                  <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                </button>
+                <figcaption class="fig-cap"><span>库房理货与盘点</span></figcaption>
+              </figure>
             </div>
           </div>
-          <div class="new-view">
-            <h4>概念稿 <span>看各色库存，当场比较</span></h4>
-            <div class="device">
-              <div class="specs">选择颜色 <span>256 GB · 本店可售</span></div>
-              <div class="stock-view" aria-live="polite" aria-atomic="true" data-view="empty">
-                <div class="choice-new">
-                  <div><i class="phone blue"></i>蓝色<b id="blue-count">0 台</b></div>
-                  <div><i class="phone silver"></i>银色<b id="silver-count">2 台</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 · 销售旅程（方案 B · 平行路径对照）与归因 ==================== -->
+  <section class="band band-paper" id="s04">
+    <div class="wrap">
+      <div class="journey-head">
+        <div>
+          <div class="kicker"><code>04</code><i></i><span>销售旅程与归因</span></div>
+          <h2 class="h-chapter">查货，得等顾客决定买吗？</h2>
+        </div>
+      </div>
+
+      <!-- Plan B: Parallel Path Alignment Comparison -->
+      <div class="parallel-stage reveal" aria-label="两类门店查货时机的平行路径对照">
+        <div class="p-track">
+          <div class="p-meta">
+            <b>体专店</b>
+            <span>销售中 · 确认库存与拿货</span>
+          </div>
+          <div class="p-rail">
+            <div class="p-node"><span class="p-dot">01</span><b>进店接待</b><small>了解需求、介绍样机</small></div>
+            <div class="p-node"><span class="p-dot">02</span><b>试机比较</b><small>顾客确认意向机型</small></div>
+            <div class="p-node"><span class="p-dot">03</span><b>决定购买</b><small>确定容量与颜色</small></div>
+            <div class="p-node is-hit"><span class="p-dot">查</span><b>确认库存与调拨</b><small>本店缺货则查别店、电话确认、申请调拨</small></div>
+            <div class="p-node"><span class="p-dot">05</span><b>开单拿货</b><small>结账交付</small></div>
+          </div>
+        </div>
+
+        <div class="p-track">
+          <div class="p-meta">
+            <b>综合门店</b>
+            <span>销售前 · 先了解库存</span>
+          </div>
+          <div class="p-rail">
+            <div class="p-node is-hit"><span class="p-dot">查</span><b>接待前摸清库存</b><small>提前看清可售款，兼顾经销商系统数据差异</small></div>
+            <div class="p-node"><span class="p-dot">02</span><b>进店接待</b><small>心里有数、定向推荐</small></div>
+            <div class="p-node"><span class="p-dot">03</span><b>多品牌比价</b><small>快速对照有货机型</small></div>
+            <div class="p-node"><span class="p-dot">04</span><b>确认权益</b><small>核对门店与平台活动</small></div>
+            <div class="p-node"><span class="p-dot">05</span><b>开单成交</b><small>核销交付</small></div>
+          </div>
+        </div>
+
+        <div class="p-verdict">
+          <p>把查货放进开单页，只能照顾到临近成交的那一步。可在顾客进店前，导购连订单都没有——<em>独立查货的入口得留着。</em></p>
+          <small>下文两张完整销售旅程图分别来自体专店与综合门店的实地跟岗，按店型记录各自真实的接待与查货节奏。</small>
+        </div>
+      </div>
+
+      <!-- Full-width Panoramic Journey Maps BEFORE solution -->
+      <div class="reveal">
+        <div class="jmap-bar">
+          <div class="tab-line" role="group" aria-label="切换门店类型查看完整旅程图">
+            <button type="button" data-jmap="mono" aria-pressed="true">体专店 · 销售旅程图</button>
+            <button type="button" data-jmap="multi" aria-pressed="false">综合门店 · 销售旅程图</button>
+          </div>
+          <span class="fig-cap" style="margin:0">点击旅程图放大拖拽查看细节</span>
+        </div>
+
+        <div class="jmap-stage">
+          <figure class="jmap-pane" id="jmap-mono">
+            <button type="button" class="media-btn js-zoom" data-title="体专店 · 产品销售与导购体验旅程图">
+              <img src="assets/ouyeyun-journey-mono.jpg" alt="体验专卖店的产品销售与导购体验地图" loading="lazy" decoding="async">
+              <span class="jmap-pin" style="left:60%;top:16%"><i></i>销售中 · 确认库存与调拨节点</span>
+              <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>放大完整原图</span>
+            </button>
+            <figcaption class="jmap-desc">
+              <span>体专店旅程中，顾客决定购买后导购再确认库存与拿货；本店缺货时需查别店、致电确认并申请调拨。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="jmap-pane" id="jmap-multi" hidden>
+            <button type="button" class="media-btn js-zoom" data-title="综合门店 · 产品销售与导购体验旅程图">
+              <img src="assets/ouyeyun-journey-multi.jpg" alt="综合门店的产品销售与导购体验地图" loading="lazy" decoding="async">
+              <span class="jmap-pin" style="left:11%;top:16%"><i></i>销售前 · 提前摸清库存</span>
+              <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>放大完整原图</span>
+            </button>
+            <figcaption class="jmap-desc">
+              <span>部分综合门店导购会在接待前先看一遍库存，提前知道能推荐哪些款；同时涉及经销商系统，可见数据范围存在差别。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Second Beat: Cross-Module Attribution -->
+      <div class="sub-beat">
+        <h3 class="h-sub">顾客想先比较，系统却要先选定</h3>
+        <p class="lead">查库存得逐款看，开单要点进型号才知道缺货，对比碎屏险保费和期限也要先选定机型。按功能分派，这三条反馈会落到不同的产品团队。</p>
+
+        <div class="converge-grid reveal" aria-label="三条跨模块反馈汇入同一选机障碍">
+          <ul class="conv-list">
+            <li>
+              <div class="conv-top"><b>查库存</b><button type="button" class="ledger-link" data-sheet="1">台账 09 ↗</button></div>
+              <p>一次只能看一款，比较颜色要反复点开退出。</p>
+            </li>
+            <li>
+              <div class="conv-top"><b>开单选品</b><button type="button" class="ledger-link" data-sheet="3">台账 26 ↗</button></div>
+              <p>缺货的型号也能选，点进去才发现没货。</p>
+            </li>
+            <li>
+              <div class="conv-top"><b>查碎屏险</b><button type="button" class="ledger-link" data-sheet="7">台账 53 ↗</button></div>
+              <p>想对比保费和期限，得先选定具体机型。</p>
+            </li>
+          </ul>
+
+          <svg class="conv-wires" viewBox="0 0 84 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 36 C44 36 38 110 82 110" stroke="#0e6b5e" stroke-opacity=".55" stroke-width="1.4"/>
+            <path d="M2 110 H82" stroke="#0e6b5e" stroke-opacity=".75" stroke-width="1.5"/>
+            <path d="M2 184 C44 184 38 110 82 110" stroke="#0e6b5e" stroke-opacity=".55" stroke-width="1.4"/>
+            <circle cx="3" cy="36" r="3" fill="#0e6b5e"/>
+            <circle cx="3" cy="110" r="3" fill="#0e6b5e"/>
+            <circle cx="3" cy="184" r="3" fill="#0e6b5e"/>
+            <circle cx="80" cy="110" r="3.5" fill="#0e6b5e"/>
+          </svg>
+
+          <div class="conv-result">
+            <div class="conv-pair">
+              <div class="conv-row"><span>系统要求</span><b>先选定 → 再看差异</b></div>
+              <div class="conv-row is-human"><span>顾客需要</span><b>先比较 → 再做决定</b></div>
+            </div>
+            <div class="conv-barrier">
+              <small>共同障碍 · 归入「核心信息分散」</small>
+              选之前，看不全关键信息
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-prose-row">
+          <p class="attr-callout">顾客想靠库存和保费来做决定，这些信息却要等他选完才能看到。把可售量和保费范围放到选机这一步，选定机型后再核价，才符合柜台前的交流顺序。</p>
+          <p class="prose">同样是查碎屏险，买完后查凭证就属于售后核验。把它也放进选机界面，只会多一个干扰项。</p>
+        </div>
+
+        <details class="drawer">
+          <summary>
+            <span>想看这套判断能不能复用？切换同一组 8 条反馈的两种分法</span>
+            <small>按需展开</small>
+          </summary>
+          <div class="drawer-body">
+            <div class="sort-head">
+              <p id="sortCaption">以下 8 条记录来自不同门店的脱敏转述，右侧为按场景重排后的共性原因与建议。</p>
+              <div class="pill-switch" role="group" aria-label="切换归类方式">
+                <button type="button" data-sort="module" aria-pressed="false">按功能看</button>
+                <button type="button" data-sort="scene" aria-pressed="true">按场景看</button>
+              </div>
+            </div>
+
+            <div class="scene-rows" id="byScene">
+              <div class="scene-row">
+                <div class="scene-when"><b>核对结果</b><span>这件事算办完了吗？</span></div>
+                <div class="scene-clues">
+                  <p><b>考勤打卡</b>打过卡，还收到打卡提醒。</p>
+                  <p><b>登记销量</b>已激活的设备，报销量时仍提示异常。</p>
                 </div>
-                <div class="conclusion"><b id="stock-label">蓝色已售罄</b><span id="advice">可推荐同容量的银色款。</span></div>
+                <div class="scene-ded"><b>看不清最终结果</b><span>先说现在是否成功、还要不要处理，历史异常留在详情里。</span></div>
               </div>
+              <div class="scene-row">
+                <div class="scene-when"><b>接待顾客</b><span>现在能给他哪些选择？</span></div>
+                <div class="scene-clues">
+                  <p><b>库存查询</b>逐个点开规格，才能比哪款有货。</p>
+                  <p><b>碎屏险</b>顾客还没选定机型，就想先比较保费。</p>
+                </div>
+                <div class="scene-ded"><b>做选择前缺少比较依据</b><span>选机时就能看到不同配置的可售量和保费范围，定好机型再核价。</span></div>
+              </div>
+              <div class="scene-row">
+                <div class="scene-when"><b>接着做完</b><span>刚才做过的还算吗？</span></div>
+                <div class="scene-clues">
+                  <p><b>扫码收货</b>连续扫码出错，部分货品要重扫。</p>
+                  <p><b>开单结算</b>顾客加购一件商品，之前选的活动被清空。</p>
+                </div>
+                <div class="scene-ded"><b>已完成的步骤被重置</b><span>保留已确认的部分，只补扫失败项或重核受影响的优惠。</span></div>
+              </div>
+              <div class="scene-row">
+                <div class="scene-when"><b>接待中途</b><span>哪件事值得打断我？</span></div>
+                <div class="scene-clues">
+                  <p><b>线上订单</b>怕漏掉新单，接待时也得反复刷新。</p>
+                  <p><b>小 O 课堂</b>新机首销忙，学习任务却催着完成。</p>
+                </div>
+                <div class="scene-ded"><b>提醒的时机不对</b><span>限时订单及时提醒，学习任务留到空闲时，顾客来了随时能暂停。</span></div>
+              </div>
+            </div>
+
+            <div class="mod-grid" id="byModule" hidden></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05 · 主案例：查货与开单 ==================== -->
+  <section class="band band-white" id="s05">
+    <div class="wrap">
+      <!-- Part 1: Diagnosis -->
+      <div class="kicker"><code>05</code><i></i><span>查货与开单 · 诊断</span></div>
+      <h2 class="h-chapter">都找库房要表，原因却不同</h2>
+      <p class="lead">有导购说，手机上一次只能查一款，电脑上一张表就能看全。另一家店的导购却连自己的门店都搜不到。还有人发现页面上的数字和店里的实物对不上。</p>
+
+      <figure class="pano-evidence reveal">
+        <button type="button" class="media-btn js-zoom" data-title="四家门店查货访谈原图">
+          <img src="retail-evidence/interview-stock.png" alt="四家门店谈用表格查库存、逐个点开商品和核对库存的访谈节选" loading="lazy" decoding="async">
+        </button>
+        <figcaption class="fig-cap">
+          <span>四家门店关于查货与要表的原始访谈记录</span>
+          <button type="button" class="text-action js-zoom-src" data-src="retail-evidence/interview-stock.png" data-title="四家门店查货访谈原图">放大查看四店原声 ↗</button>
+        </figcaption>
+      </figure>
+
+      <div class="triage-cols reveal">
+        <div class="triage-col is-ui">
+          <small>情况 01 · 改界面有用</small>
+          <b>逐款查询</b>
+          <p>能看到数量，但每次只能点开一款，没法在顾客面前横向比较。</p>
+          <strong>解法：把同容量各色放在同一张表里看。</strong>
+        </div>
+        <div class="triage-col">
+          <small>情况 02 · 改界面没用</small>
+          <b>搜不到门店</b>
+          <p>系统里查不到本店数据，界面排得再整齐也没有结果。</p>
+          <strong>处理：先核实门店覆盖范围。</strong>
+        </div>
+        <div class="triage-col">
+          <small>情况 03 · 改界面没用</small>
+          <b>账实不符</b>
+          <p>页面数字和库房实物对不上，导购不敢当场承诺有货。</p>
+          <strong>处理：核对数据来源和最近同步时间。</strong>
+        </div>
+      </div>
+
+      <p class="prose">第一种情况，把几款手机放一起就有帮助。后两种即使换成表格，导购还是没法向顾客保证有货，必须先查清门店是否覆盖、数据从哪里来、最近一次同步是否成功。</p>
+
+      <!-- Counter-example: AI lookup -->
+      <aside class="ai-aside reveal">
+        <div>
+          <h3>换成 AI 查货，能跳过这一步吗？</h3>
+          <p class="prose">访谈中有一条来自小 O 助手的反馈：导购问某款手机有多少台，等了一会儿，助手又要求提供具体的商品编码。顾客还没选好，导购却得先去找那一款的编号——在需要一眼比全的时刻，直接看表比再追问一次更干脆。</p>
+        </div>
+        <blockquote class="ai-quote">
+          “像是库存之类的，我后台看一眼表格就知道了。”
+          <cite>一线访谈节选 · 小 O 助手查货试用反馈</cite>
+        </blockquote>
+      </aside>
+
+      <!-- Part 2: Design Proposal & Synced Interactive Prototype -->
+      <div class="sub-beat" id="s05-proposal">
+        <div class="kicker"><code>05</code><i></i><span>查货与开单 · 设计提案</span></div>
+        <h3 class="h-sub">入口各自保留，选品时共用一张表</h3>
+        <p class="lead">顾客还在考虑时，导购可以单独查货。等顾客决定买单，开单页还得再选一遍商品。两个入口都要回答同一个问题：选好容量以后，哪几种颜色今天能带走？</p>
+
+        <!-- Interactive Stage: Subject Fixed, Both Sides Respond to Same Inventory Context -->
+        <div class="proto-stage reveal" id="stockDemo">
+          <div class="proto-context">
+            <div class="customer-ask">
+              <small>顾客当前问题 · 256 GB</small>
+              <b>256 GB 还有哪些颜色，今天能直接带走？</b>
+            </div>
+            <div class="pill-switch" role="group" aria-label="切换库存情境，两侧同题对照">
+              <button type="button" data-stock="available" aria-pressed="false">有现货</button>
+              <button type="button" data-stock="empty" aria-pressed="true">蓝色售罄</button>
+              <button type="button" data-stock="unknown" aria-pressed="false">库存未知</button>
+            </div>
+          </div>
+
+          <div class="proto-pair">
+            <!-- Left: Legacy Flow (Synced to Same State!) -->
+            <div class="phone-frame" id="oldFrame" aria-live="polite">
+              <div class="pf-top"><b>原流程</b><span>先选具体型号，再查数量</span></div>
+              <div class="pf-spec"><span>选择颜色</span><code>256 GB</code></div>
+              <div class="sku-row">
+                <div class="sku-tile is-picked" id="oldBlue"><i class="phone-silhouette blue"></i><span class="sku-name">蓝色</span></div>
+                <div class="sku-tile" id="oldSilver"><i class="phone-silhouette silver"></i><span class="sku-name">银色</span></div>
+              </div>
+              <div class="pf-status is-old-warn" id="oldStatus"><b>路径折返</b>选中蓝色点进去 → 发现缺货 → 退回重选银色</div>
+            </div>
+
+            <!-- Right: Proposal Flow (Synced to Same State!) -->
+            <div class="phone-frame is-proposal" id="newFrame" aria-live="polite">
+              <div class="pf-top"><b>重构方案</b><span>同屏看各色可售量，当场比较</span></div>
+              <div class="pf-spec"><span>选择颜色</span><code>256 GB · 本店可售</code></div>
+              <div class="sku-row">
+                <div class="sku-tile is-zero" id="newBlue"><i class="phone-silhouette blue"></i><span class="sku-name">蓝色</span><span class="sku-qty" id="newBlueQty">0 台</span></div>
+                <div class="sku-tile is-best" id="newSilver"><i class="phone-silhouette silver"></i><span class="sku-name">银色</span><span class="sku-qty" id="newSilverQty">2 台</span></div>
+              </div>
+              <div class="pf-status is-new-ok" id="newStatus"><b>蓝色已售罄</b>保留蓝色位置不隐藏，可当场推荐同容量银色（2 台）。</div>
+            </div>
+          </div>
+
+          <div class="proto-rule-bar">
+            <p class="redline-quote">只有可售量明确为零，<br>才能告诉顾客售罄。</p>
+            <ul class="state-legend">
+              <li><b>有现货</b><span>蓝 3 台 / 银 2 台</span><div>可直接推荐顾客意向的蓝色款。</div></li>
+              <li><b>蓝色售罄</b><span>蓝 0 台 / 银 2 台</span><div>保留蓝色位置，不退出即可改荐银色。</div></li>
+              <li><b>库存未知</b><span>两款均待核实</span><div>明确提示先联系库房，不承诺现货，也不误标售罄。</div></li>
+            </ul>
+          </div>
+          <p class="proto-note">注：256 GB、颜色与数量均为概念演示数据。门店未接入只是模拟的未知状态之一，不能仅凭“搜不到门店”推定具体原因。</p>
+        </div>
+
+        <div class="ledger-strips reveal">
+          <figure>
+            <button type="button" class="media-btn js-zoom" data-title="问题台账 · 库存查询原图">
+              <img src="retail-evidence/stock.png" alt="问题台账库存查询条目，一屏只能看一个商品" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="fig-cap">
+              <span>问题台账 · 库存查询（单屏仅能看一款）</span>
+              <button type="button" class="text-action js-zoom-src" data-src="retail-evidence/stock.png" data-title="问题台账 · 库存查询原图">放大原图 ↗</button>
+            </figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="media-btn js-zoom" data-title="问题台账 · 开单选品原图">
+              <img src="retail-evidence/sale.png" alt="问题台账开单选品条目，无货型号没有置灰" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="fig-cap">
+              <span>问题台账 · 开单选品（无货型号未置灰）</span>
+              <button type="button" class="text-action js-zoom-src" data-src="retail-evidence/sale.png" data-title="问题台账 · 开单选品原图">放大原图 ↗</button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06 · 小 O 课堂（补充一次 AI 设计判断） ==================== -->
+  <section class="band band-paper" id="s06">
+    <div class="wrap">
+      <div class="class-top">
+        <figure class="reveal">
+          <button type="button" class="media-btn is-photo js-zoom" data-title="柜台上的小 O 课堂">
+            <img src="retail-evidence/classroom.jpg" alt="门店柜台上的手机正在播放小 O 课堂课程" loading="lazy" decoding="async">
+            <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>放大现场照</span>
+          </button>
+          <figcaption class="fig-cap"><span>柜台上的小 O 课堂</span><span>5 月驻店实拍</span></figcaption>
+        </figure>
+
+        <div>
+          <div class="kicker"><code>06</code><i></i><span>小 O 课堂 · 陪练构想</span></div>
+          <h2 class="h-chapter">参数说对了，<br>顾客的疑问解开了吗？</h2>
+          <p class="prose">柜台前，知道参数和听懂顾客是两件事。有导购认可课程里的操作演示，也有人反馈，陪练只要答到关键词就能过关。</p>
+          <p class="prose"><strong>知识考核</strong>要核实参数准确，换一种说法也应该判对；<strong>接待陪练</strong>更值得看的，是导购听出了几层顾虑，以及下一句怎么追问。</p>
+        </div>
+      </div>
+
+      <!-- Fixed Customer Question Left, Local Dynamic Feedback / Pause Right -->
+      <div class="coach-stage reveal" id="coachStage">
+        <div class="coach-bar">
+          <span>模拟接待题 · 陪练示例</span>
+          <button type="button" class="pause-toggle" id="coachPauseBtn" aria-pressed="false">顾客来了，先暂停</button>
+        </div>
+
+        <div class="coach-grid">
+          <div class="coach-fixed" id="coachQuestionBox">
+            <small>顾客真实追问</small>
+            <p>“我经常出差，晚上还想拍孩子，这款手机合适吗？”</p>
+          </div>
+
+          <div class="coach-dynamic" id="coachDynamic">
+            <div class="coach-active" id="coachActive">
+              <div class="pill-switch" role="group" aria-label="切换两种导购回答对比 AI 反馈">
+                <button type="button" data-ans="a" aria-pressed="true">回答 A · 只讲卖点</button>
+                <button type="button" data-ans="b" aria-pressed="false">回答 B · 回应两层需求</button>
+              </div>
+              <p class="coach-ans" id="coachAns">“这款续航好，出差很合适。”</p>
+              <div class="coach-fb" aria-live="polite">
+                <small>AI 陪练反馈示意</small>
+                <span id="coachFb">回应了出差续航，但漏掉了“晚上拍孩子”这层夜间拍摄顾虑。</span>
+              </div>
+            </div>
+
+            <div class="coach-paused" id="coachPaused" hidden>
+              <b>练习已暂停，已保留本次上下文</b>
+              <p id="coachPausedMsg">刚才回应了出差续航，还剩“夜间拍摄”没有聊完。接待完顾客回来，可以直接从这一步接上。</p>
+              <button type="button" class="resume-cta" id="coachResumeBtn">顾客走了，接着练这题</button>
             </div>
           </div>
         </div>
-        <div class="try-stock">
-          <span>切换概念稿的库存状态</span>
-          <div class="choices" role="group" aria-label="切换查库存场景">
-            <button type="button" data-stock="available" aria-pressed="false">有现货</button>
-            <button type="button" data-stock="empty" aria-pressed="true">蓝色售罄</button>
-            <button type="button" data-stock="unknown" aria-pressed="false">未接入</button>
+
+        <div class="coach-foot">
+          <div><strong>若后续验证：</strong>先请资深带教独立评同一组答案，再对照检查 AI 漏掉了什么、是否能认可自然口语同义表达。</div>
+          <div><strong>状态边界：</strong>以上预设对话仅演示设计思路；当前仅搜索入口文字重叠进入开发修复，不能由此推出新评测或暂停续练已经上线。</div>
+        </div>
+      </div>
+
+      <div class="class-evidence reveal">
+        <figure>
+          <button type="button" class="media-btn js-zoom" data-title="四店访谈 · 学习渠道原图">
+            <img src="retail-evidence/interview-class.png" alt="四店访谈关于学习话术渠道与课程操作演示的反馈节选" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="fig-cap">
+            <span>四店访谈 · 平时去哪学话术</span>
+            <button type="button" class="text-action js-zoom-src" data-src="retail-evidence/interview-class.png" data-title="四店访谈 · 学习渠道原图">放大原图 ↗</button>
+          </figcaption>
+        </figure>
+        <figure class="teach-tall">
+          <button type="button" class="media-btn js-zoom" data-title="台账原图 · 陪练判分反馈">
+            <img src="retail-evidence/teaching-log.png" alt="导购反馈陪练只认关键词、销售课程缺少客观评价" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="fig-cap">
+            <span>台账 · 判分反馈</span>
+            <button type="button" class="text-action js-zoom-src" data-src="retail-evidence/teaching-log.png" data-title="台账原图 · 陪练判分反馈">放大 ↗</button>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 07 · 评审分歧与推进结果 ==================== -->
+  <section class="band band-white" id="s07">
+    <div class="wrap">
+      <!-- Part 1: Store 360 Disagreement -->
+      <div class="kicker"><code>07</code><i></i><span>跨团队评审 · 门店 360</span></div>
+      <h2 class="h-chapter">导购嫌报表太满，<br>为什么没删指标？</h2>
+      <p class="lead">导购、店长和区域经理关心的数据不同。第一版建议按岗位精简报表，产品团队提出了异议——他们希望导购也能看懂整家门店的经营情况。</p>
+
+      <div class="r360-grid reveal">
+        <div class="r360-proof">
+          <figure>
+            <button type="button" class="media-btn js-zoom" data-title="门店 360 报表 · 台账第 29 条处理意见">
+              <img src="retail-evidence/ledger-report.png" alt="门店 360 报表台账原图，产品回复暂不按角色区分，希望培养导购看数据的意识" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="fig-cap">
+              <span>台账第 29 条 · 产品团队真实回复</span>
+              <button type="button" class="text-action js-zoom-src" data-src="retail-evidence/ledger-report.png" data-title="门店 360 报表 · 台账第 29 条处理意见">放大原图 ↗</button>
+            </figcaption>
+          </figure>
+          <div class="r360-objection">
+            <small>产品团队的顾虑</small>
+            <p>报表除了帮员工完成眼下的任务，也要让一线逐渐熟悉整家门店在看哪些经营指标。</p>
+          </div>
+          <p class="prose" style="margin-top:18px">回看现场，同一个人在达标和未达标时想看的内容也不同：平时扫一眼结果就够了，评价掉下来，才会去翻顾客到底说了什么。<strong>于是把建议调整为：保留全量指标，只在评价未达标时，把「顾客反馈」排到最前面。</strong></p>
+        </div>
+
+        <!-- Same Report, Smooth FLIP Reorder of Only "顾客反馈" -->
+        <div>
+          <div class="report-sim" id="reportSim">
+            <div class="report-sim-bar">
+              <b>门店 360 经营看板</b>
+              <div class="pill-switch" role="group" aria-label="切换达标与未达标查看报表排序变化">
+                <button type="button" data-r360="normal" aria-pressed="true">达标时</button>
+                <button type="button" data-r360="miss" aria-pressed="false">评价未达标</button>
+              </div>
+            </div>
+
+            <ul class="report-list" id="reportList" aria-live="polite">
+              <li class="report-row" data-key="sales">
+                <span class="r-idx">01</span>
+                <div><b>销售概览</b><small>全店日销与机型结构</small></div>
+                <span class="r-val">达成 104%</span>
+              </li>
+              <li class="report-row" data-key="traffic">
+                <span class="r-idx">02</span>
+                <div><b>客流趋势</b><small>进店转化与时段分布</small></div>
+                <span class="r-val">较上周 +6%</span>
+              </li>
+              <li class="report-row" data-key="feedback">
+                <span class="r-idx">03</span>
+                <div><b>顾客反馈</b><small>满意度评分与差评原声</small></div>
+                <span class="r-val" id="fbVal">评分 4.8</span>
+              </li>
+            </ul>
+            <p class="r360-footnote" id="r360Cap">常规原顺序：三项经营指标完整保留。切换至「评价未达标」查看重排示意。</p>
+          </div>
+          <p class="r360-footnote">记录 29 当前状态为待处理（暂不按角色区分）；按达标状态调整排序属于评审后的后续设计提议，尚未获上线确认。</p>
+        </div>
+      </div>
+
+      <!-- Part 2: Separate Counts & Concrete Progress -->
+      <div class="sub-beat">
+        <div class="kicker"><code>07</code><i></i><span>推进结果</span></div>
+        <h3 class="h-sub">哪些问题交给设计，哪些要继续查？</h3>
+        <p class="lead">把 74 条现场反馈按任务和原因重看，归为 9 类：其中 7 类形成设计策略，涉及数据同步的交给研发排查，功能覆盖范围由产品确认。跨产品评审中，先看会不会让眼前这笔交易做不下去，再确认谁负责、下一步做什么。</p>
+
+        <!-- Two strictly separated counts -->
+        <div class="counts-split reveal">
+          <div class="count-col">
+            <small>门店研究归类（含重复反馈）</small>
+            <div class="big-eq">
+              <b>74</b><span>条现场反馈</span><i>→</i>
+              <b>9</b><span>类共性问题</span><i>→</i>
+              <b class="is-pine">7</b><span>个设计方向</span>
+            </div>
+            <p class="prose">其余 2 类（运行与同步异常、关键功能待上线）明确划归研发排查与产品排期，不强行用界面方案消化底层问题。</p>
+          </div>
+
+          <div class="count-col">
+            <small>跨产品团队评审</small>
+            <div class="big-eq">
+              <b>72</b><span>项评审议题</span><i>·</i>
+              <b class="is-pine">41</b><span>项进入迭代规划</span>
+            </div>
+            <p class="prose">每项均确认责任团队与下一步动作，其余分流至补充现场取证、底层技术攻坚、跨产品域统筹或现有规则覆盖。</p>
           </div>
         </div>
-      </div>
-      <details class="further ask-demo">
-        <summary>换成 AI 查货，为什么仍需要这张列表？<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-        <div>
-          <div class="ask">蓝色 256 GB 这款有现货吗？</div>
-          <p class="reply">请提供具体的商品编码，以便查询对应库存。</p>
-          <small>3 月 26 日 · 按访谈中试用助手的过程复述</small>
-          <p>要求提供编码，导购就得先回到选品页找。我会让助手用机型、容量和颜色筛出候选项，沿用上面的列表。查不到数据时，保留向库房确认的提示。</p>
-        </div>
-      </details>
-    </article>
 
-    <article id="classroom" aria-labelledby="class-title">
-      <div class="chapter-index">06 <span>小 O 课堂 · AI 陪练构想</span></div>
-      <h2 id="class-title">通过了 AI 考核，就能答好顾客的追问吗？</h2>
-      <div class="learning">
-        <div>
-          <p>小 O 课堂让 AI 扮演顾客，给导购的回答打分。我把考核反馈和导购准备话术的方式放在一起看。</p>
-          <h3>考核时，背关键词就可能过关</h3>
-          <p>有人换个说法就过不了，照念参数却能过。有人干脆请另一个 AI 写答案。也有导购觉得这套话术太生硬，留不住顾客。</p>
-          <h3>接待时，要说清楚怎么取舍</h3>
-          <p>有的课只讲优点。一位销售先看第三方评测，再去商城核实参数。他要判断，<strong>续航好、拍照一般，该推荐给爱拍照的顾客吗？</strong></p>
+        <!-- Clean 9-class overview (zero neon clutter) -->
+        <div class="atlas-clean reveal" aria-label="9 类共性问题与对应处理方向">
+          <div class="atlas-item"><b>01 业务流程中断</b><span>按任务串起操作 · 见查货开单</span></div>
+          <div class="atlas-item"><b>02 核心信息分散</b><span>选前集中展示决策信息 · 见查货开单</span></div>
+          <div class="atlas-item"><b>03 操作流程繁琐</b><span>批量处理，自动带入已有信息</span></div>
+          <div class="atlas-item"><b>04 成长与回报感知弱</b><span>学了能用，收益可查 · 见小 O 课堂</span></div>
+          <div class="atlas-item"><b>05 智能辅助不足</b><span>按真实场景给即用建议 · 见小 O 课堂</span></div>
+          <div class="atlas-item"><b>06 重要提醒被淹没</b><span>限时订单优先提醒，学习可随时暂停</span></div>
+          <div class="atlas-item"><b>07 系统术语难懂</b><span>改用门店日常用语命名</span></div>
+          <div class="atlas-item is-other"><b>08 运行与同步异常</b><span>研发排查 · 核对数据源与同步周期</span></div>
+          <div class="atlas-item is-other"><b>09 关键功能待上线</b><span>产品确认 · 明确门店覆盖与排期</span></div>
         </div>
-        <div class="class-proof">
-          <figure class="case-photo">
-            <button type="button" class="enlarge"><img src="retail-evidence/classroom.jpg" alt="柜台上的手机正在播放小 O 课堂课程" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>5 月 · 柜台上的小 O 课堂</figcaption>
-          </figure>
-          <figure class="case-excerpt case-learning">
-            <button type="button" class="enlarge"><img src="retail-evidence/interview-class.png" alt="有导购结合第三方平台和商城资料准备话术，也有人喜欢课堂的操作演示" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>四店访谈 · 学销售的渠道</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="retail-counterpoint">
-        <div><blockquote>“首先就是第三方平台，其次就是 OPPO 商城。”</blockquote><cite>3 月 24 日 · 销售谈平时去哪里学话术</cite></div>
-        <p>也有导购认可官方的操作演示。对照这些反馈，我发现<strong>讲准参数和回应顾虑，要用两套标准来评。</strong>首销时顾客随时进店，限时长课很难完成，练习也得能中断。</p>
-      </div>
-      <h3 class="lesson">拆解 AI 评测失真：把单一关键词打分拆成「考核」与「陪练」</h3>
-      <div class="split-target">
-        <div><b>知识考核 · 查事实准确</b><span>替代死记关键词</span><p>核实参数准确度，允许导购用自然口语同义表达，不再逼人找另一个 AI 代写。</p></div>
-        <div><b>接待陪练 · 练顾客追问</b><span>替代限时长课</span><p>针对真实犹豫场景趁空练一题；顾客进店随时暂停，空下来无缝续练。</p></div>
-      </div>
-      <details class="further demo-panel">
-        <summary>展开原图与交互演示 · 体验「参数考核 vs 场景陪练」<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-        <div class="classroom-record">
-          <figure class="case-teaching">
-            <button type="button" class="enlarge"><img src="retail-evidence/teaching-log.png" alt="导购反馈陪练只认关键词，销售课程缺少客观评价" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-            <figcaption>问题台账 · 陪练判分和课程内容</figcaption>
-          </figure>
-          <div><h3>关键词答对了，顾客的问题解决了吗？</h3>
-          <p>台账记录了判分和课程内容的反馈，判分问题还需回访。下面用预设对话演示我的想法。面对既常出差又要拍孩子的顾客，试试两种回答。</p></div>
-        </div>
-        <div class="practice" id="field-log">
-      <div class="subhead"><h3>一次练习，只解决一个顾客疑问</h3><small>陪练构想 · 预设对话</small></div>
-      <div class="practice-grid" id="practice-round">
-        <div>
-          <p class="speaker">顾客提问</p>
-          <p class="challenge">我经常出差，晚上还想拍孩子，这款手机合适吗？</p>
-          <div class="choices" role="group" aria-label="比较两种导购回答">
-            <button type="button" data-answer="short" aria-pressed="true">只讲卖点</button>
-            <button type="button" data-answer="follow" aria-pressed="false">回应两种需求</button>
+
+        <!-- 4 concrete records table -->
+        <table class="status-table reveal" aria-label="代表性议题当前推进状态">
+          <thead>
+            <tr>
+              <th>具体议题</th>
+              <th>当前状态</th>
+              <th>范围与推进说明</th>
+              <th>原始记录</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>店长每日库存表</td>
+              <td><span class="st-mark">已规划</span></td>
+              <td>规划多款同屏比较，范围限于该表。</td>
+              <td><button type="button" class="text-action" data-sheet="1">看台账 ↗</button></td>
+            </tr>
+            <tr>
+              <td>开单缺货置灰</td>
+              <td><span class="st-mark">商城跟进</span></td>
+              <td>已确认由商城团队负责改动。</td>
+              <td><button type="button" class="text-action js-zoom-src" data-src="retail-evidence/ledger-sale.png" data-title="台账第 26 条 · 开单缺货由商城跟进">看原图 ↗</button></td>
+            </tr>
+            <tr>
+              <td>小 O 课堂入口</td>
+              <td><span class="st-mark is-dev">开发中</span></td>
+              <td>修复搜索入口的文字、按钮重叠。</td>
+              <td><button type="button" class="text-action js-zoom-src" data-src="retail-evidence/ledger-class.png" data-title="台账第 38 条 · 小 O 课堂入口开发中">看原图 ↗</button></td>
+            </tr>
+            <tr>
+              <td>门店 360 报表</td>
+              <td><span class="st-mark is-wait">待处理</span></td>
+              <td>产品暂不按岗位拆分指标。</td>
+              <td><button type="button" class="text-action js-zoom-src" data-src="retail-evidence/ledger-report.png" data-title="台账第 29 条 · 门店 360 待处理">看原图 ↗</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="honesty-note">上述数字表示研究归类与跨团队评审进度。目前没有证据证明门店成交率、满意度或查货耗时已经发生变化。</p>
+
+        <!-- Collapsible full archive: Reports + P0-P3 + 10-page clickable ledger -->
+        <details class="drawer">
+          <summary>
+            <span>展开原报告页、P0–P3 分级规则与 10 页脱敏台账（74 条逐条溯源）</span>
+            <small>按需查阅</small>
+          </summary>
+          <div class="drawer-body">
+            <div class="report-thumbs">
+              <figure>
+                <button type="button" class="media-btn js-zoom" data-title="4 月调研报告第 12 页 · 9 类问题归类">
+                  <img src="retail-evidence/report-12.png" alt="4 月调研报告第 12 页，9 类问题归类" loading="lazy" decoding="async">
+                  <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>放大</span>
+                </button>
+                <figcaption class="fig-cap"><span>报告第 12 页 · 9 类问题</span></figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="media-btn js-zoom" data-title="4 月调研报告第 13 页 · 7 个设计方向">
+                  <img src="retail-evidence/report-13.png" alt="4 月调研报告第 13 页，7 个设计方向" loading="lazy" decoding="async">
+                  <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>放大</span>
+                </button>
+                <figcaption class="fig-cap"><span>报告第 13 页 · 7 个设计方向</span></figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="media-btn" data-sheet="0">
+                  <img src="retail-evidence/ledger-01.png" alt="脱敏台账原图第 1 页，可翻阅共 10 页 74 条" loading="lazy" decoding="async">
+                  <span class="zoom-mark"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>翻阅 10 页</span>
+                </button>
+                <figcaption class="fig-cap"><span>脱敏台账原图 · 共 10 页</span></figcaption>
+              </figure>
+            </div>
+
+            <div class="grade-strip">
+              <div class="grade-cell"><b>P0 · 0 条</b><span>阻断级 · 3 日热修</span><p>核心收银成交彻底中断并造成直接资金损失。</p></div>
+              <div class="grade-cell"><b>P1 · 11 条</b><span>高优攻坚 · 2 周 SLA</span><p>关键链路严重受损，如现场查货超 10 秒或数据失真。</p></div>
+              <div class="grade-cell"><b>P2 · 36 条</b><span>主版本优化</span><p>任务可完成但存在明显折返返工，如选完机型才暴露缺货。</p></div>
+              <div class="grade-cell"><b>P3 · 7 条</b><span>体验增强（另 20 条待核实）</span><p>主链路顺畅，面向特定角色的高阶效率增益诉求。</p></div>
+            </div>
+
+            <div class="rank-groups">
+              <details>
+                <summary>P1 高优攻坚 · 11 条（点击任一条直达对应脱敏原图）</summary>
+                <ol>
+                  <li><button type="button" data-sheet="0"><b>02</b>已打卡却没有记录，影响考勤核对 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="1"><b>08</b>账面数量和实物不符，影响可售判断 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="2"><b>19</b>误扫其他编码会写入错误数据 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="3"><b>23</b>顾客在小程序里看不到导购代订的订单 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="3"><b>27</b>赠品计入销量，影响统计准确性 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="4"><b>34</b>页面频繁白屏，查不到经营数据 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="7"><b>50</b>回答出现乱码，内容无法阅读 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="7"><b>52</b>查询库存等待超过 10 秒 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="7"><b>54</b>已激活却报量异常，申诉也未通过 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="8"><b>65</b>差评无法追溯到对应机型及导购 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="9"><b>67</b>激活状态滞后，导致库存出现偏差 <span>↗</span></button></li>
+                </ol>
+              </details>
+              <details>
+                <summary>P2 主版本优化 · 36 条（点击查看代表条目原图）</summary>
+                <ol>
+                  <li><button type="button" data-sheet="1"><b>09</b>每次只能看一个商品，比较时反复打开 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="2"><b>16</b>整箱到货也要拆箱逐件扫 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="3"><b>26</b>点进型号后才知道已缺货 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="4"><b>29</b>不同角色看同一屏指标，找重点费时 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="5"><b>36</b>按关键词判分，换个表达就要重练 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="5"><b>38</b>搜索入口文字重叠，需要换入口 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="6"><b>43</b>线上订单和普通提醒混在一起，容易漏看 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="7"><b>53</b>解释保障服务时不能一次比较多款价格 <span>↗</span></button></li>
+                </ol>
+              </details>
+              <details>
+                <summary>浏览全部 10 页原始脱敏台账（第 1–74 条）</summary>
+                <ol>
+                  <li><button type="button" data-sheet="0"><b>P01</b>第 1 – 7 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="1"><b>P02</b>第 8 – 13 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="2"><b>P03</b>第 14 – 20 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="3"><b>P04</b>第 21 – 27 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="4"><b>P05</b>第 28 – 34 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="5"><b>P06</b>第 35 – 41 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="6"><b>P07</b>第 42 – 48 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="7"><b>P08</b>第 49 – 55 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="8"><b>P09</b>第 56 – 65 条原图 <span>↗</span></button></li>
+                  <li><button type="button" data-sheet="9"><b>P10</b>第 66 – 74 条原图 <span>↗</span></button></li>
+                </ol>
+              </details>
+            </div>
           </div>
-        </div>
-        <div class="exchange" aria-live="polite" aria-atomic="true">
-          <p class="speaker">导购回答</p>
-          <p id="answer">这款续航好，出差很合适。</p>
-          <h4><svg class="icon" aria-hidden="true"><use href="#shine"/></svg> 陪练反馈示例</h4>
-          <p id="feedback">你回应了出差续航。顾客还担心夜间拍摄，可以先问孩子通常在室内还是户外活动。</p>
-        </div>
-      </div>
-    </div>
-    <div class="pause-demo">
-      <button type="button" id="pause" aria-controls="practice-round" aria-expanded="true">顾客来了，暂停练习</button>
-      <span id="resume-note" role="status"></span>
-    </div>
-        <p class="case-test">我会请带教先独立判断，再对照 AI 的反馈，检查它能否认可同义回答，也能指出参数正确却没回应顾客的地方。</p>
-      </details>
-    </article>
-  </section>
-
-  <section id="ledger" class="wrap">
-    <div class="chapter-index">07 <span>产品治理与优先级对齐</span></div>
-    <h2 id="delivery">建立跨模块体验台账，按成交阻断定排期</h2>
-    <p class="lead">调研不止于交一份报告。我按“成交是否阻断 → 返工成本 → 跨模块依赖”拉齐各条线产品经理逐条评审，把一线痛点转成可落地的治理清单。</p>
-    <div class="readout">
-      <div><b>72</b><span>项一线问题完成跨产品评审对齐</span></div>
-      <div><b>41</b><span>项明确纳入后续迭代规划<small>占已闭环评审项 57% · 其余分流至专项排查</small></span></div>
-    </div>
-    <details class="further opinions">
-      <summary>查看全量台账跨团队分流明细<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-      <div class="feedback-counts">
-        <dl>
-          <div><dt>补充现场取证</dt><dd style="--n:11">11</dd></div>
-          <div><dt>底层技术攻坚</dt><dd style="--n:9">9</dd></div>
-          <div><dt>跨产品域统筹</dt><dd style="--n:5">5</dd></div>
-          <div><dt>现有规则覆盖</dt><dd style="--n:8">8</dd></div>
-        </dl>
-        <p>全量台账覆盖 72 项核心跨产品议题（其中大数据模块含 2 项复合关联拆解，分项处置意见合计 74 条），所有问题均锁定明确归口团队与下一步动作，彻底杜绝“调研报告束之高阁”。</p>
-      </div>
-    </details>
-    <details class="rank-audit further">
-      <summary>体验治理分级框架 · P0–P3 影响评估与 74 条台账溯源<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-      <div class="grade-guide">
-      <h3>如何用统一标尺拉齐多条线排期优先级？</h3>
-      <p class="priority-intro">针对多团队口径不一的痛点，我输出<strong>P0–P3 体验阻断分级治理框架</strong>，按单条主因归口计次，直接绑定 SLA 修复周期，帮助业务与研发在有限资源下聚焦最高 ROI 体验缺口。</p>
-      <dl class="grade-rules">
-        <div><dt>P0 <b>0 条</b> <span>阻断级</span></dt><dd>核心收银成交彻底中断并造成直接资金损失，须 3 个工作日内热修。</dd><dd>SLA · 3 个工作日</dd></div>
-        <div><dt>P1 <b>11 条</b> <span>高优攻坚</span></dt><dd>关键链路严重受损，如顾客现场等待时 AI 查货超 10 秒或数据失真。</dd><dd>SLA · 2 周内</dd></div>
-        <div><dt>P2 <b>36 条</b> <span>主版本优化</span></dt><dd>任务可完成但存在明显折返返工，如选完机型才暴露缺货。</dd><dd>纳入下个主版本</dd></div>
-        <div><dt>P3 <b>7 条</b> <span>体验增强</span></dt><dd>现有主链路顺畅，面向特定角色的高阶效率增益诉求。</dd><dd>沉淀至演进池</dd></div>
-      </dl>
-      <p class="grade-note">其余 <strong>20 项</strong>因涉及跨区域权限隔离或上游数据同步口径，均已分配专项复核单；通过分级治理，团队确认了 11 项高优阻断问题的两周攻坚清单。</p>
-    </div>
-      <div class="by-rank">
-        <p>编号按原图记录顺序排列，不含表头。点击任一条可打开对应的原图分段。</p><details><summary>P1　11 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>02</b>已打卡却没有记录，影响考勤核对 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>08</b>账面数量和实物不符，影响可售判断 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>19</b>误扫其他编码会写入错误数据 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>23</b>顾客在小程序里看不到导购代订的订单 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>27</b>赠品计入销量，影响统计准确性 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>34</b>页面频繁白屏，查不到经营数据 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>50</b>回答出现乱码，内容无法阅读 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>52</b>查询库存等待超过 10 秒 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>54</b>已激活却报量异常，申诉也未通过 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>65</b>差评无法追溯到对应机型及导购 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>67</b>激活状态滞后，导致库存出现偏差 <span aria-hidden="true">↗</span></button></li></ol></details><details><summary>P2　36 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>03</b>完成打卡后仍重复提醒 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>05</b>选错班次后难以纠正 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>07</b>提醒不明显，员工另设闹钟 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>09</b>每次只能看一个商品，比较时反复打开 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>13</b>查多件商品需要逐个输入串码 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>14</b>收货时要逐个扫码 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>15</b>多个条码挨得太近，容易扫错 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>16</b>整箱到货也要拆箱逐件扫 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>18</b>扫码前还要从长列表中找商品 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>22</b>预订时需另外核对会员资格 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>25</b>活动详情需要重复写入备注 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>26</b>点进型号后才知道已缺货 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>28</b>销量默认日期与查看当天数据的习惯不符 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>29</b>不同角色看同一屏指标，找重点费时 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>30</b>改版后很难找到日客流量 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>33</b>门店名显示不完整，难以判断门店 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>36</b>按关键词判分，换个表达就要重练 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>37</b>课程只谈优点，还得查第三方评测 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>38</b>搜索入口文字重叠，需要换入口 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>40</b>发起审批要反复找入口 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>42</b>补卡手选班次，提交后还得核对 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>43</b>线上订单和普通提醒混在一起，容易漏看 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>44</b>发起审批时需重复填写信息 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>49</b>答复过长，接待时难以找到重点 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>51</b>回答排版不便阅读 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>53</b>解释保障服务时不能一次比较多款价格 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>56</b>手机上要逐条复制未核销串码 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>57</b>搜索结果混入无关门店，需手动排除 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>58</b>订单日期筛选难以发现 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>59</b>专业物料名称难以辨认 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>60</b>每周用表格分货，还要逐人沟通 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>62</b>核对政策时只有汇总数，还得另找明细 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>64</b>核对考核指标需要切换多个后台 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>70</b>查个人评分要从全区数据中寻找 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>72</b>多种考核数据要跨平台手动汇总 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>74</b>门店要借外部工具排版制作价签 <span aria-hidden="true">↗</span></button></li></ol></details><details><summary>P3　7 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>11</b>增加按日均销量补货的提醒 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>12</b>希望手机也能看库存大表 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>24</b>店长希望默认查看全店订单 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>32</b>希望分机型查看新品取机率 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>46</b>密码可用，希望恢复生物识别 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>71</b>希望把常看的评价指标移到前面 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>73</b>希望助手支持查询新品和历史机型对比 <span aria-hidden="true">↗</span></button></li></ol></details><details><summary>待核实　20 条</summary><ol><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>01</b>下班后显示早退，先核对班次与时区 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>04</b>提前打卡受区域设置限制，先确认排班规则 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="0"><b>06</b>定位不准，缺少打卡失败的复现条件 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="1"><b>10</b>门店未接入库存系统，先确定数据覆盖范围 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>17</b>偶发对焦困难，先核实设备和发生频次 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="2"><b>20</b>移库反馈中两处终端描述矛盾 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="3"><b>21</b>修改顾客手机号涉及预订规则，先核对风险 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="4"><b>31</b>需核实数据下钻权限 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>35</b>新品课程上线晚，参数差异需核实 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>39</b>收到无权处理的流程，先核对审批权限 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="5"><b>41</b>提醒和实际接收情况不符，需回访 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>45</b>薪酬与工资表不符，需核对地区政策 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>47</b>只记录了加载慢，缺少实测时长 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="6"><b>48</b>报表查看范围因权限而异 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="7"><b>55</b>单次报量上限由代理配置 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>61</b>非实时数据需核对上游刷新周期 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="8"><b>63</b>销量明细的查看权限需再确认 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>66</b>评价下发延迟，需核对具体时长 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>68</b>打卡失败尚缺复现记录 <span aria-hidden="true">↗</span></button></li><li><button type="button" aria-haspopup="dialog" data-sheet="9"><b>69</b>客流统计受采集方式影响，需核对口径 <span aria-hidden="true">↗</span></button></li></ol></details>
-      </div>
-    </details>
-    <div class="next-steps">
-      <article>
-        <div class="disposition">已纳入版本规划</div>
-        <h3>跨业务域统筹：打通查货与开单选品体验</h3>
-        <p>基于统一选品架构提案，店长每日库存表已规划多款同屏对比，开单无货前置置灰需求已同步商城团队协同推进。</p>
-        <figure>
-          <button type="button" class="enlarge"><img src="retail-evidence/ledger-sale.png" alt="开单弹窗中无货型号未置灰，沟通意见写明由商城化负责改动" width="546" height="327" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-          <figcaption>开单选品 · 台账第 26 条 · 跨团队规划推进</figcaption>
-        </figure>
-      </article>
-      <article>
-        <div class="disposition">高频缺陷进入开发</div>
-        <h3>AI 课堂双线推进：先通入口，再升级评测标准</h3>
-        <p>搜索入口重叠问题已进入开发修复排期；同时确立“参数考核与场景陪练解耦”的新一代 AI 陪练演进框架。</p>
-        <figure>
-          <button type="button" class="enlarge"><img src="retail-evidence/ledger-class.png" alt="小 O 课堂从特定搜索入口进入后文字按钮重叠，处理进度为开发中" width="546" height="332" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-          <figcaption>课堂入口 · 台账第 38 条 · 修复开发中</figcaption>
-        </figure>
-      </article>
-    </div>
-    <div class="rethink">
-      <div>
-        <div class="disposition">深度博弈后的架构升级</div>
-        <h3>经营报表：如何兼顾「聚焦减噪」与「经营视野培养」？</h3>
-        <dl>
-          <div><dt>初期方案</dt><dd>顺应导购减噪呼声，建议按静态角色裁剪报表指标。</dd></div>
-          <div><dt>业务深层目标</dt><dd>业务方不仅要导购看个人业绩，更希望培养其洞察全店经营指标的意识。</dd></div>
-          <div><dt>关键现场洞察</dt><dd>同一位员工达标时只看核心结果，一旦未达标便会主动深挖顾客差评与归因指标。</dd></div>
-        </dl>
-      </div>
-      <figure>
-          <button type="button" class="enlarge"><img src="retail-evidence/ledger-report.png" alt="门店 360 报表按角色精简的建议，产品回复暂不按角色区分，希望培养导购看数据的意识" width="546" height="330" loading="lazy" decoding="async"><span class="loupe"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg></span></button>
-          <figcaption>门店 360 · 台账第 29 条 · 策略博弈记录</figcaption>
-        </figure>
-      <div class="revision">
-        <div><b>博弈后的升维方案</b><h3>不按静态角色删指标，改按「达标状态」动态置顶</h3>
-        <p>直接按角色删减指标虽然帮导购减了噪，却违背业务“培养一线全店经营视野”的目标。我跳出删与不删的二元对立：保留全量经营指标，但在评分未达标时自动把「顾客反馈」置顶，兼顾日常减噪与异常归因。</p></div>
-        <div class="order-sketch" aria-label="排序构想，评价未达标时顾客反馈前移，其余指标仍可见">
-          <div><small>常规查看</small><span>销售概览</span><span>客流趋势</span><span class="moving">顾客反馈</span></div>
-          <svg viewBox="0 0 64 126" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 21C32 21 32 63 64 63M0 63C32 63 32 105 64 105" stroke="#a9bfcb" stroke-width="1.2" />
-            <path d="M0 105C42 105 22 21 62 21" stroke="#08736c" stroke-width="2"/><path d="m55 16 7 5-7 5" stroke="#08736c" stroke-width="2"/>
-          </svg>
-          <div><small>评价未达标时</small><span class="moving">顾客反馈</span><span>销售概览</span><span>客流趋势</span></div>
-        </div>
+        </details>
       </div>
     </div>
   </section>
 
-  <section id="reuse" class="wrap">
-    <div class="chapter-index">08 <span>资产沉淀与 AI 体系反哺</span></div>
-    <h2>把一线门店真实证据，固化为集团 AI 工作流底座</h2>
-    <p class="lead">单次用研的价值不应随项目结束而流失。我把这次门店调研方法与真实一线场景结构化沉淀，直接反哺集团公共 AI Skill 底座。</p>
-    <div class="reuse-paths">
-      <article>
-        <div class="skill-stage">
-          <div class="tool-name">UR Skill <span>用研方法论 · 工程化抽象</span></div>
-          <svg viewBox="0 0 360 108" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="ur-line"><stop stop-color="#387afa" stop-opacity=".2"/><stop offset=".62" stop-color="#a5d5ff"/><stop offset="1" stop-color="#76ffe8"/></linearGradient>
-              <radialGradient id="ur-halo"><stop stop-color="#89faff" stop-opacity=".86"/><stop offset="1" stop-color="#1265ff" stop-opacity="0"/></radialGradient>
-            </defs>
-            <g stroke="url(#ur-line)" stroke-width=".9"><path d="M8 10.0 C112 10.0 140 56 217 56 S286 26 333 26"/><path d="M8 16.5 C112 16.5 140 56 217 56 S286 26 333 26"/><path d="M8 23.0 C112 23.0 140 56 217 56 S286 26 333 26"/><path d="M8 29.5 C112 29.5 140 56 217 56 S286 26 333 26"/><path d="M8 36.0 C112 36.0 140 56 217 56 S286 26 333 26"/><path d="M8 42.5 C112 42.5 140 56 217 56 S286 56 333 56"/><path d="M8 49.0 C112 49.0 140 56 217 56 S286 56 333 56"/><path d="M8 55.5 C112 55.5 140 56 217 56 S286 56 333 56"/><path d="M8 62.0 C112 62.0 140 56 217 56 S286 56 333 56"/><path d="M8 68.5 C112 68.5 140 56 217 56 S286 56 333 56"/><path d="M8 75.0 C112 75.0 140 56 217 56 S286 86 333 86"/><path d="M8 81.5 C112 81.5 140 56 217 56 S286 86 333 86"/><path d="M8 88.0 C112 88.0 140 56 217 56 S286 86 333 86"/><path d="M8 94.5 C112 94.5 140 56 217 56 S286 86 333 86"/><path d="M8 101.0 C112 101.0 140 56 217 56 S286 86 333 86"/></g>
-            <circle cx="217" cy="56" r="53" fill="url(#ur-halo)" opacity=".65"/>
-            <path stroke="#a4ceff" fill="#1d50d2" fill-opacity=".5" d="m217 20 33 17v37l-33 17-33-17V37z"/>
-            <path stroke="#8aefff" d="m217 33 21 11v23l-21 11-21-11V44z"/>
-            <circle cx="217" cy="56" r="6" fill="white"/>
-            <g fill="#7cf4e6"><circle cx="333" cy="26" r="3.8"/><circle cx="333" cy="56" r="3.8"/><circle cx="333" cy="86" r="3.8"/></g>
-          </svg>
-        </div>
-        <h3>让 AI 先找线索，设计师核实原因</h3>
-        <p>按岗位拟题，从脱敏记录中提取任务、动作和原话，找出相似反馈和反例。</p>
-        <p class="reuse-example">都向库房要表，究竟是为了同时比几款，还是门店没接入库存系统？</p>
-      </article>
-      <article>
-        <div class="skill-stage">
-          <div class="tool-name">UX Skill <span>零售业务知识库 · 场景资产反哺</span></div>
-          <svg viewBox="0 0 360 108" fill="none" aria-hidden="true">
-            <defs><linearGradient id="ux-surface" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#2d4aff" stop-opacity=".85"/><stop offset="1" stop-color="#49ede3" stop-opacity=".37"/></linearGradient></defs>
-            <g stroke="#83a9ff" stroke-dasharray="3 4"><path d="M12 36h100M250 76h90M180 5v98M12 76h105M251 36h89"/></g>
-            <g fill="url(#ux-surface)" stroke="#8ecaff" stroke-linejoin="round"><path d="M82 74l98-28 98 28-98 28Z" opacity="0.63"/><path d="M82 69l98-28 98 28-98 28Z" opacity="0.68"/><path d="M82 64l98-28 98 28-98 28Z" opacity="0.72"/><path d="M82 59l98-28 98 28-98 28Z" opacity="0.77"/><path d="M82 54l98-28 98 28-98 28Z" opacity="0.82"/><path d="M82 49l98-28 98 28-98 28Z" opacity="0.86"/><path d="M82 44l98-28 98 28-98 28Z" opacity="0.91"/><path d="M82 39l98-28 98 28-98 28Z" opacity="0.95"/><path d="M82 34l98-28 98 28-98 28Z" opacity="1.00"/></g>
-            <path stroke="white" stroke-width="1.6" d="m128 34 32 3 30-12 32 9"/>
-            <g fill="#bcfff9"><circle cx="128" cy="34" r="3.6"/><circle cx="160" cy="37" r="3.6"/><circle cx="190" cy="25" r="3.6"/><circle cx="222" cy="34" r="3.6"/></g>
-            <g fill="#6bdad9"><circle cx="38" cy="36" r="3.8"/><circle cx="66" cy="76" r="3.8"/><circle cx="318" cy="76" r="3.8"/><circle cx="293" cy="36" r="3.8"/></g>
-          </svg>
-        </div>
-        <h3>把门店差异带进设计评审</h3>
-        <p>在欧叶云项目中保存角色画像、痛点、操作习惯和销售旅程图，标明店型与来源。</p>
-        <p class="reuse-example">再有人提议加查货入口，就调出接待旅程，先确认导购在哪一步需要库存。</p>
-      </article>
-    </div>
-    <p class="closing">功能清单告诉我该找谁改。<strong>回到真实场景，才能判断该改什么。</strong></p>
-  </section>
+  <!-- ==================== 尾声 · 研究复盘 ==================== -->
+  <section class="epilogue" id="s08">
+    <div class="wrap">
+      <div class="epi-inner reveal">
+        <div class="kicker"><code>尾声</code><i></i><span>研究复盘</span></div>
+        <h2>拿到一张库存表之后，<br>导购先看哪里？</h2>
+        <p class="epi-lead">下次再听到“想要一张库存表”，可以请导购把上一次用表的过程演示一遍。</p>
+        <p class="epi-body">如果导购先看同一款的几种颜色，他需要横向比较。如果他先找自己门店那一行，就要继续核实他对数据本身有什么疑问。两条反馈都很容易被 AI 标成“库存查询不方便”，设计却要往完全不同的方向走。</p>
+        <p class="epi-body">把这个方法用到 AI 辅助研究中，可以多加一步：<strong>归类之后，请 AI 找出一条现有解释说不通的记录，再带着这条反例回到现场。</strong></p>
 
+        <div class="next-work">
+          <a href="oppo-ai-workflow-v2.html">
+            <div>
+              <small>延伸阅读 · 01</small>
+              OPPO AI 设计研发工作流
+            </div>
+            <span class="next-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </a>
+          <span class="colophon"><a href="index.html#works" class="text-action">返回全部作品 ↗</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="folio-end" id="case-closing">
-  <div class="folio-inner">
-    <div class="work-carousel" role="region" aria-label="浏览作品" aria-roledescription="轮播">
-      <button type="button" class="work-turn work-prev" aria-label="上一件作品" aria-controls="project-cover">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M25 14H4M13 5l-9 9 9 9"/></svg>
-      </button>
-      <a class="folio-step" id="project-cover" href="#top" draggable="false" aria-label="回到当前作品开头，OPPO 全球零售 App">
-        <span class="folio-step-label" aria-live="polite" aria-atomic="true">
-          <small><span class="work-kind">当前作品</span><i></i><span class="work-count">03</span><span>/ 05</span></small>
-          <b>OPPO</b>
-          <span class="folio-next-name">全球零售 App</span>
-        </span>
-        <span class="folio-stage" aria-hidden="true">
-          <svg class="folio-wires" viewBox="0 0 500 290" fill="none" stroke="currentColor" stroke-width=".85"><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-26.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-24.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-23.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-21.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-20.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-18.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-17.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-15.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-14.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-12.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-11.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-9.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-8.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-6.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-5.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-3.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-2.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(-0.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(1.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(2.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(4.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(5.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(7.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(8.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(10.0 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(11.5 250 145)"/><ellipse cx="250" cy="145" rx="238" ry="69" transform="rotate(13.0 250 145)"/></svg>
-          <span class="folio-thumb folio-art-3"></span>
-        </span>
-      </a>
-      <button type="button" class="work-turn work-next" aria-label="下一件作品" aria-controls="project-cover">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 14h21M15 5l9 9-9 9"/></svg>
-      </button>
-    </div>
-    <div class="folio-base">
-      <a class="folio-back" href="index.html#cover"><svg class="folio-monogram" viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><path d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/></svg>作品集首页</a>
-      <div class="folio-directory">
-        <a class="folio-all" href="index.html#works"><svg class="folio-grid" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="6" height="6" rx="1"/><rect x="10" width="6" height="6" rx="1"/><rect y="10" width="6" height="6" rx="1"/><rect x="10" y="10" width="6" height="6" rx="1"/></svg>全部作品</a>
-        <div class="folio-index" role="group" aria-label="按编号切换作品"><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 01 OPPO AI 设计研发工作流" data-url="oppo-ai-workflow-v2.html" data-title="OPPO" data-caption="AI 设计研发工作流">01</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 02 ChatU 智能客服搭建平台" data-url="chatu.html" data-title="ChatU" data-caption="智能客服搭建平台">02</button><button type="button" aria-controls="project-cover" aria-pressed="true" aria-label="展示作品 03 OPPO 全球零售 App" data-url="#top" data-title="OPPO" data-caption="全球零售 App">03</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 04 高校招生 小程序与配置后台" data-url="school.html" data-title="高校招生" data-caption="小程序与配置后台">04</button><button type="button" aria-controls="project-cover" aria-pressed="false" aria-label="展示作品 05 优代理 2.0 企业交易平台" data-url="agency.html" data-title="优代理 2.0" data-caption="企业交易平台">05</button></div>
-      </div>
-      <a class="folio-top" href="#top">回到顶部<svg class="folio-arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    </div>
+
+<!-- ==================== LIGHTBOX DIALOG ==================== -->
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v-bar">
+    <b id="v-title">调研资料</b>
+    <button type="button" id="v-zoom" aria-pressed="false">放大查看</button>
+    <button type="button" id="v-close" autofocus aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
-</footer>
-<dialog id="viewer" aria-labelledby="viewer-title">
-  <div class="viewer-bar">
-    <b id="viewer-title">调研资料</b>
-    <button type="button" id="zoom" aria-pressed="false">放大</button>
-    <button type="button" id="done" autofocus aria-label="关闭预览"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-  </div>
-  <div class="canvas" tabindex="0" aria-label="放大后可拖动或滚动查看"><img alt="" draggable="false"></div>
-  <div id="sheet-nav" hidden>
-    <button data-prev type="button">← 上一段</button><span aria-live="polite"></span><button data-next type="button">下一段 →</button>
+  <div class="v-canvas" id="v-canvas" tabindex="0"><img id="v-img" alt="" draggable="false"></div>
+  <div class="v-sheets" id="v-sheets" hidden>
+    <button type="button" id="v-prev">← 上一页</button>
+    <span id="v-count" aria-live="polite">1 / 10</span>
+    <button type="button" id="v-next">下一页 →</button>
   </div>
 </dialog>
+
+<script>
+(() => {
+  /* ---------- 1. Top reading progress & active chapter nav ---------- */
+  const progressLine = document.getElementById('progressLine');
+  const readPct = document.getElementById('readPct');
+  const navLinks = [...document.querySelectorAll('.chap-nav a')];
+  const sections = navLinks.map(a => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter(x => x.el);
+
+  function syncScroll() {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    progressLine.style.transform = `scaleX(${ratio})`;
+    readPct.textContent = String(Math.round(ratio * 100)).padStart(2, '0') + '%';
+
+    const probe = window.scrollY + window.innerHeight * 0.32;
+    let active = sections[0];
+    for (const item of sections) {
+      if (item.el.offsetTop <= probe) active = item;
+    }
+    navLinks.forEach(a => a.classList.toggle('active', active && a === active.a));
+  }
+  window.addEventListener('scroll', syncScroll, { passive: true });
+  window.addEventListener('resize', syncScroll, { passive: true });
+  syncScroll();
+
+  /* ---------- 2. Subtle scroll-in reveals ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-in'));
+  }
+
+  /* ---------- 3. Section 02: Role route switcher + outline viewer ---------- */
+  const routeData = {
+    guide: {
+      label: '当前视角 · 导购',
+      q: '导购上次查库存，是顾客问起了哪一款，还是接待前先看一遍？',
+      src: 'retail-evidence/interview-outline-guide.png',
+      title: '导购原始访谈提纲节选',
+      cta: '查看导购访谈提纲 ↗'
+    },
+    rep: {
+      label: '当前视角 · 业务员',
+      q: '业务员到了门店，先核对哪些货？什么情况需要安排补货？',
+      src: 'retail-evidence/interview-outline-rep.png',
+      title: '业务员原始访谈提纲节选',
+      cta: '查看业务员访谈提纲 ↗'
+    },
+    mgr: {
+      label: '当前视角 · 区域经理',
+      q: '打开辖区数据之后，先凭哪几项异常判断今天该跟进哪家店？',
+      src: 'retail-evidence/interview-outline-rep.png',
+      title: '区域与巡店访谈提纲参考',
+      cta: '查看巡店访谈提纲 ↗'
+    }
+  };
+  const routeBtns = [...document.querySelectorAll('[data-route]')];
+  const rLabel = document.getElementById('routeLabel');
+  const rQuestion = document.getElementById('routeQuestion');
+  const rOutline = document.getElementById('outlineTrigger');
+
+  routeBtns.forEach(btn => btn.addEventListener('click', () => {
+    const data = routeData[btn.dataset.route];
+    routeBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    rQuestion.classList.add('is-swap');
+    setTimeout(() => {
+      rLabel.textContent = data.label;
+      rQuestion.textContent = data.q;
+      rOutline.dataset.src = data.src;
+      rOutline.dataset.title = data.title;
+      rOutline.textContent = data.cta;
+      rQuestion.classList.remove('is-swap');
+    }, 140);
+  }));
+
+  /* ---------- 4. Section 03: Vertical timeline loop (10:10 <-> 13:40) & focus ---------- */
+  const tlWrap = document.getElementById('tlWrap');
+  const tlLoop = document.getElementById('tlLoop');
+  const tlStart = document.getElementById('tlStart');
+  const tlResume = document.getElementById('tlResume');
+  const tlItems = [...document.querySelectorAll('.tl-item')];
+  const calloutTime = document.getElementById('dayCalloutTime');
+  const calloutText = document.getElementById('dayCalloutText');
+
+  function drawTimelineLoop() {
+    if (!tlWrap || !tlLoop || !tlStart || !tlResume) return;
+    const h = tlWrap.offsetHeight;
+    const w = tlLoop.clientWidth || 54;
+    const y1 = tlStart.offsetTop + 24;
+    const y2 = tlResume.offsetTop + 24;
+    const xRight = w - 2;
+    const xLeft = Math.max(14, w - 26);
+    const midY = (y1 + y2) / 2;
+    tlLoop.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    tlLoop.innerHTML = `
+      <path d="M ${xRight} ${y1} H ${xLeft + 8} Q ${xLeft} ${y1} ${xLeft} ${y1 + 8} V ${y2 - 8} Q ${xLeft} ${y2} ${xLeft + 8} ${y2} H ${xRight}"
+            fill="none" stroke="#0e6b5e" stroke-width="1.35" stroke-dasharray="3 3" opacity="0.72"/>
+      <path d="M ${xRight - 5} ${y2 - 4} L ${xRight} ${y2} L ${xRight - 5} ${y2 + 4}"
+            fill="none" stroke="#0e6b5e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="${xLeft - 9}" y="${midY}" fill="#0e6b5e" font-size="11" font-family="var(--sans)"
+            text-anchor="middle" transform="rotate(-90 ${xLeft - 9} ${midY})" opacity="0.88">同一笔补单搁下 3.5h</text>
+    `;
+  }
+  drawTimelineLoop();
+  window.addEventListener('resize', drawTimelineLoop);
+  setTimeout(drawTimelineLoop, 250);
+
+  tlItems.forEach(item => item.addEventListener('click', () => {
+    tlItems.forEach(i => i.classList.remove('is-focus'));
+    item.classList.add('is-focus');
+    calloutTime.textContent = '焦点时刻 · ' + item.dataset.time;
+    calloutText.textContent = item.dataset.note;
+  }));
+
+  /* ---------- 5. Section 04: Journey map tab switch & 8-item sort toggle ---------- */
+  const jmapBtns = [...document.querySelectorAll('[data-jmap]')];
+  jmapBtns.forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.jmap;
+    jmapBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.getElementById('jmap-mono').hidden = key !== 'mono';
+    document.getElementById('jmap-multi').hidden = key !== 'multi';
+  }));
+
+  const byScene = document.getElementById('byScene');
+  const byModule = document.getElementById('byModule');
+  const sortCap = document.getElementById('sortCaption');
+  const defaultCap = sortCap.textContent;
+  const rawClues = [...byScene.querySelectorAll('.scene-clues p')]
+    .sort((a, b) => a.firstChild.textContent.localeCompare(b.firstChild.textContent, 'zh-CN'));
+  rawClues.forEach(p => byModule.append(p.cloneNode(true)));
+
+  const sortBtns = [...document.querySelectorAll('[data-sort]')];
+  sortBtns.forEach(btn => btn.addEventListener('click', () => {
+    const isScene = btn.dataset.sort === 'scene';
+    sortBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    byScene.hidden = !isScene;
+    byModule.hidden = isScene;
+    sortCap.textContent = isScene
+      ? defaultCap
+      : '按后台功能登记，方便分派给对应产品团队；切换回「按场景看」，可以一眼看见哪些分散反馈值得一起解决。';
+  }));
+
+  /* ---------- 6. Section 05: Same-Scenario Dual-Column Stock Comparator ---------- */
+  const stockStates = {
+    available: {
+      oldBlueCls: 'sku-tile is-picked',
+      oldSilverCls: 'sku-tile is-picked',
+      oldStatusCls: 'pf-status is-old-muted',
+      oldStatusHtml: '<b>反复进出</b>点开蓝色记下“3 台” → 退回再点银色记下“2 台”，靠记忆对比',
+      newBlueCls: 'sku-tile is-best',
+      newSilverCls: 'sku-tile is-best',
+      newBlueQty: '3 台',
+      newSilverQty: '2 台',
+      newStatusCls: 'pf-status is-new-ok',
+      newStatusHtml: '<b>两色均有现货</b>同屏确认两色均可售，可直接推荐顾客意向的蓝色款。'
+    },
+    empty: {
+      oldBlueCls: 'sku-tile is-picked',
+      oldSilverCls: 'sku-tile',
+      oldStatusCls: 'pf-status is-old-warn',
+      oldStatusHtml: '<b>路径折返</b>选中蓝色点进去 → 发现缺货 → 退回重选银色',
+      newBlueCls: 'sku-tile is-zero',
+      newSilverCls: 'sku-tile is-best',
+      newBlueQty: '0 台',
+      newSilverQty: '2 台',
+      newStatusCls: 'pf-status is-new-ok',
+      newStatusHtml: '<b>蓝色已售罄</b>保留蓝色位置不隐藏，可当场推荐同容量银色（2 台）。'
+    },
+    unknown: {
+      oldBlueCls: 'sku-tile is-unknown',
+      oldSilverCls: 'sku-tile is-unknown',
+      oldStatusCls: 'pf-status is-old-muted',
+      oldStatusHtml: '<b>边界不清</b>查不到本店或数字异常，页面未区分“售罄”还是“未接入”',
+      newBlueCls: 'sku-tile is-unknown',
+      newSilverCls: 'sku-tile is-unknown',
+      newBlueQty: '待核实',
+      newSilverQty: '待核实',
+      newStatusCls: 'pf-status is-new-unknown',
+      newStatusHtml: '<b>库存待核实</b>未确认可售数量，请先联系库房核实，不向顾客承诺现货。'
+    }
+  };
+  const stockBtns = [...document.querySelectorAll('[data-stock]')];
+  const oldFrame = document.getElementById('oldFrame');
+  const newFrame = document.getElementById('newFrame');
+
+  stockBtns.forEach(btn => btn.addEventListener('click', () => {
+    const s = stockStates[btn.dataset.stock];
+    stockBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    oldFrame.classList.add('is-fading');
+    newFrame.classList.add('is-fading');
+    setTimeout(() => {
+      document.getElementById('oldBlue').className = s.oldBlueCls;
+      document.getElementById('oldSilver').className = s.oldSilverCls;
+      const oldSt = document.getElementById('oldStatus');
+      oldSt.className = s.oldStatusCls;
+      oldSt.innerHTML = s.oldStatusHtml;
+
+      document.getElementById('newBlue').className = s.newBlueCls;
+      document.getElementById('newSilver').className = s.newSilverCls;
+      document.getElementById('newBlueQty').textContent = s.newBlueQty;
+      document.getElementById('newSilverQty').textContent = s.newSilverQty;
+      const newSt = document.getElementById('newStatus');
+      newSt.className = s.newStatusCls;
+      newSt.innerHTML = s.newStatusHtml;
+
+      oldFrame.classList.remove('is-fading');
+      newFrame.classList.remove('is-fading');
+    }, 150);
+  }));
+
+  /* ---------- 7. Section 06: AI Classroom Fixed-Question + Pause/Resume ---------- */
+  const ansData = {
+    a: {
+      ans: '“这款续航好，出差很合适。”',
+      fb: '回应了出差续航，但漏掉了“晚上拍孩子”这层夜间拍摄顾虑。',
+      paused: '刚才回应了出差续航，还剩“夜间拍孩子”没有聊完。接待完顾客回来，可以直接从这一步接上。'
+    },
+    b: {
+      ans: '“这款续航适合出差。晚上拍孩子，您一般在家里拍，还是在户外拍？”',
+      fb: '听到了两层需求。接下来可以找相近光线下的样片，让顾客自己判断拍摄效果。',
+      paused: '刚才已经问到孩子通常在室内还是户外拍摄。回来后可直接展示对应光线样片。'
+    }
+  };
+  let curAns = 'a';
+  const ansBtns = [...document.querySelectorAll('[data-ans]')];
+  const coachDynamic = document.getElementById('coachDynamic');
+  const coachActive = document.getElementById('coachActive');
+  const coachPaused = document.getElementById('coachPaused');
+  const coachPauseBtn = document.getElementById('coachPauseBtn');
+  const coachResumeBtn = document.getElementById('coachResumeBtn');
+  const coachQBox = document.getElementById('coachQuestionBox');
+
+  ansBtns.forEach(btn => btn.addEventListener('click', () => {
+    curAns = btn.dataset.ans;
+    ansBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    coachDynamic.classList.add('is-swap');
+    setTimeout(() => {
+      document.getElementById('coachAns').textContent = ansData[curAns].ans;
+      document.getElementById('coachFb').textContent = ansData[curAns].fb;
+      document.getElementById('coachPausedMsg').textContent = ansData[curAns].paused;
+      coachDynamic.classList.remove('is-swap');
+    }, 140);
+  }));
+
+  function setPaused(paused) {
+    coachPauseBtn.setAttribute('aria-pressed', String(paused));
+    coachPauseBtn.textContent = paused ? '恢复刚才练习' : '顾客来了，先暂停';
+    coachDynamic.classList.add('is-swap');
+    setTimeout(() => {
+      document.getElementById('coachPausedMsg').textContent = ansData[curAns].paused;
+      coachActive.hidden = paused;
+      coachPaused.hidden = !paused;
+      coachDynamic.classList.remove('is-swap');
+      if (!paused) {
+        coachQBox.classList.add('is-resumed');
+        setTimeout(() => coachQBox.classList.remove('is-resumed'), 1100);
+      }
+    }, 150);
+  }
+  coachPauseBtn.addEventListener('click', () => setPaused(coachActive.hidden === false));
+  coachResumeBtn.addEventListener('click', () => setPaused(false));
+
+  /* ---------- 8. Section 07: Store 360 Single-Table FLIP Dynamic Reorder ---------- */
+  const r360Btns = [...document.querySelectorAll('[data-r360]')];
+  const reportList = document.getElementById('reportList');
+  const fbVal = document.getElementById('fbVal');
+  const r360Cap = document.getElementById('r360Cap');
+
+  r360Btns.forEach(btn => btn.addEventListener('click', () => {
+    const mode = btn.dataset.r360;
+    r360Btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+
+    const rows = [...reportList.children];
+    const firstRects = new Map(rows.map(r => [r, r.getBoundingClientRect()]));
+
+    const order = mode === 'miss' ? ['feedback', 'sales', 'traffic'] : ['sales', 'traffic', 'feedback'];
+    order.forEach((key, idx) => {
+      const row = reportList.querySelector(`[data-key="${key}"]`);
+      reportList.appendChild(row);
+      row.querySelector('.r-idx').textContent = '0' + (idx + 1);
+      row.classList.toggle('is-elevated', mode === 'miss' && key === 'feedback');
+    });
+
+    fbVal.textContent = mode === 'miss' ? '未达标 · 已置顶' : '评分 4.8';
+    r360Cap.textContent = mode === 'miss'
+      ? '评价未达标时，全量指标仍保留在表中，仅将「顾客反馈」自动排至首位便于立刻排查。'
+      : '当前为常规原顺序；切换至「评价未达标」时，其余指标全量保留，仅「顾客反馈」顺滑前移至首位。';
+
+    rows.forEach(row => {
+      const first = firstRects.get(row);
+      const last = row.getBoundingClientRect();
+      const dy = first.top - last.top;
+      if (dy) {
+        row.style.transition = 'none';
+        row.style.transform = `translateY(${dy}px)`;
+        requestAnimationFrame(() => {
+          row.style.transition = '';
+          row.style.transform = '';
+        });
+      }
+    });
+  }));
+
+  /* ---------- 9. Shiqi-style Dark Blur Lightbox + 10-Sheet Ledger Pager ---------- */
+  const ledgerSheets = [
+    ['retail-evidence/ledger-01.png', '脱敏台账原图 · 第 1–7 条'],
+    ['retail-evidence/ledger-02.png', '脱敏台账原图 · 第 8–13 条'],
+    ['retail-evidence/ledger-03.png', '脱敏台账原图 · 第 14–20 条'],
+    ['retail-evidence/ledger-04.png', '脱敏台账原图 · 第 21–27 条'],
+    ['retail-evidence/ledger-05.png', '脱敏台账原图 · 第 28–34 条'],
+    ['retail-evidence/ledger-06.png', '脱敏台账原图 · 第 35–41 条'],
+    ['retail-evidence/ledger-07.png', '脱敏台账原图 · 第 42–48 条'],
+    ['retail-evidence/ledger-08.png', '脱敏台账原图 · 第 49–55 条'],
+    ['retail-evidence/ledger-09.png', '脱敏台账原图 · 第 56–65 条'],
+    ['retail-evidence/ledger-10.png', '脱敏台账原图 · 第 66–74 条']
+  ];
+
+  const dialog = document.getElementById('viewer');
+  const vCanvas = document.getElementById('v-canvas');
+  const vImg = document.getElementById('v-img');
+  const vTitle = document.getElementById('v-title');
+  const vZoom = document.getElementById('v-zoom');
+  const vClose = document.getElementById('v-close');
+  const vSheets = document.getElementById('v-sheets');
+  const vPrev = document.getElementById('v-prev');
+  const vNext = document.getElementById('v-next');
+  const vCount = document.getElementById('v-count');
+
+  let sheetIndex = -1;
+  let drag = null;
+
+  function setZoom(on) {
+    vCanvas.classList.toggle('is-zoom', on);
+    vZoom.textContent = on ? '适应屏幕' : '放大查看';
+    vZoom.setAttribute('aria-pressed', String(on));
+    if (!on) {
+      vImg.style.removeProperty('width');
+      vCanvas.scrollTo(0, 0);
+      return;
+    }
+    const w = Math.max(vImg.naturalWidth, vCanvas.clientWidth * 1.9);
+    vImg.style.width = w + 'px';
+  }
+
+  function openLightbox(src, title, sheetIdx = -1) {
+    sheetIndex = sheetIdx;
+    vTitle.textContent = title || '调研资料';
+    vImg.src = src;
+    vImg.alt = title || '';
+    const isSheet = sheetIdx >= 0;
+    vSheets.hidden = !isSheet;
+    if (isSheet) {
+      vPrev.disabled = sheetIdx <= 0;
+      vNext.disabled = sheetIdx >= ledgerSheets.length - 1;
+      vCount.textContent = `${sheetIdx + 1} / ${ledgerSheets.length}`;
+    }
+    setZoom(false);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  document.querySelectorAll('.js-zoom').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      openLightbox(img.getAttribute('src'), btn.dataset.title || img.alt);
+    });
+  });
+
+  document.querySelectorAll('.js-zoom-src, #outlineTrigger').forEach(btn => {
+    btn.addEventListener('click', () => openLightbox(btn.dataset.src, btn.dataset.title));
+  });
+
+  document.querySelectorAll('[data-sheet]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.sheet);
+      if (ledgerSheets[idx]) openLightbox(ledgerSheets[idx][0], ledgerSheets[idx][1], idx);
+    });
+  });
+
+  vPrev.addEventListener('click', () => {
+    if (sheetIndex > 0) {
+      const i = sheetIndex - 1;
+      openLightbox(ledgerSheets[i][0], ledgerSheets[i][1], i);
+    }
+  });
+  vNext.addEventListener('click', () => {
+    if (sheetIndex >= 0 && sheetIndex < ledgerSheets.length - 1) {
+      const i = sheetIndex + 1;
+      openLightbox(ledgerSheets[i][0], ledgerSheets[i][1], i);
+    }
+  });
+
+  vZoom.addEventListener('click', () => setZoom(!vCanvas.classList.contains('is-zoom')));
+  vClose.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { drag = null; setZoom(false); vImg.removeAttribute('src'); });
+  dialog.addEventListener('keydown', e => {
+    if (sheetIndex >= 0 && !vCanvas.classList.contains('is-zoom')) {
+      if (e.key === 'ArrowRight' && sheetIndex < ledgerSheets.length - 1) {
+        e.preventDefault(); vNext.click();
+      } else if (e.key === 'ArrowLeft' && sheetIndex > 0) {
+        e.preventDefault(); vPrev.click();
+      }
+    }
+  });
+
+  vCanvas.addEventListener('pointerdown', e => {
+    if (!vCanvas.classList.contains('is-zoom') || e.button !== 0 || e.target !== vImg) return;
+    vCanvas.setPointerCapture(e.pointerId);
+    drag = [e.clientX + vCanvas.scrollLeft, e.clientY + vCanvas.scrollTop];
+    vCanvas.classList.add('is-drag');
+  });
+  vCanvas.addEventListener('pointermove', e => {
+    if (drag) vCanvas.scrollTo(drag[0] - e.clientX, drag[1] - e.clientY);
+  });
+  vCanvas.addEventListener('lostpointercapture', () => { drag = null; vCanvas.classList.remove('is-drag'); });
+})();
+</script>
 </body>
 </html>
