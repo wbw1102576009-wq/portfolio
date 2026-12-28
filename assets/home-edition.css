@@ -1,4 +1,160 @@
-/* Each project keeps one line for its type and one concrete outcome. */
-#selected .work-tags { flex-wrap: nowrap; gap: .42em; font-variant-numeric: tabular-nums }
-#selected .work-tags > span { padding-inline: .42em }
-#selected .work-card { min-inline-size: min(210px, 100%) }
+/* Homepage Option A: crisp studio preloader, snappier scroll pacing, 5-work quick entry & clean focus states */
+
+/* 1. Snappier desktop scroll pacing (~40% less dead scroll while preserving full badge/ribbon choreography) */
+:root { --unit: clamp(290px, 41svh, 430px); }
+@media (max-width: 760px) {
+  :root { --unit: clamp(270px, 40svh, 360px); }
+}
+
+/* 2. High-tech studio preloader (~0.85s luminous cobalt progress bar on fresh entry) */
+#wb-preloader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 48% 42% at 50% 48%, rgba(27, 77, 255, 0.085), transparent 72%),
+    linear-gradient(90deg, rgba(16, 28, 56, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(rgba(16, 28, 56, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+    #f5f7fb;
+  transition: opacity .38s cubic-bezier(.22, 1, .36, 1), transform .44s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: auto;
+}
+html.wb-loading #wb-preloader { display: flex; }
+#wb-preloader.is-done { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.wb-load-box {
+  width: min(360px, 84vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wb-load-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wb-load-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 12.5px/1 var(--mono);
+  letter-spacing: .12em;
+  color: #101725;
+}
+.wb-load-brand svg { width: 32px; height: auto; color: #101725; }
+.wb-load-pct {
+  font: 700 13px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+  color: #1b4dff;
+}
+.wb-load-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: rgba(16, 28, 56, 0.1);
+  border-radius: 99px;
+  overflow: visible;
+}
+.wb-load-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1b4dff 0%, #4d88ff 100%);
+  border-radius: 99px;
+}
+.wb-load-fill::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 16px;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 99px;
+  background: #3b76ff;
+  filter: blur(4px);
+  opacity: .85;
+}
+.wb-load-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 11px/1.3 var(--mono);
+  letter-spacing: .09em;
+  color: #607089;
+}
+
+/* 3. Cover dual CTA styling (overrides studio.css :only-child cleanly) */
+.cover-links a.cover-primary {
+  background: #101725;
+  color: #fff;
+  border: 1px solid #101725;
+}
+.cover-links a.cover-primary:hover {
+  background: #1b4dff;
+  border-color: #1b4dff;
+  color: #fff;
+}
+.cover-links a.cover-secondary {
+  background: rgba(255, 255, 255, 0.72);
+  color: #172237;
+  border: 1px solid #8a95a8;
+}
+.cover-links a.cover-secondary:hover {
+  background: #101725;
+  border-color: #101725;
+  color: #fff;
+}
+
+/* 4. Cover & Profile bottom hairline: 5-work direct index on desktop */
+.edge-index {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.85vw, 28px);
+  flex-wrap: nowrap;
+}
+.edge-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 560 13px/1.4 "PingFang SC", sans-serif;
+  color: #364359;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: color .18s;
+}
+.edge-index a i {
+  font: 600 11.5px/1 var(--mono);
+  font-style: normal;
+  color: #708099;
+}
+.edge-index a.edge-flag {
+  color: #0e1626;
+  font-weight: 650;
+}
+.edge-index a.edge-flag i { color: #1b4dff; }
+.edge-index a:hover, .edge-index a:hover i { color: #1b4dff; }
+.on-flow .edge .edge-index { display: none; }
+.on-flow #opening .edge .folio-year { display: inline; color: #46546b; }
+@media (max-width: 1120px) {
+  .edge-index a:nth-child(n+4) { display: none; }
+}
+@media (max-width: 760px) {
+  .edge-index a:nth-child(n+2) { display: none; }
+}
+
+/* 5. Prevent 72% impact note from colliding with right-side 3D optical lenses */
+@media (min-width: 761px) {
+  .outcome .impact p { max-width: min(36vw, 470px); line-height: 1.58; margin-top: 1.6svh; }
+  .outcome .impact b { display: block; margin: 0 0 4px; }
+}
+
+/* 6. Gallery tags & clean focus modality (kill stale mouse-return ring, preserve keyboard focus-visible) */
+#selected .work-tags { flex-wrap: nowrap; gap: .42em; font-variant-numeric: tabular-nums; }
+#selected .work-tags > span { padding-inline: .42em; }
+#selected .work-card { min-inline-size: min(210px, 100%); }
+:focus:not(:focus-visible) { outline: none !important; }
