@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="从高校定制机器人到自助搭建平台。文博文独立负责 ChatU 首版体验设计，展示产品架构取舍、试问原型与上线后的知识维护。">
   <title>ChatU 智能客服搭建平台 · 文博文</title>
+  <link rel="alternate" type="text/plain" href="llms.txt" title="AI Portfolio Summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ChatU 智能客服搭建平台（0→1 AI Agent 平台）",
+    "author": { "@type": "Person", "name": "文博文", "jobTitle": "高级交互设计师 · AI 产品体验与设计工程" },
+    "url": "https://bowen-ai.cn/chatu.html",
+    "abstract": "将同济、复旦定制答疑机器人产品化为高校自助搭建零代码平台。作为首版唯一体验设计师，3 周完成 0→1 首版设计交付，获 2024 公司年度创新项目奖。核心设计决策：将三层孤立后台对象合并为单任务入口、引入 NL-to-Config 一句话冷启动、设计先试问暴露盲区再挂知识验证的防幻觉沙盒，并淘汰遮罩/锁序弹窗采用真实路径随行引导。"
+  }
+  </script>
   <link rel="stylesheet" href="assets/cases/stories.css?v=review7">
 <link rel="stylesheet" href="assets/project-nav.css?v=1221c">
 <script defer src="assets/project-nav.js?v=1221c"></script>
@@ -44,7 +55,7 @@
     <dl class="role"><dt>我的职责</dt><dd>0 → 1 独立主导产品信息架构、Agent 交互范式、视觉体系与动效落地</dd></dl>
   </div>
   <div class="sculpture" aria-hidden="true"><span></span></div>
-  <div class="facts"><div><strong>3<em> 周</em></strong><small>完成 0→1 首版全套落地</small></div><div><strong>年度创新项目奖</strong><small>2024 年 · 公司级核心创新奖</small></div></div>
+  <div class="facts"><div><strong>3<em> 周</em></strong><small>完成 0→1 首版设计交付</small></div><div><strong>年度创新项目奖</strong><small>2024 年 · 公司级核心创新奖</small></div></div>
  </div>
  <nav class="wrap chapter-links" aria-label="跳到项目章节"><a href="#architecture"><i>01</i>产品架构<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#builder"><i>02</i>智能搭建<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#try"><i>03</i>对话调试<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#guide"><i>04</i>新手引导<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a><a href="#operate"><i>05</i>上线维护<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12m-10 0h10V6"/></svg></a></nav>
 </section>
@@ -200,10 +211,10 @@
 </div></div><details class="appendix"><summary>查看管理后台与多端适配原稿<span>4 张</span></summary><div class="archive"><figure><button type="button" class="inspect" aria-label="放大查看机器人管理"><img src="assets/cases/chatu-bot-mgr.png" width="1920" height="1080" alt="机器人管理" decoding="async"><span aria-hidden="true"></span></button><figcaption>机器人管理</figcaption></figure><figure><button type="button" class="inspect" aria-label="放大查看知识库管理"><img src="assets/cases/chatu-kb-mgr.png" width="1920" height="1080" alt="知识库管理" decoding="async"><span aria-hidden="true"></span></button><figcaption>知识库管理</figcaption></figure><figure><button type="button" class="inspect" aria-label="放大查看桌面与移动端预览"><img src="assets/cases/chatu-style-preview.png" width="1600" height="900" alt="桌面与移动端预览" decoding="async"><span aria-hidden="true"></span></button><figcaption>桌面与移动端预览</figcaption></figure><figure><button type="button" class="inspect" aria-label="放大查看悬浮窗口样式与位置"><img src="assets/cases/chatu-adv-settings.png" width="1920" height="1080" alt="悬浮窗口样式与位置" decoding="async"><span aria-hidden="true"></span></button><figcaption>悬浮窗口样式与位置</figcaption></figure></div></details></section>
 <section class="cu-lesson cu-chapter">
  <div class="wrap">
-  <span class="case-no">方法论跃迁　/　AI 产品可信闭环</span>
-  <h2>从「文件已上传」到「回答可验证」：<br>RAG 产品的确定性闭环</h2>
-  <div><p><strong>核心洞察：上传成功不是 RAG 的终点</strong>传统 SaaS 到“文件已上传”就结束了，但在智能体产品里，文档进入「待学习」不等于能答对——用户买单的不是上传动作，而是下一条真实提问的准确率。</p>
-  <p><strong>方法论反哺：沉淀为企业级 AI 验收标准</strong>把知识状态拆成「上传 → 解析 → 可检索」，上线前用黄金问题集核对出处，错答自动沉淀进回归集——这套可信验收思路，后来直接用进了我在 OPPO 搭建的 AI 工作流门禁中。</p></div>
+  <span class="case-no">项目复盘　/　AI 回答的可信验证</span>
+  <h2>从「文件已上传」到「回答可验证」：<br>RAG 产品怎么让业务敢上线</h2>
+  <div><p><strong>首版验证沉淀出的洞察</strong>传统 SaaS 到“文件已上传”就结束了，但在智能体产品里，文档进入「待学习」不等于能答对——业务真正买单的不是上传动作，而是下一条真实提问的准确率。</p>
+  <p><strong>延续到后续企业级 AI 工作流</strong>把知识状态拆成「上传 → 解析 → 可检索」，上线前用代表性问题核对出处，把修正后的线上错答沉淀进回归集——这套验证思路，后来也直接用进了我在 OPPO 搭建的 AI 工作流门禁中。</p></div>
  </div>
 </section>
 </main>
