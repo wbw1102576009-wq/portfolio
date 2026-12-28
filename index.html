@@ -52,26 +52,61 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
     : document.querySelector('header').offsetHeight + (track ? start.getBoundingClientRect().top - track.parentElement.getBoundingClientRect().top : 0);
   scrollTo({top:scrollY+start.getBoundingClientRect().top-offset,behavior:'instant'});
  });
+ // Clear stale pointer focus ring when returning via back button while keeping keyboard focus intact.
+ let lastInputKey=false;
+ addEventListener('keydown',e=>{if(['Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))lastInputKey=true},{capture:true});
+ addEventListener('pointerdown',()=>{lastInputKey=false},{capture:true});
+ addEventListener('pageshow',()=>{
+  if(!lastInputKey && document.activeElement?.matches?.('a,button')) document.activeElement.blur();
+ });
 })();
 </script>
 <meta name="format-detection" content="telephone=no,email=no">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script async src="assets/wb-foil.js"></script>
 <link rel="preload" as="image" href="assets/portrait-cover.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/wb-orbit.webp">
+<link rel="preload" as="image" href="assets/wb-orbit-v2.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/wb-projects.webp">
+<link rel="preload" as="image" href="assets/ai-flow-v2.webp">
+<link rel="preload" as="image" href="assets/ai-flow-pulse-v2.webp">
 <script>
-// Returning visitors and links to a section go straight to the work.
+// Brief high-tech studio preloader on fresh entry / reload; instant skip on back-forward or hash return.
 try {
+ const navType=performance.getEntriesByType('navigation')[0]?.type;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const replay=new URLSearchParams(location.search).get('intro')==='1';
- if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    performance.getEntriesByType('navigation')[0]?.type!=='back_forward' && (replay || !sessionStorage.getItem('wb:studio-intro'))) {
-   document.documentElement.classList.add('tug-once','ink-once');
-   sessionStorage.setItem('wb:studio-intro','seen');
+ if (!location.hash && !reduced && navType!=='back_forward') {
+   document.documentElement.classList.add('wb-loading');
+   if (replay || !sessionStorage.getItem('wb:studio-intro')) {
+     document.documentElement.classList.add('tug-once','ink-once');
+     sessionStorage.setItem('wb:studio-intro','seen');
+   }
  }
 } catch {}
 </script>
-<title>文博文｜高级交互设计师 · AI 产品体验设计师</title>
-<meta name="description" content="文博文的个人作品集。OPPO 企业级 AI-Native 设计研发工作流、ChatU 高校招生智能体平台、OPPO 全球零售 App 门店体验研究与复杂企业系统设计。">
+<title>文博文｜高级交互设计师 · AI 产品体验与设计工程</title>
+<meta name="description" content="文博文个人作品集（高级交互设计师 · AI 产品体验与设计工程，7 年经验）。涵盖 OPPO 企业级 AI-Native 设计研发工作流（8 部门 30+ 战队、72% 首月提效）、ChatU 0→1 AI Agent 搭建平台、OPPO 全球零售 App 门店研究、高校招生多租户 SaaS 与优代理 2.0。">
+<link rel="alternate" type="text/plain" href="llms.txt" title="AI Portfolio Summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://bowen-ai.cn/",
+  "name": "文博文｜高级交互设计师 · AI 产品体验与设计工程",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "文博文",
+    "alternateName": "Wen Bowen",
+    "jobTitle": "高级交互设计师 · AI 产品体验与设计工程",
+    "worksFor": { "@type": "Organization", "name": "OPPO 集团 IT 部门" },
+    "email": "mailto:wenbowen_ux@foxmail.com",
+    "url": "https://bowen-ai.cn/",
+    "sameAs": ["https://resume.bowen-ai.cn/"],
+    "description": "7 年复杂企业系统与 AI 产品体验设计经验（2019.03–至今）。在 OPPO 主导设计侧 AI-Native 工作流（DeepDesign + UX/UI Skill、Playwright 74 项双视口门禁、CCA 协同中枢），首月试点覆盖 8 部门 30+ 战队、平均耗时缩短 72%；独立完成获奖 AI 平台 ChatU 首版设计交付（3 周）；主导 OPPO 全球零售 App 6 城跟岗调研推动 41/72 项进入迭代规划。",
+    "knowsAbout": ["AI-Native Workflow", "Design Engineering", "Design Token", "Playwright Layout Gate", "AI Agent UX", "Complex B2B SaaS", "User Research"]
+  }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 9L12 31L20 13L28 31L37 9' fill='none' stroke='%230B0F19' stroke-width='5'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#0b0f19;--gray:#515c6d;--line:#dce1e8;--blue:#1b4dff;--wash:#f2f4f8;--mono:'SF Mono',Menlo,Consolas,monospace}
@@ -654,16 +689,126 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 .career.wrap{border-top:1px solid #d9dfe7;padding-top:34px}
 }
 
+/* Critical inline preloader shell so 0ms paint never flashes unstyled layout */
+html.wb-loading,html.wb-loading body{overflow:hidden!important}
+#wb-preloader{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:radial-gradient(ellipse 48% 42% at 50% 48%,rgba(27,77,255,.085),transparent 72%),linear-gradient(90deg,rgba(16,28,56,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(rgba(16,28,56,.035) 1px,transparent 1px) 0 0/56px 56px,#f5f7fb;transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .44s cubic-bezier(.22,1,.36,1);pointer-events:auto}
+html.wb-loading #wb-preloader{display:flex}
+#wb-preloader.is-done{opacity:0;transform:translateY(-10px);pointer-events:none}
+.wb-load-box{width:min(360px,84vw);display:flex;flex-direction:column;gap:14px}
+.wb-load-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wb-load-brand{display:inline-flex;align-items:center;gap:10px;font:700 12.5px/1 var(--mono);letter-spacing:.12em;color:#101725}
+.wb-load-brand svg{width:32px;height:auto;color:#101725}
+.wb-load-pct{font:700 13px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#1b4dff}
+.wb-load-track{position:relative;height:2px;width:100%;background:rgba(16,28,56,.1);border-radius:99px;overflow:visible}
+.wb-load-fill{position:relative;height:100%;width:0%;background:linear-gradient(90deg,#1b4dff 0%,#4d88ff 100%);border-radius:99px}
+.wb-load-fill::after{content:"";position:absolute;right:-2px;top:50%;width:16px;height:6px;transform:translateY(-50%);border-radius:99px;background:#3b76ff;filter:blur(4px);opacity:.85}
+.wb-load-foot{display:flex;justify-content:space-between;align-items:center;font:500 11px/1.3 var(--mono);letter-spacing:.09em;color:#607089}
+
 </style>
 <link rel="stylesheet" href="assets/wb-cover.css?v=still">
 <link rel="stylesheet" href="assets/wb-edition.css?v=3">
 <link rel="stylesheet" href="assets/collection.css">
 <link rel="stylesheet" href="assets/studio.css?v=1221b">
 <link rel="stylesheet" href="assets/wb-gallery.css?v=1221b">
-<link rel="stylesheet" href="assets/home-edition.css">
+<link rel="stylesheet" href="assets/home-edition.css?v=20261228b">
 <script defer src="assets/wb-gallery.js?v=2"></script>
 </head>
 <body id="cover" class="in-studio">
+<div id="wb-preloader" role="status" aria-live="polite" aria-label="作品集资源加载中">
+ <div class="wb-load-box">
+  <div class="wb-load-top">
+   <span class="wb-load-brand"><svg viewBox="0 0 44 30" fill="currentColor" aria-hidden="true"><path d="M0 2h7.5L14 20 20.5 2H27L17 28h-7Z M24 17l3.6-9L32 20l5.8-18H44L35 28h-6Z"/></svg>WEN BOWEN</span>
+   <span class="wb-load-pct" id="wbLoadPct">00%</span>
+  </div>
+  <div class="wb-load-track"><div class="wb-load-fill" id="wbLoadFill"></div></div>
+  <div class="wb-load-foot"><span id="wbLoadState">LOADING ASSETS · 0/6</span><span>PORTFOLIO 2026</span></div>
+ </div>
+</div>
+<script>
+(()=>{
+ const pre=document.getElementById('wb-preloader');
+ if(!document.documentElement.classList.contains('wb-loading')){
+  pre?.remove();
+  return;
+ }
+ const fill=document.getElementById('wbLoadFill');
+ const pct=document.getElementById('wbLoadPct');
+ const stateEl=document.getElementById('wbLoadState');
+ const start=performance.now();
+ const MIN_MS=650, MAX_MS=4500;
+ const assets=[
+  'assets/portrait-cover.webp',
+  'assets/wb-orbit-v2.webp',
+  'assets/wb-projects.webp',
+  'assets/ai-flow-v2.webp',
+  'assets/ai-flow-pulse-v2.webp',
+  'assets/wb-trajectory.svg'
+ ];
+ let imgDone=0, docDone=document.readyState==='complete', fontsDone=!document.fonts;
+ let allReady=false, finishing=false, shown=0;
+
+ function updateLabel(){
+  if(allReady) stateEl.textContent='READY · ALL ASSETS DECODED';
+  else stateEl.textContent='LOADING ASSETS · '+imgDone+'/'+assets.length;
+ }
+
+ function checkReady(){
+  if(imgDone>=assets.length && docDone && fontsDone) allReady=true;
+  updateLabel();
+ }
+
+ // Decode every critical image into GPU memory before lifting the curtain.
+ assets.forEach(src=>{
+  const img=new Image();
+  const settle=()=>{imgDone++;checkReady()};
+  img.onload=()=>{
+   if(img.decode) img.decode().then(settle,settle);
+   else settle();
+  };
+  img.onerror=settle;
+  img.src=src;
+ });
+
+ if(!docDone){
+  window.addEventListener('load',()=>{docDone=true;checkReady()},{once:true});
+ }
+ if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(()=>{fontsDone=true;checkReady()},()=>{fontsDone=true;checkReady()});
+ }
+ checkReady();
+
+ // Hard failsafe so broken proxies/2G never trap the user.
+ setTimeout(()=>{allReady=true;updateLabel()},MAX_MS);
+
+ function tick(now){
+  const elapsed=now-start;
+  const weight=(imgDone + (docDone?1:0) + (fontsDone?0.5:0)) / (assets.length + 1.5);
+  const canFinish=allReady && elapsed>=MIN_MS;
+  // Never falsely reach 100% until real assets & styles finish decoding.
+  const target=canFinish ? 100 : Math.min(94, weight*88 + Math.min(10, elapsed/220));
+  shown += (target - shown) * (canFinish ? 0.24 : 0.14);
+  if(canFinish && 100 - shown < 0.8) shown=100;
+  const v=Math.min(100, Math.round(shown));
+  fill.style.width=v+'%';
+  pct.textContent=String(v).padStart(2,'0')+'%';
+
+  if(canFinish && v>=100){
+   if(!finishing){
+    finishing=true;
+    setTimeout(()=>{
+     pre.classList.add('is-done');
+     document.documentElement.classList.remove('wb-loading');
+     window.dispatchEvent(new CustomEvent('wb:ready'));
+     setTimeout(()=>pre.remove(),400);
+    },85);
+   }
+   return;
+  }
+  requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+})();
+</script>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol></svg>
 <svg class="wb-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -685,7 +830,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <section id="opening" aria-label="作品集封面与个人介绍"><div id="profile"></div><div id="works"><span id="flagship"></span></div><div id="unfold" aria-hidden="true"></div><div id="results"></div>
 <div id="board">
 <div class="draft" aria-hidden="true">
- <img class="orbit" width="2000" height="1680" src="assets/wb-orbit.webp" alt="" draggable="false">
+ <img class="orbit" width="2000" height="1680" src="assets/wb-orbit-v2.webp" alt="" draggable="false">
 </div>
 <div class="book">
  <div class="imprint" lang="en">PORTFOLIO <i></i> 2019 — 2026</div>
@@ -696,18 +841,19 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
    <path pathLength="1" stroke-width="1.75" d="M74 55Q132 44 216 45"/>
   </svg></h1>
  <div class="caption">
- <strong>高级 AI 产品体验设计师 <i></i> 设计工程化负责人</strong>
- <p>7 年复杂系统实战 · 在 OPPO <span>从 0 到 1 搭建企业级 AI 产研工作流</span></p>
+ <strong>高级交互设计师 <i></i> AI 产品体验与设计工程</strong>
+ <p>7 年复杂系统底盘 · 现于 OPPO <span>从 0 到 1 搭建企业级 AI 设计研发工作流</span></p>
  <div class="cover-links">
-  <a href="resume.html">在线简历<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+  <a href="#works" class="cover-primary">浏览精选作品 ↓</a>
+  <a href="resume.html" class="cover-secondary">在线简历<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
  </div>
 </div>
 </div>
 <div class="profile" inert>
-<div class="edition">文博文 <i></i> AI 产品体验设计师 · 2019 — 2026</div>
+<div class="edition">文博文 <i></i> 高级交互设计师 · AI 产品体验与设计工程</div>
 <h2>从画好一张图，<br>到重构 <em>AI</em> 交付。</h2>
-<p>7 年深耕金融运维、教育 SaaS 与全球零售系统，独立做过获奖 AI Agent 搭建平台，也深入一线重构过高风险交易履约流程。</p>
-<p>现于 OPPO 集团 IT 平台设计中枢，主导 8 大部门、30+ 战队的企业级 AI 产研工作流——将 <strong>DeepDesign 产品推演、UI/UX Skill 源码直出、74 项自动化门禁与 CCA 协同审核</strong>沉淀为团队基础设施，推动交付提效 72%。</p>
+<p>7 年深耕金融运维、教育 SaaS 与全球零售系统，独立从 0 到 1 做过获奖 AI 客服搭建平台，也深入一线重构过高风险 B2B 交易流程。</p>
+<p>现于 OPPO 集团 IT 设计中枢，围绕 8 大部门、30+ 战队搭建设计侧 AI 产研工作流——用 <strong>DeepDesign + UX/UI Skill、74 项自动化布局门禁与 CCA 协同审核</strong>，配合产研团队推动首月交付平均提效 72%。</p>
 <div class="actions"><a class="action" href="#works">查看核心项目 ↓</a><a class="jump" href="resume.html">在线简历 ↗</a></div>
 </div>
 <svg id="lanyard" aria-hidden="true"><defs>
@@ -732,8 +878,14 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <svg id="foil" viewBox="0 0 300 240" fill="none" aria-hidden="true"></svg>
 <span class="identity">文博文 <small>WEN BOWEN</small></span><span class="barcode"></span><span class="star">✳</span></span></span></button></div>
 <div class="edge">
- <a href="#works" class="lead-work"><svg viewBox="0 0 68 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width=".95"><path d="M1 12C14-24 22 49 34 12S55 48 67 12"/><path d="M1 12C14-12 22 37 34 12S55 36 67 12"/><path d="M1 12C14 0 22 24 34 12S55 24 67 12"/><path d="M1 12C14 24 22 0 34 12S55 0 67 12"/><path d="M1 12C14 36 22-12 34 12S55-12 67 12"/></g></svg><span>01</span> OPPO AI 设计研发工作流</a>
- <span class="folio-year">SELECTED WORKS　/　2019 — 2026</span>
+ <nav class="edge-index" aria-label="五个核心作品直达">
+  <a href="oppo-ai-workflow-v2.html" class="edge-flag"><i>01</i> OPPO AI 工作流</a>
+  <a href="chatu.html"><i>02</i> ChatU 智能客服</a>
+  <a href="retail.html"><i>03</i> 欧叶云零售</a>
+  <a href="school.html"><i>04</i> 高校招生 SaaS</a>
+  <a href="agency.html"><i>05</i> 优代理 2.0</a>
+ </nav>
+ <span class="folio-year">01 OPPO AI 设计研发工作流 · 2025 — 2026</span>
  <a href="#profile" id="more">向下探索　↓</a>
 </div>
 
@@ -741,31 +893,31 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <canvas id="threads" aria-hidden="true"></canvas>
 <div id="workflow" inert>
 <div class="wfHead"><div class="wfTitle">
-<div class="project-label"><span>01</span>流程演示</div>
+<div class="project-label"><span>01 / 主项目</span>1 · 流程演示</div>
 <h2><span>OPPO</span> AI 设计研发工作流</h2>
 <a href="oppo-ai-workflow-v2.html" class="action">查看完整项目 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
 <p>把 DeepDesign 产品推演、UI/UX Skill 仓级出码与 74 项自动化门禁串成同一条产研管线。AI 承担高重复实现，关键决策与合入范围由人把关。</p></div></div>
 <div id="stages" role="group" aria-label="选择工作流阶段"></div>
 <div class="readout">
 <div class="readTop"><span>运维工作台 <small>需求示例</small></span><div><button id="backStep" aria-label="上一步">←</button><span id="countStep"></span><button id="nextStep" aria-label="下一步">→</button></div></div>
-<div id="facts" aria-live="polite"></div>
+<div id="facts" aria-live="polite"><noscript>6 阶段 AI-Native 产研管线：01 需求确认（锁定场景与权限）→ 02 产品与原型（DeepDesign + UX Skill 推演多路径原型）→ 03 源码直出（UI Skill 读仓复用组件与 Design Token，4–5 分钟直出 TSX）→ 04 自动化门禁（Playwright 1440×900 与 1280×800 双视口 74 项布局校验）→ 05 审核上线（源码与报告回传需求单联调合入）→ 06 治理复用（隔离测试沉淀共性规则至公共 Skill）。</noscript></div>
 </div></div>
 <div class="outcome" inert>
 <div class="flow-optics" role="group" aria-label="AI 工作流的六个阶段">
  <div class="optics-body">
-  <img src="assets/ai-flow.webp?v=stages" width="1664" height="1040" alt="" draggable="false" fetchpriority="low">
-  <img class="optics-pulse" src="assets/ai-flow-pulse.webp" width="1280" height="800" alt="" draggable="false" fetchpriority="low">
+  <img src="assets/ai-flow-v2.webp" width="1664" height="1040" alt="" draggable="false" decoding="async">
+  <img class="optics-pulse" src="assets/ai-flow-pulse-v2.webp" width="1280" height="800" alt="" draggable="false" decoding="async">
   <div class="optics-light" aria-hidden="true"></div>
  </div>
  <div class="optics-steps"></div>
 </div>
 <div class="optics-caption" aria-hidden="true"><b></b><span></span></div>
 <div class="outTop">
-<div class="project-label"><span>01</span>首月试点</div>
+<div class="project-label"><span>01 / 主项目</span>2 · 首月实测</div>
 <h2>OPPO AI 设计研发工作流</h2>
-<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>平均耗时缩短</b>需求从提出到完成，含测试与上线</p></div>
+<div class="impact"><strong><span id="percent">72</span><small>%</small></strong><p><b>产研端到端平均耗时缩短</b>需求提出至测试上线 · 产研整体试点成效（我主导设计侧 Skill 与 74 项门禁）</p></div>
 </div><div class="outBottom"><dl class="stats"><div><dt>试点部门</dt><dd>8</dd></div><div><dt>接入战队 <small>（150+ 产研）</small></dt><dd>30+</dd></div><div><dt>完整需求</dt><dd>200+</dd></div><div class="tasks"><dt>AI 拆解子任务</dt><dd>3,000+</dd></div></dl>
-<div class="end"><p>如何把高级设计师的产品定义、架构判断与代码级验收标准，变成 30+ 战队可直接复用的 AI 工程能力？</p><a href="oppo-ai-workflow-v2.html" class="action">查看完整架构与实证 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div></div></div>
+<div class="end"><p>同一个主项目 · 进入完整复盘，查看 UI/UX Skill 演进、跨部门推广实录与 CCA 协作中枢。</p><a href="oppo-ai-workflow-v2.html" class="action">进入 01 完整复盘 <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div></div></div>
 </div></section>
 
 <section id="selected" aria-labelledby="work-heading" aria-roledescription="横向作品画廊">
@@ -779,10 +931,10 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
  <div class="work-track" id="work-track">
   <a class="work-card" id="chatu" href="chatu.html" draggable="false" aria-labelledby="chatu-name" aria-describedby="chatu-tags chatu-note">
    <span class="work-name" id="chatu-name"><span aria-hidden="true">02</span>ChatU 智能客服</span>
-   <span class="work-tags" id="chatu-tags"><span>AI Agent 0→1</span> <span>3 周落地 · 创新奖</span></span>
+   <span class="work-tags" id="chatu-tags"><span>AI Agent 0→1</span> <span>3 周首版设计 · 创新奖</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
-     <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
+     <img src="assets/wb-projects.webp" width="1024" height="1536" decoding="async" draggable="false" alt="">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
@@ -791,14 +943,14 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
   </a>
   <a class="work-card" id="retail" href="retail.html" draggable="false" aria-labelledby="retail-name" aria-describedby="retail-tags retail-note">
    <span class="work-name" id="retail-name"><span aria-hidden="true">03</span>OPPO 全球零售 App</span>
-   <span class="work-tags" id="retail-tags"><span>体验治理</span> <span>6 城驻店 · 72 项台账</span></span>
+   <span class="work-tags" id="retail-tags"><span>门店研究</span> <span>6 城跟岗 · 41/72 进规划</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
-     <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
+     <img src="assets/wb-projects.webp" width="1024" height="1536" decoding="async" draggable="false" alt="OPPO 全球零售 App 欧叶云封面预览">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
-    <span class="work-note" id="retail-note"><strong>全球门店体验治理与 AI 陪练重构</strong><span>跨模块归因 74 条一线痛点，推动 41 项进入产品规划，并反哺集团 UX Skill 场景库。</span></span>
+    <span class="work-note" id="retail-note"><strong>门店体验研究与产品策略</strong><span>6 城驻店跟岗，跨模块归因 74 条一线反馈并推动 41 项进入迭代规划，重构查货开单与 AI 陪练方案。</span></span>
    </span>
   </a>
   <a class="work-card" id="school" href="school.html" draggable="false" aria-labelledby="school-name" aria-describedby="school-tags school-note">
@@ -806,7 +958,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
    <span class="work-tags" id="school-tags"><span>SaaS 架构</span> <span>25 校 · 交付缩至 3 周</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
-     <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
+     <img src="assets/wb-projects.webp" width="1024" height="1536" decoding="async" draggable="false" alt="">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
@@ -818,7 +970,7 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
    <span class="work-tags" id="systems-tags"><span>高风险 HITL</span> <span>核心发卡提效 80%</span></span>
    <span class="work-print">
     <span class="work-art" aria-hidden="true">
-     <img src="assets/wb-projects.png" width="1024" height="1536" loading="lazy" decoding="async" draggable="false" alt="">
+     <img src="assets/wb-projects.webp" width="1024" height="1536" decoding="async" draggable="false" alt="">
      <svg class="work-monogram" viewBox="0 0 44 30"><use href="#wb-mono"/></svg>
      <svg class="work-launch" viewBox="0 0 20 20"><use href="#arr"/></svg>
     </span>
@@ -857,11 +1009,11 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
    <summary>
     <span class="period"><time datetime="2025-08">2025.08</time> — 至今</span>
     <strong>OPPO 集团 IT 部门</strong>
-    <span class="job-role">高级交互设计师 · AI 工作流负责人</span>
+    <span class="job-role">高级交互设计师 · AI 产品体验与设计工程</span>
     <span class="job-focus">搭建企业级 AI 产研工作流与跨团队协同架构</span>
     <i class="job-toggle" aria-hidden="true"></i>
    </summary>
-   <p class="job-more">从 0 到 1 主导建设企业级 AI 设计研发体系：打造 DeepDesign + UX Skill 深度产品推演引擎、UI Skill 仓级源码直出管线（4–5 分钟出码、Design Token 命中率 80%+）及 Playwright 74 项双视口自动化布局门禁；带领 3 位设计师将工作流推广至 8 大部门 30+ 战队，端到端交付提效 72%。发起并主导 CCA 跨角色 AI 协同中枢设计与 MCP 闭环落地，内部已投入日常使用，对外正与 OPPO ColorOS 设计团队联合共研使用。<b>OPPO「闪光之星」 · 2026 半年度绩效 A</b></p>
+   <p class="job-more">围绕 8 大部门、30+ 战队搭建设计侧 AI 产研工作流：主导 DeepDesign + UX Skill 产品推演、UI Skill 仓级出码（4–5 分钟出码、Design Token 命中率 80%+）及 Playwright 74 项双视口（1440×900 / 1280×800）布局门禁，带领 3 位设计师跨部门推广，配合产研团队推动首月交付平均提效 72%。发起并主导 CCA 跨角色协作中枢设计，目前已在团队内部投入日常使用，对外正与 OPPO ColorOS 设计团队联合共研使用。<b>OPPO「闪光之星」 · 2026 半年度绩效 A</b></p>
   </details>
  </div>
 </section>
@@ -869,8 +1021,8 @@ dialog .controls button:hover{background:#ffffff24;border-radius:50%}
 <footer id="contact" aria-labelledby="contact-heading"><div class="wrap"><div class="flex"><div><div class="micro">CONTACT　/　文博文</div><h2 id="contact-heading"><span>如果你想找个可以</span><span>共同推进AI协作的人</span></h2>
 <div class="contactLine"><span>wenbowen_ux@foxmail.com</span><button type="button" data-copy="wenbowen_ux@foxmail.com" aria-label="复制邮箱"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div>
 <div class="contactLine"><span>152 4388 5800</span><button type="button" data-copy="15243885800" aria-label="复制电话"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="3" y="3" width="13" height="13" rx="3" style="clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)"/><path d="M4 12l5 5L20 6"/></svg></button><output aria-live="polite"></output></div></div>
-<img class="closeRing" width="2000" height="1680" src="assets/wb-orbit.webp" alt="" loading="lazy">
-<figure><button class="wechat-link" type="button" data-zoom aria-label="放大微信二维码"><img loading="lazy" width="136" height="136" src="assets/wechat-qr.jpg" alt="文博文微信二维码"></button><figcaption>扫码添加微信</figcaption></figure></div>
+<img class="closeRing" width="2000" height="1680" src="assets/wb-orbit-v2.webp" alt="">
+<figure><button class="wechat-link" type="button" data-zoom aria-label="放大微信二维码"><img width="136" height="136" src="assets/wechat-qr.webp" alt="文博文微信二维码"></button><figcaption>扫码添加微信</figcaption></figure></div>
 <div class="end"><span class="micro">© 2026 WEN BOWEN</span><a href="resume.html">在线简历 ↗</a><a class="to-top" href="#cover">回到顶部 ↑</a></div></div></footer>
 <aside class="rail" id="slimRail" aria-label="阅读进度"></aside>
 <button id="menu" aria-controls="sheet" aria-expanded="false">目录</button>
@@ -1061,7 +1213,7 @@ const example=[
  ['需求确认','主管想在早会前找出各组积压的任务。','梳理使用场景、统计口径和查看权限。','产品确认目标范围，避免盲目堆砌单点功能。'],
  ['产品与原型','原方案按工单拆分，主管容易漏掉跨组逾期项。','DeepDesign + UX Skill 反向追问业务假设，重构产品方向并输出多路径原型。','主管试走两套路径，选定“逾期优先 + 保留分类筛选”。'],
  ['源码直出','原型已确认，需严格沿用原系统的组件与视觉规范。','UI Skill 读仓复用 L1 业务组件与项目专属 Design Token，4–5 分钟直出 TSX 源码。','设计与研发核对代码 Diff 与改动范围锁。'],
- ['自动化门禁','1440px 与 1280px 双屏下都要零溢出、零错位。','Playwright 自动执行 74 项双视口确定性布局规则校验并回传报告。','阻断项自动修复，人与 AI 共同签署交付放行。'],
+ ['自动化门禁','1440×900 与 1280×800 双视口下都要零溢出、零错位。','Playwright 自动执行 74 项双视口确定性布局规则校验并回传报告。','阻断项自动修复，人与 AI 共同签署交付放行。'],
  ['发布上线','门禁 74/74 全通过，源码已自动挂接原需求单。','研发直接基于仓内 PR 审查逻辑、联调接口。','研发一键发布，上线后自动关联真实任务复验。'],
  ['治理复用','一线反馈暴露共性痛点，需避免其他战队重复踩坑。','隔离测试区分项目特例与共性短板，审核后沉淀进公共 Skill 规则库。','30+ 战队同步获得能力升级，形成组织级复利。']
 ];
@@ -1277,8 +1429,9 @@ function render(now){
   orbit.style.transform='translate3d('+(-shift-px*10)+'px,'+(py*-8+(mob?t*h*.116:0))+'px,0) rotate('+(px*.85-13*t)+'deg)';
   draft.style.setProperty('--centre',(75-t*49)+'%');
  }
- const tug=playing&&!quiet&&p===0&&age<.33?tugDistance*sequence(age,.055,.33):0;
- if(playing&&(age>=.33||p!==0||drag||quiet))document.documentElement.classList.remove('tug-once');
+ const loading=document.documentElement.classList.contains('wb-loading');
+ const tug=playing&&!loading&&!quiet&&p===0&&age<.33?tugDistance*sequence(age,.055,.33):0;
+ if(playing&&!loading&&(age>=.33||p!==0||drag||quiet))document.documentElement.classList.remove('tug-once');
  if(q<3.46)badge(dt,t,tug,enter);
  progression(q,now,enter,out,quiet);
  const target=q>5.4?'#selected':q>3.35?'#results':p>.52?'#works':'#profile';
@@ -1288,6 +1441,7 @@ function render(now){
 }
 function resume(){if(!last){last=performance.now();requestAnimationFrame(render)}}
 resize();measure();epoch=performance.now();resume();
+window.addEventListener('wb:ready',()=>{epoch=performance.now();prevQ=-1;measure();resume()},{once:true});
 reduced.addEventListener('change',()=>{prevQ=-1;measure();resume()});
 addEventListener('resize',()=>{prevQ=-1;resize();measure();resume()});addEventListener('scroll',resume,{passive:true});
 
