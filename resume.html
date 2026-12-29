@@ -22,7 +22,7 @@
     "telephone": "15243885800",
     "url": "https://bowen-ai.cn/",
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "湖南工学院" },
-    "description": "27 岁，7 年复杂企业系统与 AI 产品体验实战经验（2019.03–至今）。现于 OPPO 集团 IT 部门（2025.08–至今）负责设计侧 AI 工作流与全球零售体验研究：UI Skill（4–5 分钟出码、Token 命中率 80%+）、UX Skill + DeepDesign、Playwright 双视口 74 项布局门禁、发起主导 CCA 协作助手（团队内部日常使用，对外与 ColorOS 设计团队联合共研）；首月试点覆盖 8 部门 30+ 战队（150+ 产研、200+ 需求、3,000+ 子任务），端到端平均耗时缩短 72%。此前独立完成获奖 AI 平台 ChatU 3 周首版设计交付并全程跟进上线，交付 25 校招生小程序（2 月缩至 3 周）及优代理 2.0（4 类业务对象重构，单笔混合订单发卡耗时由近 10 分钟缩至约 2 分钟，提效约 80%，统一组件减少 30%–40% 前端冗余代码）。"
+    "description": "27 岁，7 年复杂企业系统与 AI 产品体验实战经验（2019.03–至今）。现于 OPPO 集团 IT 部门（2025.08–至今）负责设计侧 AI 工作流与全球零售体验研究，获 OPPO 2026 年度优秀个人、年度绩效 A 及 Q2/Q4「闪光之星」：UI Skill（4–5 分钟出码、Token 命中率 80%+）、UX Skill + DeepDesign、Playwright 双视口 74 项布局门禁、发起主导 CCA 协作助手（团队内部日常使用，对外与 ColorOS 设计团队联合共研）；首月试点覆盖 8 部门 30+ 战队（150+ 产研、200+ 需求、3,000+ 子任务），端到端平均耗时缩短 72%。此前独立完成获奖 AI 平台 ChatU 3 周首版设计交付并全程跟进上线，交付 25 校招生小程序（2 月缩至 3 周）及优代理 2.0（4 类业务对象重构，单笔混合订单发卡耗时由近 10 分钟缩至约 2 分钟，提效约 80%，统一组件减少 30%–40% 前端冗余代码）。"
   }
 }
 </script>
@@ -354,13 +354,21 @@
     color: var(--ink-2);
   }
 
+  /* PAGE 1: Balanced top density so larger work experience sits comfortably above footer */
+  .view-classic #page1 .running-head { margin-bottom: 16px; }
+  .view-classic #page1 .p-sec { margin-top: 17px; }
+  .view-classic #page1 .sec-bar { margin-bottom: 10px; padding-bottom: 6px; }
+  .view-classic #page1 .results-title { margin: 14px 0 9px; }
+  .view-classic #page1 .k-card { padding: 9px 13px; }
+  .view-classic #page1 .str-card { padding: 9px 12px; }
+
   /* PAGE 1: WORK EXPERIENCE TIMELINE */
   .view-classic .exp-timeline {
     position: relative;
     padding-left: 18px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 20px;
   }
   .view-classic .exp-timeline::before {
     content: "";
@@ -376,7 +384,7 @@
     content: "";
     position: absolute;
     left: -18px;
-    top: 5px;
+    top: 6px;
     width: 9px;
     height: 9px;
     border-radius: 50%;
@@ -393,7 +401,7 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .view-classic .exp-hd-l {
     display: flex;
@@ -403,43 +411,43 @@
   }
   .view-classic .exp-hd h3 {
     margin: 0;
-    font-size: 14px;
+    font-size: 14.8px;
     font-weight: 800;
     color: var(--ink);
   }
   .view-classic .exp-role {
-    font-size: 11.4px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--cobalt-deep);
   }
   .view-classic .exp-hd time {
     font-family: var(--mono);
-    font-size: 10.8px;
+    font-size: 11.4px;
     font-weight: 700;
     color: var(--ink-3);
     white-space: nowrap;
   }
   .view-classic .exp-item.now .exp-hd time { color: var(--cobalt); }
   .view-classic .exp-bullets {
-    margin: 5px 0 0;
+    margin: 5.5px 0 0;
     padding: 0;
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 5.5px;
+    gap: 6px;
   }
   .view-classic .exp-bullets li {
     position: relative;
     padding-left: 12px;
-    font-size: 11.3px;
-    line-height: 1.58;
+    font-size: 11.9px;
+    line-height: 1.56;
     color: var(--ink-2);
   }
   .view-classic .exp-bullets li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 7.5px;
+    top: 8px;
     width: 4px;
     height: 4px;
     border-radius: 50%;
@@ -1335,10 +1343,10 @@
           <div class="cred-box">
             <h4><span>绩效与荣誉</span><small>AWARDS</small></h4>
             <div class="honor-hero">
-              <strong>OPPO“闪光之星”</strong>
-              <span>AI 特战队优秀个人</span>
+              <strong>OPPO 2026 年度优秀个人</strong>
+              <span>2026 Q2 / Q4「闪光之星」</span>
             </div>
-            <div class="honor-row"><span>2026 半年度绩效</span><b>A</b></div>
+            <div class="honor-row"><span>2026 年度绩效</span><b>A</b></div>
             <div class="honor-row"><span>2024 年度创新项目奖</span><b>ChatU</b></div>
           </div>
 
