@@ -70,7 +70,7 @@
 .ed-lab dl>div+div dt {color:var(--teal)}
 .ed-lab .campus-lab-board {background:linear-gradient(115deg,#fefeff,#e4f3fe);box-shadow:0 0 0 1px #d8e8f2,0 20px 40px -24px #254c712b}
 .ed-lab .campus-lab-app {box-shadow:0 14px 38px -12px #21578130,0 0 0 1px #d5e5f4}
-.ed-lab figcaption {margin-top:12px}
+.ed-lab figcaption {margin-top:12px;font-size:13.5px;color:#3d516b}
 /* A single stem divides into three tasks, each leading to its evidence. */
 .ed-motives {border-block:1px solid var(--fine);display:grid;grid-template-columns:1fr auto;gap:5%;align-items:center;padding-block:20px}
 .ed-motives dl {display:grid;gap:18px}

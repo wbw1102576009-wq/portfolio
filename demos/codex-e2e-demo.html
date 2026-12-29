@@ -2308,7 +2308,7 @@ main{padding:clamp(8px,2vw,18px);max-width:840px}
       <button type="button" class="ic-close" id="closeAboutBtn" aria-label="关闭说明">✕</button>
     </div>
     <h4>一条晨会需求的 12 轮模拟交付</h4>
-    <p>根据脱敏项目还原 Codex 对话。审批、消息和测试都在本地模拟，不会向真实系统提交数据。右下方展示按项目代码转写的关键片段和预设的执行记录。</p>
+    <p>以「主管工作台（TL 桌面 · 本周计划）」真实改版案例为原型，根据脱敏项目还原 Codex 对话。审批、消息和测试都在本地模拟，不会向真实系统提交数据。右下方展示按项目代码转写的关键片段和预设的执行记录。</p>
     <div class="ap-steps">
       <div class="ap-step"><b>01–04 需求分析</b><span>用 DeepDesign 梳理任务，确认哪些内容必须保留。</span></div>
       <div class="ap-step"><b>05–07 UX 原型</b><span>比较两套原型，核对设计依据。</span></div>
@@ -2457,7 +2457,7 @@ const STAGE_META = {
     ],
     handoff: {
       fromKicker: '需求起点 · 评审痛点输入',
-      fromTitle: '旧版「TL 桌面 · 本周计划」UI 规范但 30 秒被否决',
+      fromTitle: '旧版「TL 桌面 · 本周计划」界面规范，但评审会仍被退回',
       fromDesc: '评审反馈“看着好看但不好用”——缺的不是视觉美化，而是晨会巡查的真实体验定义。',
       fromTags: [{ txt: 'tl-before-screenshot.png', cls: '' }, { txt: '评审会吐槽摘录.md', cls: '' }],
       toKicker: 'STAGE 1 增量加工 · @DeepDesign 做什么',
@@ -2560,8 +2560,8 @@ const ROUNDS = [
     divider: 'STAGE 1 · @DeepDesign 深度共创（4 轮）',
     runtimeText: '显式触发 · @DeepDesign', runtimeAuto: false,
     files: ['tl-before-screenshot.png', '评审会吐槽摘录.md'],
-    preset: '@DeepDesign 帮我重做「TL 桌面 · 本周计划」。旧版刚用规范美化完，但在业务评审会 30 秒就被否决，说界面好看了但根本不好用。来吧，我们开始吧。',
-    userHtml: '<span class="at-mention">@DeepDesign</span> 帮我重做「TL 桌面 · 本周计划」。旧版刚用规范美化完，但在业务评审会 30 秒就被否决，说界面好看了但根本不好用。来吧，我们开始吧。',
+    preset: '@DeepDesign 帮我重做「TL 桌面 · 本周计划」。旧版刚用规范美化完，但评审会上业务直指排版乱、每天晨会还得跨菜单拼清单。来吧，我们开始吧。',
+    userHtml: '<span class="at-mention">@DeepDesign</span> 帮我重做「TL 桌面 · 本周计划」。旧版刚用规范美化完，但评审会上业务直指排版乱、每天晨会还得跨菜单拼清单。来吧，我们开始吧。',
     thinkTitle: '已思考 0.31s · 执行 session_ledger.py init，建立私有会话账本',
     thinkSteps: [
       { cmd: 'python3 scripts/session_ledger.py init ./private/tl-weekly --project "TL桌面本周计划" --goal "..."', sub: '创建私有只读权限文件 events.jsonl (chmod 0o600, seq=1)', ms: '124ms' },
@@ -2992,7 +2992,7 @@ function syncAll(opts = {}) {
   const nextIdx = curRound + 1;
   if (nextIdx < ROUNDS.length) {
     const nxt = ROUNDS[nextIdx];
-    dockTag.innerHTML = `<i></i><span>下一轮 · ${processView(nextIdx).data[0]}${nextIdx===9?"　进入 CCA 协作试点":""}</span>`;
+    dockTag.innerHTML = `<i></i><span>下一轮 · ${processView(nextIdx).data[0]}${nextIdx===9?"　进入 CCA 协作演示":""}</span>`;
     dockBox.innerHTML = `
       <textarea id="dockTextarea" rows="2" readonly aria-label="预设下一轮输入"></textarea>
       <button type="button" class="dock-send" id="dockSendBtn">${streaming ? '分析推演中...' : `发送第 ${nxt.roundNo} 轮${nextIdx===9?" · CCA 协作演示":""} ↑`}</button>
@@ -3022,7 +3022,7 @@ function renderStandbyCanvas() {
   <span class="c-key">"project"</span>: <span class="c-str">"主管工作台 · 本周计划"</span>,
   <span class="c-key">"workflow"</span>: [<span class="c-str">"DeepDesign", "UX Skill", "UI Skill"</span>],
   <span class="c-key">"checks"</span>: [<span class="c-str">"1440×900", "1280×800"</span>],
-  <span class="c-key">"pilot"</span>: <span class="c-str">"CCA"</span>
+  <span class="c-key">"collaboration"</span>: <span class="c-str">"CCA（内部日用 · ColorOS 共研）"</span>
 }</pre>`;
   drawSummary();
   colorCode('standby');
@@ -3040,7 +3040,7 @@ function prependIntroCard() {
       <button type="button" class="ic-close" id="dismissIntroBtn" title="收起此说明">收起 ×</button>
     </div>
     <h4>晨会前，主管怎么快速找到<br>今天最该跟进的任务？</h4>
-    <p>从一条脱敏需求出发，比较两套原型，亲手复现布局错误。前 9 轮还原已落地的工作流，最后 3 轮可体验 CCA 协作试点。</p>
+    <p>从一条脱敏需求出发，比较两套原型，亲手复现布局错误。前 9 轮还原已落地的工作流，最后 3 轮可体验 CCA 协作演示（团队内部已投入日常使用，对外与 ColorOS 共研）。</p>
   `;
   chatFeed.prepend(card);
   document.getElementById('dismissIntroBtn').onclick = () => card.remove();
@@ -3713,7 +3713,7 @@ function renderVisualDD(completedRound, isLoading) {
           <div class="tri-card">
             <h4>已证实事实</h4>
             <ul>
-              <li>旧版美化完评审 30 秒被否决</li>
+              <li>旧版美化完仍在评审会因「排版乱、要跨菜单拼清单」被退回</li>
               <li>TL 管 3 个开发组共 22 条问题</li>
               <li>系统现有 6 个高频工作项分类</li>
             </ul>
@@ -4393,7 +4393,7 @@ function renderEngConsole(stage, tab, completedRound) {
     if (tab === 'events') {
       cap.innerHTML = `<span><b>真实协议 · session_ledger.py</b> — 仅追加事件日志，chmod 0o600 + seq 连续校验，防长对话丢目标与篡改历史</span><span>events.jsonl</span>`;
       const lines = [
-        `{"seq":1,"type":"init","project":"TL桌面本周计划","goal":"解决UI规范但评审30秒否决的体验硬伤"}`
+        `{"seq":1,"type":"init","project":"TL桌面本周计划","goal":"解决界面规范但晨会跨菜单拼清单的体验硬伤"}`
       ];
       if (r >= 1) {
         lines.push(`{"seq":2,"type":"transcript","phase":"round1","basic_effective_han":1386}`);
@@ -4617,7 +4617,7 @@ function drawSummary(){
  document.getElementById('logicState').textContent=r<0?'4 阶段 · 12 轮':'R'+String(r+1).padStart(2,'0')+' · '+stage;
  small.hidden=r<0||loading;
  if (r<0){
-  zone.innerHTML='<div class="logic-start">'+[['deepdesign','需求分析','DeepDesign','01–04'],['ux','原型比选','UX Skill','05–07'],['ui','代码与验收','UI Skill','08–09'],['cca','协作试点','CCA','10–12']].map(([id,t,s,n])=>`<button data-sb-stage="${id}"><span>${n}</span><b>${t}</b><small>${s}　↗</small></button>`).join('')+'</div>';
+  zone.innerHTML='<div class="logic-start">'+[['deepdesign','需求分析','DeepDesign','01–04'],['ux','原型比选','UX Skill','05–07'],['ui','代码与验收','UI Skill','08–09'],['cca','协作演示','CCA','10–12']].map(([id,t,s,n])=>`<button data-sb-stage="${id}"><span>${n}</span><b>${t}</b><small>${s}　↗</small></button>`).join('')+'</div>';
   zone.querySelectorAll('button').forEach(b=>b.onclick=()=>jumpToRound(STAGE_BOUNDS[b.dataset.sbStage][0],true));
   return;
  }

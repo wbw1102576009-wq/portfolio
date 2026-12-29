@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OPPO 企业级 AI-Native 设计研发工作流｜文博文</title>
-<meta name="description" content="OPPO 企业级 AI-Native 设计研发工作流完整复盘：将 13 个瀑布环节重构为 6 阶段，涵盖 UI Skill 仓级出码（Token 命中率 80%+、4–5 分钟出 TSX）、UX Skill + DeepDesign 主管工作台重构、Playwright 双视口 74 项门禁、0/5 推广破局跨 8 部门 30+ 战队落地（首月平均耗时缩短 72%）及 CCA 协作中枢。">
+<meta name="description" content="OPPO 企业级 AI-Native 设计研发工作流完整复盘：将 13 个瀑布环节重构为 6 阶段，涵盖 UI Skill 仓级出码（Token 命中率 80%+、4–5 分钟出 TSX）、UX Skill + DeepDesign 主管工作台重构、Playwright 双视口 74 项门禁、0/5 推广破局跨 8 部门 30+ 战队落地（团队首月试点实测端到端平均耗时缩短 72%，覆盖 200+ 需求）及 CCA 协作中枢。">
 <link rel="alternate" type="text/plain" href="llms.txt" title="AI Portfolio Summary">
 <script type="application/ld+json">
 {
@@ -13,7 +13,7 @@
   "headline": "OPPO 企业级 AI-Native 设计研发工作流",
   "author": { "@type": "Person", "name": "文博文", "jobTitle": "高级交互设计师 · AI 产品体验与设计工程" },
   "url": "https://bowen-ai.cn/oppo-ai-workflow-v2.html",
-  "abstract": "在 OPPO 集团 IT 部门从 0 到 1 搭建企业级设计侧 AI 工作流，将 13 个交付环节重塑为 6 阶段。核心突破包括：(1) UI Skill 读仓提取 Design Token（命中率 80%+）复用 L1 业务组件，4–5 分钟直出可合入 TSX；(2) DeepDesign + UX Skill 解决主管工作台跨工单晨会架构错位；(3) Playwright 1440×900 与 1280×800 双视口 74 项布局门禁自修复；(4) 面对某战队 5 条需求 0 条使用 Skill 的推广阻力，转为主推 UX Skill 并用业务操作成本账赢得高层背书，带 3 位设计师通过隔离测试回归机制推广至 8 部门 30+ 战队（150+ 产研、200+ 需求、3,000+ 子任务），首月端到端平均耗时缩短 72%；(5) 发起主导 CCA 分项审核协作中枢，目前团队内部已投入日常使用，对外与 OPPO ColorOS 设计团队联合共研使用。"
+  "abstract": "在 OPPO 集团 IT 部门从 0 到 1 搭建企业级设计侧 AI 工作流，将 13 个交付环节重塑为 6 阶段。核心突破包括：(1) UI Skill 读仓提取 Design Token（命中率 80%+）优先复用 L1 业务组件（项目代码仓内既有的业务组件），4–5 分钟直出可合入 TSX；(2) DeepDesign + UX Skill 解决主管工作台跨工单晨会架构错位；(3) Playwright 1440×900 与 1280×800 双视口 74 项布局门禁自修复（拦截 0px 间距塌陷等传统单测漏检问题）；(4) 面对某战队 5 条需求 0 条使用 Skill 的推广阻力，转为主推 UX Skill 并用业务操作成本账赢得高层背书，带 3 位设计师通过隔离测试回归机制推广至 8 部门 30+ 战队（团队首月试点实测覆盖 150+ 产研、200+ 需求、3,000+ 子任务，端到端平均耗时缩短 72%）；(5) 发起主导 CCA 分项审核协作中枢，目前团队内部已投入日常使用，对外与 OPPO ColorOS 设计团队联合共研使用。"
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090F'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='%232563EB'/%3E%3C/svg%3E">
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/project-nav.css?v=1221c">
 <script defer src="assets/project-nav.js?v=1221c"></script>
 <link rel="stylesheet" href="assets/workflow-project.css?v=review5">
-<link rel="stylesheet" href="assets/workflow-edition.css?v=20261227c">
+<link rel="stylesheet" href="assets/workflow-edition.css?v=20261229">
 <link rel="stylesheet" href="assets/project-closing.css?v=1">
 <script defer src="assets/project-closing.js?v=1"></script>
 </head>
@@ -102,7 +102,7 @@
     <div class="hero-verified">
       <details class="pilot-source">
         <summary>72% 提效口径与核心主导范围</summary>
-<p>数据源自需求平台试点后台全周期实测：对比接入 AI 工作流前后，同一业务线需求从立项澄清到联调上线的端到端平均周期缩短 72%。整套提效由产研协同达成，其中我主导攻克了原流程中返工率最高的三大核心瓶颈——<strong>上游产品定义与原型评审（DeepDesign + UX Skill）、前端组件复用与仓级直出（UI Skill）、以及 74 项双视口确定性布局门禁（Playwright）</strong>，使单页从读仓到可交付源码压缩至 4–5 分钟、≤3 轮对话收敛。</p>      </details>
+<p>数据源自集团需求平台团队首月试点实测（覆盖 8 部门、30+ 战队、150+ 名产研、200+ 条完整需求与 3,000+ 个子任务）：对比接入 AI 工作流前后，同类业务线需求从立项澄清到联调上线的端到端平均周期缩短 72%。整套提效由产研协同达成，其中我主导攻克了原流程返工率最高的设计侧三大核心瓶颈——<strong>上游产品定义与原型评审（DeepDesign + UX Skill）、前端组件复用与仓级直出（UI Skill）、以及 Playwright 74 项双视口布局门禁</strong>，使单页从读仓到可交付源码收敛至 4–5 分钟、≤3 轮对话。</p>      </details>
     </div>
   </div>
 </section>
@@ -232,7 +232,7 @@
           </div>
 
           <div class="ft-bridge" aria-hidden="true">
-            <span class="ft-bridge-pill"><i></i>重构为 <b>6</b> 阶段 AI-Native 流水线 · 平均提效 <b>72%</b></span>
+            <span class="ft-bridge-pill"><i></i>重构为 <b>6</b> 阶段 AI-Native 流水线 · 首月试点平均提效 <b>72%</b></span>
           </div>
 
           <div class="ft-now" aria-label="AI-Native 六阶段协同流水线">
@@ -246,7 +246,6 @@
                 <div class="ft-card-body">
                   <h4>需求定义</h4>
                   <p>AI 拆解角色与权限，产品锁定边界。</p>
-                  <span class="ft-role">Context Spec</span>
                 </div>
               </li>
               <li class="ft-card is-core">
@@ -254,7 +253,6 @@
                 <div class="ft-card-body">
                   <h4>产品原型</h4>
                   <p>DeepDesign 磨方向，试走原型拍板。</p>
-                  <span class="ft-role">DeepDesign · HITL</span>
                 </div>
               </li>
               <li class="ft-card is-core">
@@ -262,7 +260,6 @@
                 <div class="ft-card-body">
                   <h4>源码直出</h4>
                   <p>复用仓内组件与 Token，5 分钟出 TSX。</p>
-                  <span class="ft-role">TSX · Token 80%+</span>
                 </div>
               </li>
               <li class="ft-card is-core">
@@ -270,7 +267,6 @@
                 <div class="ft-card-body">
                   <h4>自动门禁</h4>
                   <p>Playwright 74 项校验，缺陷自修复。</p>
-                  <span class="ft-role">Playwright Gate</span>
                 </div>
               </li>
               <li class="ft-card">
@@ -278,7 +274,6 @@
                 <div class="ft-card-body">
                   <h4>审核上线</h4>
                   <p>源码回传需求单，研发直接合入。</p>
-                  <span class="ft-role">PR Review · CI</span>
                 </div>
               </li>
               <li class="ft-card is-core">
@@ -286,7 +281,6 @@
                 <div class="ft-card-body">
                   <h4>复盘复用</h4>
                   <p>隔离测试沉淀共性，全战队升级。</p>
-                  <span class="ft-role">Skill Governance</span>
                 </div>
               </li>
             </ol>
@@ -411,7 +405,7 @@
           </div>
         </div>
       </figure>
-<p class="ed-judgement">我拆解 Ant Design 与小米 HiUI，将<strong>通用交互与仓内私有组件解耦</strong>——强约束 AI 优先复用 L1 业务组件，不再凭空猜控件。</p></div>        <div id="uiEvoStage">
+<p class="ed-judgement">我拆解 Ant Design 与小米 HiUI，将<strong>通用交互与仓内私有组件解耦</strong>——要求 AI 优先复用 L1 业务组件（项目代码仓内既有的业务组件），不再凭空重写控件。</p></div>        <div id="uiEvoStage">
 <h3><span>1.2</span>三代架构跃迁：从独立 HTML 玩具稿到仓级源码直出</h3>
 <p class="ui-context">V1 统一静态稿 → V2 直改仓内源码 → V3 首次读仓固化项目专属 Design Token（复用命中率稳定提升至 <strong>80%+</strong>），实现跨项目零污染。</p>
           <div class="it-road" data-it-stages>
@@ -560,33 +554,33 @@
           </div>
           </div>
 <p class="ed-judgement">真实业务仓实测：读仓出码 <strong>4–5 分钟</strong>、<strong>≤3 轮对话</strong>定稿；自动跑完 Playwright 74 项双视口门禁后直接回传需求单，研发免重写联调。</p>
-<figure class="eng-gate-proof" id="engGateProof" aria-label="仓级源码直出 Diff 与 Playwright 74 项双视口布局门禁实证">
+<figure class="eng-gate-proof" id="engGateProof" aria-label="仓级组件复用与 Playwright 74 项双视口布局校验示例">
   <div class="eng-gate-head">
     <div class="eng-gate-title">
-      <b>工程化交付实证 · 仓级组件复用与自动化验收门禁</b>
-      <small>UI Skill V3 · Playwright Deterministic Gate</small>
+      <b>仓级组件复用与 74 项双视口布局校验示例（脱敏还原）</b>
+      <small>UI Skill V3 · Playwright 74 项布局门禁</small>
     </div>
     <span class="eng-gate-badge"><i aria-hidden="true"></i>74 / 74 PASSED · 0 阻断</span>
   </div>
   <div class="eng-gate-grid">
     <div class="eng-gate-pane">
       <div class="eng-pane-top">
-        <span>仓级源码直出 Diff（TSX · 脱敏片段）</span>
-        <code>src/pages/TaskHub/FilterBar.tsx</code>
+        <span>仓级源码直出 Diff（TSX · 脱敏示例）</span>
+        <code>src/pages/WeeklyPlan/FilterBar.tsx</code>
       </div>
-      <pre class="eng-diff-box" aria-label="源码复用对比示例"><span class="d-ctx">// 对比：普通 AI 盲写样式 vs UI Skill V3 读仓复用 L1 组件</span><span class="d-del">- &lt;div className="ai-filter-row" style={{ gap: 10, padding: '8px' }}&gt;</span><span class="d-del">-   &lt;select className="custom-dropdown"&gt;...&lt;/select&gt;</span><span class="d-add">+ import { BizTaskFilterBar } from '@/components/biz-l1/TaskFilter';</span><span class="d-add">+ import { projTokens } from '@/styles/tokens.project.json';</span><span class="d-add">+ &lt;BizTaskFilterBar</span><span class="d-add">+   tokens={projTokens.spacing.compact}</span><span class="d-add">+   preserveExistingFilters</span><span class="d-add">+   defaultSort="overdue-first"</span><span class="d-add">+ /&gt;</span></pre>
+      <pre class="eng-diff-box" aria-label="源码复用对比示例"><span class="d-ctx">// 对比：普通 AI 盲写样式 vs UI Skill V3 读仓复用 L1 业务组件</span><span class="d-del">- &lt;div className="ai-filter-row" style={{ gap: 10, padding: '8px' }}&gt;</span><span class="d-del">-   &lt;select className="custom-dropdown"&gt;...&lt;/select&gt;</span><span class="d-add">+ import { BizTaskFilterBar } from '@/components/biz-l1/TaskFilter';</span><span class="d-add">+ import { projTokens } from '@/styles/tokens.project.json';</span><span class="d-add">+ &lt;BizTaskFilterBar</span><span class="d-add">+   tokens={projTokens.spacing.compact}</span><span class="d-add">+   preserveExistingFilters</span><span class="d-add">+   defaultSort="overdue-first"</span><span class="d-add">+ /&gt;</span></pre>
       <div class="eng-diff-meta">
-        <span>读仓出码 <strong>4m 18s</strong></span>
+        <span>单页出码 <strong>4–5 分钟</strong></span>
         <span>L1 组件复用率 <strong>100%</strong></span>
         <span>外部样式污染 <strong>0 处</strong></span>
       </div>
       <div class="eng-catch-note">
-        <b>零重写交付闭环：</b>直接修改业务仓库真实 TSX 文件并自动挂载项目 Token；门禁通过后源码与 Diff 报告同步挂接原需求单，研发直接 Review 联调，彻底终结“AI 玩具稿交付后重写”。
+        <b>免重写直接联调：</b>直接修改业务仓库真实 TSX 文件并挂载项目 Token；74 项门禁通过后，源码与检查报告同步回传原需求单，研发无需重新搭页面，直接 Review 联调。
       </div>
     </div>
     <div class="eng-gate-pane">
       <div class="eng-pane-top">
-        <span>Playwright 74 项双视口确定性校验</span>
+        <span>Playwright 74 项双视口布局校验</span>
         <div class="eng-vp-switch" role="group" aria-label="切换门禁视口校验报告">
           <button type="button" data-eng-vp="1440" aria-pressed="true">1440×900</button>
           <button type="button" data-eng-vp="1280" aria-pressed="false">1280×800</button>
@@ -599,7 +593,7 @@
         <li><div><b>交互态、浮层层级与聚焦防遮挡</b><small>模拟下拉展开、弹窗叠层与 Sticky 顶栏边界</small></div><strong>15 / 15</strong></li>
       </ul>
       <div class="eng-catch-note" id="engCatchNote" role="status" aria-live="polite">
-        <b>1440×900 门禁实录：</b>自动捕获筛选操作栏按钮间距偏离项目 Token 4px，UI Skill 自主回读 <code>tokens.project.json</code> 修正并二轮复验通过，未进入人工走查即清零缺陷。
+        <b>1440×900 拦截示例：</b>传统单测漏检「任务列表与上方统计区间距塌陷为 0px」；Playwright 盒模型断言自动拦截后，UI Skill 回读 <code>tokens.project.json</code> 补齐 16px 间距并二轮复验 74/74 全通过。
       </div>
     </div>
   </div>
@@ -611,8 +605,8 @@
   const note = document.getElementById('engCatchNote');
   const btns = [...wrap.querySelectorAll('[data-eng-vp]')];
   const copy = {
-    '1440': '<b>1440×900 门禁实录：</b>自动捕获筛选操作栏按钮间距偏离项目 Token 4px，UI Skill 自主回读 <code>tokens.project.json</code> 修正并二轮复验通过，未进入人工走查即清零缺陷。',
-    '1280': '<b>1280×800 门禁实录：</b>在笔记本密集视口下拦截到表格操作列向右溢出 14px 及筛选标签换行错位，自动触发紧凑密度 Token 适配并复验 74/74 全通过。'
+    '1440': '<b>1440×900 拦截示例：</b>传统单测漏检「任务列表与上方统计区间距塌陷为 0px」；Playwright 盒模型断言自动拦截后，UI Skill 回读 <code>tokens.project.json</code> 补齐 16px 间距并二轮复验 74/74 全通过。',
+    '1280': '<b>1280×800 拦截示例：</b>在笔记本密集视口下拦截到表格操作列向右溢出 14px 及筛选标签换行错位，自动切换紧凑密度 Token 修复并复验 74/74 全通过。'
   };
   btns.forEach(btn => btn.addEventListener('click', () => {
     const vp = btn.dataset.engVp;
@@ -844,7 +838,7 @@
                 <h4>评审初版 · 主管工作台</h4>
               </div>
 
-              <div class="annotated-shot v2" data-zoom-src="assets/ux-initial-view.png" data-zoom-cap="评审初版 · 按工作类型分开查看，列表为脱敏示意">
+              <div class="annotated-shot v2" data-zoom-src="assets/ux-initial-view.png" data-zoom-cap="评审初版 · 真实系统脱敏截屏（按工作类型分开查看，列表明细已脱敏替换）">
                 <img src="assets/ux-initial-view.png" alt="初版工作台，左侧按类型分开，顶部默认显示今日新增，下方是操作栏与工作列表" width="1950" height="915" loading="eager">
                 <span class="ef-zoom-pill" aria-hidden="true">⤢</span>
 
@@ -878,7 +872,7 @@
 
               <div class="ux-tl-foot">
                 <span>悬停或点按序号查看问题</span>
-                <span>列表为示意 · 点图放大</span>
+                <span>真实系统脱敏截屏 · 点图放大</span>
               </div>
             </div>
             <div class="ux-story-chain" id="uxStoryChain" aria-label="初版截图中的三个问题">
@@ -933,7 +927,7 @@
                   <h4>主管得自己拼出一份清单</h4>
                   <ol class="ux-path"><li>从「今日新增」切到「全部待处理」</li><li>切换左侧分类，逐一核对处理人</li><li>在批量操作后找「AI 缺陷盘点」</li></ol>
                 </div>
-                <button type="button" class="ux-image" data-zoom-src="assets/ux-initial-view.png" data-zoom-cap="评审初版 · 左侧按工作类型分组，列表为脱敏示意" aria-label="放大评审初版">
+                <button type="button" class="ux-image" data-zoom-src="assets/ux-initial-view.png" data-zoom-cap="评审初版 · 真实系统脱敏截屏（左侧按工作类型分组，列表明细已脱敏替换）" aria-label="放大评审初版">
                   <img src="assets/ux-initial-view.png" alt="左侧按类型切换，首项为今日新增" width="1950" height="915"><span class="ef-zoom-pill" aria-hidden="true">⤢</span>
                 </button>
               </div>
@@ -946,7 +940,7 @@
                     <li><button type="button" class="release-link" aria-controls="toolsNote" aria-pressed="false">前置「AI 总结」入口</button></li></ol>
                 </div>
                 <div class="ux-release-shot">
-                  <button type="button" class="ux-image" data-zoom-src="assets/ux-released-view.png" data-zoom-cap="主管工作台 · 上线版「全部工作」。待处理排在首位，左侧汇总工作，操作栏突出「AI 总结」。列表明细已脱敏。" aria-label="放大主管工作台上线版">
+                  <button type="button" class="ux-image" data-zoom-src="assets/ux-released-view.png" data-zoom-cap="主管工作台上线版 · 真实系统脱敏截屏（待处理排在首位，左侧汇总全部工作，操作栏突出 AI 总结，列表明细已脱敏替换）" aria-label="放大主管工作台上线版">
                     <img src="assets/ux-released-view.png" alt="上线版待处理排在首位，左侧增加全部工作，AI 总结在列表操作栏首位" width="2712" height="1280" loading="eager" fetchpriority="low" decoding="async"><span class="ef-zoom-pill" aria-hidden="true">⤢</span>
                   </button>
                   <button type="button" class="release-pin" aria-label="改动一，优先展示待处理" aria-controls="priorityNote" aria-pressed="true">1</button>
@@ -961,7 +955,7 @@
                 </p>
               </div>
             </div>
-            <p class="ux-caption">点选改动项或图中序号查看说明。两版列表明细均为示例数据。</p>
+            <p class="ux-caption">点选改动项或图中序号查看说明。两版均为真实系统脱敏截屏，列表明细已做脱敏替换。</p>
           </div>
         </div>
         <div id="ux-interviews">
@@ -1105,13 +1099,13 @@
           </div><div class="it-panel" role="region" id="ux-era-scope" aria-labelledby="ux-tab-2" data-evo-panel="middle" hidden>
             <dl class="it-explain">
               <div><dt>中期版本 <small>第 5–8 项 · 改动范围锁</small></dt><dd>建立存量页面契约与改动范围锁：生成前划定可修改边界，交付前自动对照存量功能清单核验零误删，同时检查展开态与切换态布局。</dd></div>
-              <div><dt>实际效果</dt><dd>支持对成熟核心系统实施外科手术式微创迭代，改动精准受控、存量入口 100% 保留。</dd></div>
+              <div><dt>实际效果</dt><dd>支持对成熟核心系统做精准局部迭代，改动范围受控、存量入口 100% 保留。</dd></div>
               <div class="iteration-issue"><dt><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5a1.7 1.7 0 0 1 3 0l6.6 11.3a1.65 1.65 0 0 1-1.5 2.5H3.4a1.65 1.65 0 0 1-1.5-2.5Z"/><path d="M10 7.7v3.7m0 2.7v.1"/></svg>深层瓶颈</dt><dd>当多角色诉求天然冲突（如主管全局视图 vs 成员明细视图）时，AI 必须给出可审计的取舍依据，而非盲目拍脑袋。</dd></div>
             </dl>
           </div><div class="it-panel" role="region" id="ux-era-evidence" aria-labelledby="ux-tab-3" data-evo-panel="current" hidden>
             <dl class="it-explain">
               <div><dt>当前版本 <small>第 9–10 项 · 证据分离与可审计交接</small></dt><dd>将 DeepDesign 产品推演结论固化为《设计依据》随原型交付：每项取舍写清服务角色、代价与验证法，<strong>严格隔离现场事实证据与 AI 待核实推测</strong>，彻底阻断决策幻觉。</dd></div>
-              <div><dt>决策闭环</dt><dd>将“主管晨会跨类聚合”设为默认首屏，同时保留“成员按类筛选”低损耗入口，兼顾管理效率与执行精度。</dd></div>
+              <div><dt>双角色兼顾</dt><dd>将“主管晨会跨类聚合”设为默认首屏，同时保留“成员按类筛选”低损耗入口，兼顾管理效率与执行精度。</dd></div>
               <div><dt>上游直通下游</dt><dd>确认后的产品结构、交互路径与改动范围锁直接结构化传入 UI Skill，让源码生成零偏差继承产品意图。</dd></div>
             </dl>
           </div>
@@ -1357,7 +1351,7 @@
         </div>
 
         <div id="roll-support">
-          <h3><span>3.3</span>重塑设计组织杠杆：约 20 人团队如何撬动 8 大部门？</h3>
+          <h3><span>3.3</span>约 20 人的设计团队，如何支撑 8 个部门？</h3>
           <p class="fde-intro">近 20 名 IT 设计师曾困在 4 个团队画常规页。体系跑通后，我们按<strong>任务确定性与出错代价</strong>分级分工：</p>
           <figure class="roll-routes" aria-label="从业务需求出发，常规页面由产研自助，复杂流程和关键系统由设计师驻队支持">
             <div class="roll-source">
@@ -1384,7 +1378,7 @@
 <p class="ed-judgement">我带 3 位设计师嵌入核心战队收集原需求，自己主持周会复盘、向管理层同步进展，并把控公共版 Skill 演进。</p>        </div>
 
         <div id="scale-fieldwork">
-          <h3><span>3.4</span>公共 Skill 治理机制：用隔离测试沉淀组织复利</h3>
+          <h3><span>3.4</span>公共 Skill 维护机制：用隔离测试守住底线、持续复用</h3>
           <p class="fde-intro">用驻队带回的原需求做<strong>剥离对照隔离测试</strong>：分清项目特例与共性短板，确保每次公共 Skill 升级与瘦身都零回归。</p>
           <figure class="ad-loop" aria-label="驻队反馈经周会复盘后做隔离测试。项目特例由项目组处理，共性问题写进 Skill，再带到战队用原需求复验。">
             <div class="ad-cycle">
@@ -1415,7 +1409,7 @@
                   <img src="assets/fde-evidence-02.png" alt="UX Skill 0.1.5 DeepDesign 衔接与意图共创迭代池" loading="lazy" decoding="async">
                   <span class="fde-ev-zoom" aria-hidden="true">⤢</span>
                 </button>
-                <figcaption><b>02 · DeepDesign &amp; UX 迭代池</b><span>记录 DD 衔接、意图共创及「证据 / 推测」分离验收标准。</span></figcaption>
+                <figcaption><b>02 · DeepDesign &amp; UX 迭代池</b><span>记录 DeepDesign 衔接、需求追问及「证据 / 推测」分离验收标准。</span></figcaption>
               </figure>
               <figure class="fde-ev-card">
                 <button type="button" class="fde-ev-btn" data-zoom-src="assets/fde-evidence-03.png" data-zoom-cap="UI Skill v0.4 迭代闭环（已脱敏）：通过大量独立验证排除法精简 12 项过宽职责，并将 Design Token 复用命中率稳定提升至 80%+" aria-label="放大查看 UI Skill v0.4 隔离验证与 Token 80%+ 攻坚记录">
@@ -1436,7 +1430,7 @@
             <div><dt>名产研人员参与</dt><dd>150+</dd></div>
             <div><dt>条业务需求</dt><dd>200+</dd></div>
           </dl>
-          <p class="roll-source-note">数据源自集团需求平台与 Skill 运行日志：工作流已实现跨 8 大部门、30+ 战队规模化常态运转，成为集团 IT 核心 AI 产研基础设施。</p>
+          <p class="roll-source-note">数据源自集团需求平台团队首月试点实测与 Skill 运行日志：已跨 8 个部门、30+ 战队常态运行，覆盖 150+ 名产研与 200+ 条完整业务需求。</p>
         </div>
       </div>
       <script id="rollout-experiment">
@@ -1472,10 +1466,10 @@
     <section class="act-sheet" id="sec-act4">
       <div class="act-body">
         <div id="wb-results">
-<h3 id="cca-scenarios"><span>4.1</span>同一份交付物、两项改动：如何实现分项人工授权与全链路溯源？</h3>
-<p class="cc-explain">我从 0 发起并主导 <strong>CCA 协作中枢</strong>，通过 MCP 串起个人 AI 会话、群聊与代码仓：同一稿件支持<strong>分项放行</strong>，审核结论自动回写，研发从任意文件一键溯源。</p>
-<span id="cca-structure" aria-hidden="true"></span>          <figure class="co-case" id="cca-options" aria-label="主管工作台示例，查看四个环节的 CCA 原版卡片">
-            <figcaption><b>主管工作台 · 逾期优先</b><small id="co-status">CCA 原版卡片 · 脱敏模拟</small></figcaption>
+<h3 id="cca-scenarios"><span>4.1</span>同一份交付物、两项改动：如何逐项审核并查清决策来源？</h3>
+<p class="cc-explain">我从 0 发起并主导 <strong>CCA 协作中枢</strong>，通过 MCP 串起个人 AI 会话、群聊与代码仓：同一稿件支持<strong>分项放行</strong>，审核结论自动回写，研发从任意文件一键查清决策来源。</p>
+<span id="cca-structure" aria-hidden="true"></span>          <figure class="co-case" id="cca-options" aria-label="主管工作台示例，按内部日用 CCA 卡片样式还原的四个协作环节">
+            <figcaption><b>主管工作台 · 逾期优先</b><small id="co-status">按内部日用 CCA 卡片样式还原 · 脱敏示例</small></figcaption>
             <div class="co-stage">
               <div class="co-steps" role="group" aria-label="切换协作环节">
                 <button type="button" aria-controls="co-meet" aria-pressed="true"><i>01</i><b>个人晨报</b><span>先看今天要交什么</span></button>
@@ -1667,7 +1661,7 @@
           <h3 id="cca-progress"><span>4.2</span>内部已投入日常使用，对外与 ColorOS 团队共研使用</h3>
           <div class="wb-road">
             <div><b>内部日常使用</b><span>通过 MCP 打通群聊、机器人与代码仓，团队已在日常项目中稳定运行分项审批与数据库自动回写。</span></div>
-            <div><b>ColorOS 共研使用</b><span>正与 OPPO ColorOS 设计团队联合共研使用，持续验证跨角色零损耗接力与获批范围执行。</span></div>
+            <div><b>ColorOS 共研使用</b><span>正与 OPPO ColorOS 设计团队联合共研使用，持续验证跨角色顺畅交接与按获批范围推进开发。</span></div>
           </div>
 <p class="cc-explain">下一阶段重点突破两大组织能力：<strong>相似需求自动关联协作</strong>、<strong>复用他人成果前自动核验版本与授权边界</strong>。</p>
           <h4 class="cca-subhead">架构主导产出 · 定义全套人机协同状态机与协议规则</h4>
@@ -1878,7 +1872,7 @@
 <article><small>02　/　存量契约与范围锁</small><h3>用工程边界管住 AI，杜绝局部微调破坏全局</h3><p>生成前先读仓锁定项目专属 Design Token 与修改范围，交付前自动对照存量功能清单回归核验，确保零误删、零跨项目样式污染。</p></article>
 <article><small>03　/　确定性自动化门禁</small><h3>把主观走查转化为可执行的机器契约</h3><p>用 Playwright 74 项双视口规则拦截溢出、对齐和 Token 漂移等确定性缺陷，把设计师精力释放给高难度的真实任务异常恢复验证。</p></article>
 <article><small>04　/　分项人工授权（HITL）</small><h3>高影响决策严禁黑盒写入团队知识库</h3><p>通过 CCA + MCP 实现同一稿件的分项审批（通过 / 驳回 / 暂缓），审批结果绑定版本自动回写，确保研发永远只按获批边界执行。</p></article>
-<article><small>05　/　公共资产隔离治理</small><h3>用根因对照测试防止规则熵增，沉淀组织复利</h3><p>通过原需求剥离对照实验，精准区分项目特例与共性短板；只将经验证的共性能力写入公共 Skill，并回原战队闭环复验。</p></article>      </div>
+<article><small>05　/　公共资产隔离维护</small><h3>用隔离对照测试防止规则失控，让公共 Skill 越用越稳</h3><p>通过原需求剥离对照实验，精准区分项目特例与共性短板；只将经验证的共性能力写入公共 Skill，并回原战队用真实需求复验。</p></article>      </div>
     </section>
 
   </main>
